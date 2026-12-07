@@ -1,0 +1,624 @@
+# riso-tape design system
+
+Status: specification, version 0.1. Code is not yet written. Tokens are in `tokens/tokens.json`.
+
+Source of truth for the look is the canvas boards: B6 cassette, B4 components, B5L live DNS, B2 tracklist, B1 liner, B3 inks, B7 type lab. Where two drafts disagreed, the value that appears on a board won. Section 12 lists every resolved conflict.
+
+Provenance. A value is one of three kinds:
+
+- Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes).
+- Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
+- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), the ghost and danger buttons, switch, select list, error toast, typed confirm, tooltip, the Stale badge, the Paused, Down and Stale heartbeat forms, the red Down status (the board draws Down in pink), per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, and the spacing steps outside 4 to 64. Budgets are targets. Nothing has been built or measured.
+
+Treat proposed values as drafts to confirm on a board before the component ships.
+
+## 1. Purpose and principles
+
+riso-tape is the visual and interaction system behind ashutosh-pandey.com, built to be reused by other projects. It looks like a two-colour risograph print on tape-label stock: blue and fluorescent pink ink on cool paper, dither dots, hard offset shadows, slightly misregistered type.
+
+1. Two inks and one text ink. Blue `#0078BF` and pink `#FF48B0` print on paper `#F1F2EE`. Navy `#1D2340` and deep blue `#00558A` carry text.
+2. Pink never carries readable text and never carries information alone. It is 2.74:1 on paper. It is a fill, a shadow, a ghost, the current-page underline and a hover underline, always with a second cue (shape, word, weight or navy border).
+3. Overprint is a real operation: `mix-blend-mode: multiply` in light, `screen` in dark.
+4. Hard offset shadows, 2px borders, 6px radius. No blur. No gradient washes. Dither dots are drawn with radial gradients and are not washes.
+5. Desktop and mobile share tokens. They differ in density, target size, layout and what may move or render in 3D.
+6. Dashboards feel live: streaming rows, ticking counters, a heartbeat. Every moving thing has a reduced-motion state.
+7. Radix primitives supply behaviour and ARIA. Visuals are ours. WCAG 2.2 AA is the floor.
+
+## 2. Foundations
+
+### 2.1 Colour
+
+| Token | Hex | Role |
+|---|---|---|
+| `ink.blue` | `#0078BF` | Rules, fills, shadows, display type at 24px and up |
+| `ink.pink` | `#FF48B0` | Fills, ghosts, shadows, hover underline. Never text |
+| `ink.pink-tint` | `#FF8FCC` | Selected row, navy text on it |
+| `ink.navy` | `#1D2340` | Body text, borders, primary fills |
+| `ink.deep` | `#00558A` | Links, secondary text, outlined chips |
+| `ink.red` | `#F56A76` | Failures (Down, Stale banner, errors) and destructive actions. Fill with navy text only |
+| `ink.dim` | `#5A6075` | Disabled and placeholder only |
+| `ink.sky` | `#91C1DB` | Dark theme text, links, outlines. Blue mixed 60% toward paper |
+| `ink.sky-mid` | `#78B5D6` | Dark theme dotted rules and chart axes. Blue mixed 50% toward paper |
+| `paper.base` | `#F1F2EE` | Page and card ground, text on dark fills |
+| `paper.sunk` | `#E6E8E2` | Inset paper, error row, row hover |
+| `overprint.light` | `#002284` | `multiply(blue, pink)`. Text on it is paper |
+| `overprint.dark` | `#FF9EEB` | `screen(blue, pink)`. Text on it is navy |
+
+Semantic roles (light / dark):
+
+| Role | Light | Dark |
+|---|---|---|
+| `surface.page` | paper | night ground `#0C2269` |
+| `surface.raised` | paper | night raised `#0A337A` |
+| `surface.sunk` | paper sunk | night sunk `#142254` |
+| `text.primary` | navy | paper |
+| `text.secondary` | deep | sky `#91C1DB` |
+| `text.disabled` | dim | night dim `#8A94B2` |
+| `link` / hover | deep / navy | sky / paper |
+| `border.strong` | navy | paper |
+| `rule` (3px header, footer, thead) | blue | blue |
+| `row` (2px dotted separators) | blue | sky-mid |
+| `fill.primary` / text on it | navy / paper | paper / navy |
+| `shadow.primary` | blue | pink |
+| `shadow.secondary` | navy | sky |
+| `focus.ring` | navy | paper |
+| `selected.row` | pink-tint, navy text, 6px left bar in navy (paper in dark) | same |
+
+There is no green. OK is a solid chip with the word ("On", "Up", "Live"). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dotted border, Stale a dotted outline.
+
+### 2.2 Dark theme (Night stock)
+
+Light is canonical and every board was drawn in it. Dark is proposed, with no board. It stays in the spec and tokens but is not shipped until it is drawn on a canvas board and reviewed; sites use light only until then. Once shipped it is opt-in through `prefers-color-scheme: dark` and a toggle, and a page ships it only after passing the dark contrast table. It is not near-black with one accent. The ground is the blue-times-pink overprint pulled 40% toward navy, a saturated deep blue. Pink is the shadow, ghost and live colour; sky (blue lifted toward paper) replaces deep blue for links. Overprint switches to `screen`. Blue on the ground is 3.06:1, so it is used for 3px rules only; dotted separators use sky-mid (6.48:1). Derivations are in `tokens.json` descriptions so the palette can be regenerated.
+
+### 2.3 Contrast (checked, WCAG 2.x luminance formula)
+
+Text needs 4.5:1, or 3:1 at 24px and up (18.67px at weight 700). Non-text needs 3:1.
+
+| Pair | Ratio | Verdict |
+|---|---|---|
+| navy on paper | 13.66 | All text |
+| deep on paper | 7.00 | Links, helper text |
+| dim on paper | 5.55 | Disabled, placeholder |
+| paper on navy, paper on deep | 13.66, 7.00 | Buttons, toasts, chips |
+| paper on overprint | 11.96 | Text on overprint |
+| navy on pink | 4.98 | Text on pink fills (not the Down chip) |
+| navy on pink-tint | 7.36 | Selected row |
+| navy on red | 5.27 | Down chip, danger fill, error fill |
+| navy on paper sunk | 12.44 | Inset |
+| paper on blue, blue on paper | 4.21 | Large text only (24px, or 18.67px at 700+), non-text OK |
+| navy on blue | 3.25 | Non-text only |
+| pink on paper | 2.74 | Banned as text and as sole indicator |
+| red on paper | 2.59 | Banned as text or lone border |
+| deep on blue | 1.66 | Banned |
+| deep on pink-tint | 3.77 | Large only, avoid |
+
+Dark: paper on ground 12.89, sky on ground 7.49, sky on raised 6.14, navy on paper 13.66, navy on pink 4.98, navy on sky 7.94, navy on screened overprint 8.30. Night dim on ground 4.80, on sunk 5.02, on raised 3.94. Placeholders and disabled text therefore sit on ground or sunk only; a field on a raised surface gets a sunk fill. Banned in dark: blue on raised (2.51), deep on ground (1.84), navy on ground (1.06). Pink on ground is 4.70 and is non-text only. A tracklist row under hover or press (pink bar at 0.45 or 0.6 over paper) gives navy 8.00 and 6.70 but deep 4.10 and 3.43, so text on a row is navy, never deep.
+
+### 2.4 Dither and halftone
+
+A dither is `radial-gradient(<ink> r1, transparent r2)` on a square pitch. A second ink sits at half-pitch offset on both axes.
+
+| Token | Pitch | Dot / edge | Use |
+|---|---|---|---|
+| `dither.micro` | 4px | 1.2 / 1.6 | Cassette tape strip |
+| `dither.fine` | 5px | 1.0 / 1.4 | Progress fills, footer bar |
+| `dither.base` | 6px | 1.3 / 1.7 | Default: hero ground, empty states, skeleton, shader cell |
+| `dither.medium` | 7px | 1.6 / 2.0 | Large overprint discs |
+| `dither.coarse` | 8px | 2.0 / 2.5 | Pink dots in two-ink thumbnails (blue 1.4 / 1.8 at +4,+4) |
+| `dither.sparse` | 9px | 1.0 / 1.4 | Faint bands |
+
+Dot and edge radii above are the ones drawn on the boards (B6, B5L, B4). Strength is the dot alpha: `light` 0.20, `mid` 0.35, `deep` 0.55, `ghost` 0.45. Text sits on dither only at `light` or lighter (paper on blue plus light dither measures 5.34:1 at a dot centre). Check any new combination before using it under text.
+
+The 3D shader uses the same tokens: halftone cell 6 CSS px times device pixel ratio, palette `[paper, blue, pink, navy]` in light and `[night ground, sky, pink, paper]` in dark.
+
+### 2.5 Misregistration
+
+A second ink printed as an `aria-hidden` duplicate behind the real glyphs, offset down and right only. Pink is the back layer, blue is on top with multiply.
+
+| Token | x, y | Used on |
+|---|---|---|
+| `misreg.xs` | 2px, 1px | Small badges (proposed, no board) |
+| `misreg.sm` | 3px, 2px | Names at 40 to 48px |
+| `misreg.md` | 4px, 3px | Letter badges, cassette label |
+| `misreg.lg` | 6px, 4px | Names at 76 to 100px |
+| `misreg.xl` | 7px, 5px | Hero at 112px (B6) and the J-card name at 76px (B1) |
+| `misreg.shape` | 4px, 2px | Overprinted discs and bars |
+
+Ratio for other sizes: 0.062em by 0.045em, derived from 7 by 5 at 112px and 6 by 4 at 92px. No ghost below 40px text and none on faces that carry their own shadow (Bungee Shade, Tilt Prism). The ghost never takes focus and is not read. It is static, so reduced motion changes nothing.
+
+### 2.6 Type
+
+Bricolage Grotesque is the text and UI face on every page. Mono is the system stack (`ui-monospace, "Cascadia Mono", Consolas, monospace`) for hostnames and code. Bricolage fallback is `'Trebuchet MS', sans-serif`. No letter-spacing on any role. No all-caps styling.
+
+| Role | Face | Notes |
+|---|---|---|
+| Text | Bricolage 400, 700 for emphasis | Opsz follows font size |
+| UI | Bricolage 700, 800 for primary actions | Buttons, labels, chips, nav |
+| Heading | Bricolage 800, wdth 75 from 32px up, 100 below | Condensed, heavy |
+| Data, inline | Bricolage tabular figures | Dates, counts, table cells, KPI tiles |
+| Data, readout | Sixtyfour | Big numerals and machine readouts only |
+| Identity | One display face per project | Name and hero |
+| Expressive | One display face per page | Section titles on pages that opt in |
+| Code | System mono | |
+
+Axes: Bricolage `opsz 12..96, wdth 75..100, wght 400..800`. Sixtyfour static readout `BLED 20, SCAN 0`; animated identity `BLED 50 + 50 sin(t/9)`, `SCAN 30 + 40 sin(t/14)` in 120ms steps, desktop only. Climate Crisis `YEAR` 1979 (solid) to 2050 (melted, decorative). Tilt Warp `XROT -18, YROT 12`, or 0, 0 for the plain cut. Grenze Gotisch weight 800, line height 0.95 (B6).
+
+Display faces by role (the "mixed" decision). The face follows the use case. Minimums for Grenze Gotisch, Jacquard 24, Rubik Distressed and Sixtyfour come from B7 and B6. The others are proposed and sit above the smallest size drawn on a board:
+
+| Context | Face | Minimum |
+|---|---|---|
+| Identity, name and hero (site default) | Grenze Gotisch 800 | 40px |
+| Readouts, counters, DNS and pipeline numerals | Sixtyfour | 20px static, 40px animated |
+| Cassette side labels, stamps | Shrikhand | 40px |
+| Pixel textures: 3D labels, canvas textures, dither-heavy hero | Jacquard 24 | 48px, ghost only from 64px |
+| Archive, changelog, release-note titles | Rubik Distressed | 40px |
+| Tool voice: audio tools, playful pages | Tilt Warp | 40px |
+| 3D extruded titles | Tilt Prism | 40px |
+| Friendly success, onboarding, empty state | Danfo | 44px |
+| Wayfinding signs, "You are here" | Bungee Shade | 40px |
+| 404, offline, stale, error splash | Climate Crisis at YEAR 2050 | 40px |
+| Burst stamp ("New"), decorative | Kablammo | 56px |
+| Seasonal opt-in theme only | Rubik Wet Paint | 56px |
+
+Rules for display faces:
+
+1. Only for the identity mark, hero lockups, section titles and big numerals. Never for body text, buttons, labels, table cells, form fields or navigation.
+2. Never below the face's minimum size. Below it, use Bricolage 800 at wdth 75.
+3. One display face per page, plus Sixtyfour when the page has readouts. A third face is a defect.
+4. The real text is in the DOM in the display face. The ghost is `aria-hidden`.
+5. Sentences in a display face are titles of at most 6 words.
+6. Wet Paint, Kablammo and Climate Crisis 2050 always have a plain readable alternative beside them, and are off on the phone tier (Climate Crisis may appear at YEAR 1979 only). B7 rule 1 sets 40px as the floor for every display face except the Sixtyfour readout, which is why Climate Crisis is 40 and not the 24 to 28px of the B6 previews.
+7. Moving type (Sixtyfour scan and bleed) stops under reduced motion and shows one frozen frame. It is static on the phone tier.
+8. Load only the axes and faces in use, self-hosted, `font-display: swap`. Check glyph coverage for every string (name letters, digits, colon, percent sign) before shipping a face.
+
+Type scale. Desktop is 900px and up. The desktop column is on board B4. The mobile column is proposed.
+
+| Style | Desktop size / line | Mobile size / line | Notes |
+|---|---|---|---|
+| `display` | 96 / 0.86 | 52 / 0.9 | Bricolage 800 wdth 75 opsz 96. Fluid `clamp(52px, 8vw, 112px)`. Landing name `clamp(52px, 10vw, 150px)` |
+| `h1` | 56 / 1.0 | 40 / 1.0 | wdth 75 |
+| `h2` | 44 / 1.05 | 32 / 1.1 | wdth 75 |
+| `h3` | 26 / 1.15 | 24 / 1.2 | wdth 100 |
+| `title` | 24 / 1.2 | 22 / 1.2 | Card and list titles |
+| `lead` | 24 / 1.2 | 24 / 1.2 | Weight 700. Hero role line `clamp(24px, 3vw, 36px)` |
+| `body` | 18 / 1.55 | 18 / 1.55 | Never below 16 on any tier |
+| `ui` | 18 / 1.2 | 18 / 1.2 | Weight 700 |
+| `small` | 16 / 1.5 | 16 / 1.5 | |
+| `caption` | 14 / 1.4 | 14 / 1.4 | Chips and timestamps only |
+| `kpi` | 32 / 1.0 | 28 / 1.0 | wdth 75, tabular |
+| `data-md` / `lg` / `xl` | 24, 30, 56 | 20, 26, 40 | Sixtyfour. Mobile is static |
+| `code` | 16 / 1.4 | 16 / 1.4 | Mobile wraps with `overflow-wrap: anywhere` |
+
+Line height 0.86 to 0.9 is only for display text of two lines or fewer. A heading that can wrap to three lines uses 1.05 or more.
+
+### 2.7 Spacing, layout, radii, borders
+
+Spacing scale (px): board steps 4, 8, 12, 16, 24, 32, 48, 64. Added because layouts use them: 0, 2, 20 (header padding), 40, 56 (section gaps), 72 (page bottom).
+
+| Token | Desktop | Mobile |
+|---|---|---|
+| container | 1280px max | full width |
+| gutter | `clamp(14px, 3vw, 32px)` | 16px |
+| section gap | 56px | 40px |
+| page bottom padding | 72px | 72px plus bottom bar |
+| target min | 44px | 48px |
+| target gap | 8px | 12px (8px floor) |
+| list row | 48px | 56px |
+| bottom bar | not shown | 64px plus `env(safe-area-inset-bottom)` |
+
+Radii: `xs` 2 (chart bars), `sm` 4 (option rows), `md` 6 (buttons, inputs, cards, chips, panels, tables), `lg` 10 (cassette window insets), `xl` 16 (cassette body), `pill` 999, `round` 50%.
+
+Borders: `thin` 2px solid navy (controls, cards); `strong` 3px navy (framed panels, field in error); `rule` 3px blue (under header, above footer, under table head); `row` 2px dotted blue; `divider` 2px dashed navy; `disabled` 2px dashed dim, no shadow; `outline` 2px deep (outlined chips). Link underline is 3px at 4px offset (6px in nav) in deep. The current nav item is weight 800, navy, with a 5px pink underline and `aria-current="page"`.
+
+Focus ring: 3px solid, navy (paper in dark), offset 3px inline, 4px on buttons, 2px on fields. One colour on every control. It is never removed and never replaced by the shadow alone.
+
+### 2.8 Hard offset shadows
+
+| State | Transform | Shadow | Duration |
+|---|---|---|---|
+| Rest | none | `4px 4px 0` | |
+| Hover | `translate(-2px, -2px)` | `6px 6px 0` | 110ms ease |
+| Press | `translate(4px, 4px)` | `0 0 0` | 80ms ease |
+| Focus-visible | rest plus ring | | instant |
+| Disabled | none | none, dashed border | |
+
+Panel shadow `5px 5px 0`. Overlay (dialog, command bar) `8px 8px 0 blue`. Toast working `4px 4px 0 blue`, toast done `4px 4px 0 pink`. Colour by role: primary blue, secondary navy, pink on navy surfaces and letter badges. The offsets are the same on desktop and mobile. Under reduced motion `transition: none`; the state change is instant and the offsets stay.
+
+### 2.9 z-layers
+
+canvas -1, base 0, raised 1, sticky 10, bottom bar 20, popover 30, scrim 40, dialog and command bar 50, toast 60, tooltip 70, skip link 100.
+
+## 3. Components
+
+One component set with two density profiles. Radix supplies behaviour and ARIA for Dialog, AlertDialog, Select, Checkbox, RadioGroup, Switch, Toast, Tooltip, Toggle, ToggleGroup, Collapsible, Progress and Label. Our code must not strip those attributes. Command lists use `cmdk`.
+
+State key: D default, H hover, F focus-visible, A active, X disabled, L loading, E error, M empty.
+
+Shared rules:
+
+- Hover effects sit inside `@media (hover: hover)`. Touch gets press only, so nothing sticks after a tap.
+- Targets: 44px on desktop, 48px on `(pointer: coarse)` or width 600px and below. Small visuals (24px checkbox, 28px chip) get the target from padding or a pseudo-element.
+- Status never relies on colour. Every status has a word and a distinct glyph or border style.
+- Red is for failures (Down, Stale banner, errors) and destructive actions, always a fill with navy text. Pink is not used for Down.
+- Reduced motion: transitions instant, loops stop (reels, dither drift, shimmer), streams keep updating but batch every 5 seconds without slide-in.
+
+### 3.1 Inventory
+
+| Component | Radix primitive | Notes |
+|---|---|---|
+| Button | `Slot` | `<button>` or `<a>` |
+| Link | none | Next `Link` |
+| Input, textarea | `Label` | Native element |
+| Select | `Select` on desktop, native `<select>` on phone | |
+| Checkbox, radio, switch | `Checkbox`, `RadioGroup`, `Switch` | |
+| Chip static / filter | none / `Toggle`, `ToggleGroup` | |
+| Badge, status | none | `role="status"` only where it changes |
+| Tool card, tracklist row | none | Whole item is one link |
+| J-card hero, cassette | none | 3D is React Three Fiber |
+| Toast | `Toast` | |
+| Dialog, confirm | `Dialog`, `AlertDialog` | |
+| Command bar, command sheet | `Dialog` plus `cmdk` | |
+| Navigation | none | "More" opens a `Dialog` sheet |
+| Table | none | Native table |
+| Live chart | `Tooltip`, `Collapsible` | |
+| Live log | `Toggle` | |
+| Counter, heartbeat, page states, skeleton | none | |
+| Loading bar | `Progress` | Indeterminate |
+
+### 3.2 Button
+
+Label 18px at 700, optional 20px glyph, padding 0 24px, 2px border, 6px radius, 44px high (48px coarse).
+
+| Variant | Fill | Text | Shadow | Use |
+|---|---|---|---|---|
+| Primary | navy | paper | 4px blue | The one main action on a screen |
+| Secondary | paper | navy | 4px navy | Everything else |
+| Deep (B5L) | deep | paper | 4px navy | Pause, Resume and Copy hostname on the live DNS board. Use only where the board does |
+| Ghost (proposed) | transparent | navy | none | Toolbar and inline actions |
+| Danger (proposed) | red | navy | 4px navy | Destructive action, always inside a confirm |
+
+D as above. H lifts 2px and grows the shadow to 6px (ghost: dotted blue border, no movement). F ring, offset 4px. A translates 4px with no shadow. X is paper fill, dashed dim border, dim text, no shadow; use `aria-disabled` and keep it focusable with a helper line when the user needs the reason. L sets `aria-busy`, locks the width, changes the label to the in-progress verb ("Saving") and drifts a 6px blue dot grid over 600ms; never a spinner. E is not a button state: the failure shows as a toast or inline message. On phones a lone action is full width and sits at the bottom of the screen above the bar.
+
+### 3.3 Link
+
+Deep blue, 3px underline, 4px offset. Hover turns the ink navy and the underline pink. No visited colour. External links get a 16px glyph, never an arrow character. Standalone links are 44px (48px coarse) high. A disabled link does not exist: remove it.
+
+### 3.4 Input, textarea
+
+Label above in 18px 700 (never floating), field, helper line (16px deep). Field min height 44px (48 coarse), padding 0 12px, 2px navy border, paper fill, 18px text. Placeholder is dim and never replaces the label. H no change. F is a 3px ring at 2px offset plus `4px 4px` blue shadow. X is dashed dim; `readOnly` keeps a solid border. L shows a 16px dither square at the right edge with `aria-busy`. E is a 3px border, `aria-invalid`, and a message block linked with `aria-describedby`: 6px pink left bar, sunk-paper fill, 18px glyph, 16px navy text that says what to do ("Enter a full address, like name@example.com."). Errors appear on blur or submit, never on first keystroke; focus goes to the first invalid field. On phones set `inputmode`, `autocomplete`, `enterkeyhint`, and `scroll-margin-bottom` equal to bar height plus 16px.
+
+### 3.5 Select, checkbox, radio, switch
+
+Select trigger looks like the input with a chevron. List: paper, 2px navy, `6px 6px` navy shadow (proposed), 44px items, highlighted item in the command-row style. Phones use the native picker.
+
+Checkbox 24px square (4px radius), radio 24px circle with a 12px dot, both navy when on. Switch (proposed) 52 by 32 track, 22px thumb, with "On" or "Off" text beside it. Each sits in a 44px (48 coarse) row and the label is clickable. Switch is for settings that apply immediately; checkbox is for choices applied on submit. Switch L shows a 12px dither in the thumb and flips only after success. Disabled is dashed dim. Error is a 3px border plus the shared error block under the group.
+
+### 3.6 Chip, badge, status
+
+Static tag: 14px 700, 6px radius, padding 3px 10px. Public is solid navy; Sign in is a 2px deep outline; Down is red fill (`#F56A76`), navy text, navy square. Not focusable. Filter chip is a Radix `Toggle`: outlined when off, navy fill with a 12px check when on.
+
+Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live, Paused and Down follow the On, Up and outline chips on the board. Stale and the glyphs are proposed:
+
+| Status | Look | Glyph | Meaning |
+|---|---|---|---|
+| Live | Navy fill, paper text (paper fill, navy text in dark) | Pink dot with navy border, heartbeat | Data arrived within the interval |
+| Paused | 2px deep outline | Two 4px bars | User paused |
+| Down | Red fill, navy text (5.27:1) | Navy square | Source reported failure |
+| Stale | 2px dotted navy outline, sunk fill, "Stale, 3 min" | Hollow circle with one hand | No report for more than 2 intervals |
+
+A badge that changes live sits in `role="status"` and never changes faster than the report interval.
+
+### 3.7 Tool card and tracklist row
+
+Tool card: whole card is one `<a>`; title is the accessible name. Dither header 84px (64 on phone, proposed): pink 2px dots over blue 1.4px dots on an 8px grid, second ink offset 4px, 2px navy bottom border. Body padding 16px, title 24px 800, status tag top right, description 16px. D `4px` navy shadow; H lifts; A presses. A locked tool stays a link to its sign-in with a "Sign in" tag. No dead cards. L shows skeleton dither. E turns the tag to Down (red fill, navy text, navy square).
+
+Tracklist row, the signature list: name in the page's display face (`clamp(46px, 7vw, 92px)`, 800, line 0.95), one-line description 17px, status tag at the right, row padding 14px 8px. D has an invisible pink multiply bar behind. H fades the bar to 0.45 and shifts it (-4px, 3px), the name moves 4px right, 110ms. A bar at 0.6. In the row the Sign in tag uses a navy border and navy text (B2), because deep text on the hovered bar is 4.10:1 and on the pressed bar 3.43:1. Phone (proposed except the tag dropping under the description, which B2 draws at 600px): name `clamp(32px, 9vw, 46px)`, min height 64px, the bar follows press. The index column is off everywhere, including the home tracklist. It exists only for lists with a real order (a changelog, steps), 18px 700 tabular.
+
+### 3.8 J-card hero and cassette
+
+J-card: folded layout with a front panel (name and tagline over pink disc and rings), an 88px spine (2px dashed navy sides, blue fill with 20% navy dots) and a back panel (liner credit and ship path). Crop marks and four registration marks (pink and blue circle pair, navy cross). The name is two layers in one grid cell: pink ghost offset 7px 5px (the 4px 3px small form below 48px is proposed), blue on top with multiply; `clamp(48px, 5.6vw, 76px)`, line 0.88. Under 880px (B1, not the 900px breakpoint) it stacks and the spine becomes a horizontal band. Under 520px the two disc decorations are hidden.
+
+Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping causes no layout shift:
+
+- 2D CSS build, the default and the only build on phones. Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles). The 2D build is its front face with no tilt. Pink shell, 2px navy border, 16px radius; label window with misregistered name and a blue band; tape window 296 by 88 with 3px navy border; two 56px reel hubs with navy spokes; blue multiply trapezoid; four screws. Scales 0.85 (601 to 1120px), 0.6 (600px and below), 0.5 (400px and below). Reels turn at 7s idle and 1.2s on hover (B6); focus of the cassette's link doing the same is proposed. E and M show "No tape".
+- 3D build, desktop only, section 4.
+
+### 3.9 Toast
+
+Radix Toast. Bottom right, 24px inset, 360px max, 3 stacked, `F8` to focus, swipe right to dismiss. Phone: full width minus 24px above the bottom bar, swipe down.
+
+| Kind | Look | Behaviour |
+|---|---|---|
+| Working | Paper, 2px navy, `4px 4px` blue; "Working" and a 12px dither bar | No auto-dismiss, `role="status"` |
+| Done | Navy fill, paper text, `4px 4px` pink | 6s, pauses on hover, focus and window blur |
+| Undo | Done plus an Undo button (44px min, 2px paper border, pink underline) | 8s; runs the inverse and shows "Undone" for 3s |
+| Error | Red fill, navy text, 2px navy border, `4px 4px` navy, Retry | Until dismissed, `role="alert"` |
+
+Working turns into Done in place under one toast id: the bar collapses in 80ms, the surface changes in 140ms, and the live region announces once ("Done. Loop saved."). Never stack both.
+
+### 3.10 Dialog, confirm, typed confirm
+
+Dialog (forms, information) and AlertDialog (confirmations). Panel paper, 2px navy, `8px 8px` blue, padding 24px, 480px wide (640 for forms), title 26px 800. Overlay is navy at 60% with a 6px dither layer. Focus is trapped and returns to the trigger. Enter 180ms (scale 0.98 to 1, fade), exit 120ms.
+
+Phones: bottom sheet, full width, 3px blue top rule, 40 by 6 dither drag handle, max 85dvh, 240ms, safe-area padding. Buttons stack full width.
+
+Confirm: the title states action and object ("Delete 3 loops?"), the body states the consequence and whether it can be undone, buttons are Cancel and the verb ("Delete 3 loops"), never OK or Yes. Initial focus is Cancel.
+
+Typed confirm, for irreversible actions (deleting an account or environment, revoking all peers): body lists what is lost with counts, then "Type **loop-prod** to confirm" with the string in a mono chip. Match is exact, case-sensitive, trimmed. The Danger button is `aria-disabled` until it matches, then a "Matches" message with a check glyph appears. Initial focus is the input.
+
+### 3.11 Command bar
+
+Desktop: Radix Dialog plus `cmdk`, opened by `Ctrl K`, `Cmd K` or `/` outside a field, and by a visible Search button. Panel 640px, top 15vh, `8px 8px` blue. Input row 56px with a 3px blue bottom rule and an Esc chip (14px 700, 2px navy border) at the right. Groups (Tools, Pages, Actions) have 16px 800 deep labels in normal case. Options are 44px; the selected one is pink-tint with a 6px navy left bar and a 3px navy outline for forced colours. Gated tools are filtered out, never shown disabled. No results: dot field with "No matching command" and "Try a tool name or a page." Error row: "Search failed. Press Enter to retry."
+
+Phone: a bottom sheet from the Search slot, 85dvh tracking `visualViewport`. The input is pinned at the bottom above the keyboard (56px) and results grow upward with the best match nearest the thumb; rows are 56px. An empty query shows 4 large suggestions and the latest tool. Swipe down, Esc and the back button close it (it pushes one history entry).
+
+### 3.12 Navigation
+
+Desktop header: wordmark left (22px 800, no underline), links right (18px, 28px gap), Search button at the far right with its key hint. Skip link is the first tab stop.
+
+Phone bottom bar: fixed, paper, 3px blue top rule, 64px plus safe area, 5 equal slots at least 64px wide: four destinations plus Search or More, never six. Each slot has a 24px glyph over a 14px 700 label; labels always show. Current: label 800, filled navy glyph, a 5px pink bar across the top of the slot, `aria-current="page"`. A shifts the glyph 2px down on a sunk-paper background. F is a 3px inset ring. The bar stays visible while scrolling and hides only while the keyboard is up (visual viewport drops more than 150px). Pages add bottom padding equal to the bar. The phone header is the wordmark only. One primary `<nav>` is in the accessibility tree per breakpoint.
+
+### 3.13 Table
+
+Native `<table>` with `<caption>` and `<th scope>`. Head has a 3px blue bottom rule, weight 800. Rows have 2px dotted blue separators, numbers right-aligned and tabular, ids and hosts in 14px mono. Inked variant (dashboards): blue head with 20% navy dots, paper 20px 800 text (see open question 10), 2px navy outer border. Sortable header is a button with `aria-sort`. L is 5 skeleton rows at real widths; E is one full-width row with the error block and Retry; M is a dot field saying what is missing and the next action. Selected row is pink-tint with a 6px navy bar.
+
+Phone (600px and below): each row is a stacked record (2px border, 12px padding, 18px 800 title, label and value pairs in a `dl`; low-priority columns move to "More"). Wide tabular tables scroll inside a `tabindex="0"` region with a sticky first column and a dither-dot edge, not a gradient.
+
+### 3.14 Live chart
+
+2px navy frame, plot 240px high, 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
+
+A missing report is a gap, never zero and never interpolated: full-height ghost with a 2px dotted deep outline and 30% blue dither fill, shown as "No report" in the table view. A real zero is a 2px bar. Three gaps in a row set the Stale badge.
+
+D streaming with the Live badge. H shows a Radix Tooltip (time, value, share). F makes the plot one tab stop (`role="group"`, `tabindex="0"`, labelled with the summary); arrows step through bars, Home and End jump, and a readout line below updates (not a live region, linked with `aria-describedby`). The bars are `aria-hidden`. X Paused: bars freeze, readout "Paused since 14:32". L is 40 skeleton bars. E keeps the frame, shows the error block and Retry over the dimmed last data. M is a dot field with "No reports yet" and the expected interval. The summary label updates at most every 30 seconds. A "Show as table" Collapsible holds the full alternative. B5L draws the plot as `role="img"`; that is replaced here because an image role hides the arrow navigation.
+
+Phone: 24 bars, 200px high, bars 10px minimum with a 2px gutter, tap a bar to see its value in a readout row (no hover), table view is stacked records.
+
+### 3.15 Live log
+
+A `div role="log"` with `aria-live="off"` wrapping a `ul` (a `ul` cannot take the log role), 2px navy border, fixed height (12 rows of 48px). Row: time (mono 15px, tabular, 72px), source (15px 700, 96px), domain (mono 16px, wraps anywhere), result chip (112px, 16px 800): Allowed is a 2px solid navy border; Cached a 2px dotted deep border; Blocked a 24px blue square with a 12px pink square overprinted, plus the word. New rows slide in from the top over 420ms; the list keeps the last 12.
+
+Streaming pauses while the pointer is over the list or focus is inside, with a bar "Paused while you read. 3 new." and a "Catch up" button. Pause is a Radix Toggle ("Pause" and "Resume"). Phone: 8 rows, two lines each (time and chip, then subject), min 56px, tap to expand, pause bar sticks above the list. M is "Waiting for the first query" on a dot field.
+
+### 3.16 Counter, ticker, heartbeat
+
+Counter: 32px 800 wdth 75 tabular in a `dd`, label above in 16px 700; reserve width in `ch`. Changed digits roll over 300ms. A delta is text ("+12 in the last minute"), never colour alone. Zero is a real value; no data is an en dash with the reason ("No reports"). Not a live region. Two per row on phones at 28px (proposed).
+
+Heartbeat: an 18px pink dot with 2px navy border, then "Live" or "Paused" and "Last report 12s ago" (tabular, 190px minimum). On each report the dot scales 1.35 to 1 and a ring grows 0 to 12px and fades, 900ms ease-out, once. Retrigger by alternating two identical animation names. Paused is a hollow dot, Down a navy square, Stale a dotted outline. It cannot flash more than 3 times a second. Phone (proposed): the heartbeat and the status word sit in one 56px line above the counters, "Last report 12s ago" shortens to "12s ago", and the dot is 18px as on desktop. Reduced motion: no scale or ring; the dot fills navy for 900ms.
+
+### 3.17 Page states and skeleton
+
+- Empty: dot-field panel with a 2px dotted blue border, a 26px heading saying what is missing, one sentence why, one Primary button that says what to do.
+- Loading: the final layout in skeleton blocks, `aria-busy`, hidden "Loading" status. After 3s "Still loading." After 15s it becomes the error state with Retry. On a slow connection (8s) the line adds "Your connection looks slow."
+- Error: 56px red strip with a triangle glyph, 2px navy border, heading in plain words, what the user can do, Retry (Primary), a link home, a mono error code with "Copy details". 404 uses the same layout without red: "That page is not here." Focus moves to the heading; `role="alert"` once.
+- Offline: a persistent sunk-paper bar above the bottom nav: "You are offline. Showing data from 14:02." Live indicators turn to Paused and network actions are disabled with a reason.
+
+Phone (proposed): empty and error states put their one button full width at the bottom of the content, the error code and Copy details sit in the "Details" sheet, and the offline bar sits above the bottom bar.
+
+Skeleton: blue dots at 35% on a 6px grid with a dotted border for large blocks. Shimmer is the grid drifting 6px over 900ms; no gradient sweep. Blocks match the real box size so nothing shifts. Region is `aria-busy`; blocks are `aria-hidden`. Content fades in over 140ms.
+
+### 3.18 Footer, progress bar, tooltip
+
+Footer (B5L, B6): 3px blue rule above, 24px top padding. Wordmark 20px 800 at the left; links (Resume, GitHub, Email) 18px, 28px gap, 44px high, at the right. It wraps with an 8px by 24px gap. On phones the links stack into 48px rows above the bar's reserved space.
+
+Progress bar: Radix Progress, 12px high, 2px blue border, 6px radius (B4 working bar). Indeterminate fills with blue 1.4px dots on a 6px grid drifting 600ms. Determinate fills with blue plus 5px dither at 0.35 (B7) and prints the percent next to it as text. Reduced motion: the drift stops and the bar shows a static dither.
+
+Tooltip (proposed): Radix Tooltip. Paper, 2px navy border, 6px radius, `4px 4px` navy shadow, 16px 700 navy text, padding 6px 12px, 240px maximum width, delay 300ms, closes on Esc. It opens on focus as well as hover. It never holds information that is only there: phones show the same value in a readout row instead (no hover on touch).
+
+## 4. Platform
+
+Layout follows width. 3D follows capability. Interaction (targets, hover) follows `(pointer: coarse)`.
+
+| Tier | Condition | Gets |
+|---|---|---|
+| Phone | width 600px and below | 2D only, stacked records, bottom sheets, 48px targets, native select |
+| Compact | 601 to 899px, or any touch device | Mobile interaction rules, bottom bar, 2D cassette at 0.85, no 3D |
+| Desktop | 900px and up | Top nav, hover, command palette, 3D when the gate passes |
+
+Breakpoints: `xs` 400, `sm` 600, `md` 900 (bottom bar hides, top nav shows), `lg` 1120, `xl` 1280. A touch tablet gets mobile interaction rules at any width and the static cassette. There is no 3D tier for touch devices.
+
+### 4.1 Desktop 3D (React Three Fiber)
+
+Three.js is used liberally on desktop, with a riso dither and halftone look. Every 3D object is decorative or restates data that is already in HTML.
+
+| Place | Object | Behaviour | Fallback, and on phones |
+|---|---|---|---|
+| Home hero | Cassette | Idle tilt (10s, 5 degrees X, 9 degrees Y, board B6), reels at 7s, pointer parallax up to 6 degrees (proposed), three camera presets (three-quarter, front, edge, board B6) | 2D CSS cassette at the same size, no tilt |
+| Loaders | Reels | 1.2s spin replaces spinners on tool runs | The 48px SVG reel pair from B5L, same spin, stopped under reduced motion |
+| Tool cards | Small object per tool on hover or focus | Rises and turns for 220ms | Card is static; the lift and shadow of 2.8 still apply |
+| Live dashboards | Reel or tape counter driven by query rate | Speed tracks rate, stops on Paused, mirrors the HTML stats | The B5L SVG reels at 2.4s, hidden on phones (the heartbeat and counters carry the state) |
+| Titles | Extruded Tilt Prism type | Section openers | The same words in Tilt Prism or Bricolage 800 as flat text |
+
+No 3D in forms, tables, the command bar or any text area.
+
+Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. One post pass: Bayer 4x4 ordered dither or 45 degree halftone, cell 6 CSS px times DPR, quantised to the ink palette. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
+
+Budget (targets, unmeasured, nothing is built): 150 KB gzip for three, R3F and drei in one lazy chunk; 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
+
+Loading: the server renders the 2D CSS build at the same size. If the gate passes, the client lazy-imports the 3D package and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The 3D code ships as a separate optional package, `@datacrusade1999/riso-tape-3d`, which peer-depends on the core package and on three, React Three Fiber and drei.
+
+Accessibility: the canvas is `aria-hidden`, not focusable, `pointer-events: none` (the hero reads pointer position from `window`). Any meaning (names, counts, status) is in HTML next to it. Nothing is only possible in 3D; keyboard users get the same hover speed-up through focus on the cassette's link. Reduced motion renders one still frame or the static build. Hidden tab pauses the loop.
+
+### 4.2 Mobile
+
+Same tokens, inks and type; different layout and interaction. Written first, desktop adds to it.
+
+- Navigation is the bottom bar and bottom sheets. Nothing important sits in the top 25% of the screen except the page title. No hamburger holding primary navigation.
+- Primary actions live in the bottom 40% of the screen, above the bar, in thumb reach. Secondary actions go into the sheet. Destructive actions are never in the easiest reach zone and always confirm in a sheet.
+- Forms put the submit button in a sticky bar above the keyboard.
+- Targets 48px, 12px gap (8px floor). Inputs 48px at 18px text.
+- Gestures are additive only (swipe to dismiss sheets and toasts). Every gesture has a visible button. Pull to refresh is not used; live data is already live.
+- Dashboards show a summary first: 2 to 4 headline counters, one status line and one sparkline, then "More". Charts 24 bars, logs 8 rows, tables stacked records, lists 5 rows with "Show more". Drill-in opens a full-screen sheet per panel. The compact view is the default; there is no density toggle.
+- No WebGL, ever, on this tier. Dither is CSS gradients on a 6px background, never canvas. One display face plus Bricolage; static axes. Rubik Wet Paint and Kablammo are off.
+- Live ticks every 1s on phones, pausing when the tab is hidden or the sheet is closed.
+- Data saver (`saveData`, or 2g and 3g): poll every 30s, no streaming, fallback images under 30 KB, one display face.
+- Offline: the bar in 3.17, last-seen time, retry in place for any action that can fail.
+- Use `dvh`, `visualViewport`, `env(safe-area-inset-*)`, and `touch-action: manipulation` on controls.
+
+## 5. Motion
+
+Motion is short and mechanical. Nothing bounces. Transform, opacity and box-shadow animate; the dither drift and the skeleton shimmer animate `background-position`.
+
+| Token | Value | Use |
+|---|---|---|
+| `press` | 80ms ease | Active, switch snap |
+| `hover` | 110ms ease | Lift, release |
+| `state` | 140ms ease-out | Checkbox, radio, switch thumb, error in |
+| `enter` | 180ms ease-out | Dialog, palette, toast in |
+| `exit` | 120ms ease-in | Always shorter than enter |
+| `sheet` | 240ms ease-out | Phone bottom sheet |
+| `digit-roll` | 300ms ease-out | Counter digits |
+| `readout-step` | 120ms | Sixtyfour simulation step |
+| `row-in` | 420ms ease-out | New log row (from 16px above, fade). Chart bars do not animate on the board |
+| `beat` | 900ms ease-out, once | Heartbeat |
+| `pulse` | 1.6s infinite | Opacity 1 to 0.25 on a marker |
+| `dither-drift` | 600ms linear | Loading bar and button |
+| `skeleton` | 900ms linear | Skeleton shimmer |
+| `reel` | 7s idle, 1.2s hover or focus, 2.4s live feed | Reels |
+| `tilt` | 10s ease-in-out alternate | Cassette sway |
+
+Live data rhythm: tick 500ms on desktop, 1000ms on phones, 5000ms under reduced motion, 30000ms under data saver. One DOM update per tick, never per event. Older rows move without animating so only one thing moves at a time. At most one pulse per 500ms per indicator; extra events only change the number. Streams keep the last 12 rows (8 on phones). The word for state is always shown: "Live", "Paused", "Offline", "Reconnecting".
+
+Page and section transitions are plain cuts. Entrances: content is present on load; only the hero object and new live rows animate. No scroll-triggered reveals. Lists stagger 40ms per item for at most 6 items.
+
+Reduced motion (`prefers-reduced-motion: reduce`, or a "Pause live updates" setting that applies regardless): transitions are instant, spin, tilt, pulse and slide are removed, the heartbeat fills solid for 900ms, feeds batch every 5s without flashing, readouts freeze on one frame, 3D falls back to static, page transitions are cuts.
+
+## 6. Writing
+
+- Say what happened, then what to do. "Upload failed. The file is over 10 MB. Choose a smaller one."
+- Plain words, sentences not symbol fragments, sentence case everywhere. No all-caps labels, no tracking.
+- Buttons are verbs naming the result: "Save resume", "Delete 3 loops". Never "Submit", "OK" or "Yes".
+- Link text is the destination or action. No arrows appended, no "click here".
+- Numbers are exact with units: "212 ms", "1,284 queries".
+- Times: relative under an hour ("4 min ago"), otherwise absolute in the user's zone ("14:02"), with the absolute value in a tooltip.
+- Meta lines use separate elements with full words, not strings joined by dots.
+- Empty states say what is missing and the one action that fills it.
+- Errors blame no one. "Could not save the loop." Never "oops", never "something went wrong" alone.
+- Destructive confirms name the object and the consequence: "Delete 3 saved loops? This cannot be undone."
+- Live status words: Live, Paused, Offline, Reconnecting.
+- Phone copy is at most 60% of desktop length for the same message; move the explanation to a "Details" drill-in.
+- No emoji, no exclamation marks, no "we" in system messages.
+- Screen reader text matches visible text. Live regions announce at most once every 10 seconds, politely.
+- Project copy (docs, specs, commit messages, blog) is plain: no throat-clearing, no rhetorical flourishes, no summary paragraph that restates the section.
+
+## 7. Accessibility
+
+WCAG 2.2 AA is the floor.
+
+- Contrast per section 2.3. Blue on paper (4.21) is for borders, rules and 24px bold text. Pink is never text and never the only cue.
+- Targets 44px desktop, 48px coarse, above the 2.2 minimum of 24px. Focus ring 3px at 3:1 or better; bottom bar and sticky bars never cover a focused element (`scroll-margin`).
+- Every swipe or drag has a button. Help and navigation keep a consistent order.
+- Keyboard: all functionality reachable; skip link first; chart plot is one tab stop with arrow navigation; `F8` for toasts; command bar on `Ctrl K` and `/`.
+- Status carries a word and a shape. Hover effects have press and focus equivalents.
+- Motion per section 5; nothing flashes more than 3 times a second.
+- Forced colours: borders and rings fall back to `currentColor`; overprint and dither are decoration and never carry the only signal.
+- Canvas content is `aria-hidden` and duplicated in HTML. Ghost text is `aria-hidden`.
+- Radix attributes are never stripped. Route-level errors move focus to the heading and announce once.
+
+## 8. Do and don't
+
+Do:
+
+- Use blue and pink as inks on cool paper, navy and deep blue for text.
+- Use multiply (screen in dark) overprints, dither dots and static misregistration.
+- Put a word and a shape on every status.
+- Pick display faces by role from section 2.6, one per page plus Sixtyfour for readouts.
+- Make the dashboards stream, tick and pulse, with a reduced-motion path.
+- Ship the 2D build first and layer 3D on only where the capability gate passes.
+- Keep primary actions in thumb reach on phones.
+- Write real text in the DOM and decorate it.
+
+Don't (every item below is banned):
+
+- Cream or warm paper. The ground is cool `#F1F2EE`.
+- A near-black ground with one accent colour. Dark theme is Night stock, a deep overprint blue with both inks in play.
+- Teal.
+- Instrument Serif, IBM Plex, Space Grotesk, Inter, JetBrains Mono.
+- A masthead over a 2px rule with hairline rows.
+- Tracked all-caps labels.
+- Middle-dot meta strings.
+- A "->" or arrow glyph appended to link text.
+- Numbering (01, 02, 03) on any list without a real order, including the home tracklist.
+- Gradient washes as decoration.
+- Emoji.
+- A generic SaaS card kit.
+- Chakra.
+- Pink text, red text on paper, or pink as the only indicator.
+- Blur shadows, glow, bounce easing.
+- A third display face on a page, or a display face for body text, buttons, labels or navigation.
+- 3D that carries information not present in HTML, or 3D on phones.
+- Framing the portfolio around BGM Looper.
+
+## 9. Tokens
+
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 464 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout`, `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme.
+
+## 10. Delivery shape
+
+Tokens compile to CSS variables (light and dark under `[data-theme]` and `prefers-color-scheme`) and a Tailwind v4 `@theme` file. Components are React 19 built on Radix, copied-in shadcn style or imported. 3D is the separate optional package `@datacrusade1999/riso-tape-3d` (peer dependencies: the core package, three, R3F, drei). See README.md.
+
+## 11. Open questions
+
+Decided 2026-12-07:
+
+1. Touch tablets get the static cassette. There is no 3D tier.
+2. The 3D layer ships as the optional package `@datacrusade1999/riso-tape-3d`, which peer-depends on the core package, three, R3F and drei.
+3. A Down service is red (`#F56A76` fill, navy text, navy square). Pink is no longer used for Down. Red is for failures (Down, Stale banner, errors) and destructive actions.
+4. List numbering is off everywhere, including the home tracklist. The index column exists only for lists with a real order.
+5. The dark theme (Night stock) stays in the spec and tokens, and is not shipped until it is drawn on a canvas board and reviewed. Sites use light only until then.
+6. Page and section transitions are plain cuts. The tape wipe is removed.
+
+Still open. Each question states the spec's default, which is the current decision until changed:
+
+1. Link hover: navy colour change plus a pink underline, or a darker non-text pink? Default unless changed: navy plus pink underline, no darker pink.
+2. Federal blue text works only at 24px or 18.67px bold. Default unless changed: smaller blue text uses deep blue; no darker blue is added.
+3. Is Grenze Gotisch the default identity face? Default unless changed: yes, the site default, and each project may pick its own.
+4. Which display faces stay? Default unless changed: the context map in 2.6 as written.
+5. Rubik Wet Paint and Kablammo. Default unless changed: kept as opt-in and decorative, off on phones.
+6. Is a 20px Sixtyfour floor too strict for DNS counter tiles on a phone? Default unless changed: 20px static, 40px animated.
+7. Mobile body size. Default unless changed: 18px.
+8. Dark hard shadows are pink and sky. Default unless changed: kept as specced (dark is not shipped yet).
+9. Ghost button, Danger button, Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
+10. Inked table header is 20px 800 paper on blue (4.21:1, passes as large text). Default unless changed: accept.
+11. Phone command sheet. Default unless changed: input pinned at the bottom, results growing upward.
+12. Phone dialog button order. Default unless changed: action first, Cancel last, nearest the thumb.
+13. Bottom bar slots. Default unless changed: Projects, Blog, Tools, Resume plus Search.
+14. Select. Default unless changed: Radix list on desktop, native picker on phone.
+15. Dialog overlay. Default unless changed: navy 60% with a 6px dither layer.
+16. Toast. Default unless changed: Radix Toast directly, no wrapper.
+17. Tracklist and J-card name. Default unless changed: stay in the display face.
+18. Tool-card hover objects. Default unless changed: a small object per tool, as in 4.1.
+19. Live tick. Default unless changed: 500ms on desktop, 1000ms on phones.
+20. Hero pointer follow. Default unless changed: pointer parallax up to 6 degrees, plus idle tilt.
+21. Pull to refresh. Default unless changed: not used.
+22. Misregistration in the 3D pass. Default unless changed: 2px in screen space; the CSS cassette label keeps 4px 3px at 520px wide.
+23. DTCG string forms (Style Dictionary v4). Default unless changed: keep them and move to the 2025.10 object forms later.
+24. Pause, Resume and Copy hostname buttons. Default unless changed: keep the Deep variant until B5L is redrawn.
+25. Proposed display minimums (Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56). Default unless changed: as listed, until confirmed against a board per face.
+
+## 12. Resolved conflicts
+
+| Item | Drafts | Chosen |
+|---|---|---|
+| Layout switch breakpoint | 900 (colour and type draft), 1024 (platform draft) | 900, matching B3 |
+| Phone density breakpoint | 600 (components) | 600 for stacking, sheets, native select; 900 for bar versus top nav |
+| Bottom bar height | 64 and 56 | 64 plus safe area |
+| Mobile shadow offset | 3px proposed, 4px fixed | 4px everywhere (board value) |
+| Mobile chart bars | 20 and 24 | 24 |
+| Sheet duration | 240ms and 420ms | 240ms |
+| Number change | 110ms flash and 300ms roll | 300ms digit roll |
+| Ease-out | `(0,0,0.58,1)` and `(0.16,1,0.3,1)` | `(0,0,0.58,1)` |
+| 3D misregistration | 1px and 2 to 3px | 2px |
+| 3D dither cell | 6px and 3px | 6 CSS px times DPR |
+| Focus ring colour | navy and deep | navy, paper in dark |
+| Target gap | 8px and 12px | 8px floor, 12px coarse |
+| Red usage | "only for destructive confirms" and errors, stale banner | Failures (Down, Stale banner, errors) and destructive actions, as a fill with navy text |
+| Live rows cap | 50 and 12 | 12 (8 on phones) |
+| 3D package | same package or separate | Separate, `@datacrusade1999/riso-tape-3d`, peer-depends on the core package, three, R3F and drei |
+| Section gap | 56, 40, 64 | 56 desktop, 40 mobile |
+| Sixtyfour minimum | 18 on the board | 20 static, 40 animated |
+| Display face floor | B7 rule 1 says 40px; B6 previews draw Climate Crisis and Sixtyfour at 24 to 36px | 40px, except the Sixtyfour readout at 20px |
+| Primary button | B4 navy fill with blue shadow; B5L deep fill with navy shadow | B4 is Primary; B5L's fill is kept as the Deep variant until the board is redrawn |
+| Chart role | B5L `role="img"`; keyboard navigation needs a focusable group | `role="group"` with a summary label and an accessible table |
+| Status badge size | B4 chip 14px; B5L status chip 18px | Chip 14px for tags, badge 18px for status |
+| Dark row separator | Blue on the Night ground is 3.06:1 | Sky-mid for dotted rules, blue for 3px rules |
