@@ -8,7 +8,7 @@ Provenance. A value is one of three kinds:
 
 - Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes).
 - Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
-- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), the ghost and danger buttons, switch, select list, error toast, typed confirm, tooltip, the Stale badge, the Paused, Down and Stale heartbeat forms, the red Down status (the board draws Down in pink), per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, and the spacing steps outside 4 to 64. Budgets are targets. Nothing has been built or measured.
+- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), the ghost and danger buttons, switch, select list, error toast, typed confirm, tooltip, the Stale badge, the Paused, Down and Stale heartbeat forms, the red Down status (the board draws Down in pink), the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
 
 Treat proposed values as drafts to confirm on a board before the component ships.
 
@@ -197,9 +197,10 @@ Spacing scale (px): board steps 4, 8, 12, 16, 24, 32, 48, 64. Added because layo
 
 | Token | Desktop | Mobile |
 |---|---|---|
-| container | 1280px max | full width |
-| gutter | `clamp(14px, 3vw, 32px)` | 16px |
-| section gap | 56px | 40px |
+| page margin | `clamp(16px, 3.5vw, 64px)` (proposed) | 16px |
+| content ceiling | 2200px, centred, ultra-wide only (proposed) | none |
+| grid | 12 columns from 900px, gaps 16 to 32px (section 2.10) | single column |
+| section gap | 56px, 64px from 1440px, 72px from 1680px (proposed above 56) | 40px |
 | page bottom padding | 72px | 72px plus bottom bar |
 | target min | 44px | 48px |
 | target gap | 8px | 12px (8px floor) |
@@ -227,6 +228,50 @@ Panel shadow `5px 5px 0`. Overlay (dialog, command bar) `8px 8px 0 blue`. Toast 
 ### 2.9 z-layers
 
 canvas -1, base 0, raised 1, sticky 10, bottom bar 20, popover 30, scrim 40, dialog and command bar 50, toast 60, tooltip 70, skip link 100.
+
+### 2.10 Layout (proposed, owner direction 2026-12-07)
+
+Owner direction: use the real estate the screen offers, leave no empty space, use the width as far as possible, keep margin and padding, do not trade away quality. The earlier 1280px container left about 45% of a 1440px screen empty beside a 760px tool list. Everything in this section is proposed. Phones (600px and below) keep the single-column rules elsewhere in this document and are unchanged.
+
+**Page frame.** Pages span the viewport minus a fluid page margin, `clamp(16px, 3.5vw, 64px)` (32px at 900, 50px at 1440, the 64px cap from 1829). There is no fixed container. A ceiling applies only to ultra-wide screens: the content box is at most 2200px, centred, which first binds at a 2328px viewport. Past it the page ground, paper texture and dither continue to the viewport edges, and the header rule and footer rule run full width. Header and footer content align to the same content box.
+
+**Breakpoints and density.**
+
+| Name | Width | Grid gap | Section gap | Notes |
+|---|---|---|---|---|
+| `md` | 900 | 16px | 56px | 12 columns start. Comfortable density |
+| `lg` | 1120 | 20px | 56px | Side-by-side compositions |
+| `xl` | 1280 | 24px | 56px | Roomier gaps. Blog post goes to three columns |
+| `2xl` | 1440 | 28px | 64px | |
+| `3xl` | 1680 | 32px | 72px | |
+| `4xl` | 1920 | 32px | 72px | Page margin is at its cap from 1829 |
+
+Gaps and section gaps grow with width. Vertical rhythm inside a group does not change. Type does not stretch: body, labels and table text keep their sizes at every width. Display type may scale with `vw` up to a cap. The hero name in the split hero is `clamp(48px, 6.5vw, 112px)`; the `display` style (`clamp(52px, 8vw, 112px)`) and the landing name (`clamp(52px, 10vw, 150px)`) keep their own rules and are for pages where the name has the full row. The J-card name keeps `clamp(48px, 5.6vw, 76px)`. A tracklist name sizes to its cell, not the viewport: `clamp(40px, 10cqi, 64px)` with `container-type: inline-size` on the cell, so a name never wraps because the grid got narrower (the 40px floor is the display-face floor in 2.6).
+
+**Grid.** A fluid 12-column grid from `md`, with named spans: `full` 12, `wide` 8, `main` 7, `side` 5, `rail` 4, `third` 4, `quarter` 3. A cell never goes below its track minimum (`layout.track-min`): counter 200px, card 340px, panel 360px, tool row 400px, log 440px, chart 480px, table 480px. A panel is never narrower than its content needs; if the grid cannot give it that, it takes the full row instead of shrinking. Lists of equal items use `flex-wrap` with `flex: 1 1 <track-min>`, so the last row stretches and no row ends in a hole. `repeat(auto-fit, minmax(<track-min>, 1fr))` is not used for these lists, because it keeps a short last row at track width and leaves a gap; it is used only where the item count is fixed and known to fill the row. A card that ends up spanning two or more tracks (a stretched last card, a featured card) switches to its horizontal form, image beside text, so it never shows a wide, mostly empty body.
+
+**Prose.** The reading measure is 60 to 68ch, a column inside a wider grid, never the page width. `ch` is the width of a zero, which is wider than an average letter, so 68ch is about 75 characters a line; this is the ceiling. At `lg` and up the space beside prose holds a related column: tool status, table of contents, margin notes, a live widget or the cassette. Prose never sits alone in a row at `lg` and up.
+
+**Page types.** Column counts below are computed with the page margin and gaps above, for a viewport with no scrollbar.
+
+| Page | md (900 to 1119) | lg and up |
+|---|---|---|
+| Home | Hero stacks: cassette over text. Tools in 2 columns (400px). Writing over the live panel | `lg`: hero cassette 6, text 6; writing 6, live panel 6. `xl` and up: cassette 5, text 7 (text holds the intro measure and a tool-status strip); writing 7, live panel 5, equal height. Tools: `flex-wrap` at 400px, 2 columns at 1120 and 1280, 3 at 1440 and 1680, 4 at 1920, 5 at the 2200px ceiling |
+| Tool dashboard | Counter strip. Chart over log, each full width (5 columns would give the log 339px, under its 440px minimum). Other panels `flex-wrap` at 360px | Counter strip (flex-wrap, tiles 200px or more and growing). `lg`: chart 6 beside log 6. `xl` and up: chart `main` 7 beside log `side` 5, same height (log 482px at 1280, 542 at 1440, 632 at 1680, 728 at 1920). The chart plot grows to fill the row height (240px minimum, 520px maximum), so the log's 12 fixed rows do not leave a hole under the chart. Remaining panels `flex-wrap` at 360px; a table panel has a 480px basis. Last row stretches |
+| Blog index | Cards `flex-wrap` at 340px: 2 columns | 2 columns at 1120, 3 at 1280 and 1440, 4 at 1680 and 1920, 6 at the ceiling. The newest card spans 2 tracks from `xl`; a lone last card stretches to the row in its horizontal form |
+| Blog post | Single column, table of contents collapsed above | `lg`: article (8 columns, 688px, capped at 68ch) beside a rail of 4 (contents, notes, related). `xl` and up: contents (220 to 320px), article (68ch, about 680px), notes column taking the rest (about 280px at 1280, 520px at 1680, 730px at 1920). The notes column holds margin notes, then figures that overflow from the article, then related posts as `flex-wrap` cards at 340px, so it is never empty on a post with no notes. Figures, code and tables may span the article and the notes column |
+| Resume | One column | Sticky rail of 3 (contact, skills, education; 245px at 1120) beside 9 of experience. Experience entries cap at 68ch. From 1440 they run in 2 balanced columns (997px at 1440, 1336 at 1920), 3 at the ceiling |
+| Forms and sign-in | One column | Form at most 560px (5 columns, 400px minimum) beside a status column of 7 columns that carries the cassette or tool status, as in the home hero. The pair fills the row |
+
+**Rules against empty space.**
+
+- At `lg` and up, no section's content may occupy less than about 60% of its row unless a reason is stated (a reading measure with a filled side column, a dialog, an empty state). The blog article is 688px of 1042 at 1120 (66%) and 680px of 1792 at 1920 (38%); at 1920 it passes only because the contents and notes columns are filled.
+- A list of equal items is a grid, not a stack.
+- Compose side by side before stacking. Stack only when a side-by-side cell would fall under its track minimum.
+- Whitespace between groups stays. It is the section gap and it scales with width. Whitespace inside a group, such as a half-empty panel row, does not stay.
+- Keep margin and padding. The page margin and the 4 to 64 spacing steps are never removed to gain width.
+
+**3D.** The shared canvas stays one fixed layer. Each `View` slot is a DOM cell in the grid and resizes with it. The hero cassette keeps its 520 by 330 footprint ratio and scales with its column: `clamp(0.85, column width / 520, 1.46)`, so it reaches the 760px `layout.cassette-max` at a 760px column and then stays that size, centred in its column (the ceiling-width column is 898px). The 2D and 3D builds scale the same way, so swapping causes no layout shift. The 3D budgets are set for the 760px maximum, so a wider screen does not raise the render cost. The J-card unfolds by its own container width, not the viewport: at 880px of container or more. The home text column reaches that at 1680 (898px), so below it the J-card shows its stacked form.
 
 ## 3. Components
 
@@ -312,15 +357,15 @@ A badge that changes live sits in `role="status"` and never changes faster than 
 
 Tool card: whole card is one `<a>`; title is the accessible name. Dither header 84px (64 on phone, proposed): pink 2px dots over blue 1.4px dots on an 8px grid, second ink offset 4px, 2px navy bottom border. Body padding 16px, title 24px 800, status tag top right, description 16px. D `4px` navy shadow; H lifts; A presses. A locked tool stays a link to its sign-in with a "Sign in" tag. No dead cards. L shows skeleton dither. E turns the tag to Down (red fill, navy text, navy square).
 
-Tracklist row, the signature list: name in the page's display face (`clamp(46px, 7vw, 92px)`, 800, line 0.95), one-line description 17px, status tag at the right, row padding 14px 8px. D has an invisible pink multiply bar behind. H fades the bar to 0.45 and shifts it (-4px, 3px), the name moves 4px right, 110ms. A bar at 0.6. In the row the Sign in tag uses a navy border and navy text (B2), because deep text on the hovered bar is 4.10:1 and on the pressed bar 3.43:1. Phone (proposed except the tag dropping under the description, which B2 draws at 600px): name `clamp(32px, 9vw, 46px)`, min height 64px, the bar follows press. The index column is off everywhere, including the home tracklist. It exists only for lists with a real order (a changelog, steps), 18px 700 tabular.
+Tracklist row, the signature list: name in the page's display face (`clamp(40px, 10cqi, 64px)` of its cell in the grid, proposed; B2 draws `clamp(46px, 7vw, 92px)` for a full-width row, which is kept only when the row spans the full content width; 800, line 0.95), one-line description 17px, status tag at the right, row padding 14px 8px. D has an invisible pink multiply bar behind. H fades the bar to 0.45 and shifts it (-4px, 3px), the name moves 4px right, 110ms. A bar at 0.6. In the row the Sign in tag uses a navy border and navy text (B2), because deep text on the hovered bar is 4.10:1 and on the pressed bar 3.43:1. Phone (proposed except the tag dropping under the description, which B2 draws at 600px): name `clamp(32px, 9vw, 46px)`, min height 64px, the bar follows press. The index column is off everywhere, including the home tracklist. It exists only for lists with a real order (a changelog, steps), 18px 700 tabular.
 
 ### 3.8 J-card hero and cassette
 
-J-card: folded layout with a front panel (name and tagline over pink disc and rings), an 88px spine (2px dashed navy sides, blue fill with 20% navy dots) and a back panel (liner credit and ship path). Crop marks and four registration marks (pink and blue circle pair, navy cross). The name is two layers in one grid cell: pink ghost offset 7px 5px (the 4px 3px small form below 48px is proposed), blue on top with multiply; `clamp(48px, 5.6vw, 76px)`, line 0.88. Under 880px (B1, not the 900px breakpoint) it stacks and the spine becomes a horizontal band. Under 520px the two disc decorations are hidden.
+J-card: folded layout with a front panel (name and tagline over pink disc and rings), an 88px spine (2px dashed navy sides, blue fill with 20% navy dots) and a back panel (liner credit and ship path). Crop marks and four registration marks (pink and blue circle pair, navy cross). The name is two layers in one grid cell: pink ghost offset 7px 5px (the 4px 3px small form below 48px is proposed), blue on top with multiply; `clamp(48px, 5.6vw, 76px)`, line 0.88. Under 880px of its own container (B1, not the 900px breakpoint, and not the viewport: see 2.10) it stacks and the spine becomes a horizontal band. Under 520px the two disc decorations are hidden.
 
 Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping causes no layout shift:
 
-- 2D CSS build, the default and the only build on phones. Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles). The 2D build is its front face with no tilt. Pink shell, 2px navy border, 16px radius; label window with misregistered name and a blue band; tape window 296 by 88 with 3px navy border; two 56px reel hubs with navy spokes; blue multiply trapezoid; four screws. Scales 0.85 (601 to 1120px), 0.6 (600px and below), 0.5 (400px and below). Reels turn at 7s idle and 1.2s on hover (B6); focus of the cassette's link doing the same is proposed. E and M show "No tape".
+- 2D CSS build, the default and the only build on phones. Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles). The 2D build is its front face with no tilt. Pink shell, 2px navy border, 16px radius; label window with misregistered name and a blue band; tape window 296 by 88 with 3px navy border; two 56px reel hubs with navy spokes; blue multiply trapezoid; four screws. Scales 0.85 (601 to 899px), 0.6 (600px and below), 0.5 (400px and below). From 900px it follows its column, `clamp(0.85, column / 520, 1.46)` (proposed, section 2.10). Reels turn at 7s idle and 1.2s on hover (B6); focus of the cassette's link doing the same is proposed. E and M show "No tape".
 - 3D build, desktop only, section 4.
 
 ### 3.9 Toast
@@ -366,7 +411,7 @@ Phone (600px and below): each row is a stacked record (2px border, 12px padding,
 
 ### 3.14 Live chart
 
-2px navy frame, plot 240px high, 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
+2px navy frame, plot 240px high (on a dashboard at lg and up it grows to fill the row beside the log, up to 520px, proposed), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
 
 A missing report is a gap, never zero and never interpolated: full-height ghost with a 2px dotted deep outline and 30% blue dither fill, shown as "No report" in the table view. A real zero is a 2px bar. Three gaps in a row set the Stale badge.
 
@@ -376,7 +421,7 @@ Phone: 24 bars, 200px high, bars 10px minimum with a 2px gutter, tap a bar to se
 
 ### 3.15 Live log
 
-A `div role="log"` with `aria-live="off"` wrapping a `ul` (a `ul` cannot take the log role), 2px navy border, fixed height (12 rows of 48px). Row: time (mono 15px, tabular, 72px), source (15px 700, 96px), domain (mono 16px, wraps anywhere), result chip (112px, 16px 800): Allowed is a 2px solid navy border; Cached a 2px dotted deep border; Blocked a 24px blue square with a 12px pink square overprinted, plus the word. New rows slide in from the top over 420ms; the list keeps the last 12.
+A `div role="log"` with `aria-live="off"` wrapping a `ul` (a `ul` cannot take the log role), 2px navy border, fixed height (12 rows of 48px). Row: time (mono 15px, tabular, 72px), source (15px 700, 96px), domain (mono 16px, wraps anywhere), result chip (112px, 16px 800); in a log narrower than its 440px minimum the row takes the phone's two-line form: Allowed is a 2px solid navy border; Cached a 2px dotted deep border; Blocked a 24px blue square with a 12px pink square overprinted, plus the word. New rows slide in from the top over 420ms; the list keeps the last 12.
 
 Streaming pauses while the pointer is over the list or focus is inside, with a bar "Paused while you read. 3 new." and a "Catch up" button. Pause is a Radix Toggle ("Pause" and "Resume"). Phone: 8 rows, two lines each (time and chip, then subject), min 56px, tap to expand, pause bar sticks above the list. M is "Waiting for the first query" on a dot field.
 
@@ -415,7 +460,7 @@ Layout follows width. 3D follows capability. Interaction (targets, hover) follow
 | Compact | 601 to 899px, or any touch device | Mobile interaction rules, bottom bar, 2D cassette at 0.85, no 3D |
 | Desktop | 900px and up | Top nav, hover, command palette, 3D when the gate passes |
 
-Breakpoints: `xs` 400, `sm` 600, `md` 900 (bottom bar hides, top nav shows), `lg` 1120, `xl` 1280. A touch tablet gets mobile interaction rules at any width and the static cassette. There is no 3D tier for touch devices.
+Breakpoints: `xs` 400, `sm` 600, `md` 900 (bottom bar hides, top nav shows, 12-column grid starts), `lg` 1120, `xl` 1280, `2xl` 1440, `3xl` 1680, `4xl` 1920 (proposed; layout in 2.10). Content has a 2200px ceiling, centred (it binds at a 2328px viewport). A touch tablet gets mobile interaction rules at any width and the static cassette. There is no 3D tier for touch devices.
 
 ### 4.1 Desktop 3D (React Three Fiber)
 
@@ -433,7 +478,7 @@ No 3D in forms, tables, the command bar or any text area.
 
 Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. One post pass: Bayer 4x4 ordered dither or 45 degree halftone, cell 6 CSS px times DPR, quantised to the ink palette. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
 
-Budget (targets, unmeasured, nothing is built): 150 KB gzip for three, R3F and drei in one lazy chunk; 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
+Budget (targets; only the chunk size is measured): 200 KB gzip for three, R3F and drei in one lazy chunk (the playground measures 199 KB; most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
 
 Loading: the server renders the 2D CSS build at the same size. If the gate passes, the client lazy-imports the 3D package and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The 3D code ships as a separate optional package, `@datacrusade1999/riso-tape-3d`, which peer-depends on the core package and on three, React Three Fiber and drei.
 
@@ -527,6 +572,7 @@ Do:
 - Ship the 2D build first and layer 3D on only where the capability gate passes.
 - Keep primary actions in thumb reach on phones.
 - Write real text in the DOM and decorate it.
+- Use the width of the screen: a fluid page margin, a 12-column grid, side-by-side before stacking (section 2.10).
 
 Don't (every item below is banned):
 
@@ -548,10 +594,11 @@ Don't (every item below is banned):
 - A third display face on a page, or a display face for body text, buttons, labels or navigation.
 - 3D that carries information not present in HTML, or 3D on phones.
 - Framing the portfolio around BGM Looper.
+- A fixed narrow container, a lone column of equal items, or a row where content fills less than about 60% of the width at 1120px and up without a stated reason. Prose keeps its 60 to 68ch measure as a column, with a related column beside it.
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 464 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout`, `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme.
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 486 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme.
 
 ## 10. Delivery shape
 
@@ -567,6 +614,7 @@ Decided 2026-12-07:
 4. List numbering is off everywhere, including the home tracklist. The index column exists only for lists with a real order.
 5. The dark theme (Night stock) stays in the spec and tokens, and is not shipped until it is drawn on a canvas board and reviewed. Sites use light only until then.
 6. Page and section transitions are plain cuts. The tape wipe is removed.
+7. Layout uses the screen width. The 1280px container is replaced by a fluid page margin, a 12-column grid, breakpoints at 1440, 1680 and 1920, and a 2200px content ceiling for ultra-wide screens only. Prose keeps a 60 to 68ch column with a related column beside it. Lists of equal items become grids whose last row stretches. Section 2.10 has the rules. The values are proposed.
 
 Still open. Each question states the spec's default, which is the current decision until changed:
 
@@ -615,7 +663,7 @@ Still open. Each question states the spec's default, which is the current decisi
 | Red usage | "only for destructive confirms" and errors, stale banner | Failures (Down, Stale banner, errors) and destructive actions, as a fill with navy text |
 | Live rows cap | 50 and 12 | 12 (8 on phones) |
 | 3D package | same package or separate | Separate, `@datacrusade1999/riso-tape-3d`, peer-depends on the core package, three, R3F and drei |
-| Section gap | 56, 40, 64 | 56 desktop, 40 mobile |
+| Section gap | 56, 40, 64 | 56 desktop up to 1439px, 64 from 1440, 72 from 1680 (proposed), 40 mobile |
 | Sixtyfour minimum | 18 on the board | 20 static, 40 animated |
 | Display face floor | B7 rule 1 says 40px; B6 previews draw Climate Crisis and Sixtyfour at 24 to 36px | 40px, except the Sixtyfour readout at 20px |
 | Primary button | B4 navy fill with blue shadow; B5L deep fill with navy shadow | B4 is Primary; B5L's fill is kept as the Deep variant until the board is redrawn |
