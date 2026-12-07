@@ -1,0 +1,35 @@
+{
+  "name": "@datacrusade1999/riso-tape",
+  "version": "0.1.0",
+  "description": "riso-tape design tokens: CSS variables, a Tailwind v4 @theme file and a typed token module.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DataCrusade1999/riso-tape.git",
+    "directory": "packages/core"
+  },
+  "files": ["dist"],
+  "exports": {
+    "./css/tokens.css": "./dist/css/tokens.css",
+    "./css/theme.css": "./dist/css/theme.css",
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "test": "vitest run",
+    "check": "npm run build && npm run contrast && npm run test"
+  },
+  "devDependencies": {
+    "postcss": "^8.5.0",
+    "style-dictionary": "^4.4.0",
+    "tailwindcss": "^4.1.0",
+    "vitest": "^3.2.0"
+  }
+}

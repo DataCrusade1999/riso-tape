@@ -1,0 +1,254 @@
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import postcss from "postcss";
+import { compile } from "tailwindcss";
+import { describe, expect, it } from "vitest";
+import { isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
+
+const PKG = fileURLToPath(new URL("..", import.meta.url));
+const dist = (p) => join(PKG, "dist", p);
+const read = (p) => readFileSync(dist(p), "utf8");
+const tree = loadTokens();
+const all = leaves(tree);
+
+const tokensCss = read("css/tokens.css");
+const themeCss = read("css/theme.css");
+const tokensCssRoot = postcss.parse(tokensCss);
+const themeRoot = postcss.parse(themeCss);
+
+const declsOf = (selector) => {
+  const out = new Map();
+  tokensCssRoot.walkRules(selector, (rule) => rule.walkDecls((d) => out.set(d.prop, d.value)));
+  return out;
+};
+const light = declsOf(":root");
+const dark = declsOf('[data-theme="dark"]');
+
+const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
+const namesFor = ({ path, type }) =>
+  type === "typography" ? TYPOGRAPHY_LONGHANDS.map((l) => `${varName(path)}-${l}`) : [varName(path)];
+
+describe("build output", () => {
+  it("writes every file the package exports", () => {
+    for (const f of ["css/tokens.css", "css/theme.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
+      expect(existsSync(dist(f)), f).toBe(true);
+    }
+    const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
+    for (const target of Object.values(pkg.exports).flatMap((e) => (typeof e === "string" ? [e] : Object.values(e)))) {
+      if (target.startsWith("./dist/")) expect(existsSync(join(PKG, target)), target).toBe(true);
+    }
+  });
+
+  it("copies tokens.json byte for byte", () => {
+    expect(readFileSync(dist("tokens.json"))).toEqual(readFileSync(TOKENS_PATH));
+  });
+
+  it("sees all 486 tokens in the source", () => {
+    expect(all).toHaveLength(486);
+  });
+});
+
+describe("css/tokens.css", () => {
+  it("parses as CSS", () => {
+    expect(tokensCssRoot.nodes.length).toBeGreaterThan(0);
+  });
+
+  it("declares every token, light ones in :root and dark roles in [data-theme=dark]", () => {
+    for (const t of all) {
+      const target = isDark(t.path) ? dark : light;
+      for (const name of namesFor(t)) expect(target.has(name), `${t.path.join(".")} -> ${name}`).toBe(true);
+    }
+  });
+
+  it("declares nothing that is not a token", () => {
+    const expected = new Set(all.flatMap(namesFor));
+    for (const name of [...light.keys(), ...dark.keys()]) expect(expected.has(name), name).toBe(true);
+  });
+
+  it("gives dark roles the same names as the light roles they override", () => {
+    const darkNames = [...dark.keys()];
+    expect(darkNames.length).toBe(all.filter((t) => isDark(t.path)).length);
+    for (const name of darkNames) expect(light.has(name), name).toBe(true);
+  });
+
+  it("has a dark block that says it is not shipped, and no prefers-color-scheme", () => {
+    const rule = tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === '[data-theme="dark"]');
+    expect(rule).toBeDefined();
+    expect(rule.first.type).toBe("comment");
+    expect(rule.first.text).toMatch(/not shipped/);
+    expect(tokensCss).not.toMatch(/prefers-color-scheme/);
+  });
+
+  it("keeps aliases as var() references", () => {
+    expect(light.get("--rt-ink-blue")).toBe("#0078bf");
+    expect(light.get("--rt-color-text-primary")).toBe("var(--rt-ink-navy)");
+    expect(dark.get("--rt-color-text-primary")).toBe("var(--rt-paper-base)");
+    expect(light.get("--rt-shadow-rest")).toBe("4px 4px 0px 0px var(--rt-color-shadow-primary)");
+    expect(light.get("--rt-typography-desktop-h1-font-family")).toBe("var(--rt-font-family-text)");
+  });
+
+  it("honours the css override extension", () => {
+    expect(light.get("--rt-layout-measure-prose")).toBe("68ch");
+    const overrides = all.filter((t) => t.token.$extensions?.["riso-tape"]?.css !== undefined);
+    expect(overrides.length).toBeGreaterThan(0);
+    for (const t of overrides) expect(light.get(varName(t.path)), t.path.join(".")).toBe(String(t.token.$extensions["riso-tape"].css));
+  });
+
+  it("writes font stacks and easings as CSS", () => {
+    expect(light.get("--rt-font-family-text")).toBe('"Bricolage Grotesque", "Trebuchet MS", sans-serif');
+    expect(light.get("--rt-motion-easing-standard")).toBe("cubic-bezier(0.25, 0.1, 0.25, 1)");
+  });
+});
+
+describe("no unresolved aliases", () => {
+  // dist/tokens.json is the verbatim source, so it keeps its {alias} strings on purpose.
+  const outputs = { "css/tokens.css": tokensCss, "css/theme.css": themeCss, "tokens.js": read("tokens.js"), "tokens.d.ts": read("tokens.d.ts") };
+  for (const [file, text] of Object.entries(outputs)) {
+    it(`${file} has no {alias} strings`, () => {
+      expect(text).not.toMatch(/\{[a-z0-9][a-z0-9.\-]*\}/i);
+    });
+  }
+
+  it("every var() in tokens.css and theme.css points at a declared variable", () => {
+    const declared = new Set([...light.keys(), ...dark.keys()]);
+    for (const [file, text] of [["tokens.css", tokensCss], ["theme.css", themeCss]]) {
+      for (const [, name] of text.matchAll(/var\((--[a-z0-9-]+)/gi)) expect(declared.has(name), `${file}: ${name}`).toBe(true);
+    }
+  });
+});
+
+describe("css/theme.css", () => {
+  const atRules = [];
+  themeRoot.walkAtRules("theme", (r) => atRules.push(r));
+
+  it("has an inline @theme block and a plain one for breakpoints", () => {
+    expect(atRules.map((r) => r.params).sort()).toEqual(["", "inline"]);
+  });
+
+  it("maps tokens to Tailwind namespaces without inventing any", () => {
+    const names = [];
+    themeRoot.walkDecls((d) => names.push(d.prop));
+    expect(names.length).toBeGreaterThan(100);
+    for (const n of names) expect(n, n).toMatch(/^--(color|font|text|spacing|radius|shadow|breakpoint|ease)-/);
+    expect(names).toContain("--color-ink-blue");
+    expect(names).toContain("--color-surface-page");
+    expect(names).toContain("--shadow-rest");
+    expect(new Set(names).size).toBe(names.length);
+    expect(themeCss).not.toMatch(/--rt-[a-z0-9-]+\s*:/);
+  });
+
+  it("keeps breakpoints literal and everything else a var()", () => {
+    const plain = atRules.find((r) => r.params === "");
+    plain.walkDecls((d) => expect(d.value, d.prop).toMatch(/^\d+px$/));
+    expect(plain.nodes.map((d) => d.prop)).toContain("--breakpoint-md");
+    atRules.find((r) => r.params === "inline").walkDecls((d) => expect(d.value, d.prop).toMatch(/^var\(--rt-[a-z0-9-]+\)$/));
+  });
+
+  it("compiles under Tailwind v4 into utilities that follow the tokens", async () => {
+    const compiler = await compile(`${themeCss}\n@tailwind utilities;`);
+    const css = compiler.build(["bg-surface-page", "text-ink-navy", "shadow-rest", "rounded-md", "md:p-16", "text-h1", "font-text"]);
+    expect(css).toContain("background-color: var(--rt-color-surface-page)");
+    expect(css).toContain("var(--rt-ink-navy)");
+    expect(css).toContain("--tw-shadow: var(--rt-shadow-rest)");
+    expect(css).toContain("@media (width >= 900px)");
+    expect(css).toContain("font-size: var(--rt-typography-desktop-h1-font-size)");
+  });
+});
+
+describe("tokens module", () => {
+  it("exports resolved values, nested by path", async () => {
+    const { tokens, default: def } = await import(pathToFileURL(dist("tokens.js")).href);
+    expect(def).toBe(tokens);
+    expect(tokens.ink.blue).toBe("#0078bf");
+    expect(tokens.color.light.text.primary).toBe("#1d2340");
+    expect(tokens.color.dark.text.primary).toBe("#f1f2ee");
+    expect(tokens.shadow.rest.color).toBe("#0078bf");
+    expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", "Trebuchet MS", "sans-serif"]);
+    for (const t of all) {
+      if (typeof t.token.$value !== "string" || t.type === "typography") continue;
+      let node = tokens;
+      for (const k of t.path) node = node[k];
+      expect(node, t.path.join(".")).toBe(resolveValue(tree, t.path.join(".")));
+    }
+  });
+
+  it("types the same values", () => {
+    const dts = read("tokens.d.ts");
+    expect(dts).toContain('readonly "blue": "#0078bf";');
+    expect(dts).toContain("export declare const tokens:");
+    expect(dts).toContain("export type Tokens = typeof tokens;");
+  });
+});
+
+describe("contrast check", () => {
+  const script = join(PKG, "scripts/contrast.mjs");
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
+  const tmpPairs = (pairs) => {
+    const file = join(mkdtempSync(join(tmpdir(), "riso-contrast-")), "pairs.json");
+    writeFileSync(file, JSON.stringify(pairs));
+    return file;
+  };
+
+  it("passes on the spec's pairs", () => {
+    const r = run();
+    expect(r.status, r.stdout + r.stderr).toBe(0);
+    expect(r.stdout).toContain("navy on paper");
+    expect(r.stdout).toMatch(/0 failing/);
+  });
+
+  it("covers every row of the DESIGN.md 2.3 table and the dark paragraph, with the printed ratios", () => {
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    const section = md.slice(md.indexOf("### 2.3 Contrast"), md.indexOf("### 2.4"));
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const byId = new Map(pairs.map((p) => [p.id, p]));
+    let rows = 0;
+    for (const line of section.split("\n")) {
+      const cells = line.split("|").map((c) => c.trim());
+      if (cells.length < 4 || !/^\d/.test(cells[2])) continue;
+      const ids = cells[1].split(", ");
+      const printed = cells[2].split(", ").map(Number);
+      const ratios = printed.length === 1 ? ids.map(() => printed[0]) : printed; // "4.21" covers both directions
+      expect(ids.length, line).toBe(ratios.length);
+      ids.forEach((id, i) => {
+        rows++;
+        expect(byId.has(id), `no pair for table row "${id}"`).toBe(true);
+        expect(byId.get(id).spec, id).toBe(ratios[i]);
+      });
+    }
+    expect(rows).toBe(17);
+    const dark = section.slice(section.indexOf("Dark:"));
+    for (const [, a, b, ratio] of dark.matchAll(/(?:^|[.,:]\s+)(?:Night )?(\w+) on (?:screened )?(\w+) (\d+\.\d+)/g)) {
+      expect(pairs.some((p) => p.spec === Number(ratio)), `dark ${a} on ${b} ${ratio}`).toBe(true);
+    }
+  });
+
+  it("fails a deliberately bad pair", () => {
+    const file = tmpPairs([{ id: "pink on paper as body text", theme: "light", fg: "ink.pink", bg: "paper.base", spec: 2.74, min: 4.5, use: "test" }]);
+    const r = run(file);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("FAIL pink on paper as body text");
+  });
+
+  it("fails when a pair's spec ratio no longer matches the tokens", () => {
+    const file = tmpPairs([{ id: "stale", theme: "light", fg: "ink.navy", bg: "paper.base", spec: 9.0, min: 4.5, use: "test" }]);
+    const r = run(file);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("DRIFT stale");
+  });
+
+  it("fails on a token path that does not exist", () => {
+    const file = tmpPairs([{ id: "typo", theme: "light", fg: "ink.navvy", bg: "paper.base", spec: 1, min: 4.5, use: "test" }]);
+    const r = run(file);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain("ink.navvy");
+  });
+
+  it("computes WCAG ratios", async () => {
+    const { ratio, parseHex } = await import("../scripts/contrast.mjs");
+    expect(ratio(parseHex("#000000"), parseHex("#ffffff"))).toBeCloseTo(21, 5);
+    expect(ratio(parseHex("#777777"), parseHex("#ffffff"))).toBeCloseTo(4.48, 2);
+  });
+});

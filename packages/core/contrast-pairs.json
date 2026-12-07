@@ -1,0 +1,337 @@
+[
+  {
+    "id": "navy on paper",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "paper.base",
+    "spec": 13.66,
+    "min": 4.5,
+    "use": "All text"
+  },
+  {
+    "id": "deep on paper",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": "paper.base",
+    "spec": 7.0,
+    "min": 4.5,
+    "use": "Links, helper text"
+  },
+  {
+    "id": "dim on paper",
+    "theme": "light",
+    "fg": "ink.dim",
+    "bg": "paper.base",
+    "spec": 5.55,
+    "min": 4.5,
+    "use": "Disabled, placeholder"
+  },
+  {
+    "id": "paper on navy",
+    "theme": "light",
+    "fg": "paper.base",
+    "bg": "ink.navy",
+    "spec": 13.66,
+    "min": 4.5,
+    "use": "Buttons, toasts, chips"
+  },
+  {
+    "id": "paper on deep",
+    "theme": "light",
+    "fg": "paper.base",
+    "bg": "ink.deep",
+    "spec": 7.0,
+    "min": 4.5,
+    "use": "Buttons, toasts, chips"
+  },
+  {
+    "id": "paper on overprint",
+    "theme": "light",
+    "fg": "paper.base",
+    "bg": "overprint.light",
+    "spec": 11.96,
+    "min": 4.5,
+    "use": "Text on overprint"
+  },
+  {
+    "id": "navy on pink",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "ink.pink",
+    "spec": 4.98,
+    "min": 4.5,
+    "use": "Text on pink fills (not the Down chip)"
+  },
+  {
+    "id": "navy on pink-tint",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "ink.pink-tint",
+    "spec": 7.36,
+    "min": 4.5,
+    "use": "Selected row"
+  },
+  {
+    "id": "navy on red",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "ink.red",
+    "spec": 5.27,
+    "min": 4.5,
+    "use": "Down chip, danger fill, error fill"
+  },
+  {
+    "id": "navy on paper sunk",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "paper.sunk",
+    "spec": 12.44,
+    "min": 4.5,
+    "use": "Inset"
+  },
+  {
+    "id": "paper on blue",
+    "theme": "light",
+    "fg": "paper.base",
+    "bg": "ink.blue",
+    "spec": 4.21,
+    "min": 3,
+    "use": "Large text only (24px, or 18.67px at 700+)"
+  },
+  {
+    "id": "blue on paper",
+    "theme": "light",
+    "fg": "ink.blue",
+    "bg": "paper.base",
+    "spec": 4.21,
+    "min": 3,
+    "use": "Large text only (24px, or 18.67px at 700+), non-text"
+  },
+  {
+    "id": "navy on blue",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "ink.blue",
+    "spec": 3.25,
+    "min": 3,
+    "use": "Non-text only"
+  },
+  {
+    "id": "deep on pink-tint",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": "ink.pink-tint",
+    "spec": 3.77,
+    "min": 3,
+    "use": "Large only, avoid"
+  },
+  {
+    "id": "pink on paper",
+    "theme": "light",
+    "fg": "ink.pink",
+    "bg": "paper.base",
+    "spec": 2.74,
+    "banned": true,
+    "use": "Banned as text and as sole indicator"
+  },
+  {
+    "id": "red on paper",
+    "theme": "light",
+    "fg": "ink.red",
+    "bg": "paper.base",
+    "spec": 2.59,
+    "banned": true,
+    "use": "Banned as text or lone border"
+  },
+  {
+    "id": "deep on blue",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": "ink.blue",
+    "spec": 1.66,
+    "banned": true,
+    "use": "Banned"
+  },
+  {
+    "id": "paper on ground",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.ground",
+    "spec": 12.89,
+    "min": 4.5,
+    "use": "Dark text"
+  },
+  {
+    "id": "sky on ground",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.ground",
+    "spec": 7.49,
+    "min": 4.5,
+    "use": "Dark secondary text, links"
+  },
+  {
+    "id": "sky on raised",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.raised",
+    "spec": 6.14,
+    "min": 4.5,
+    "use": "Dark secondary text, links"
+  },
+  {
+    "id": "navy on paper (dark theme fills)",
+    "theme": "dark",
+    "fg": "ink.navy",
+    "bg": "paper.base",
+    "spec": 13.66,
+    "min": 4.5,
+    "use": "Text on the dark primary fill"
+  },
+  {
+    "id": "navy on pink (dark theme)",
+    "theme": "dark",
+    "fg": "ink.navy",
+    "bg": "ink.pink",
+    "spec": 4.98,
+    "min": 4.5,
+    "use": "Text on pink fills"
+  },
+  {
+    "id": "navy on sky",
+    "theme": "dark",
+    "fg": "ink.navy",
+    "bg": "ink.sky",
+    "spec": 7.94,
+    "min": 4.5,
+    "use": "Text on the dark secondary fill"
+  },
+  {
+    "id": "navy on screened overprint",
+    "theme": "dark",
+    "fg": "ink.navy",
+    "bg": "overprint.dark",
+    "spec": 8.3,
+    "min": 4.5,
+    "use": "Text on screened overprint"
+  },
+  {
+    "id": "night dim on ground",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.ground",
+    "spec": 4.8,
+    "min": 4.5,
+    "use": "Dark disabled, placeholder (ground only)"
+  },
+  {
+    "id": "night dim on sunk",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.sunk",
+    "spec": 5.02,
+    "min": 4.5,
+    "use": "Dark disabled, placeholder (sunk only)"
+  },
+  {
+    "id": "night dim on raised",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.raised",
+    "spec": 3.94,
+    "banned": true,
+    "use": "Below 4.5: no placeholder on a raised surface, use a sunk fill"
+  },
+  {
+    "id": "pink on ground",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.ground",
+    "spec": 4.7,
+    "min": 3,
+    "use": "Non-text only"
+  },
+  {
+    "id": "blue on raised",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.raised",
+    "spec": 2.51,
+    "banned": true,
+    "use": "Banned in dark"
+  },
+  {
+    "id": "deep on ground",
+    "theme": "dark",
+    "fg": "ink.deep",
+    "bg": "night.ground",
+    "spec": 1.84,
+    "banned": true,
+    "use": "Banned in dark"
+  },
+  {
+    "id": "navy on ground",
+    "theme": "dark",
+    "fg": "ink.navy",
+    "bg": "night.ground",
+    "spec": 1.06,
+    "banned": true,
+    "use": "Banned in dark"
+  },
+  {
+    "id": "navy on row hover (pink multiply 0.45)",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.45,
+      "over": "paper.base",
+      "blend": "multiply"
+    },
+    "spec": 8.0,
+    "min": 4.5,
+    "use": "Tracklist row hover: text on a row is navy"
+  },
+  {
+    "id": "navy on row press (pink multiply 0.6)",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.6,
+      "over": "paper.base",
+      "blend": "multiply"
+    },
+    "spec": 6.7,
+    "min": 4.5,
+    "use": "Tracklist row press: text on a row is navy"
+  },
+  {
+    "id": "deep on row hover (pink multiply 0.45)",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.45,
+      "over": "paper.base",
+      "blend": "multiply"
+    },
+    "spec": 4.1,
+    "banned": true,
+    "use": "Below 4.5: text on a row is navy, never deep"
+  },
+  {
+    "id": "deep on row press (pink multiply 0.6)",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.6,
+      "over": "paper.base",
+      "blend": "multiply"
+    },
+    "spec": 3.43,
+    "banned": true,
+    "use": "Below 4.5: text on a row is navy, never deep"
+  }
+]

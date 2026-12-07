@@ -4,7 +4,7 @@ A design system that looks like a two-colour risograph print on tape-label stock
 
 Repo: `DataCrusade1999/riso-tape`. Planned npm packages, both built from this one repo: `@datacrusade1999/riso-tape` (tokens, CSS, React components) and `@datacrusade1999/riso-tape-3d` (optional three.js layer). It is built for ashutosh-pandey.com (Next.js 16, React 19, Tailwind v4) and for later projects.
 
-Status: specification only. No code is written and nothing is measured. Values are marked in `DESIGN.md` as drawn on a board, derived from one, or proposed. This folder holds `DESIGN.md` (the system) and `tokens/tokens.json` (464 tokens, W3C Design Tokens format).
+Status: specification, plus the token build in `packages/core` (CSS variables, Tailwind `@theme`, a typed module and a contrast check; not published yet). No components are written and nothing is measured. Values are marked in `DESIGN.md` as drawn on a board, derived from one, or proposed. `DESIGN.md` is the system and `tokens/tokens.json` holds its 486 tokens in W3C Design Tokens format.
 
 ## What is in the spec
 
@@ -41,7 +41,7 @@ Status: specification only. No code is written and nothing is measured. Values a
    import { Cassette3D } from "@datacrusade1999/riso-tape-3d";
    ```
 
-Planned build: Style Dictionary v4 reads `tokens/tokens.json` and emits the CSS variables, the Tailwind `@theme` file and a TypeScript token module. A contrast script checks every colour pair listed in `DESIGN.md` section 2.3.
+Build: Style Dictionary v4 reads `tokens/tokens.json` and emits the CSS variables, the Tailwind `@theme` file and a TypeScript token module. A contrast script checks every colour pair listed in `DESIGN.md` section 2.3. See `packages/core/README.md`.
 
 ## Layout
 
@@ -50,14 +50,15 @@ DESIGN.md             the system
 README.md             this file
 LICENSE               MIT
 tokens/tokens.json    all tokens
+packages/core/        token build: CSS, Tailwind theme, typed module, contrast check
 ```
 
-Planned: `packages/core` and `packages/3d` as npm workspaces, and `playground/` for the React Three Fiber prototype.
+Planned: `packages/3d` as a second npm workspace, and `playground/` for the React Three Fiber prototype.
 
 ## Next steps
 
 1. Answer the open questions at the end of `DESIGN.md`.
 2. Draw boards for the proposed components (ghost and danger buttons, switch, select list, error toast) and for the dark theme.
-3. Add the token build and the contrast check.
+3. ~~Add the token build and the contrast check.~~ Done in `packages/core`.
 4. Build the components one by one, starting with button, field and the live log.
 5. Build the 3D package after the 2D cassette ships.
