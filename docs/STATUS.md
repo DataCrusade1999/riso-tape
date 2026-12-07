@@ -1,58 +1,103 @@
 # Status and handoff
 
-Last updated 2026-12-07. Read this first when picking the work up again.
+Last updated 2026-12-07. Read this first when picking the work up again, then run `git status` and `git log`. Anything committed is done; the lists below say what was planned around it.
 
 ## What riso-tape is
 
-The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`, local `E:\Personal\looper`), built to be reused in other projects. It looks like a two-colour risograph print on cassette-label stock. The full system is in `DESIGN.md`; tokens are in `tokens/tokens.json`.
-
-## Decisions made so far
-
-- Direction B ("Side A, side B", riso cassette J-card) won over A to E.
-- Inks: Federal Blue `#0078BF` and Fluorescent Pink `#FF48B0` on cool paper `#f1f2ee`, multiply overprint, dither dots, misregistration. Text in navy `#1d2340` or deep blue `#00558a`. Pink never carries text.
-- Red `#F56A76` with navy text is for failures (Down, Stale, errors) and destructive actions.
-- Type is "mixed": Bricolage Grotesque for text and UI; Grenze Gotisch for the name; Sixtyfour for numbers; other display faces from the B7 type lab chosen per use case.
-- Desktop may use three.js (React Three Fiber) in several places. Phones and touch tablets get static riso drawings, never WebGL. Reduced motion gets a still frame.
-- The 3D layer ships as a separate optional package, `@datacrusade1999/riso-tape-3d`. Its lazy chunk budget is 200 kB gzip (the playground measures 199 kB).
-- shadcn only as invisible Radix plumbing. No Chakra.
-- Layout uses the full screen width: a fluid 12-column grid, wrap-and-stretch lists, prose held to a 68ch column inside the grid. No list numbering. Page transitions are cuts.
-- Dark theme (Night stock) is specified but not shipped until it is drawn on a canvas board and reviewed.
-- Dashboards should feel live: streaming charts, ticking counters, pulsing status.
-- The site should hint at DevOps (the owner's direction), not centre on one tool such as BGM Looper.
-- Storybook is the reference app for components.
-- License MIT.
-
-The remaining smaller questions all take the defaults recorded in `DESIGN.md` section 11.
+The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`, local `E:\Personal\looper`), built so it can be reused in other projects. It looks like a two-colour risograph print on cassette-label stock. The full system is in `DESIGN.md`; tokens are in `tokens/tokens.json`.
 
 ## Where things are
 
 | Thing | Location |
 |---|---|
-| Design canvas (all boards: directions A to E, B1 to B7, B5L live DNS) | https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx |
-| Spec | `DESIGN.md` |
-| Tokens | `tokens/tokens.json` (W3C DTCG) |
-| React Three Fiber prototype (hero cassette, live reels) | `playground/` (`npm install && npm run dev`) |
-| Core package (token build, later the React components) | `packages/core/` |
+| Design canvas: directions A to E, B1 to B7, B5L live DNS, and the rejected current site | https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx |
+| Spec | `DESIGN.md` (section 11 has every decision and the defaults for the smaller questions) |
+| Tokens | `tokens/tokens.json` (W3C DTCG, 486 tokens) |
+| React Three Fiber prototype (hero cassette, live reels) | `playground/` (`npm install`, then `npm run dev`) |
+| Core package (token build now, React components next) | `packages/core/` |
+| Repo security settings and contribution files | `SECURITY.md`, `.github/` (see "Repository settings" below) |
 
-## Work in progress at the end of 2026-12-07
+## Decisions made
 
-Check `git status` and `git log` first; anything below that is already committed is done.
+Design direction and identity:
+- Direction B ("Side A, side B", riso cassette J-card) won over A (mixing desk), C (ledger), D (blueprint) and E (windows). The owner loves B6, the 3D cassette.
+- The site must not define the owner by one tool such as BGM Looper. The owner is a QA engineer growing into DevOps; the site only hints at DevOps (the small dev, stage, main credit), it is not DevOps-heavy.
+- Rejected and banned: the shipped look (cream paper, teal, Instrument Serif and IBM Plex, a masthead over a 2px rule with hairline rows), the generic September system, near-black ground with one accent, Inter, Space Grotesk, JetBrains Mono, tracked all-caps labels, middle-dot meta strings, '->' appended to links, fake numbering, gradient washes, emoji, waveform as hero, the generic shadcn look.
 
-1. Playground full-width layout: re-laid to the layout spec, being verified at 1120, 1440, 1920, 2560 and 390 px. Push once verified.
-2. "DNS, live" panel in the playground: fill it with analytics (streaming bar chart with blocked share, live query log, top blocked domains, per-device and per-type breakdown, counter strip; reels stay as the flow indicator). Simulated data. Push once verified in a browser.
-3. `packages/core` token build: Style Dictionary v4 producing `dist/css/tokens.css`, `dist/css/theme.css` (Tailwind v4 `@theme`), `dist/tokens.js` with types, and a contrast check over every colour pair in `DESIGN.md` 2.3, with Vitest tests. Push once build, tests and the contrast check pass. If a spec colour pair fails, decide the fix; do not lower the threshold.
-4. React component plan: Radix-backed components in `packages/core` (export `./react`), plain CSS on the token variables, Storybook as the reference app, tests with Vitest, Testing Library and axe. First batch: layout primitives, Button, TextField, StatusBadge, LiveLog. Then the rest of the component list in `DESIGN.md` section 3.
+Colour:
+- Federal Blue `#0078BF` and Fluorescent Pink `#FF48B0` on cool paper `#f1f2ee`. Multiply overprint, dither dots, misregistration.
+- Text in navy `#1d2340` or deep blue `#00558a`. Blue text only at 24px or 18.67px bold and up. Pink never carries text.
+- Red `#F56A76` with navy text is for failures (Down, Stale banner, errors) and destructive actions. Down is red, not pink (the canvas boards still draw it pink).
+- Ink pair stays blue and pink (B3 showed alternatives: green and orange, purple and yellow, red and blue).
+- Dark theme (Night stock, ground `#0C2269`) is specified but not shipped until it is drawn on a canvas board and reviewed.
 
-## After that
+Type ("mixed", faces chosen by role):
+- Bricolage Grotesque for all text and UI.
+- Grenze Gotisch for the name. Sixtyfour for numbers and readouts.
+- Other B7 faces per use case, from the context map in `DESIGN.md` 2.6 (Shrikhand, Tilt Warp, Tilt Prism, Climate Crisis, Danfo, Bungee Shade, Jacquard 24, Rubik Distressed). Rubik Wet Paint and Kablammo are opt-in and decorative only, off on phones.
+- Display faces only at 40px and up, never for body, buttons, tables or labels.
 
-- Build the components in small batches, each with Storybook stories and tests.
-- Build `packages/3d` from the playground code once the 2D cassette component exists.
-- Draw canvas boards for the proposed pieces (ghost and danger buttons, switch, select list, error toast, dark theme, red Down status).
-- Publish both packages to npm.
-- Bring riso-tape into ashutosh-pandey.com through an issue and a PR in `supreme-enigma`.
+Layout:
+- Use the full screen width; no empty space, but keep sensible margins and never sacrifice quality.
+- Fluid page margin, 12-column grid, breakpoints 400, 600, 900, 1120, 1280, 1440, 1680, 1920, content ceiling 2200px on ultra-wide only.
+- Prose held to a 60 to 68ch column inside the grid, with a related column beside it on large screens.
+- Lists of equal items wrap and stretch so the last row has no hole.
+- No list numbering anywhere (index column only for lists with a real order). Page transitions are cuts.
+- Phones: single column, bottom bar (Projects, Blog, Tools, Resume, Search), bottom-sheet command bar with the input at the bottom, 48px targets, summary first on dashboards.
 
-## Known issues
+3D and motion:
+- three.js through React Three Fiber, used freely on desktop: hero cassette, reels as loaders, a small object per tool card on hover, live-data reels on dashboards, the dev, stage, main pipeline as tape between three cassettes.
+- One shared WebGL canvas per page with drei `View`; register only the three classes used (`createRoot` + `extend`, not `<Canvas>`).
+- Phones and touch tablets never load WebGL; they get static riso SVG drawings. Reduced motion renders one still frame. Rendering pauses in a hidden tab. DPR capped at 1.5.
+- The 3D layer ships as a separate optional package, `@datacrusade1999/riso-tape-3d`. Lazy chunk budget 200 kB gzip (playground measures 199 kB; the floor is three's WebGLRenderer).
+- Dashboards feel live: streaming bars, a log that slides in, ticking counters, a pulsing heartbeat, reels that spin with the data. 500ms tick on desktop, 1000ms on phones.
 
-- The 3D views only react to the pointer over their own area (a drei `View` limit).
-- Dev mode logs "R3F.createRoot should only be called once!" under React StrictMode. Production is unaffected.
-- Not yet tested in a browser: the WebGL-failure fallback and the hidden-tab pause.
+Components and tooling:
+- shadcn approach only as invisible Radix plumbing. No Chakra.
+- Components ship in `packages/core` under the `./react` export, styled with plain CSS on the token CSS variables, so consumers do not need Tailwind or a CSS-in-JS runtime.
+- Storybook is the reference app.
+- Tests: Vitest, Testing Library, axe.
+- Figma is optional, not needed.
+- License MIT. Repo public.
+
+## Planned work, in order
+
+1. **Playground full-width layout.** Re-laid to `DESIGN.md` 2.10; being verified at 1120, 1440, 1920, 2560 and 390 px (60% fill rule, no horizontal scroll, prose measure, 3D views matching their slots). Push `playground/` and `.gitignore` once verified. Screenshots go to `../.shots/` (outside the repo, ignored).
+2. **"DNS, live" panel analytics** in the playground. The panel looks empty. Fill it with:
+   - a streaming bar chart of queries per minute, with the blocked share as pink overprint;
+   - the live query log beside it (rows slide in, Allowed, Blocked and Cached chips);
+   - a ranked list of top blocked domains with riso bar gauges;
+   - per-device and per-query-type breakdowns as small dot-matrix bars;
+   - a counter strip (queries per second, today, blocked percent);
+   - the 3D reels kept as the "data is flowing" sign.
+   Chart and log 7:5 side by side on wide screens, stacked on smaller ones, summary first on phones. Simulated data, labelled as such. Push once verified in a browser.
+3. **`packages/core` token build.** Style Dictionary v4 producing `dist/css/tokens.css` (light in `:root`, dark in `[data-theme="dark"]`), `dist/css/theme.css` (Tailwind v4 `@theme`, referencing the variables), `dist/tokens.js` with types, and `dist/tokens.json`. A contrast script checks every pair in `DESIGN.md` 2.3 from the built values. Vitest tests. Root `package.json` with npm workspaces (`packages/*`; playground stays standalone). Rerun build, tests and contrast check, then push. If a spec colour pair fails, decide the fix; never lower the threshold.
+4. **React component plan.** A written plan (tooling, CSS strategy with `@layer riso-tape`, Next.js App Router `'use client'` handling, file layout, props API per component, Radix primitive per component, tests). Copy it into `docs/plans/` when done. Switch its reference app to Storybook.
+5. **React components, batch 1:** layout primitives (Page, Grid, Measure, wrap-and-stretch List), Button (primary, secondary, ghost, danger, loading), TextField and TextArea, StatusBadge (Live, Paused, Down, Stale, Cached), LiveLog. Each with Storybook stories, tests and axe checks.
+6. **React components, the rest:** Link, Checkbox, RadioGroup, Switch, Select (Radix on desktop, native on phones), Chip and Tag, ToolCard, Tracklist, Toast (working to done, undo), Dialog and ConfirmDialog (typed confirmation), CommandBar (palette on desktop, bottom sheet on phones), Table (stacked records on phones), LiveChart, Counter and Readout, Heartbeat, Skeleton (dither shimmer), ProgressBar, Tooltip, EmptyState and ErrorState, SiteHeader, BottomBar, Footer, the 2D SVG Cassette.
+7. **`packages/3d`** (`@datacrusade1999/riso-tape-3d`): move the playground's Root, View setup, RisoMaterial, Cassette and Reels into a package once the 2D cassette exists. Add the tool-card objects and the pipeline cassettes.
+8. **Canvas boards still to draw:** ghost and danger buttons, switch, select list, error toast, dark theme, and B4/B5L redrawn with the red Down status. The proposed display-face minimums need one board per face to confirm.
+9. **CI for riso-tape** (GitHub Actions; minutes are free on a public repo): build, test, contrast check, lint, playground build. Pin every action by SHA (the repo requires it) and add any non-GitHub action to the allowed list first.
+10. **Publish** both packages to npm under `@datacrusade1999` (needs an npm account and token; consider provenance via GitHub OIDC). Tag releases `v*`; tags are immutable.
+11. **Bring riso-tape into ashutosh-pandey.com** through an issue and a PR in `supreme-enigma`, following that repo's dev, stage, main flow:
+    - replace `web/app/globals.css` tokens and the fonts in `web/app/layout.tsx` (next/font for Bricolage, Grenze Gotisch, Sixtyfour);
+    - update `web/lib/portfolio-tokens.test.ts`;
+    - rebuild the home page (hero cassette, tools grid from `web/lib/route-gate.ts`, writing, a small dev, stage, main hint), tool pages (DNS, VPN, News Desk, Money Planner, BGM Looper) and the blog;
+    - Chromatic visual regression will flag every page, which is expected;
+    - the real DNS page reads the VM's report; replace the "[N] seconds" placeholder with the real interval.
+
+## Open details and known issues
+
+- Playground: tilt and hover react only over the cassette, not the whole page (a drei `View` limit). Dev mode logs "R3F.createRoot should only be called once!" under StrictMode; production is unaffected. `events.disconnect` is not called explicitly on unmount. Not tested in a browser: the WebGL-failure fallback, the hidden-tab pause, window resize. three logs a `THREE.Clock` deprecation warning; the favicon is missing.
+- Layout spec values (track minimums, the 6/6 to 7/5 switch points, tracklist name size, chart height cap) are calculated, not measured; check them in the playground. A blog post with no notes or figures can leave the side column thin at 1680px and up. Long tool names at the 40px floor may wrap. A lone last row stretches to full width.
+- Placeholders in copy: [POST TITLE], [DATE], [YEAR], "[N] seconds".
+- The B3 ink-pair tweak and the B6 display tweak rely on the canvas runtime's `this.props`; if they don't switch, that is why.
+- Workflow scripts used to make the boards and the spec are saved under `C:\Users\ashut\.claude\projects\E--Personal-looper\7518b1d5-eafa-4c21-a4f0-00fc344b794b\workflows\scripts\` and can be rerun.
+
+## Repository settings
+
+Copied from `supreme-enigma` on 2026-12-07:
+- Secret scanning and push protection on. Dependabot alerts and security updates on. Private vulnerability reporting on (`SECURITY.md`).
+- Actions: only GitHub-owned actions allowed, SHA pinning required, workflow token read-only, approval required before workflows run for every outside contributor's PR. (Unlike `supreme-enigma`, Actions cannot approve PR reviews here; nothing needs it.)
+- Rulesets: `permanent-branches` (no deletion or force-push on `main`) and `release-tags` (`v*` tags cannot be moved or deleted), both with a repository-admin bypass.
+- Sign-off required on web commits. Wiki, projects and discussions off. Blank issues off; bug, feature and chore templates; PR template; monthly grouped Dependabot updates for npm (root and `playground/`) and GitHub Actions.
