@@ -30,6 +30,6 @@
     "postcss": "^8.5.0",
     "style-dictionary": "^4.4.0",
     "tailwindcss": "^4.1.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   }
 }
