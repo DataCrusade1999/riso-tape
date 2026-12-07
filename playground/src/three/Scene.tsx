@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useMemo, useRef, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { useFrame, useThree } from '@react-three/fiber'
 import { View } from '@react-three/drei'
@@ -23,19 +23,22 @@ interface SceneProps {
   onFail: () => void
 }
 
-/** With frameloop="demand" nothing redraws on scroll, and the Views follow their slots, so redraw on scroll and resize. */
-function RedrawOnScroll() {
+/** With frameloop="demand" nothing redraws on scroll, and the Views follow their slots, so redraw on scroll, resize and when a slot or the page changes size (grid reflow moves the slots without a window resize). */
+function RedrawOnScroll({ targets }: { targets: HTMLElement[] }) {
   const invalidate = useThree((s) => s.invalidate)
   useEffect(() => {
     const redraw = () => invalidate()
     redraw()
     window.addEventListener('scroll', redraw, { passive: true })
     window.addEventListener('resize', redraw)
+    const ro = new ResizeObserver(redraw)
+    targets.forEach((t) => ro.observe(t))
     return () => {
       window.removeEventListener('scroll', redraw)
       window.removeEventListener('resize', redraw)
+      ro.disconnect()
     }
-  }, [invalidate])
+  }, [invalidate, targets])
   return null
 }
 
@@ -53,6 +56,7 @@ function Ready({ slot, onReady }: { slot: SlotName; onReady: (s: SlotName) => vo
 
 export default function Scene3D({ eventSource, heroSlot, reelsSlot, sim, reduced, onReady, onFail }: SceneProps) {
   const hidden = useDocumentHidden()
+  const targets = useMemo(() => [eventSource, heroSlot, reelsSlot], [eventSource, heroSlot, reelsSlot])
   const frameloop = reduced ? 'demand' : hidden ? 'never' : 'always'
 
   return (
@@ -64,7 +68,7 @@ export default function Scene3D({ eventSource, heroSlot, reelsSlot, sim, reduced
           onCreated={(gl) => gl.domElement.addEventListener('webglcontextlost', onFail)}
         >
           <View.Port />
-          {reduced && <RedrawOnScroll />}
+          {reduced && <RedrawOnScroll targets={targets} />}
         </Root>
       </div>
 
