@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated 2026-12-07. Read this first when picking the work up again, then run `git status` and `git log`. Anything committed is done; the lists below say what was planned around it.
+Last updated 2026-12-07 (end of day). Read this first when picking the work up again, then run `git status` and `git log`. Anything committed is done; the lists below say what was planned around it.
 
 ## What riso-tape is
 
@@ -62,8 +62,8 @@ Components and tooling:
 
 ## Planned work, in order
 
-1. **Playground full-width layout.** Re-laid to `DESIGN.md` 2.10; being verified at 1120, 1440, 1920, 2560 and 390 px (60% fill rule, no horizontal scroll, prose measure, 3D views matching their slots). Push `playground/` and `.gitignore` once verified. Screenshots go to `../.shots/` (outside the repo, ignored).
-2. **"DNS, live" panel analytics** in the playground. The panel looks empty. Fill it with:
+1. **DONE (dc2fce0)** Playground full-width layout. Re-laid to `DESIGN.md` 2.10; being verified at 1120, 1440, 1920, 2560 and 390 px (60% fill rule, no horizontal scroll, prose measure, 3D views matching their slots). Push `playground/` and `.gitignore` once verified. Screenshots go to `../.shots/` (outside the repo, ignored).
+2. **IN FLIGHT at session end: check `git status` in `playground/` for uncommitted work; rebuild, recheck in a browser at 1120, 1440, 1920 and 390 px, then push.** "DNS, live" panel analytics in the playground. The panel looks empty. Fill it with:
    - a streaming bar chart of queries per minute, with the blocked share as pink overprint;
    - the live query log beside it (rows slide in, Allowed, Blocked and Cached chips);
    - a ranked list of top blocked domains with riso bar gauges;
@@ -71,8 +71,8 @@ Components and tooling:
    - a counter strip (queries per second, today, blocked percent);
    - the 3D reels kept as the "data is flowing" sign.
    Chart and log 7:5 side by side on wide screens, stacked on smaller ones, summary first on phones. Simulated data, labelled as such. Push once verified in a browser.
-3. **`packages/core` token build.** Style Dictionary v4 producing `dist/css/tokens.css` (light in `:root`, dark in `[data-theme="dark"]`), `dist/css/theme.css` (Tailwind v4 `@theme`, referencing the variables), `dist/tokens.js` with types, and `dist/tokens.json`. A contrast script checks every pair in `DESIGN.md` 2.3 from the built values. Vitest tests. Root `package.json` with npm workspaces (`packages/*`; playground stays standalone). Rerun build, tests and contrast check, then push. If a spec colour pair fails, decide the fix; never lower the threshold.
-4. **React component plan.** A written plan (tooling, CSS strategy with `@layer riso-tape`, Next.js App Router `'use client'` handling, file layout, props API per component, Radix primitive per component, tests). Copy it into `docs/plans/` when done. Switch its reference app to Storybook.
+3. **DONE (deba068)** `packages/core` token build. Decided: `theme.css` replaces Tailwind's spacing, shadow, easing and breakpoint scales (no prefix), so `p-16` is 16px. Style Dictionary v4 producing `dist/css/tokens.css` (light in `:root`, dark in `[data-theme="dark"]`), `dist/css/theme.css` (Tailwind v4 `@theme`, referencing the variables), `dist/tokens.js` with types, and `dist/tokens.json`. A contrast script checks every pair in `DESIGN.md` 2.3 from the built values. Vitest tests. Root `package.json` with npm workspaces (`packages/*`; playground stays standalone). Rerun build, tests and contrast check, then push. If a spec colour pair fails, decide the fix; never lower the threshold.
+4. **IN FLIGHT at session end; the draft was written to a temporary scratchpad and may be lost. If `docs/plans/` has no component plan, write it again.** React component plan. A written plan (tooling, CSS strategy with `@layer riso-tape`, Next.js App Router `'use client'` handling, file layout, props API per component, Radix primitive per component, tests). Copy it into `docs/plans/` when done. Switch its reference app to Storybook.
 5. **React components, batch 1:** layout primitives (Page, Grid, Measure, wrap-and-stretch List), Button (primary, secondary, ghost, danger, loading), TextField and TextArea, StatusBadge (Live, Paused, Down, Stale, Cached), LiveLog. Each with Storybook stories, tests and axe checks.
 6. **React components, the rest:** Link, Checkbox, RadioGroup, Switch, Select (Radix on desktop, native on phones), Chip and Tag, ToolCard, Tracklist, Toast (working to done, undo), Dialog and ConfirmDialog (typed confirmation), CommandBar (palette on desktop, bottom sheet on phones), Table (stacked records on phones), LiveChart, Counter and Readout, Heartbeat, Skeleton (dither shimmer), ProgressBar, Tooltip, EmptyState and ErrorState, SiteHeader, BottomBar, Footer, the 2D SVG Cassette.
 7. **`packages/3d`** (`@datacrusade1999/riso-tape-3d`): move the playground's Root, View setup, RisoMaterial, Cassette and Reels into a package once the 2D cassette exists. Add the tool-card objects and the pipeline cassettes.
