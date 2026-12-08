@@ -1,6 +1,6 @@
 ---
 name: merge-pr
-description: Merge a pull request in riso-tape, after waiting for the Codex review and triaging its findings. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Use it whenever a riso-tape PR is ready to merge, or when the user types /merge-pr; Claude merges and releases on its own here.
+description: Merge a pull request in riso-tape, after waiting for the Codex and CodeRabbit reviews and triaging their findings. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Use it whenever a riso-tape PR is ready to merge, or when the user types /merge-pr; Claude merges and releases on its own here.
 argument-hint: "[PR number]"
 ---
 
@@ -29,7 +29,7 @@ Anything else: stop and explain why. Examples are a PR into `main` from a branch
 
 ## 3. Gate on checks and mergeability
 
-- `gh pr checks <n>`. If any check is pending, wait with `gh pr checks <n> --watch`.
+- `gh pr checks <n>`. If any check other than `CodeRabbit` is pending, wait for those checks only. `gh pr checks <n> --watch` would also wait on `CodeRabbit`, which is CodeRabbit's review in progress and is waited for in step 5, in parallel with Codex. So use Monitor with an until-loop on `gh pr checks <n> --json name,bucket --jq '[.[] | select(.name != "CodeRabbit" and .bucket == "pending")] | length'` reaching `0`.
 - If anything failed, stop and don't merge. Show the failing job's log with `gh run view <run-id> --log-failed`, summarise the cause, and propose a fix. Fixes land on `dev`, never on `main`.
 - A check reported as `skipping` counts as passing. Dependency review and the promotion guard skip on push runs.
 - `mergeable` must be `MERGEABLE`. If it is `CONFLICTING`, stop.
@@ -60,7 +60,28 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
   - If one applies and the fix is small, fix it on the Dependabot branch, then go back to step 3.
   - If the fix is larger, leave the PR open, open an issue for the migration, and report it.
 
-## 5. Wait for the Codex review, then triage it
+## 5. Wait for the bot reviews, then triage them
+
+Two bots review PRs here, and both must be settled before a merge: the owner added CodeRabbit on 2026-12-08 alongside Codex. Wait for them in parallel, then triage every finding from either with the same rules (below).
+
+### CodeRabbit
+
+`coderabbitai[bot]` reviews every push on its own and shows a `CodeRabbit` check while it works. Most findings are inline review threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. The review body lists all of them by severity (Critical, Major, Minor, Trivial). Check its state for the current head:
+
+```
+node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
+```
+
+- `running`: wait, as for Codex below. A large PR can take 10 minutes.
+- `stale`: no review of the head and nothing running (CodeRabbit may skip a push). Comment `@coderabbitai review` and wait. The script also says `stale` when the head moved while it ran; then just run it again.
+- `none`: CodeRabbit has not seen the PR. Ask with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
+- `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then carry on and say the head had no CodeRabbit review.
+- `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
+- `done-found`: triage every finding the script lists: each finding in an open thread, and each body-only finding. CodeRabbit's severity (Critical, Major, Minor, Trivial) is only an input: the triage below decides what blocks.
+
+A thread you resolve stays resolved; CodeRabbit may also resolve its own threads once a push fixes them. After a fix, CodeRabbit re-reviews the new head without being asked.
+
+### Codex
 
 The `chatgpt-codex-connector[bot]` reviews PRs here, but only when a PR is **opened**, not on later pushes. Check its state for the current head:
 
@@ -69,7 +90,8 @@ node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
 ```
 
 - `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand.
-- `stale`: the head moved since the last review. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
+- `approved`: Codex already passed this PR, with a clean review ("Didn't find any major issues") or a 👍 reaction on the PR, at an earlier commit. **Don't ask it to review again**; CodeRabbit covers later pushes. Treat this like `done-clean`.
+- `stale`: the head moved since the last review, and Codex hasn't passed the PR yet. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
 - `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, carry on and say there was no bot review.
 - `quota`: Codex posted a usage-limit notice instead of reviewing. Carry on, and say in the report that the PR had no bot review.
 - `done-clean`: nothing to triage.
@@ -77,7 +99,7 @@ node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
 
 ### Triage each finding
 
-Confirm the problem yourself before deciding anything: read the code it points at, run it, or check the docs. Codex's problem reports are usually right, but its suggested fixes are sometimes wrong, so judge the fix separately. Then choose one outcome per finding:
+Confirm the problem yourself before deciding anything: read the code it points at, run it, or check the docs. Both bots' problem reports are usually right, but their suggested fixes are sometimes wrong, so judge the fix separately. Then choose one outcome per finding:
 
 | Outcome | When | What to do |
 |---|---|---|
@@ -85,16 +107,24 @@ Confirm the problem yourself before deciding anything: read the code it points a
 | **Follow-up issue** | The problem is real, but the fix is large, outside this PR's scope or needs a decision | `gh issue create` with the finding, a link to the comment and a `review-followup` label (create it with `gh label create review-followup` if it is missing). Reply in the thread with the issue link. |
 | **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. |
 
-Blocking rule: a P1 finding (a bug or security problem that this PR introduces) must be fixed before the merge, even if the fix is bigger than a "fix on the branch" normally is. If it can't be fixed reasonably now, leave the PR open, file the follow-up and report it. Follow-ups for P2 and below don't block, but list them in the report.
+A body-only CodeRabbit finding has no thread to reply in or resolve. Record its outcome in one PR comment (`gh pr comment <n>`) that quotes each such finding's first sentence with its outcome; the next review of the head no longer lists it unless CodeRabbit raises it again.
 
-Each fix pushed means a new head, so go back to the top of this step: `@codex review`, wait, triage again. Stop once a review of the head is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
+Blocking rule: **our triage decides what blocks, not the bot's label.** A bot's P1 or Critical/Major badge only says how urgent it thinks the finding is. Judge each finding on its own merit. It blocks only if you confirmed, in triage, that this PR introduces a bug or security problem with real impact: data loss, a wrong or broken release, a security hole, or a workflow that silently does the wrong thing in normal use. A blocking finding is fixed on this PR, even if the fix is bigger than a "fix on the branch" normally is. Everything else that is real goes to a `review-followup` issue, and the PR merges: narrow races, unlikely edge cases, hardening, and anything outside this PR's change. Don't keep pushing fixes just because a bot keeps raising findings. List the follow-ups in the report.
+
+Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit needs no prompt), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean`, or once no remaining finding blocks by the rule above, and every one is declined or filed as a follow-up. Then merge.
 
 To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
 
 ## 6. Merge
 
-- **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
-- **Promotion:** note the PR's head SHA first (`gh pr view <n> --json headRefOid`), then `gh pr merge <n> --rebase`.
+First gate once more, on everything step 3 let through, now that the bots are done:
+
+- Note the head SHA: `gh pr view <n> --json headRefOid`. It must be the head both review scripts last reported.
+- `gh pr checks <n>` must show every check, `CodeRabbit` included, as `pass` or `skipping`. If CodeRabbit's check failed, treat it like any failed check in step 3.
+- Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
+
+- **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch --match-head-commit <sha>`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
+- **Promotion:** `gh pr merge <n> --rebase --match-head-commit <sha>`, with the head SHA noted above (it is also used to put dev back on main).
   - Rebase only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them.
   - Never pass `--delete-branch`, because `dev` is a permanent branch.
 
@@ -131,6 +161,6 @@ Watch the CI run on `dev` that the merge started: `gh run list -w CI -b dev -L 1
 Keep the report to a few lines:
 
 - what was merged (PR number, kind, resulting commit), and that `dev` was reset onto `main` after a promotion;
-- the Codex review: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), or "no bot review" (quota or none);
+- the Codex and CodeRabbit reviews: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), or "no review" from a bot (quota or none);
 - the release (version and URL, with the attestation verified) or "no release" and why;
 - anything left for the user, such as a failed run.
