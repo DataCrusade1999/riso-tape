@@ -35,7 +35,8 @@
         <pre><code>npm install @datacrusade1999/riso-tape</code></pre>
         <p>Every <a href="https://github.com/DataCrusade1999/riso-tape/releases">GitHub release</a> also carries the same package, signed, with a build-provenance attestation you can check with <code>gh attestation verify</code>.</p>
         <p>Use the tokens as CSS variables or with Tailwind v4. A typed JavaScript module of the same values is exported too.</p>
-        <pre><code>/* CSS variables: light in :root, dark under [data-theme="dark"] */
+        <pre><code>/* CSS variables in :root. A dark theme is specified under
+   [data-theme="dark"] but not shipped yet: use light. */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
 /* Tailwind v4: a @theme block built from the same tokens.
@@ -45,7 +46,7 @@
 
 /* Optional: grounds other than cool paper, per section */
 @import "@datacrusade1999/riso-tape/css/grounds.css";</code></pre>
-        <p>Fonts: Bricolage Grotesque for text and UI, and one display face per page, chosen by role; see the <a href="./type/">type specimen</a>. The <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/packages/core/README.md">package README</a> lists every export.</p>
+        <p>Fonts: Bricolage Grotesque for text and UI, and one display face per page, chosen by role; see the <a href="./type/">type specimen</a>. The package does not ship the font files yet: load the faces you use yourself, for example from Google Fonts as this site does. The <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/packages/core/README.md">package README</a> lists every export.</p>
       </section>
 
       <section>
