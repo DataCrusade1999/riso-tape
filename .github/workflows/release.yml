@@ -69,11 +69,23 @@ jobs:
         run: |
           set -euo pipefail
           # A run that died between creating the draft release and publishing
-          # it may leave the tag at HEAD (#32). Resume that version: the
-          # release step deletes the draft and rebuilds it.
+          # it may leave the tag at HEAD with a draft, or with no release at
+          # all if it died after deleting a stale draft (#32). Resume that
+          # version: the release step deletes any draft and rebuilds it.
           HEAD_TAG=$(git describe --exact-match --match 'v[0-9]*' HEAD 2>/dev/null || true)
-          if [ -n "$HEAD_TAG" ] && [ "$(gh release view "$HEAD_TAG" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
-            echo "$HEAD_TAG is still a draft - finishing it."
+          RESUME=false
+          if [ -n "$HEAD_TAG" ]; then
+            if OUT=$(gh release view "$HEAD_TAG" --json isDraft --jq .isDraft 2>&1); then
+              [ "$OUT" = true ] && RESUME=true
+            elif [ "$OUT" = "release not found" ]; then
+              RESUME=true
+            else
+              echo "::error::gh release view $HEAD_TAG failed: $OUT"
+              exit 1
+            fi
+          fi
+          if [ "$RESUME" = true ]; then
+            echo "$HEAD_TAG has no published release - finishing it."
             {
               echo "release=true"
               echo "version=${HEAD_TAG#v}"
