@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Keeps the local `dev` branch in step with origin/dev, which is force-reset
-// onto main after every promotion (the rebase merge gives dev's commits new
-// SHAs on main). Runs from a Claude Code SessionStart hook, so nobody has to
+// Keeps the local `dev` branch in step with origin/dev. Since #46 origin/dev
+// only fast-forwards (to main's merge commit after a promotion); before that
+// it was force-reset onto main, and the reset and rebase paths below still
+// cover any history rewrite. Runs from a Claude Code SessionStart hook, so nobody has to
 // do it by hand. Safe to run any time:
 //
 // - local dev equal to or behind origin/dev: fast-forward;
