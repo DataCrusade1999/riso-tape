@@ -22,11 +22,14 @@
 # (`gh attestation verify <tgz> -R DataCrusade1999/riso-tape`). Releases are
 # immutable, so GitHub also signs a release attestation over the tag and
 # assets (`gh release verify <tag>`, `gh release verify-asset <tag> <tgz>`).
-# The same tarball is then published to npm with trusted publishing: OIDC,
-# no stored token, and npm adds provenance on its own. A trusted publisher
-# can only be configured on a package that already exists, so the very
-# first version was published by hand. Until the package exists, the npm
-# step skips with a notice.
+# The same tarball is then staged on npm with trusted publishing: OIDC, no
+# stored token, and npm adds provenance on its own. The trusted publisher
+# (repo DataCrusade1999/riso-tape, workflow release.yml, environment npm)
+# may only stage, so a version goes live only after the owner approves it
+# with their security key (npmjs.com, or `npm stage approve <id>`). The
+# `npm` environment only deploys from main. A trusted publisher can only be
+# configured on a package that already exists, so the very first version
+# was published by hand.
 name: Release
 
 on:
@@ -50,6 +53,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # npm's trusted publisher is bound to this environment, which only
+    # deploys from main.
+    environment: npm
     permissions:
       # Create the tag and the release.
       contents: write
@@ -135,7 +141,7 @@ jobs:
       # Always set up: the npm step also runs on a re-run of a released commit.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Trusted publishing needs npm 11.5.1+ on Node 22.14+.
+          # npm stage (trusted publishing) needs npm 11.16+; Node 24 ships it.
           node-version: 24
           registry-url: https://registry.npmjs.org
           cache: npm
@@ -262,11 +268,11 @@ jobs:
           VERSION=${TAG#v}
           PKG=@datacrusade1999/riso-tape
           FILE=datacrusade1999-riso-tape-$VERSION.tgz
-          # Trusted publishing needs npm 11.5.1+. Node 24's bundled npm is newer
-          # (24.22 ships 11.x well past it), so fail clearly instead of
-          # installing an unpinned npm at release time (#31).
-          if ! node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$(npm --version)"; then
-            echo "::error::npm $(npm --version) is older than 11.5.1, which trusted publishing needs. Raise the Node version in setup-node."
+          # `npm stage` needs npm 11.16+. Node 24's bundled npm is newer
+          # (24.23 ships 11.21.3), so fail clearly instead of installing an
+          # unpinned npm at release time (#31).
+          if ! node -e 'const [a,b]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&b>=16)?0:1)' "$(npm --version)"; then
+            echo "::error::npm $(npm --version) is older than 11.16, which npm stage needs. Raise the Node version in setup-node."
             exit 1
           fi
           if ! OUT=$(npm view "$PKG" name 2>&1); then
@@ -283,4 +289,18 @@ jobs:
           fi
           mkdir -p npm-dist
           gh release download "$TAG" -p "$FILE" -D npm-dist --clobber
-          npm publish "./npm-dist/$FILE" --access public
+          # The trusted publisher may only stage: the version goes live once
+          # the owner approves it with their security key.
+          # A staged version is invisible to npm view but holds its version
+          # number, so a re-run before approval gets a publish conflict:
+          # treat that as already staged.
+          if ! OUT=$(npm stage publish "./npm-dist/$FILE" --access public 2>&1); then
+            echo "$OUT" >&2
+            if grep -qE 'E409|EPUBLISHCONFLICT' <<< "$OUT"; then
+              echo "::notice::$PKG@$VERSION is already staged or published - nothing to do."
+              exit 0
+            fi
+            exit 1
+          fi
+          echo "$OUT"
+          echo "::notice::$PKG@$VERSION is staged on npm. Approve it at https://www.npmjs.com/package/$PKG or with npm stage list / npm stage approve <id>."
