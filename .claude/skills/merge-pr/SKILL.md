@@ -1,6 +1,6 @@
 ---
 name: merge-pr
-description: Merge a pull request in riso-tape. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Run only when the user types /merge-pr.
+description: Merge a pull request in riso-tape, after waiting for the Codex review and triaging its findings. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Run only when the user types /merge-pr.
 argument-hint: "[PR number]"
 disable-model-invocation: true
 ---
@@ -56,7 +56,38 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
 - If every package moves within its major version, continue.
 - If any package moves to a new major, stop and ask. First read that package's release notes or changelog for the versions in between (`gh release view` on its repo, or the PR body's release notes section). Summarise the breaking changes that touch how this repo uses the package, then wait for a yes.
 
-## 5. Merge
+## 5. Wait for the Codex review, then triage it
+
+The `chatgpt-codex-connector[bot]` reviews PRs here, but only when a PR is **opened**, not on later pushes. Check its state for the current head:
+
+```
+node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
+```
+
+- `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand.
+- `stale`: the head moved since the last review. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
+- `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, carry on and say there was no bot review.
+- `quota`: Codex posted a usage-limit notice instead of reviewing. Carry on, and say in the report that the PR had no bot review.
+- `done-clean`: nothing to triage.
+- `done-found`: triage every finding the script lists, as below. Its inline comments can lag the summary by a minute; if the script says `done-found` but lists nothing, run it again.
+
+### Triage each finding
+
+Confirm the problem yourself before deciding anything: read the code it points at, run it, or check the docs. Codex's problem reports are usually right, but its suggested fixes are sometimes wrong, so judge the fix separately. Then choose one outcome per finding:
+
+| Outcome | When | What to do |
+|---|---|---|
+| **Fix on the branch** | The problem is real, the fix is small (a few lines, no design decision) and it belongs to this PR's change | Fix it on the PR's branch. On a promotion the branch is `dev`, which takes changes through issue branches, so open a quick issue branch into `dev` for the fix, merge it, and the promotion picks it up. Push, reply in the finding's thread naming the fixing commit, and resolve the thread. |
+| **Follow-up issue** | The problem is real, but the fix is large, outside this PR's scope or needs a decision | `gh issue create` with the finding, a link to the comment and a `review-followup` label (create it with `gh label create review-followup` if it is missing). Reply in the thread with the issue link. |
+| **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. |
+
+Blocking rule: a **follow-up** for a P1 finding (a bug or security problem that this PR introduces) blocks the merge; stop and ask the user. Follow-ups for P2 and below don't block, but list them in the report.
+
+Each fix pushed means a new head, so go back to the top of this step: `@codex review`, wait, triage again. Stop once a review of the head is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
+
+To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
+
+## 6. Merge
 
 - **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
 - **Promotion:** note the PR's head SHA first (`gh pr view <n> --json headRefOid`), then `gh pr merge <n> --rebase`.
@@ -76,7 +107,7 @@ GitHub's rebase merge re-creates each commit with a new SHA. Until `dev` is rese
 3. Bring the local `dev` along without losing anything. If `git log origin/dev@{1}..dev` shows no unpushed local commits, run `git checkout dev && git reset --keep origin/dev`; `--keep` refuses rather than discard uncommitted changes. If there are unpushed commits, `git rebase --onto origin/dev <head-sha> dev`.
 4. Check: `git rev-list --count origin/main..origin/dev` should be 0, or the number of commits that moved on, and `git diff origin/main origin/dev` should be empty in the first case.
 
-## 6. Verify afterwards
+## 7. Verify afterwards
 
 ### Promotion
 
@@ -91,10 +122,11 @@ GitHub's rebase merge re-creates each commit with a new SHA. Until `dev` is rese
 
 Watch the CI run on `dev` that the merge started: `gh run list -w CI -b dev -L 1`, then `gh run watch <id> --exit-status`.
 
-## 7. Report
+## 8. Report
 
 Keep the report to a few lines:
 
 - what was merged (PR number, kind, resulting commit), and that `dev` was reset onto `main` after a promotion;
+- the Codex review: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), or "no bot review" (quota or none);
 - the release (version and URL, with the attestation verified) or "no release" and why;
 - anything left for the user, such as a failed run.
