@@ -121,8 +121,8 @@ function themeCss({ dictionary }) {
     add(`text-${role}--letter-spacing`, ref(base, "-letter-spacing"));
   }
 
-  section("Spacing: --spacing-*");
-  for (const t of under("space")) add(`spacing-${t.path[1]}`, ref(t.path));
+  // No --spacing-*: Tailwind keeps its 4px base, so `p-4` stays 16px. Every `space` step
+  // is a multiple of 2px and so has a default utility (`p-0.5` 2px, `p-18` 72px).
 
   section("Radius: --radius-*");
   for (const t of under("radius")) add(`radius-${t.path[1]}`, ref(t.path));
