@@ -4,6 +4,8 @@ A design system that looks like a two-colour risograph print on tape-label stock
 
 Repo: `DataCrusade1999/riso-tape`. Planned npm packages, both built from this one repo: `@datacrusade1999/riso-tape` (tokens, CSS, React components) and `@datacrusade1999/riso-tape-3d` (optional three.js layer). It is open for anyone to use (MIT). Its first consumer is ashutosh-pandey.com (Next.js 16, React 19, Tailwind v4), but components stay generic: they take their data through props and know nothing about any one site (`DESIGN.md` 10.1).
 
+See it working in the live showcase: <https://ashutosh-pandey.is-a.dev/riso-tape/> (the playground, on fake data).
+
 Questions and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only.
 
 Status: specification, plus the token build in `packages/core` (CSS variables, Tailwind `@theme`, a typed module and a contrast check; not published yet). No components are written and nothing is measured. Values are marked in `DESIGN.md` as drawn on a board, derived from one, or proposed. `DESIGN.md` is the system and `tokens/tokens.json` holds its 486 tokens in W3C Design Tokens format.
