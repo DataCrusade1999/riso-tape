@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "description": "riso-tape design tokens: CSS variables, a Tailwind v4 @theme file and a typed token module.",
   "license": "MIT",
+  "homepage": "https://ashutosh-pandey.is-a.dev/",
+  "bugs": {
+    "url": "https://github.com/DataCrusade1999/riso-tape/discussions"
+  },
   "type": "module",
   "repository": {
     "type": "git",
