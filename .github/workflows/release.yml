@@ -96,8 +96,11 @@ jobs:
           fi
           LAST_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo "")
           RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
-          SUBJECTS=$(git log "$RANGE" --no-merges --pretty=format:'%s' -- $PKG_PATHS)
-          BODIES=$(git log "$RANGE" --no-merges --pretty=format:'%b' -- $PKG_PATHS)
+          # --full-history: promotions are merge commits (#46), and without it a
+          # path-limited log can skip the dev side of a merge, e.g. a feat and
+          # its revert promoted together.
+          SUBJECTS=$(git log "$RANGE" --no-merges --full-history --pretty=format:'%s' -- $PKG_PATHS)
+          BODIES=$(git log "$RANGE" --no-merges --full-history --pretty=format:'%b' -- $PKG_PATHS)
 
           BUMP=none
           if echo "$SUBJECTS" | grep -qE '^(fix|perf|revert)(\(.+\))?:'; then BUMP=patch; fi
@@ -173,7 +176,7 @@ jobs:
           RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
           section() {
             local title="$1" pattern="$2" lines
-            lines=$(git log "$RANGE" --no-merges --pretty=format:'%s (%h)' -- $PKG_PATHS | grep -E "$pattern" || true)
+            lines=$(git log "$RANGE" --no-merges --full-history --pretty=format:'%s (%h)' -- $PKG_PATHS | grep -E "$pattern" || true)
             if [ -n "$lines" ]; then
               printf '## %s\n\n' "$title"
               printf '%s\n' "$lines" | sed -E 's/^[a-z]+(\([^)]*\))?!?: /- /'
