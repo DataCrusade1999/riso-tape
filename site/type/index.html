@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Type specimen, riso-tape</title>
+    <meta name="description" content="riso-tape's mixed type: Bricolage Grotesque for text and UI, and a display face chosen by role." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- A specimen loads every face; a real page loads only its one display face (DESIGN.md 2.6, rule 8). -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Bungee+Shade&family=Climate+Crisis:YEAR@1979..2050&family=Danfo&family=Grenze+Gotisch:wght@100..900&family=Jacquard+24&family=Kablammo&family=Rubik+Distressed&family=Rubik+Wet+Paint&family=Shrikhand&family=Sixtyfour:BLED,SCAN@0..100,-53..100&family=Tilt+Prism&family=Tilt+Warp:XROT,YROT@-45..45,-45..45&display=swap" />
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="./type.css" />
+  </head>
+  <body>
+    <main class="page">
+      <p class="crumb"><a href="../">riso-tape</a></p>
+      <h1 class="plain">Type</h1>
+      <p class="lead">Mixed type: Bricolage Grotesque carries all text and UI, and each page picks one display face by what the page is for. Big numbers use Sixtyfour.</p>
+      <p>This specimen is the one page allowed to show every face at once. Everywhere else, a page gets one display face plus Sixtyfour for readouts; a third face is a defect.</p>
+
+      <section>
+        <h2>Text and UI: Bricolage Grotesque</h2>
+        <div class="bricolage">
+          <p class="b-heading">Heading, 800 at width 75</p>
+          <p class="b-lead">Lead, 700. A two-colour print on tape-label stock.</p>
+          <p class="b-body">Body, 400. Blue and fluorescent pink ink on cool paper, with dither dots and hard offset shadows. Numbers in tables use tabular figures: <span class="tnum">1,284 queries, 37.5% blocked.</span></p>
+          <p class="b-ui"><span>Button, 700</span><span>Label, 700</span><span>Chip, 700</span></p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Display faces by role</h2>
+        <p>Each face is set as two-colour print, blue ink overprinting a misregistered pink ghost, at its minimum size token or larger. Below the minimum, use Bricolage 800 at width 75. Display faces never set body text, buttons, labels, table cells, form fields or navigation, and their titles stay within six words.</p>
+        <h3 class="group">Spooky</h3>
+        <ul class="faces">
+          <li class="" style="--face: var(--rt-font-family-grenze-gotisch); --min: var(--rt-display-face-grenze-gotisch)">
+            <p class="sample ghost grenze" data-ghost="riso-tape"><span>riso-tape</span></p>
+            <h3>Grenze Gotisch <span class="kind">Blackletter</span></h3>
+            <p>Identity: the name and hero, the site default, and the cassette name label in 3D. Minimum 40px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-jacquard-24); --min: var(--rt-display-face-jacquard-24)">
+            <p class="sample ghost" data-ghost="Tape deck"><span>Tape deck</span></p>
+            <h3>Jacquard 24 <span class="kind">Pixel blackletter</span></h3>
+            <p>Pixel textures: labels on 3D and canvas textures, dither-heavy heroes. Minimum 48px; the ghost only from 64px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-rubik-distressed); --min: var(--rt-display-face-rubik-distressed)">
+            <p class="sample ghost" data-ghost="Release notes"><span>Release notes</span></p>
+            <h3>Rubik Distressed <span class="kind">Worn, eroded</span></h3>
+            <p>Archive, changelog and release-note titles. Looks like ink skipping on a worn print. Minimum 40px.</p>
+          </li>
+          <li class="decorative" style="--face: var(--rt-font-family-rubik-wet-paint); --min: var(--rt-display-face-rubik-wet-paint)">
+            <p class="sample ghost" data-ghost="Spooky season"><span>Spooky season</span></p>
+            <p class="plain-alt">Spooky season</p>
+            <h3>Rubik Wet Paint <span class="kind">Dripping</span></h3>
+            <p>The seasonal, opt-in theme only. Minimum 56px.</p>
+            <p class="risk high">High risk: can read as a Halloween page. Always with a plain line beside it, and off on phones.</p>
+          </li>
+        </ul>
+        <h3 class="group">Funky</h3>
+        <ul class="faces">
+          <li class="" style="--face: var(--rt-font-family-data); --min: 40px">
+            <p class="sample ghost sixtyfour" data-ghost="12:04 37%"><span>12:04 37%</span></p>
+            <h3>Sixtyfour <span class="kind">Pixel, scanline and bleed</span></h3>
+            <p>Readouts: counters, DNS and pipeline numerals, on any page beside its display face. Moving here on purpose; it freezes under reduced motion and on phones. Minimum 20px static, 40px moving.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-shrikhand); --min: var(--rt-display-face-shrikhand)">
+            <p class="sample ghost" data-ghost="Side A"><span>Side A</span></p>
+            <h3>Shrikhand <span class="kind">Fat italic script</span></h3>
+            <p>Cassette side labels and stamps. Minimum 40px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-tilt-warp); --min: var(--rt-display-face-tilt-warp)">
+            <p class="sample ghost tilt-warp" data-ghost="Loop it again"><span>Loop it again</span></p>
+            <h3>Tilt Warp <span class="kind">Warped, bouncy</span></h3>
+            <p>Tool voice: audio tools and playful pages. XROT -18, YROT 12, or 0, 0 for the plain cut. Minimum 40px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-tilt-prism); --min: var(--rt-display-face-tilt-prism)">
+            <p class="sample"><span>Pipeline</span></p>
+            <h3>Tilt Prism <span class="kind">Warped, faceted</span></h3>
+            <p>Extruded titles in 3D scenes. Its facets already overprint, so no ghost. Minimum 40px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-danfo); --min: var(--rt-display-face-danfo)">
+            <p class="sample ghost" data-ghost="All set"><span>All set</span></p>
+            <h3>Danfo <span class="kind">Playful signage</span></h3>
+            <p>Friendly moments: success, onboarding, empty states. Minimum 44px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-bungee-shade); --min: var(--rt-display-face-bungee-shade)">
+            <p class="sample"><span>You are here</span></p>
+            <h3>Bungee Shade <span class="kind">Signage with shadow</span></h3>
+            <p>Wayfinding signs. Its built-in shadow replaces the ghost. Minimum 40px.</p>
+          </li>
+          <li class="" style="--face: var(--rt-font-family-climate-crisis); --min: var(--rt-display-face-climate-crisis)">
+            <p class="sample ghost solid" data-ghost="Signal lost"><span>Signal lost</span></p>
+            <h3>Climate Crisis <span class="kind">YEAR 1979, solid</span></h3>
+            <p>The solid cut, for splashes on phones and wherever the melted one is too much. Minimum 40px.</p>
+          </li>
+          <li class="decorative" style="--face: var(--rt-font-family-climate-crisis); --min: var(--rt-display-face-climate-crisis)">
+            <p class="sample ghost melted" data-ghost="Signal lost"><span>Signal lost</span></p>
+            <p class="plain-alt">Signal lost</p>
+            <h3>Climate Crisis <span class="kind">YEAR 2050, melted</span></h3>
+            <p>404, offline, stale and error splashes. Minimum 40px.</p>
+            <p class="risk high">High risk: melted letters lose their counters. Always with a plain line beside it; phones get the 1979 cut.</p>
+          </li>
+          <li class="decorative" style="--face: var(--rt-font-family-kablammo); --min: var(--rt-display-face-kablammo)">
+            <p class="sample ghost" data-ghost="New"><span>New</span></p>
+            <p class="plain-alt">New</p>
+            <h3>Kablammo <span class="kind">Morphing, explosive</span></h3>
+            <p>Burst stamps, decorative only. Minimum 56px.</p>
+            <p class="risk high">High risk: misread at a glance. Always with a plain line beside it, and off on phones.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Mixed: how a page combines them</h2>
+        <div class="mixed">
+          <p class="sample ghost grenze big" style="--face: var(--rt-font-family-grenze-gotisch); --min: var(--rt-display-face-grenze-gotisch)" data-ghost="Side A"><span>Side A</span></p>
+          <p class="sample sixtyfour readout" style="--face: var(--rt-font-family-data); --min: 20px"><span>00:42  86%</span></p>
+          <p>One display face carries the page's voice, Sixtyfour takes the readouts, and Bricolage Grotesque sets every sentence, label and button. Two display faces is the limit; a third turns the page into a poster.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Using the faces</h2>
+        <ul class="rules">
+          <li>Every family and minimum is a token: <code>--rt-font-family-*</code> and <code>--rt-display-face-*</code>.</li>
+          <li>Load only the faces and axes a page uses, self-hosted, with <code>font-display: swap</code>. Check that every string's glyphs exist in the face before shipping it.</li>
+          <li>Moving type (Sixtyfour's scan and bleed) stops under reduced motion and is static on phones.</li>
+          <li>In 3D, text is drawn onto canvas textures only after its face has loaded: Grenze Gotisch for the identity label, Jacquard 24 for pixel labels, Tilt Prism for extruded titles.</li>
+          <li>The full rules are in <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/DESIGN.md">DESIGN.md</a>, section 2.6.</li>
+        </ul>
+      </section>
+
+      <footer>
+        <p><a href="../">Back to riso-tape</a></p>
+      </footer>
+    </main>
+  </body>
+</html>

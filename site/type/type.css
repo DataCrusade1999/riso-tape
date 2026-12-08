@@ -1,0 +1,128 @@
+/* The type specimen. Builds on ../site.css and the tokens. */
+.crumb { margin: 0 0 var(--rt-space-16); }
+
+/* The page title stays in Bricolage, so the faces below are the only display type. */
+h1.plain {
+  font-family: var(--rt-font-family-text);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: var(--rt-typography-desktop-h1-font-size);
+  line-height: 1;
+  text-shadow: none;
+}
+
+.bricolage p { margin: 0 0 var(--rt-space-12); }
+.b-heading { font-size: 40px; font-weight: 800; font-stretch: 75%; line-height: 1.05; }
+.b-lead { font-size: var(--rt-typography-desktop-lead-font-size); font-weight: 700; line-height: 1.2; }
+.b-body { max-width: var(--rt-layout-measure-prose); }
+.tnum { font-variant-numeric: tabular-nums; }
+.b-ui { display: flex; flex-wrap: wrap; gap: var(--rt-space-12); }
+.b-ui span {
+  padding: var(--rt-space-4) var(--rt-space-12);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-pill);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--rt-space-24);
+  max-width: none;
+  margin: var(--rt-space-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.faces li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--rt-space-24);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-md);
+  box-shadow: var(--rt-shadow-panel);
+}
+.faces h3 { margin-top: var(--rt-space-16); font-size: 20px; }
+.faces li > p:last-child { margin: 0; font-size: var(--rt-typography-desktop-small-font-size); }
+
+/* Each sample is set in its face at 1.25 times its minimum token, never below it,
+   printed as blue ink over a misregistered pink ghost (as on board B7). */
+.sample {
+  display: grid;
+  margin: 0;
+  font-family: var(--face);
+  font-size: calc(var(--min) * 1.25);
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.sample > span { grid-area: 1 / 1; color: var(--rt-ink-blue); mix-blend-mode: multiply; }
+/* The ghost is decoration: hidden from assistive tech by the empty alt text. */
+.sample.ghost::before {
+  content: attr(data-ghost) / "";
+  grid-area: 1 / 1;
+  color: var(--rt-ink-pink);
+  transform: translate(var(--rt-misreg-lg-x), var(--rt-misreg-lg-y));
+}
+.sample.grenze { font-weight: 800; line-height: 0.95; }
+.sample.big { font-size: clamp(64px, 9vw, 112px); }
+.sample.tilt-warp { font-variation-settings: "XROT" -18, "YROT" 12; }
+.sample.solid { font-variation-settings: "YEAR" 1979; }
+.sample.melted { font-variation-settings: "YEAR" 2050; }
+.sample.sixtyfour {
+  font-variant-numeric: tabular-nums;
+  font-variation-settings: "BLED" 20, "SCAN" 0;
+  animation: scan 2.4s steps(20) infinite alternate;
+}
+.sample.readout { font-size: 30px; animation: none; }
+.sample.readout > span { color: var(--rt-ink-deep); }
+@keyframes scan {
+  from { font-variation-settings: "BLED" 0, "SCAN" -10; }
+  to { font-variation-settings: "BLED" 100, "SCAN" 70; }
+}
+
+.group { margin: var(--rt-space-32) 0 0; font-size: 28px; font-stretch: 75%; font-weight: 800; }
+.kind { font-size: 15px; font-weight: 700; color: var(--rt-color-text-secondary); }
+.risk {
+  align-self: flex-start;
+  margin: var(--rt-space-12) 0 0;
+  padding: var(--rt-space-4) var(--rt-space-12);
+  border-radius: var(--rt-radius-md);
+  font-size: 15px;
+  font-weight: 700;
+}
+.risk.high { background: var(--rt-color-state-danger); color: var(--rt-color-state-on-danger); }
+.faces li > p.risk:last-child { font-size: 15px; margin-top: var(--rt-space-12); }
+
+.mixed {
+  display: grid;
+  gap: var(--rt-space-16);
+  max-width: none;
+  padding: var(--rt-space-24);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-md);
+  box-shadow: var(--rt-shadow-panel);
+}
+.mixed > p:last-child { max-width: var(--rt-layout-measure-prose); margin: 0; }
+
+/* The plain readable line that must sit beside the decorative faces. */
+.plain-alt { margin: var(--rt-space-4) 0 0; font-weight: 700; }
+
+.rules { max-width: var(--rt-layout-measure-prose); padding-left: var(--rt-space-24); }
+.rules li { margin-bottom: var(--rt-space-8); }
+code { font-family: var(--rt-font-family-mono); font-size: 0.9em; }
+
+@media (max-width: 767px) {
+  h1.plain { font-size: 40px; }
+  .faces { grid-template-columns: 1fr; }
+  /* Phone tier: decorative faces are off, the plain line stays; Climate Crisis only solid. */
+  .decorative .sample { display: none; }
+  .sample.melted { font-variation-settings: "YEAR" 1979; }
+  .sample.sixtyfour { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample.sixtyfour { animation: none; }
+}
+
+.page > .lead { margin-bottom: var(--rt-space-16); }
