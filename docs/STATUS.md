@@ -110,7 +110,7 @@ Set up 2026-12-08, modelled on looper (`E:\Personal\looper\.github\workflows`). 
 - **`scorecard.yml`:** OpenSSF Scorecard on pushes to `dev` and weekly, results in Security > Code scanning and on the OpenSSF API.
 - **Bot reviews (2026-12-08):** Codex and CodeRabbit review PRs into `dev`. `.coderabbit.yaml` is CodeRabbit's whole configuration: no `inheritance`, so the web app's settings are ignored (owner's call). It uses the `quiet` profile (inline threads only for Critical and Major), reviews each PR once when it opens (`auto_incremental_review: false`), skips Dependabot, trims the walkthrough, turns off pre-merge checks, finishing touches and auto-approvals, ignores `design/canvas/**`, and reads `DESIGN.md` as a guideline next to `CLAUDE.md`. Our triage in `/merge-pr`, not a bot's severity label, decides what blocks a merge; anything else real becomes a `review-followup` issue.
 - **CodeQL:** GitHub's default setup (no workflow file), as on looper; enabled 2026-12-08.
-- **`pr-gate.yml` (workflow "Gate"):** closes any PR not opened by DataCrusade1999 or dependabot[bot], and any issue not opened by DataCrusade1999 (backstop to the repo settings below; the issue half runs from `dev`, the default branch).
+- **`pr-gate.yml` (workflow "Gate"):** closes any PR not opened by DataCrusade1999 or dependabot[bot], and any issue not opened by DataCrusade1999 (backstop to the repo settings below; both halves run from `dev`, the default branch). PRs are swept every 15 minutes on a schedule (#60): GitHub's default event policy blocks `pull_request_target` in public repos since 2026-12-02, so the old per-PR trigger never started.
 
 ## Repository settings
 
