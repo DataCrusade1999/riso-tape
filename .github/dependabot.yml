@@ -3,6 +3,8 @@ version: 2
 # Monthly, minor and patch bumps grouped per ecosystem so they arrive as one PR
 # and don't conflict on the shared lock file. Majors stay ungrouped. PRs target
 # dev, like all work; dev is promoted to main by PR.
+# Security updates can't wait for the month, so they open when an advisory
+# lands, but grouped too: one PR per ecosystem instead of one per advisory.
 updates:
   - package-ecosystem: npm
     directory: /
@@ -17,6 +19,9 @@ updates:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: /playground
@@ -31,6 +36,9 @@ updates:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -44,3 +52,6 @@ updates:
       github-actions:
         patterns: ["*"]
         update-types: [minor, patch]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
