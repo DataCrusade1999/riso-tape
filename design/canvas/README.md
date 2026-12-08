@@ -15,7 +15,9 @@ The `.dc.html` files are the canvas's board files and `canvas.json` its layout. 
 | B5 Tool screen, B5L Live DNS | The DNS tool screen and its live panel |
 | B6 Cassette 3D | The 3D cassette hero |
 | B7 Type lab | The spooky and funky display faces, and the "mixed" rules |
+| B8 Type specimen | Review board for the docs `/type/` page (proposed) |
+| B9a–c Grounds | Background experiments: nine grounds, section rhythm, screened grounds (proposed, not decided) |
 
 ## Review loop
 
-Visual changes are drawn on the canvas first, as a new or changed board, and the owner gives an opinion there. Once a board is agreed, the spec (`DESIGN.md`), the tokens and the code follow, and the copy here is refreshed in the same PR.
+Visual changes are drawn on the canvas first, as a new or changed board, and the owner gives an opinion there. Once a board is agreed, the spec (`DESIGN.md`), the tokens and the code follow, and the copy here is refreshed in the same PR. There is one canvas: new experiments go on it as new boards, never on a separate canvas.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B9a. Nine grounds, same kit</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1840px; box-sizing: border-box; padding: 56px 64px 64px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 32px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 860px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Nine grounds, same kit</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">riso-tape has one ground today: cool paper. Real riso work also floods the sheet with an ink, or prints on coloured stock. Each panel puts the same heading, sentence, button, link and overprinted bars on one ground, with its text inks picked by contrast. Paper and sunk exist; the rest are proposals.</p>
+  </header>
+  <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <sc-for list="{{grounds}}" as="g" hint-placeholder-count="9">
+      <li style="{{g.tile}}">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+          <span style="font-weight: 800; font-size: 20px">{{g.name}}</span>
+          <span style="font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 15px">{{g.hex}}</span>
+        </div>
+        <h2 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 36px; line-height: 1.05">Side A, live</h2>
+        <p style="{{g.body}}">Blocked 37% of queries in the last hour.</p>
+        <div style="display: flex; align-items: center; gap: 20px">
+          <a href="#" style="{{g.button}}">Open the log</a>
+          <a href="#" style="{{g.link}}">All tools</a>
+        </div>
+        <div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 6px; height: 56px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="12">
+            <span style="position: relative; flex: 1; display: block; height: {{b.h}}; background: #0078bf"><span style="{{g.ink}} height: {{b.p}}"></span></span>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 15px; font-weight: 700">{{g.contrast}}</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.45">{{g.use}}</p>
+      </li>
+    </sc-for>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1840}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tile = (bg, fg, edge) => 'background:' + bg + ';color:' + fg + ';border:2px solid ' + edge + ';border-radius:6px;box-shadow:5px 5px 0 #1d2340;padding:24px 24px 22px;display:flex;flex-direction:column;gap:14px;box-sizing:border-box;min-height:470px';
+    const btn = (bg, fg, sh) => 'display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:2px solid #1d2340;background:' + bg + ';color:' + fg + ';font-weight:700;font-size:16px;text-decoration:none;box-shadow:4px 4px 0 ' + sh;
+    const body = (fg, big) => 'margin:0;color:' + fg + ';font-size:' + (big ? '19px;font-weight:700' : '17px') + ';line-height:1.45';
+    const link = fg => 'color:' + fg + ';font-weight:700;font-size:16px';
+    const ink = blend => 'position:absolute;left:0;right:0;bottom:0;display:block;background:#ff48b0;mix-blend-mode:' + blend + ';';
+    const L = (name, hex, fg, sub, lk, b, contrast, use, opts) => {
+      const o = opts || {};
+      return { name, hex, tile: tile(hex, fg, o.edge || '#1d2340'), body: body(sub, o.big), button: b, link: link(lk), ink: ink(o.dark ? 'screen' : 'multiply'), contrast, use };
+    };
+    const light = btn('#1d2340', '#f1f2ee', '#0078bf');
+    const darkBtn = btn('#f1f2ee', '#1d2340', '#ff48b0');
+    const grounds = [
+      L('Cool paper', '#F1F2EE', '#1d2340', '#1d2340', '#00558a', light, 'Navy 13.66, deep 7.00', 'Today’s only ground: pages, cards, fields.'),
+      L('Paper, sunk', '#E6E8E2', '#1d2340', '#1d2340', '#00558a', light, 'Navy 12.44, deep 6.38', 'Exists for insets and row hover. Could carry whole alternate sections.'),
+      L('Blue flood, 15%', '#CDDFE5', '#1d2340', '#1d2340', '#00558a', light, 'Navy 11.18, deep 5.73', 'A light blue ink flood. Alternate section bands, sidebars, code blocks.'),
+      L('Pink flood, 12%', '#F1DDE5', '#1d2340', '#1d2340', '#00558a', light, 'Navy 11.86, deep 6.08', 'A faint pink flood. Highlight bands, a selected row, the "what’s new" strip.'),
+      L('Sky stock', '#91C1DB', '#1d2340', '#1d2340', '#1d2340', light, 'Navy 7.94; deep fails at 4.07', 'Loud and cool. A tool page hero. Deep blue fails, so every word is navy.'),
+      L('Fluorescent pink', '#FF48B0', '#1d2340', '#1d2340', '#1d2340', btn('#1d2340', '#f1f2ee', '#f1f2ee'), 'Navy 4.98, body passes', 'Stamp bands and the live strip. The ground is pink; the text is still navy.'),
+      L('Blue flood, full', '#0078BF', '#f1f2ee', '#f1f2ee', '#f1f2ee', btn('#f1f2ee', '#1d2340', '#1d2340'), 'Paper 4.21: headlines only', 'Headline bands. Paper text at 24px, or 19px bold. No body copy.', { big: true }),
+      L('Overprint', '#002284', '#f1f2ee', '#f1f2ee', '#91c1db', darkBtn, 'Paper 11.96, sky 6.7', 'Blue times pink. Inverse sections, the footer, the J-card spine.', { dark: true, edge: '#f1f2ee' }),
+      L('Night stock', '#0C2269', '#f1f2ee', '#f1f2ee', '#91c1db', darkBtn, 'Paper 12.89, sky 7.49', 'The specified dark theme ground, not shipped until reviewed.', { dark: true, edge: '#f1f2ee' })
+    ];
+    const hs = [38, 52, 46, 70, 60, 84, 72, 95, 64, 78, 58, 88];
+    const ps = [10, 18, 12, 30, 22, 40, 28, 45, 20, 35, 16, 42];
+    const bars = hs.map((h, i) => ({ h: h + '%', p: Math.round(ps[i] / h * 100) + '%' }));
+    return { grounds, bars };
+  }
+}
+</script>
+</body>
+</html>
