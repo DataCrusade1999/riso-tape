@@ -6,6 +6,8 @@
 //   done-clean   Codex reviewed the head and found nothing
 //   done-found   Codex reviewed the head and filed findings (listed below)
 //   running      a review of the head is in progress
+//   approved     Codex already passed this PR (a clean review or a thumbs-up) on an
+//                earlier commit: do not ask it to review again
 //   stale        the last review is of an older commit: comment "@codex review"
 //   quota        Codex posted a usage-limit notice instead of reviewing
 //   none         Codex has not commented on this PR at all
@@ -26,16 +28,23 @@ const inline = pages(`repos/${repo}/pulls/${n}/comments`).filter((c) => c.user.l
 
 let state = "none";
 let reviewed = null;
+let cleanBefore = false; // Codex finished a review of some commit with no findings
 for (const c of comments) {
   if (/usage limits/i.test(c.body)) state = "quota";
+  if (/codex-review-receipt[\s\S]*Didn't find any major issues/i.test(c.body)) cleanBefore = true;
   const m = c.body.match(/codex-review-state:v1 (\{.*?\})\s*-->/s);
   if (!m) continue;
   const s = JSON.parse(m[1]).code_review;
   reviewed = s.commit_sha;
+  if (s.status === "completed" && !s.has_any_findings) cleanBefore = true;
   if (s.commit_sha !== head) state = "stale";
   else if (s.status !== "completed") state = "running";
   else state = s.has_any_findings ? "done-found" : "done-clean";
 }
+// Codex also gives the PR a thumbs-up reaction when a review is clean.
+const thumbsUp = pages(`repos/${repo}/issues/${n}/reactions`).some((r) => r.user.login === BOT && r.content === "+1");
+// Once Codex has passed the PR, a later push does not need another Codex review.
+if ((cleanBefore || thumbsUp) && (state === "stale" || state === "none")) state = "approved";
 
 console.log(state);
 console.log(`head ${head.slice(0, 12)}, last reviewed ${reviewed ? reviewed.slice(0, 12) : "never"}`);
