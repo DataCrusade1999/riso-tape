@@ -2,6 +2,8 @@
 
 The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module. Built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Not published to npm yet.
 
+Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
+
 ## What it outputs
 
 | Import | What it is |
