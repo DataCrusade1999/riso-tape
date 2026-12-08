@@ -219,6 +219,12 @@ function groundsCss() {
     "  background-color: var(--rt-ground-surface);",
     "  color: var(--rt-ground-text);",
     "}",
+    "",
+    "/* Links on a ground take its link ink; a site's own link colour may fail contrast there. */",
+    "[data-rt-ground] a,",
+    "[data-rt-ground-label] a {",
+    "  color: var(--rt-ground-link);",
+    "}",
   ];
   for (const name of names.filter((n) => n !== "paper")) {
     const labelOnly = ground[name].surface.$extensions?.["riso-tape"]?.labelOnly;

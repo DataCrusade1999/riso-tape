@@ -166,6 +166,12 @@ describe("css/grounds.css", () => {
     }
   });
 
+  it("gives links on a ground the ground's link ink", () => {
+    const r = rule("[data-rt-ground] a");
+    expect(r?.selectors).toContain("[data-rt-ground-label] a");
+    expect(r.nodes.find((d) => d.prop === "color").value).toBe("var(--rt-ground-link)");
+  });
+
   it("points every var() at a token or a ground role", () => {
     const declared = new Set([...light.keys(), ...ROLES]);
     for (const [, name] of groundsCss.matchAll(/var\((--[a-z0-9-]+)/gi)) expect(declared.has(name), name).toBe(true);
