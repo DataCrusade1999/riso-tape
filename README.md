@@ -41,7 +41,7 @@ Status: specification, plus the token build in `packages/core` (CSS variables, T
    import { Cassette3D } from "@datacrusade1999/riso-tape-3d";
    ```
 
-Build: Style Dictionary v4 reads `tokens/tokens.json` and emits the CSS variables, the Tailwind `@theme` file and a TypeScript token module. A contrast script checks every colour pair listed in `DESIGN.md` section 2.3. See `packages/core/README.md`.
+Build: Style Dictionary 5 reads `tokens/tokens.json` and emits the CSS variables, the Tailwind `@theme` file and a TypeScript token module. A contrast script checks every colour pair listed in `DESIGN.md` section 2.3. See `packages/core/README.md`.
 
 ## Layout
 
@@ -51,9 +51,14 @@ README.md             this file
 LICENSE               MIT
 tokens/tokens.json    all tokens
 packages/core/        token build: CSS, Tailwind theme, typed module, contrast check
+playground/           React Three Fiber prototype (hero cassette, live DNS panel); standalone, not a workspace
+docs/STATUS.md        decisions, plan and handoff notes
+.github/workflows/    CI, automatic releases, OpenSSF Scorecard, PR gate
 ```
 
-Planned: `packages/3d` as a second npm workspace, and `playground/` for the React Three Fiber prototype.
+Planned: `packages/3d` as a second npm workspace.
+
+Work happens on `dev`; `main` takes `dev` through a PR. Releases are automatic: each push to `main` cuts a semantic version from the Conventional Commit subjects under `packages/core` and `tokens`.
 
 ## Next steps
 

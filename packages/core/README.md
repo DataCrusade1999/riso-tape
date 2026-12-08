@@ -1,6 +1,6 @@
 # @datacrusade1999/riso-tape
 
-The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module. Built from `tokens/tokens.json` at the repo root with Style Dictionary v4. Not published to npm yet.
+The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module. Built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Not published to npm yet.
 
 ## What it outputs
 
