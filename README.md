@@ -1,5 +1,7 @@
 # riso-tape
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DataCrusade1999/riso-tape/badge)](https://scorecard.dev/viewer/?uri=github.com/DataCrusade1999/riso-tape)
+
 A design system that looks like a two-colour risograph print on tape-label stock. Blue and fluorescent pink ink on cool paper, dither dots, hard offset shadows, slightly misregistered type, and live dashboards that stream and pulse.
 
 Repo: `DataCrusade1999/riso-tape`. Planned npm packages, both built from this one repo: `@datacrusade1999/riso-tape` (tokens, CSS, React components) and `@datacrusade1999/riso-tape-3d` (optional three.js layer). It is open for anyone to use (MIT). Its first consumer is ashutosh-pandey.com (Next.js 16, React 19, Tailwind v4), but components stay generic: they take their data through props and know nothing about any one site (`DESIGN.md` 10.1).
