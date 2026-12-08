@@ -7,8 +7,10 @@
 #   type!: ... or a "BREAKING CHANGE:" footer   -> major
 #   feat: ...                                    -> minor
 #   fix: / perf: / revert: ...                   -> patch
-# A promotion holding only other types (ci, docs, chore, test, style,
-# refactor, build) changes nothing for consumers and releases nothing. The
+# Only commits touching what the package is built from count (PKG_PATHS:
+# packages/core and tokens), so playground or docs work never cuts a
+# version. A promotion holding only other types (ci, docs, chore, test,
+# style, refactor, build) changes nothing for consumers and releases nothing. The
 # first release takes the version in packages/core/package.json.
 #
 # The tag is the source of truth for the version: it is stamped into
@@ -33,6 +35,10 @@ concurrency:
 permissions:
   contents: read
 
+# What the published tarball is built from.
+env:
+  PKG_PATHS: packages/core tokens
+
 jobs:
   release:
     if: github.ref == 'refs/heads/main'
@@ -56,8 +62,8 @@ jobs:
           set -euo pipefail
           LAST_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo "")
           RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
-          SUBJECTS=$(git log "$RANGE" --no-merges --pretty=format:'%s')
-          BODIES=$(git log "$RANGE" --no-merges --pretty=format:'%b')
+          SUBJECTS=$(git log "$RANGE" --no-merges --pretty=format:'%s' -- $PKG_PATHS)
+          BODIES=$(git log "$RANGE" --no-merges --pretty=format:'%b' -- $PKG_PATHS)
 
           BUMP=none
           if echo "$SUBJECTS" | grep -qE '^(fix|perf|revert)(\(.+\))?:'; then BUMP=patch; fi
@@ -65,7 +71,7 @@ jobs:
           if echo "$SUBJECTS" | grep -qE '^[a-z]+(\(.+\))?!:' || echo "$BODIES" | grep -qE '^BREAKING[ -]CHANGE:'; then BUMP=major; fi
 
           if [ "$BUMP" = none ]; then
-            echo "No feat, fix, perf, revert or breaking commits since ${LAST_TAG:-the start} - nothing to release."
+            echo "No feat, fix, perf, revert or breaking commits under $PKG_PATHS since ${LAST_TAG:-the start} - nothing to release."
             echo "release=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -131,7 +137,7 @@ jobs:
           RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
           section() {
             local title="$1" pattern="$2" lines
-            lines=$(git log "$RANGE" --no-merges --pretty=format:'%s (%h)' | grep -E "$pattern" || true)
+            lines=$(git log "$RANGE" --no-merges --pretty=format:'%s (%h)' -- $PKG_PATHS | grep -E "$pattern" || true)
             if [ -n "$lines" ]; then
               printf '## %s\n\n' "$title"
               printf '%s\n' "$lines" | sed -E 's/^[a-z]+(\([^)]*\))?!?: /- /'
