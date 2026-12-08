@@ -77,7 +77,7 @@ if (isAncestor(local, remote) || unique.length === 0) {
 const dir = mkdtempSync(join(tmpdir(), "sync-dev-"));
 try {
   execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, "dev"]);
-  const r = git(["rebase", "origin/dev"], { cwd: dir });
+  const r = git(["rebase", "--no-update-refs", "origin/dev"], { cwd: dir });
   if (r.status !== 0) {
     git(["rebase", "--abort"], { cwd: dir });
     say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\` on dev.`);
