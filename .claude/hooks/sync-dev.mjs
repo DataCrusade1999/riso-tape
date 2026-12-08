@@ -1,24 +1,31 @@
 #!/usr/bin/env node
 // Keeps the local `dev` branch in step with origin/dev. Since #46 origin/dev
 // only fast-forwards (to main's merge commit after a promotion); before that
-// it was force-reset onto main, and the reset and rebase paths below still
-// cover any history rewrite. Runs from a Claude Code SessionStart hook, so nobody has to
+// it was force-reset onto main, and the rebase path below still covers any
+// history rewrite. Runs from a Claude Code SessionStart hook, so nobody has to
 // do it by hand. Safe to run any time:
 //
 // - local dev equal to or behind origin/dev: fast-forward;
-// - every local commit already upstream (same patch under a new SHA): reset;
-// - local commits that are not upstream: rebase them onto origin/dev, which
-//   drops the ones already applied. On a conflict, or if uncommitted edits
-//   would clash, it changes nothing and reports.
+// - local dev ahead of origin/dev only: leave it;
+// - diverged: replay the local commits onto origin/dev. A commit whose change
+//   is already upstream ends up empty and is dropped; anything else is kept,
+//   even if its patch looks like an upstream one (#26, #29). When every local
+//   commit was already upstream, this is a reset to origin/dev. On a conflict,
+//   or if uncommitted edits would clash, it changes nothing and reports.
+//
+// It never moves dev while a rebase of dev is paused in any worktree (#29), and
+// moves a checked-out dev while holding the dev ref's lock, so a commit made
+// from another terminal at the same moment fails loudly instead of being
+// dropped (#25).
 //
 // It also sets pull.rebase and rebase.autoStash for this repo when they are
 // unset, so a plain `git pull` on dev does the same rebase; a value already
 // set in the repo's config is left alone. It prints a line only when it
 // changes something or needs attention. Offline or no dev branch: no-op.
-import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 const git = (args, opts = {}) => spawnSync("git", args, { encoding: "utf8", ...opts });
 const out = (args, opts) => {
@@ -36,45 +43,119 @@ for (const [key, value] of [["pull.rebase", "true"], ["rebase.autoStash", "true"
   if (out(["config", "--local", key]) === null) git(["config", "--local", key, value]);
 }
 
+// Any git failure in the checks below stops the script with dev unchanged: reading a
+// failure as "not checked out", "no rebase" or "not an ancestor" could discard work.
+const bail = (what) => {
+  say(`could not ${what}; dev is unchanged.`);
+  process.exit(0);
+};
+
+const worktrees = () => {
+  const list = out(["worktree", "list", "--porcelain"]);
+  if (list === null) bail("list worktrees");
+  return list
+    .split(/\n\n+/)
+    .filter((b) => b.startsWith("worktree "))
+    .map((b) => ({
+      path: b.match(/^worktree (.+)$/m)[1],
+      branch: b.match(/^branch (.+)$/m)?.[1] ?? null,
+      lockReason: b.match(/^locked(?: (.*))?$/m)?.[1] ?? null,
+    }));
+};
+
+// Temporary worktrees are locked with the creating process's id. One whose process is
+// gone was left behind by a killed run; one whose process is alive belongs to another
+// session starting now and is left alone. `prune` drops registrations whose folder is gone.
+const LOCK_PREFIX = "sync-dev pid ";
+const alive = (pid) => {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return e.code === "EPERM";
+  }
+};
+git(["worktree", "prune"]);
+for (const w of worktrees()) {
+  if (!w.lockReason?.startsWith(LOCK_PREFIX)) continue;
+  const pid = Number(w.lockReason.slice(LOCK_PREFIX.length));
+  if (!Number.isInteger(pid) || alive(pid)) continue;
+  git(["worktree", "remove", "--force", "--force", w.path]);
+  rmSync(w.path, { recursive: true, force: true });
+}
+
 // Bounded so an unreachable remote cannot hold session start for the whole hook timeout.
 if (git(["fetch", "--quiet", "origin"], { timeout: 15000 }).status !== 0) process.exit(0);
 const local = out(["rev-parse", "--verify", "--quiet", "refs/heads/dev"]);
 const remote = out(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/dev"]);
 if (!local || !remote || local === remote) process.exit(0);
 
-// Any git failure in the checks below stops the script with dev unchanged: reading a
-// failure as "not checked out", "no unique commits" or "not an ancestor" could discard work.
-const bail = (what) => {
-  say(`could not ${what}; dev is unchanged.`);
-  process.exit(0);
-};
+// A paused rebase of dev shows its worktree as detached, so it must be looked for
+// separately: moving dev under it would make `git rebase --continue` fail.
+const rebasingDev = () =>
+  worktrees().find((w) =>
+    ["rebase-merge/head-name", "rebase-apply/head-name"].some((p) => {
+      const file = out(["rev-parse", "--git-path", p], { cwd: w.path });
+      if (file === null) bail(`check ${w.path} for a rebase in progress`);
+      try {
+        return readFileSync(resolve(w.path, file), "utf8").trim() === "refs/heads/dev";
+      } catch {
+        return false;
+      }
+    }),
+  )?.path ?? null;
+const devDir = () => worktrees().find((w) => w.branch === "refs/heads/dev")?.path ?? null;
 
-// The worktree that has dev checked out, if any (this one or a linked one).
-const findDevDir = () => {
-  const list = out(["worktree", "list", "--porcelain"]);
-  if (list === null) bail("list worktrees");
-  const block = list.split(/\n\n+/).find((b) => /^branch refs\/heads\/dev$/m.test(b));
-  return block ? block.match(/^worktree (.+)$/m)[1] : null;
-};
-const devDir = findDevDir();
+const busy = rebasingDev();
+if (busy) {
+  say(`a rebase of dev is paused in ${busy}; dev is unchanged.`);
+  process.exit(0);
+}
+const checkedOut = devDir();
+
+// Moves a checked-out dev from `local` to `to` inside one ref transaction: updating HEAD
+// through its symref makes `prepare` lock both HEAD and the branch it points at, after
+// checking that it is still at `local`. With the locks held, HEAD must still point at dev;
+// then the index and files are updated (the same
+// two-tree merge `reset --keep` does, so clashing edits make it refuse); `commit` then
+// moves the ref. A commit attempted elsewhere meanwhile cannot take the lock and fails.
+const moveCheckedOut = (dir, to) =>
+  new Promise((done) => {
+    const tx = spawn("git", ["update-ref", "-m", `sync-dev: move dev to ${to.slice(0, 7)}`, "--stdin"], { cwd: dir });
+    let stdout = "";
+    let stderr = "";
+    let why = null;
+    tx.stderr.on("data", (d) => (stderr += d));
+    tx.stdout.on("data", (d) => {
+      stdout += d;
+      if (why !== null || !stdout.includes("prepare: ok")) return;
+      if (out(["symbolic-ref", "-q", "HEAD"], { cwd: dir }) !== "refs/heads/dev") why = `${dir} no longer has dev checked out`;
+      else if (git(["diff", "--cached", "--quiet"], { cwd: dir }).status !== 0) why = `${dir} has staged changes`;
+      else {
+        const r = git(["read-tree", "-m", "-u", local, to], { cwd: dir });
+        why = r.status === 0 ? "" : r.stderr.trim();
+      }
+      tx.stdin.end(why === "" ? "commit\n" : "abort\n");
+    });
+    tx.on("error", (e) => done({ status: 1, stderr: e.message }));
+    tx.stdin.on("error", () => {}); // git exited early (a failed check); `close` reports it
+    tx.on("close", (code) =>
+      done(code === 0 && why === "" ? { status: 0 } : { status: 1, stderr: why || stderr.trim() || "the ref update failed" }),
+    );
+    tx.stdin.write(`start\nupdate HEAD ${to} ${local}\nprepare\n`);
+  });
 
 // Moves dev from the tip read above (`local`) to `to`, or refuses and changes nothing.
 // Another terminal may act while this runs, so every guard is checked right before the move.
-// Not checked out: it must still not be checked out anywhere, and update-ref with the old
-// value is an atomic compare-and-swap.
-// Checked out: the worktree must still be on dev at `local` with nothing staged, and
-// `reset --keep` then refuses rather than touch working-tree edits that would conflict.
-const moveDev = (to) => {
+const moveDev = async (to) => {
   const refuse = (why) => ({ status: 1, stderr: why });
-  if (!devDir) {
-    const now = findDevDir();
-    if (now) return refuse(`dev was checked out in ${now} meanwhile`);
-    return git(["update-ref", "refs/heads/dev", to, local]);
-  }
-  if (out(["symbolic-ref", "-q", "HEAD"], { cwd: devDir }) !== "refs/heads/dev") return refuse(`${devDir} no longer has dev checked out`);
-  if (out(["rev-parse", "HEAD"], { cwd: devDir }) !== local) return refuse("dev gained a commit meanwhile");
-  if (git(["diff", "--cached", "--quiet"], { cwd: devDir }).status !== 0) return refuse(`${devDir} has staged changes`);
-  return git(["reset", "--keep", to], { cwd: devDir });
+  const paused = rebasingDev();
+  if (paused) return refuse(`a rebase of dev was started in ${paused} meanwhile`);
+  const now = devDir();
+  if (now !== checkedOut) return refuse(`dev was ${now ? `checked out in ${now}` : "switched away from"} meanwhile`);
+  // Not checked out: update-ref with the old value is an atomic compare-and-swap.
+  if (!now) return git(["update-ref", "-m", `sync-dev: move dev to ${to.slice(0, 7)}`, "refs/heads/dev", to, local]);
+  return moveCheckedOut(now, to);
 };
 const isAncestor = (a, b) => {
   const { status } = git(["merge-base", "--is-ancestor", a, b]);
@@ -82,48 +163,46 @@ const isAncestor = (a, b) => {
   return status === 0;
 };
 
-// Local commits whose patch is not already on origin/dev ("+" lines).
-const cherry = out(["cherry", remote, local]);
-if (cherry === null) bail("compare local dev with origin/dev");
-const unique = cherry.split("\n").filter((l) => l.startsWith("+"));
-
 if (isAncestor(remote, local)) process.exit(0); // only unpushed work on top; leave it
 
-// `git cherry` skips merge commits, so a local merge's own edits would be invisible
-// to `unique` and lost by a reset. Leave dev alone if it has any unpushed merge.
-const merges = out(["rev-list", "--merges", `${remote}..${local}`]);
-if (merges === null) bail("list local dev's merge commits");
-if (!isAncestor(local, remote) && merges) {
-  say("local dev has merge commits that are not on origin/dev; dev is unchanged. Rebase or reset it yourself.");
-  process.exit(0);
-}
-
-if (isAncestor(local, remote) || unique.length === 0) {
-  const r = moveDev(remote);
+if (isAncestor(local, remote)) {
+  const r = await moveDev(remote);
   if (r.status === 0) say(`local dev moved to origin/dev (${remote.slice(0, 7)}).`);
   else say(`could not move local dev to origin/dev: ${r.stderr.trim()}`);
   process.exit(0);
 }
 
-// Some local commits are not upstream: replay them onto origin/dev in a
-// temporary worktree, so uncommitted edits are never stashed or touched. Then
-// move dev: a checked-out dev moves with `reset --keep`, which refuses (and
-// changes nothing) if the edits would conflict.
+// A rebase flattens merges, so a local merge's own edits could be lost. Leave dev alone
+// if it has any unpushed merge.
+const merges = out(["rev-list", "--merges", `${remote}..${local}`]);
+if (merges === null) bail("list local dev's merge commits");
+if (merges) {
+  say("local dev has merge commits that are not on origin/dev; dev is unchanged. Rebase or reset it yourself.");
+  process.exit(0);
+}
+const count = Number(out(["rev-list", "--count", `${remote}..${local}`]) ?? bail("count local dev's commits"));
+
+// Replay the local commits onto origin/dev in a temporary worktree, so uncommitted edits
+// are never stashed or touched. --reapply-cherry-picks keeps a commit whose patch only
+// looks like an upstream one (whitespace, or a change re-applied after a revert); a commit
+// whose change really is upstream becomes empty and --empty=drop removes it.
 const dir = mkdtempSync(join(tmpdir(), "sync-dev-"));
 try {
-  execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, local]);
+  execFileSync("git", ["worktree", "add", "--quiet", "--lock", "--reason", `${LOCK_PREFIX}${process.pid}`, "--detach", dir, local]);
   // Onto the origin/dev commit checked above, not the name, which a concurrent fetch may move.
-  const r = git(["rebase", "--no-update-refs", remote], { cwd: dir });
+  const r = git(["rebase", "--no-update-refs", "--reapply-cherry-picks", "--empty=drop", remote], { cwd: dir });
   if (r.status !== 0) {
     git(["rebase", "--abort"], { cwd: dir });
-    say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\` on dev.`);
+    say(`rebasing ${count} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\` on dev.`);
   } else {
     const rebased = out(["rev-parse", "HEAD"], { cwd: dir });
-    const move = moveDev(rebased);
-    if (move.status === 0) say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
-    else say(`rebased dev's commits but could not move dev; it is unchanged: ${move.stderr.trim()}`);
+    const kept = rebased === null ? null : Number(out(["rev-list", "--count", `${remote}..${rebased}`]));
+    const move = rebased === null ? { status: 1, stderr: "could not read the rebased tip" } : await moveDev(rebased);
+    if (move.status !== 0) say(`rebased dev's commits but could not move dev; it is unchanged: ${move.stderr.trim()}`);
+    else if (kept === 0) say(`local dev's ${count} commit(s) were already on origin/dev; dev moved to origin/dev (${remote.slice(0, 7)}).`);
+    else say(`rebased ${kept} local dev commit(s) onto origin/dev${kept < count ? ` (${count - kept} already there were dropped)` : ""}.`);
   }
 } finally {
-  git(["worktree", "remove", "--force", dir]);
+  git(["worktree", "remove", "--force", "--force", dir]);
   rmSync(dir, { recursive: true, force: true });
 }
