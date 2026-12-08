@@ -1,19 +1,18 @@
 ---
 name: merge-pr
-description: Merge a pull request in riso-tape, after waiting for the Codex review and triaging its findings. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Run only when the user types /merge-pr.
+description: Merge a pull request in riso-tape, after waiting for the Codex review and triaging its findings. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Use it whenever a riso-tape PR is ready to merge, or when the user types /merge-pr; Claude merges and releases on its own here.
 argument-hint: "[PR number]"
-disable-model-invocation: true
 ---
 
 # Merge a pull request in riso-tape
 
-The user typing `/merge-pr` is their go-ahead to merge **this one PR**. It does not cover any other PR, and it does not cover the stop-and-ask cases below. A merge into `main` triggers `release.yml`, which creates a `v*` tag. Tags here can't be moved or deleted, so a mistaken merge leaves a permanent release. That is why the gates come before the merge, not after.
+In this repo the owner has given standing approval (2026-12-08) for Claude to merge PRs and cut releases without asking. So this skill decides on its own wherever it would otherwise ask, by the rules below, and reports what it decided. A merge into `main` triggers `release.yml`, which creates a `v*` tag. Tags here can't be moved or deleted, so a mistaken merge leaves a permanent release. That is why the gates come before the merge, not after, and why a gate that fails means *don't merge yet*, not *ask*.
 
 ## 1. Find the PR
 
 - Use the number in the arguments if there is one. Otherwise, list open PRs: `gh pr list --json number,title,baseRefName,headRefName,author`.
   - If there is exactly one, use it.
-  - If there are several, ask which one.
+  - If there are several, take them in dependency order: issue branches and Dependabot PRs into `dev` first, then the promotion, so the promotion carries them.
 - Read it: `gh pr view <n> --json number,title,state,baseRefName,headRefName,headRepositoryOwner,author,mergeable,mergeStateStatus,isDraft,url`.
 
 ## 2. Classify it
@@ -43,18 +42,23 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
 
 - `release=false`: nothing under `packages/core` or `tokens` changed with a `feat`, `fix`, `perf`, `revert` or breaking commit. The merge ships no release. Say so and continue.
 - `release=true` with `tag=vX.Y.Z`: say which version this merge will publish. A minor or patch release goes ahead.
-  - If the bump is **major**, stop and ask. Before 1.0 that includes the jump from `0.x` to `1.0.0`. Show which commits caused it: `git log <last_tag>..origin/dev --no-merges --format='%h %s' -- packages/core tokens`. A stray `!` in one subject is an easy mistake to make, and the tag can't be undone.
+  - If the bump is **major** (before 1.0 that includes the jump from `0.x` to `1.0.0`), check that it is meant. List the commits that caused it: `git log <last_tag>..origin/dev --no-merges --format='%h %s' -- packages/core tokens`. A breaking change is real when the commit removes or renames something consumers use: an export, a token path, a `--rt-*` variable or a CSS file.
+    - If it is real, go ahead.
+    - If a stray `!` or `BREAKING CHANGE` caused it, fix the subject on `dev` before promoting: reword the commit with a non-interactive rebase, then force-push `dev` with a lease, as in "put dev back on main". The tag can't be undone afterwards.
 
 ### Issue branch: check the title and the issue
 
 - The PR title becomes the squashed commit's subject on `dev`, and later on `main`, where `release.yml` reads it to choose the version. So it must be a Conventional Commit: `type(scope)!: summary`, with type one of feat, fix, perf, revert, refactor, build, chore, ci, docs, style, test. The `pr title` check in CI enforces the format. Also check that the type fits the change; a feature titled `chore:` would ship without a release. If the title is wrong, fix it with `gh pr edit <n> --title ...` and say what you changed.
-- The PR must close an issue: `gh pr view <n> --json closingIssuesReferences` should list one. If it lists none, ask which issue it belongs to and add `Closes #<issue>` to the body.
+- The PR must close an issue: `gh pr view <n> --json closingIssuesReferences` should list one. If it lists none, find the matching open issue (`gh issue list`) and add `Closes #<issue>` to the body. If no issue fits, open one that describes the change and link it.
 
 ### Dependency update: check the size of the bump
 
 - Read the version change from the PR title and body ("from 5.1.2 to 5.2.0"). A grouped PR lists several packages; check every one.
 - If every package moves within its major version, continue.
-- If any package moves to a new major, stop and ask. First read that package's release notes or changelog for the versions in between (`gh release view` on its repo, or the PR body's release notes section). Summarise the breaking changes that touch how this repo uses the package, then wait for a yes.
+- If any package moves to a new major, read its release notes or changelog for the versions in between (`gh release view` on its repo, or the PR body's release notes section). Check each breaking change against how this repo uses the package.
+  - If none applies and CI is green, merge.
+  - If one applies and the fix is small, fix it on the Dependabot branch, then go back to step 3.
+  - If the fix is larger, leave the PR open, open an issue for the migration, and report it.
 
 ## 5. Wait for the Codex review, then triage it
 
@@ -81,7 +85,7 @@ Confirm the problem yourself before deciding anything: read the code it points a
 | **Follow-up issue** | The problem is real, but the fix is large, outside this PR's scope or needs a decision | `gh issue create` with the finding, a link to the comment and a `review-followup` label (create it with `gh label create review-followup` if it is missing). Reply in the thread with the issue link. |
 | **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. |
 
-Blocking rule: a **follow-up** for a P1 finding (a bug or security problem that this PR introduces) blocks the merge; stop and ask the user. Follow-ups for P2 and below don't block, but list them in the report.
+Blocking rule: a P1 finding (a bug or security problem that this PR introduces) must be fixed before the merge, even if the fix is bigger than a "fix on the branch" normally is. If it can't be fixed reasonably now, leave the PR open, file the follow-up and report it. Follow-ups for P2 and below don't block, but list them in the report.
 
 Each fix pushed means a new head, so go back to the top of this step: `@codex review`, wait, triage again. Stop once a review of the head is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
 
@@ -116,7 +120,7 @@ GitHub's rebase merge re-creates each commit with a new SHA. Until `dev` is rese
 2. If the preview said `release=true`:
    - `gh release view vX.Y.Z --json url,assets` should list `datacrusade1999-riso-tape-X.Y.Z.tgz` and the matching `.sigstore.json`.
    - Download the tarball into the session scratchpad, not the repo, and run `gh attestation verify <tgz> -R DataCrusade1999/riso-tape`.
-3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). If the tag exists but the release is missing or incomplete, stop and tell the user. Don't delete or recreate anything; the tag rules forbid it anyway.
+3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). If the tag exists but the release is missing or incomplete, create the missing release for that tag with the same steps the workflow uses: pack from the tagged commit, attest, then `gh release create <tag> --verify-tag`. Don't delete or recreate anything; the tag rules forbid it anyway.
 
 ### Issue branch and dependency update
 
