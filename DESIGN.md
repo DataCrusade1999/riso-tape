@@ -604,6 +604,16 @@ All values are in `tokens/tokens.json` (W3C Design Tokens format, 486 tokens). G
 
 Tokens compile to CSS variables (light and dark under `[data-theme]` and `prefers-color-scheme`) and a Tailwind v4 `@theme` file. Components are React 19 built on Radix, copied-in shadcn style or imported. 3D is the separate optional package `@datacrusade1999/riso-tape-3d` (peer dependencies: the core package, three, R3F, drei). See README.md.
 
+### 10.1 What belongs in riso-tape
+
+riso-tape is a public design system: anyone may use it, and ashutosh-pandey.com is only its first consumer. A component belongs here only if a second project could use it unchanged, passing in its own data.
+
+- Components take everything through props. They never fetch data, never call an API, never name a product, a person or a site, and hold no copy beyond generic state labels (Live, Paused, Down, Stale, Cached, and the like).
+- Generic, so they belong here: Button, fields, Chip, StatusBadge, Table, Toast, Dialog, CommandBar, LiveChart, LiveLog, Counter, Heartbeat, Skeleton, and the 2D and 3D cassette (the system's visual identity). ToolCard, Tracklist, SiteHeader, BottomBar and Footer belong too, as long as their titles, links and items arrive as props.
+- Site-specific, so they belong in the consuming app: a page that assembles these parts (the DNS dashboard: which counters, which chart, what "blocked" means), lists of real tools or links, hero copy, and anything that knows an app's API or data shapes. For ashutosh-pandey.com that app is `supreme-enigma`.
+- When unsure, build it in the app first and move it here once a second place needs it. Making a component generic later is cheaper than untangling one that was made generic too early.
+- The playground is a sandbox with fake data and is never published, so its `DnsPanel` may stay site-shaped. It proves the look; the real DNS page is assembled in `supreme-enigma` from the components above.
+
 ## 11. Open questions
 
 Decided 2026-12-07:
