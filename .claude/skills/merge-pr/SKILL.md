@@ -135,8 +135,8 @@ First gate once more, on everything step 3 let through, now that the bots are do
 
 1. `git fetch origin`
 2. `git push origin origin/main:refs/heads/dev`. This is a fast-forward (main's merge commit has `dev`'s head as a parent), so no force and no bypass. If `dev` moved on during the merge the push is rejected as non-fast-forward; leave `dev` as it is, because the next promotion carries main's merge commit along anyway.
-3. Bring the local `dev` along: `git checkout dev && git merge --ff-only origin/dev`. If that refuses because local `dev` has unpushed commits, `git rebase origin/dev` instead.
-4. Check: `git rev-list --count origin/dev..origin/main` should be 0.
+3. Bring the local `dev` along: `git fetch origin` (a rejected push leaves `origin/dev` stale), then `git checkout dev && git merge --ff-only origin/dev`. If that refuses because local `dev` has unpushed commits, `git rebase origin/dev` instead.
+4. Check: `git rev-list --count origin/dev..origin/main` should be 0, or 1 (main's merge commit) if the push in step 2 was rejected.
 
 ## 7. Verify afterwards
 
