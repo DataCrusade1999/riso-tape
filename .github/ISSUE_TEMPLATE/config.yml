@@ -1,1 +1,14 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Report a bug
+    url: https://github.com/DataCrusade1999/riso-tape/discussions/new?category=bug-reports
+    about: Issues are maintainer-only. Report bugs in Discussions; confirmed ones become issues.
+  - name: Ask a question
+    url: https://github.com/DataCrusade1999/riso-tape/discussions/new?category=q-a
+    about: Help with installing or using the tokens.
+  - name: Suggest an idea
+    url: https://github.com/DataCrusade1999/riso-tape/discussions/new?category=ideas
+    about: Propose a token, component or change to the spec.
+  - name: Report a security vulnerability
+    url: https://github.com/DataCrusade1999/riso-tape/security/advisories/new
+    about: Report privately. Please don't post security problems in public.

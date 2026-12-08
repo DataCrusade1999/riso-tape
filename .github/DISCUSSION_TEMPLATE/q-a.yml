@@ -1,0 +1,21 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [docs site](https://ashutosh-pandey.is-a.dev/) and the [package README](https://github.com/DataCrusade1999/riso-tape/tree/dev/packages/core#readme) answer the common setup questions. When your question is answered, mark the reply that solved it.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: Code, config or links. Paste code in fenced blocks.
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: Run `npm ls @datacrusade1999/riso-tape`.

@@ -1,0 +1,24 @@
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        riso-tape stays generic: a component belongs here only if another project could use it unchanged (props in, no fetching, no product names or site copy). See [DESIGN.md 10.1](https://github.com/DataCrusade1999/riso-tape/blob/dev/DESIGN.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe what you're trying to do and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What do you propose?
+      description: A token, component, prop or change to the spec. Sketches and screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered
