@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B4. Components</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+a{color:#00558a}a:hover{color:#1d2340;text-decoration-color:#ff48b0}
+a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+.btn,.btn2,.press{transition:transform 110ms ease,box-shadow 110ms ease}
+.btn{box-shadow:4px 4px 0 #0078bf}.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #0078bf}
+.btn2{box-shadow:4px 4px 0 #1d2340}.btn2:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1d2340}
+.btn:active,.btn2:active{transform:translate(4px,4px);box-shadow:0 0 0 #1d2340;transition-duration:80ms}
+.btn:focus-visible,.btn2:focus-visible{outline:3px solid #00558a;outline-offset:4px}
+.press{box-shadow:4px 4px 0 #1d2340}.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1d2340}
+.press:active{transform:translate(4px,4px);box-shadow:0 0 0 #1d2340;transition-duration:80ms}
+.fld:focus{outline:3px solid #00558a;outline-offset:2px;box-shadow:4px 4px 0 #0078bf}
+.work{background-image:radial-gradient(#0078bf 1.4px,transparent 1.8px);background-size:6px 6px;animation:dr 600ms linear infinite}
+@keyframes dr{to{background-position:6px 0}}
+@media (prefers-reduced-motion:reduce){.btn,.btn2,.press{transition:none}.work{animation:none}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 3500px; box-sizing: border-box; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid #0078bf; padding-bottom: 20px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.9">Components, side A and side B</h1>
+    <p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.5">Two inks on cool paper. Pink never carries text. Controls press into a hard shadow in 80 to 140 ms.</p>
+  </header>
+
+  <section aria-labelledby="h-btn">
+    <h2 id="h-btn" style="margin: 0 0 20px; font-weight: 800; font-size: 32px; font-stretch: 75%">Buttons</h2>
+    <div style="display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 36px; align-items: flex-start">
+        <sc-for list="{{primary}}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><button type="button" tabindex="-1" style="{{b.style}}">Open</button><span style="font-size: 16px; color: #00558a">{{b.note}}</span></div>
+        </sc-for>
+        <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><button type="button" disabled style="min-height: 44px; padding: 0 24px; border: 2px dashed #5a6075; border-radius: 6px; background: #f1f2ee; color: #5a6075; font-family: inherit; font-size: 18px; font-weight: 700; cursor: not-allowed">Open</button><span style="font-size: 16px; color: #00558a">Disabled: dashed, no shadow</span></div>
+        <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><button type="button" class="btn" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #1d2340; color: #f1f2ee; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Open</button><span style="font-size: 16px; color: #00558a">Live: hover, press, tab to it</span></div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px 36px; align-items: flex-start">
+        <sc-for list="{{secondary}}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><button type="button" tabindex="-1" style="{{b.style}}">Sign in</button><span style="font-size: 16px; color: #00558a">{{b.note}}</span></div>
+        </sc-for>
+        <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><button type="button" disabled style="min-height: 44px; padding: 0 24px; border: 2px dashed #5a6075; border-radius: 6px; background: #f1f2ee; color: #5a6075; font-family: inherit; font-size: 18px; font-weight: 700; cursor: not-allowed">Sign in</button><span style="font-size: 16px; color: #00558a">Disabled</span></div>
+        <div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start"><button type="button" class="btn2" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px; font-weight: 700; cursor: pointer">Sign in</button><span style="font-size: 16px; color: #00558a">Live</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div style="display: flex; gap: 48px; align-items: flex-start">
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+      <section aria-labelledby="h-link">
+        <h2 id="h-link" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Text link</h2>
+        <p style="margin: 0 0 12px; font-size: 18px; line-height: 1.6">Underline is 3px, deep blue. On hover the ink goes navy and the underline turns pink. Read the <a href="#" style="text-decoration-thickness: 3px; text-underline-offset: 4px">release notes</a> or see the <a href="#" style="text-decoration-thickness: 3px; text-underline-offset: 4px; color: #1d2340; text-decoration-color: #ff48b0">hovered state</a>.</p>
+        <p style="margin: 0; font-size: 16px; color: #00558a">Focus shows a 3px navy outline with 3px offset.</p>
+      </section>
+
+      <section aria-labelledby="h-chip">
+        <h2 id="h-chip" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Tag, tool status</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+          <span style="padding: 3px 10px; border-radius: 6px; background: #1d2340; color: #f1f2ee; font-size: 14px; font-weight: 700">Public</span>
+          <span style="padding: 1px 9px; border-radius: 6px; border: 2px solid #00558a; color: #00558a; font-size: 14px; font-weight: 700">Sign in</span>
+          <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; background: #ff48b0; color: #1d2340; font-size: 14px; font-weight: 700"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="#1d2340"/></svg>Down</span>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; color: #00558a">Public is solid navy, Sign in is outlined, Down is pink under navy text. Status never relies on colour alone.</p>
+      </section>
+
+      <section aria-labelledby="h-card">
+        <h2 id="h-card" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Tool card</h2>
+        <div style="display: flex; gap: 24px; align-items: flex-start">
+          <a href="#" class="press" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; text-decoration: none; color: #1d2340; overflow: hidden"><span aria-hidden="true" style="height: 84px; border-bottom: 2px solid #1d2340; background-color: #f1f2ee; background-image: radial-gradient(#ff48b0 2px, transparent 2.5px), radial-gradient(#0078bf 1.4px, transparent 1.8px); background-size: 8px 8px, 8px 8px; background-position: 0 0, 4px 4px"></span><span style="display: flex; flex-direction: column; gap: 10px; padding: 16px"><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-weight: 800; font-size: 24px">BGM Looper</span><span style="padding: 3px 10px; border-radius: 6px; background: #1d2340; color: #f1f2ee; font-size: 14px; font-weight: 700">Open</span></span><span style="font-size: 16px; line-height: 1.5">Upload a track, get a seamless loop.</span></span></a>
+          <a href="#" style="flex: 1 1 0; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; text-decoration: none; color: #1d2340; overflow: hidden; transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #1d2340"><span aria-hidden="true" style="height: 84px; border-bottom: 2px solid #1d2340; background-color: #f1f2ee; background-image: radial-gradient(#ff48b0 2px, transparent 2.5px), radial-gradient(#0078bf 1.4px, transparent 1.8px); background-size: 8px 8px, 8px 8px; background-position: 0 0, 4px 4px"></span><span style="display: flex; flex-direction: column; gap: 10px; padding: 16px"><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-weight: 800; font-size: 24px">News Desk</span><span style="padding: 1px 9px; border-radius: 6px; border: 2px solid #00558a; color: #00558a; font-size: 14px; font-weight: 700">Sign in</span></span><span style="font-size: 16px; line-height: 1.5">Static hover: lifted, shadow 6px.</span></span></a>
+        </div>
+        <p style="margin: 14px 0 0; font-size: 16px; color: #00558a">Left card is live. Right card shows hover.</p>
+      </section>
+
+      <section aria-labelledby="h-tbl">
+        <h2 id="h-tbl" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Data table</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 16px">
+          <caption style="text-align: left; padding-bottom: 8px; color: #00558a">Environments, one AWS account each</caption>
+          <thead><tr style="border-bottom: 3px solid #0078bf"><th scope="col" style="text-align: left; padding: 10px 8px; font-weight: 800">Environment</th><th scope="col" style="text-align: left; padding: 10px 8px; font-weight: 800">Host</th><th scope="col" style="text-align: right; padding: 10px 8px; font-weight: 800">Last deploy</th><th scope="col" style="text-align: right; padding: 10px 8px; font-weight: 800">Duration</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+              <tr style="border-bottom: 2px dotted #0078bf"><th scope="row" style="text-align: left; padding: 12px 8px; font-weight: 700">{{r.env}}</th><td style="padding: 12px 8px; color: #00558a; font-family: ui-monospace, Consolas, monospace; font-size: 14px">{{r.host}}</td><td style="padding: 12px 8px; text-align: right; font-variant-numeric: tabular-nums">[DATE]</td><td style="padding: 12px 8px; text-align: right; font-variant-numeric: tabular-nums">[MM:SS]</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="h-sp">
+        <h2 id="h-sp" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Spacing</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{spaces}}" as="s" hint-placeholder-count="8">
+            <li style="display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 56px; font-variant-numeric: tabular-nums; font-weight: 700">{{s.n}} px</span><span aria-hidden="true" style="{{s.style}}"></span></li>
+          </sc-for>
+        </ul>
+      </section>
+    </div>
+
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+      <section aria-labelledby="h-toast">
+        <h2 id="h-toast" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Toast</h2>
+        <div style="display: flex; flex-direction: column; gap: 20px; max-width: 460px">
+          <div role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 4px 4px 0 #0078bf"><span style="font-size: 18px; font-weight: 700">Working…</span><span class="work" aria-hidden="true" style="height: 12px; border: 2px solid #0078bf; border-radius: 6px"></span></div>
+          <div role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 8px 8px 16px; border: 2px solid #1d2340; border-radius: 6px; background: #1d2340; color: #f1f2ee; box-shadow: 4px 4px 0 #ff48b0"><span style="font-size: 18px; font-weight: 700">Done. Loop saved.</span><button type="button" style="min-height: 44px; min-width: 44px; padding: 0 16px; border: 2px solid #f1f2ee; border-radius: 6px; background: transparent; color: #f1f2ee; font-family: inherit; font-size: 16px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: #ff48b0; text-underline-offset: 4px; cursor: pointer">Undo</button></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-form">
+        <h2 id="h-form" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Input, select, checkbox</h2>
+        <div style="display: flex; flex-direction: column; gap: 24px; max-width: 460px">
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="f1" style="font-weight: 700; font-size: 18px">Email address</label><input id="f1" class="fld" type="email" value="" placeholder="name@example.com" aria-describedby="f1h" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px"><span id="f1h" style="font-size: 16px; color: #00558a">Used for sign-in links only.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="f2" style="font-weight: 700; font-size: 18px">Email address, with error</label><input id="f2" class="fld" type="email" value="ashutosh@" aria-invalid="true" aria-describedby="f2e" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 3px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px"><span id="f2e" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-left: 6px solid #ff48b0; background: #e6e8e2; font-size: 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="M9 5v5M9 13v.5"/></svg>Enter a full address, like name@example.com.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="f3" style="font-weight: 700; font-size: 18px">Environment</label><span style="position: relative; display: block"><select id="f3" class="fld" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 44px 0 12px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px; appearance: none; -webkit-appearance: none"><option>dev</option><option>stage</option><option>main</option></select><svg aria-hidden="true" width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 16px; pointer-events: none"><path d="M2 2l8 8 8-8"/></svg></span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0 28px">
+            <label style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 18px"><input type="checkbox" style="width: 24px; height: 24px; margin: 0; accent-color: #1d2340">Remember me</label>
+            <label style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 18px"><input type="checkbox" checked style="width: 24px; height: 24px; margin: 0; accent-color: #1d2340">Checked</label>
+            <label style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 18px; color: #5a6075"><input type="checkbox" disabled style="width: 24px; height: 24px; margin: 0">Disabled</label>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-cmd">
+        <h2 id="h-cmd" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Command bar, light on paper</h2>
+        <div style="display: flex; flex-direction: column; gap: 32px">
+          <div role="dialog" aria-label="Command bar" style="border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 8px 8px 0 #0078bf; overflow: hidden">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: 56px; border-bottom: 3px solid #0078bf"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l6 6"/></svg><input type="text" aria-label="Search commands" value="n" style="flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: #1d2340; font-family: inherit; font-size: 20px; outline: none"><span style="padding: 2px 8px; border: 2px solid #1d2340; border-radius: 6px; font-size: 14px; font-weight: 700">Esc</span></div>
+            <ul role="listbox" aria-label="Results" style="margin: 0; padding: 8px; list-style: none; display: flex; flex-direction: column; gap: 2px">
+              <li role="presentation" style="padding: 8px 10px 4px; font-weight: 800; font-size: 16px; color: #00558a">Tools</li>
+              <li role="option" aria-selected="false" style="min-height: 44px; display: flex; align-items: center; padding: 0 10px; font-size: 18px">BGM Looper</li>
+              <li role="option" aria-selected="true" style="position: relative; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; background: #ff8fcc; border-left: 6px solid #1d2340; border-radius: 4px; font-size: 18px; font-weight: 700; overflow: hidden"><span aria-hidden="true" style="position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0.2; background-image: radial-gradient(#0078bf 1.3px, transparent 1.7px); background-size: 6px 6px"></span><span style="position: relative">News Desk</span><span style="position: relative; font-size: 14px">Enter</span></li>
+              <li role="presentation" style="padding: 12px 10px 4px; font-weight: 800; font-size: 16px; color: #00558a">Pages</li>
+              <li role="option" aria-selected="false" style="min-height: 44px; display: flex; align-items: center; padding: 0 10px; font-size: 18px">Projects</li>
+              <li role="option" aria-selected="false" style="min-height: 44px; display: flex; align-items: center; padding: 0 10px; font-size: 18px">Blog</li>
+            </ul>
+          </div>
+          <div role="dialog" aria-label="Command bar, no results" style="border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 8px 8px 0 #0078bf; overflow: hidden">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: 56px; border-bottom: 3px solid #0078bf"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14l6 6"/></svg><input type="text" aria-label="Search commands" value="zzq" style="flex: 1; min-width: 0; min-height: 44px; border: 0; background: transparent; color: #1d2340; font-family: inherit; font-size: 20px; outline: none"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 16px; background-image: radial-gradient(rgba(0,120,191,0.35) 1.3px, transparent 1.7px); background-size: 6px 6px"><span role="status" style="padding: 6px 14px; background: #f1f2ee; font-size: 20px; font-weight: 700">No matching command</span><span style="padding: 2px 10px; background: #f1f2ee; font-size: 16px; color: #00558a">Try a tool name or a page.</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-type">
+    <h2 id="h-type" style="margin: 0 0 20px; font-weight: 800; font-size: 32px; font-stretch: 75%">Type scale, Bricolage Grotesque</h2>
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+      <sc-for list="{{type}}" as="t" hint-placeholder-count="7">
+        <li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 32px; padding: 14px 0; border-bottom: 2px dotted #0078bf"><span style="{{t.style}}">{{t.name}}</span><span style="font-size: 16px; color: #00558a; font-variant-numeric: tabular-nums">{{t.spec}}</span></li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-col">
+    <h2 id="h-col" style="margin: 0 0 20px; font-weight: 800; font-size: 32px; font-stretch: 75%">Colour tokens and contrast</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 56px; align-items: flex-start">
+      <ul style="flex: 1 1 520px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 20px">
+        <sc-for list="{{swatches}}" as="c" hint-placeholder-count="8">
+          <li style="display: flex; flex-direction: column; gap: 6px"><span aria-hidden="true" style="{{c.style}}"></span><span style="font-weight: 800; font-size: 18px">{{c.name}}</span><span style="font-size: 16px; font-variant-numeric: tabular-nums; color: #00558a">{{c.hex}}</span><span style="font-size: 16px; line-height: 1.4">{{c.role}}</span></li>
+        </sc-for>
+      </ul>
+      <table style="flex: 1 1 520px; border-collapse: collapse; font-size: 16px">
+        <caption style="text-align: left; padding-bottom: 8px; color: #00558a">WCAG ratios, computed. Text needs 4.5, large bold text and borders need 3.</caption>
+        <thead><tr style="border-bottom: 3px solid #0078bf"><th scope="col" style="text-align: left; padding: 8px; font-weight: 800">Pair</th><th scope="col" style="text-align: right; padding: 8px; font-weight: 800">Ratio</th><th scope="col" style="text-align: left; padding: 8px; font-weight: 800">Use</th></tr></thead>
+        <tbody>
+          <sc-for list="{{pairs}}" as="p" hint-placeholder-count="9">
+            <tr style="border-bottom: 2px dotted #0078bf"><th scope="row" style="text-align: left; padding: 8px; font-weight: 700"><span style="{{p.style}}">Aa</span>{{p.name}}</th><td style="padding: 8px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 700">{{p.ratio}}</td><td style="padding: 8px">{{p.use}}</td></tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pb = 'min-height:44px;padding:0 24px;border:2px solid #1d2340;border-radius:6px;background:#1d2340;color:#f1f2ee;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer';
+    const sb = 'min-height:44px;padding:0 24px;border:2px solid #1d2340;border-radius:6px;background:#f1f2ee;color:#1d2340;font-family:inherit;font-size:18px;font-weight:700;cursor:pointer';
+    const st = (base, c) => [
+      { style: base + ';box-shadow:4px 4px 0 ' + c, note: 'Rest: shadow 4px' },
+      { style: base + ';transform:translate(-2px,-2px);box-shadow:6px 6px 0 ' + c, note: 'Hover: lift 2px' },
+      { style: base + ';transform:translate(4px,4px);box-shadow:0 0 0 ' + c, note: 'Active: pressed flat' },
+      { style: base + ';box-shadow:4px 4px 0 ' + c + ';outline:3px solid #00558a;outline-offset:4px', note: 'Focus-visible: 3px ring' }
+    ];
+    const primary = st(pb, '#0078bf');
+    const secondary = st(sb, '#1d2340').map((b, i) => ({ style: b.style, note: ['Rest', 'Hover', 'Active', 'Focus-visible'][i] }));
+    const rows = [
+      { env: 'dev', host: 'dev.ashutosh-pandey.com' },
+      { env: 'stage', host: 'stage.ashutosh-pandey.com' },
+      { env: 'main', host: 'ashutosh-pandey.com' }
+    ];
+    const spaces = [4, 8, 12, 16, 24, 32, 48, 64].map(n => ({ n, style: 'display:block;height:20px;width:' + n + 'px;background:#0078bf;border-radius:2px' }));
+    const ty = (name, size, lh, opsz, wdth, w) => ({
+      name,
+      style: 'font-weight:' + w + ';font-size:' + size + 'px;line-height:' + lh + ';font-stretch:' + wdth + '%;font-variation-settings:\'opsz\' ' + opsz,
+      spec: size + ' px, line ' + lh + ', opsz ' + opsz + ', wdth ' + wdth + ', weight ' + w
+    });
+    const type = [
+      ty('Display', 96, 0.86, 96, 75, 800),
+      ty('Heading one', 56, 1, 72, 75, 800),
+      ty('Heading two', 44, 1.05, 48, 75, 800),
+      ty('Heading three', 26, 1.15, 26, 100, 800),
+      ty('Body text for reading', 18, 1.55, 18, 100, 400),
+      ty('Small and helper text', 16, 1.5, 16, 100, 400),
+      ty('Caption and chips', 14, 1.4, 14, 100, 700)
+    ];
+    const sw = (bg, extra) => 'display:block;height:56px;border-radius:6px;background:' + bg + ';border:2px solid #1d2340' + (extra || '');
+    const swatches = [
+      { name: 'Paper', hex: '#f1f2ee', role: 'Ground for every surface', style: sw('#f1f2ee') },
+      { name: 'Navy ink', hex: '#1d2340', role: 'Body text, borders, fills', style: sw('#1d2340') },
+      { name: 'Deep blue', hex: '#00558a', role: 'Links, secondary text', style: sw('#00558a') },
+      { name: 'Federal blue', hex: '#0078bf', role: 'Rules, shadows, large fills', style: sw('#0078bf') },
+      { name: 'Fluorescent pink', hex: '#ff48b0', role: 'Fills and underlines, never text', style: sw('#ff48b0') },
+      { name: 'Pink tint', hex: '#ff8fcc', role: 'Selected row under navy text', style: sw('#ff8fcc') },
+      { name: 'Overprint, blue x pink', hex: '#002284', role: 'Multiply of the two inks, text in paper', style: sw('#002284') },
+      { name: 'Dim ink', hex: '#5a6075', role: 'Disabled controls only', style: sw('#5a6075') }
+    ];
+    const pr = (name, fg, bg, ratio, use) => ({ name, ratio, use, style: 'display:inline-block;margin-right:10px;padding:0 8px;border-radius:4px;font-weight:800;font-size:24px;line-height:1.2;color:' + fg + ';background:' + bg + ';border:2px solid #1d2340' });
+    const pairs = [
+      pr('Navy on paper', '#1d2340', '#f1f2ee', '13.66', 'All text'),
+      pr('Deep blue on paper', '#00558a', '#f1f2ee', '7.00', 'Links, helper text'),
+      pr('Paper on navy', '#f1f2ee', '#1d2340', '13.66', 'Primary button, toast'),
+      pr('Navy on pink', '#1d2340', '#ff48b0', '4.98', 'Down tag'),
+      pr('Navy on pink tint', '#1d2340', '#ff8fcc', '7.36', 'Selected command row'),
+      pr('Paper on overprint', '#f1f2ee', '#002284', '11.96', 'Text on purple areas'),
+      pr('Dim ink on paper', '#5a6075', '#f1f2ee', '5.55', 'Disabled'),
+      pr('Paper on Federal blue', '#f1f2ee', '#0078bf', '4.21', '24 px bold and up only'),
+      pr('Federal blue on paper', '#0078bf', '#f1f2ee', '4.21', 'Rules and borders, 3 needed')
+    ];
+    return { primary, secondary, rows, spaces, type, swatches, pairs };
+  }
+}
+</script>
+</body>
+</html>

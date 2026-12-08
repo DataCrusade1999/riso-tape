@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction D: Blueprint</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@500;600;700&family=Sometype+Mono:wght@400;500&display=swap">
+<style>
+/* Heading face: Barlow Condensed. Narrow, even-stroked, reads like stencilled drawing-sheet lettering; Antonio is too heavy at h1 size. Sometype Mono is only for dimensions, hostnames, revision. */
+body{margin:0;background:#f4f7fb}
+a{color:#003488}a:hover{color:#b82c18}
+.nav{color:#003488;text-decoration:none}.nav:hover{background:#003488;color:#fff}
+.btn{transition:transform 110ms,box-shadow 110ms;box-shadow:3px 3px 0 #003488}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #003488}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 #003488}
+.btnp:hover{color:#fff}.btnq:hover{color:#003488;background:#fff}
+a:focus-visible{outline:3px solid #b82c18;outline-offset:2px}
+.onblue a:focus-visible{outline-color:#fff}
+.ft a:hover{color:#fff;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+</helmet>
+<div style="min-height: 1800px; font-family: 'Atkinson Hyperlegible', Arial, sans-serif; color: #0b1b3a; background-color: #f4f7fb; background-image: linear-gradient(rgba(0,52,136,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(0,52,136,0.16) 1px, transparent 1px), linear-gradient(rgba(0,52,136,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(0,52,136,0.08) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; display: flex; flex-direction: column">
+
+  <header style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+    <a href="#" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Ashutosh Pandey</a>
+    <nav style="display: flex; flex-wrap: wrap; gap: 8px">
+      <a class="nav" href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #003488; border-radius: 2px; font-weight: 700; font-size: 16px">Projects</a>
+      <a class="nav" href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #003488; border-radius: 2px; font-weight: 700; font-size: 16px">Blog</a>
+      <a class="nav" href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #003488; border-radius: 2px; font-weight: 700; font-size: 16px">Resume</a>
+      <a class="nav" href="#" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #003488; border-radius: 2px; font-weight: 700; font-size: 16px">Tools</a>
+    </nav>
+  </header>
+
+  <section class="onblue" style="background: #003488; color: #fff; border-top: 1px solid #0b1b3a; border-bottom: 1px solid #0b1b3a">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 72px 32px 80px; display: flex; flex-direction: column; gap: 24px">
+      <h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(56px, 11vw, 144px); line-height: 0.95; letter-spacing: -0.01em">Ashutosh Pandey</h1>
+      <div aria-hidden="true" style="display: flex; align-items: center; max-width: 760px">
+        <span style="width: 1px; height: 16px; background: #fff; flex: none"></span>
+        <span style="height: 1px; background: #fff; flex: 1"></span>
+        <span style="font-family: 'Sometype Mono', monospace; font-size: 13px; padding: 0 12px; flex: none">role</span>
+        <span style="height: 1px; background: #fff; flex: 1"></span>
+        <span style="width: 1px; height: 16px; background: #fff; flex: none"></span>
+      </div>
+      <p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.15">QA engineer, growing into DevOps.</p>
+      <p style="margin: 0; max-width: 680px; font-size: 20px; line-height: 1.55; color: #e3ebfa">I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with Terraform, and a dev, stage, main pipeline that tests every change before it ships.</p>
+    </div>
+  </section>
+
+  <main style="max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 72px; flex: 1">
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 44px; line-height: 1">Tools</h2>
+      <div aria-hidden="true" style="display: flex; align-items: center">
+        <span style="width: 1px; height: 18px; background: #003488; flex: none"></span>
+        <span style="height: 1px; background: #003488; flex: 1"></span>
+        <span style="font-family: 'Sometype Mono', monospace; font-size: 13px; padding: 2px 10px; flex: none; background: #f4f7fb; border: 1px solid #003488; border-radius: 2px">5 tools</span>
+        <span style="height: 1px; background: #003488; flex: 1"></span>
+        <span style="width: 1px; height: 18px; background: #003488; flex: none"></span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px">
+        <sc-for list="{{tools}}" as="t" hint-placeholder-count="5">
+          <article style="background: #fff; border: 1px solid #003488; border-radius: 2px; display: flex; flex-direction: column; gap: 14px; padding: 20px">
+            <span aria-hidden="true" style="{{t.mark}}"></span>
+            <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.05">{{t.name}}</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5; flex: 1">{{t.text}}</p>
+            <a class="{{t.cls}}" href="#" style="{{t.btn}}">{{t.action}}</a>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 44px; line-height: 1">Writing</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
+        <sc-for list="{{posts}}" as="p" hint-placeholder-count="2">
+          <article style="background: #fff; border: 1px solid #003488; border-radius: 2px; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+            <h3 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.1"><a href="#" style="text-decoration: none; display: inline-block; min-height: 44px; line-height: 44px">{{p.title}}</a></h3>
+            <span style="font-family: 'Sometype Mono', monospace; font-size: 13px; color: #3d5078">{{p.date}}</span>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-labelledby="ship" style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+      <h2 id="ship" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 24px; line-height: 1">How this site ships</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 0">
+        <div style="flex: 1 1 200px; background: #fff; border: 1px solid #003488; border-radius: 2px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">dev</span>
+          <span style="font-family: 'Sometype Mono', monospace; font-size: 12px; color: #3d5078; overflow-wrap: anywhere">dev.ashutosh-pandey.com</span>
+        </div>
+        <div aria-hidden="true" style="flex: 0 0 36px; display: flex; align-items: center"><svg width="36" height="12" viewBox="0 0 36 12" fill="none" stroke="#b82c18" stroke-width="1.5"><path d="M0 6H34M29 1L35 6L29 11"/></svg></div>
+        <div style="flex: 1 1 200px; background: #fff; border: 1px solid #003488; border-radius: 2px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">stage</span>
+          <span style="font-family: 'Sometype Mono', monospace; font-size: 12px; color: #3d5078; overflow-wrap: anywhere">stage.ashutosh-pandey.com</span>
+        </div>
+        <div aria-hidden="true" style="flex: 0 0 36px; display: flex; align-items: center"><svg width="36" height="12" viewBox="0 0 36 12" fill="none" stroke="#b82c18" stroke-width="1.5"><path d="M0 6H34M29 1L35 6L29 11"/></svg></div>
+        <div style="flex: 1 1 200px; background: #fff; border: 1px solid #003488; border-radius: 2px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">main</span>
+          <span style="font-family: 'Sometype Mono', monospace; font-size: 12px; color: #3d5078; overflow-wrap: anywhere">ashutosh-pandey.com</span>
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 14px; color: #3d5078">Each branch is a live environment.</p>
+    </section>
+  </main>
+
+  <footer class="onblue ft" style="background: #003488; color: #fff; border-top: 1px solid #0b1b3a">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 48px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+      <nav style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <a href="#" style="color: #fff; font-weight: 700; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center">Resume</a>
+        <a href="#" style="color: #fff; font-weight: 700; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
+        <a href="#" style="color: #fff; font-weight: 700; font-size: 18px; min-height: 44px; display: inline-flex; align-items: center">Email</a>
+      </nav>
+      <div style="border: 1px solid #fff; border-radius: 2px; display: grid; grid-template-columns: auto auto; font-size: 14px; max-width: 100%">
+        <span style="padding: 6px 14px; border-right: 1px solid #fff; border-bottom: 1px solid #fff; color: #e3ebfa">Drawn by</span>
+        <span style="padding: 6px 14px; border-bottom: 1px solid #fff; font-weight: 700">Ashutosh Pandey</span>
+        <span style="padding: 6px 14px; border-right: 1px solid #fff; border-bottom: 1px solid #fff; color: #e3ebfa">Sheet</span>
+        <span style="padding: 6px 14px; border-bottom: 1px solid #fff; font-weight: 700">1 of 1</span>
+        <span style="padding: 6px 14px; border-right: 1px solid #fff; color: #e3ebfa">Revision</span>
+        <span style="padding: 6px 14px; font-family: 'Sometype Mono', monospace; font-weight: 500">[VERSION]</span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #003488;border-radius:2px;font-weight:700;font-size:16px;text-decoration:none;';
+    const primary = base + 'background:#003488;color:#fff';
+    const quiet = base + 'background:#fff;color:#003488';
+    const tool = (name, text, open) => ({
+      name, text,
+      action: open ? 'Open' : 'Sign in',
+      cls: 'btn ' + (open ? 'btnp' : 'btnq'),
+      btn: open ? primary : quiet,
+      mark: 'display:block;width:24px;height:4px;background:' + (open ? '#c8321e' : '#003488')
+    });
+    const tools = [
+      tool('BGM Looper', 'Upload a background-music track and get back a seamless, loudness-normalized loop.', true),
+      tool('News Desk', 'Headlines and India’s economic indicators, with questions you can ask about them.', false),
+      tool('Money Planner', 'Monthly expenses, planned ahead.', false),
+      tool('DNS', 'Private, encrypted DNS for my own devices.', false),
+      tool('VPN', 'Server status and new peer configs.', false)
+    ];
+    const posts = [
+      { title: '[POST TITLE]', date: '[DATE]' },
+      { title: '[POST TITLE]', date: '[DATE]' }
+    ];
+    return { tools, posts };
+  }
+}
+</script>
+</body>
+</html>

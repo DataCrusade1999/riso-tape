@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal chain: the rules</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+body{margin:0}
+a{color:#5ec8c0}a:hover{color:#eceae5}
+@keyframes playhead{from{left:0%}to{left:100%}}
+.playhead{animation:playhead 9s linear infinite}
+@media (prefers-reduced-motion: reduce){.playhead{animation:none;left:0%}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1240px; box-sizing: border-box; background: #131311; color: #eceae5; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 0 80px 80px; display: flex; flex-direction: column; gap: 56px">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 2px solid rgba(236,234,229,0.72); margin: 0 -80px; padding-left: 80px; padding-right: 80px">
+    <a href="#" style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #eceae5; text-decoration: none"><span aria-hidden="true" style="width: 4px; height: 14px; background: #5ec8c0; display: block"></span>Ashutosh Pandey</a>
+    <nav style="display: flex; gap: 20px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #9a968c"><span>Projects</span><span>Blog</span><span>Resume</span><span style="background: #eceae5; color: #131311; padding: 6px 12px; font-weight: 600">Tools</span></nav>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 28px">
+    <div style="border-bottom: 2px solid rgba(236,234,229,0.72); padding-bottom: 20px">
+      <p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a968c">Design system</p>
+      <h1 style="margin: 12px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 84px; line-height: 0.95">Signal chain</h1>
+    </div>
+    <p style="margin: 0; max-width: 760px; font-size: 20px; line-height: 1.5; color: #eceae5">The site exists to carry a tool that loops audio without an audible join. The system takes its rules from that tool: one clock everything keeps time to, one threshold that turns things red, and one colour for the place where a loop meets itself.</p>
+  </section>
+
+  <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="position: relative; height: 190px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 1px solid rgba(236,234,229,0.16)">
+      <sc-for list="{{bars}}" as="bar" hint-placeholder-count="56">
+        <span style="{{bar.style}}"></span>
+      </sc-for>
+      <span aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 156px; border-top: 1px dashed rgba(226,87,76,0.6)"></span>
+      <span style="position: absolute; right: 0; bottom: 162px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #e2574c">Peak 78</span>
+      <span aria-hidden="true" class="playhead" style="position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(236,234,229,0.55)"></span>
+    </div>
+    <figcaption style="display: flex; justify-content: space-between; font-size: 13px; color: #9a968c">
+      <span><span style="color: #5ec8c0">Head</span>, the first 8 values</span>
+      <span>The home-page envelope: 56 bars from content/wave-envelope.ts, playhead on the 9s clock</span>
+      <span><span style="color: #5ec8c0">Tail</span>, the same 8 values again</span>
+    </figcaption>
+  </figure>
+
+  <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 48px; row-gap: 40px">
+    <div style="border-top: 1px solid rgba(236,234,229,0.16); padding-top: 18px">
+      <h2 style="margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1">Paper and ink</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9a968c">Two grounds, one ink, one grey. Colour is never decoration; when something on the page is coloured, it is telling you something.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(236,234,229,0.16); padding-top: 18px">
+      <h2 style="margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1">Teal marks the join</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9a968c">The accent goes on the head and tail of a loop, on where you are, and on the one action a page offers when you point at it.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(236,234,229,0.16); padding-top: 18px">
+      <h2 style="margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1">Red means over the line</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9a968c">Peak red is for a value past its threshold: a bar above 78, a certificate near expiry, a grant on its last use, a service that stopped answering. Nothing else is red.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(236,234,229,0.16); padding-top: 18px">
+      <h2 style="margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1">Two rule weights</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9a968c">A 2px rule closes a header or a page title. A hairline separates rows. Structure comes from rules and space, not from boxes, cards or shadows.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(236,234,229,0.16); padding-top: 18px">
+      <h2 style="margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1">One clock</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9a968c">Anything that moves on its own runs on the same 9s linear loop, so it all stays in phase. Anything you touch answers in 200ms. With reduced motion, everything parks at twelve o’clock.</p>
+    </div>
+    <div style="border-top: 1px solid rgba(236,234,229,0.16); padding-top: 18px">
+      <h2 style="margin: 0 0 8px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1">The terminal stays dark</h2>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #9a968c">Commands, code and the ⌘K bar sit in fixed navy chrome in both themes. That is what makes them read as a terminal and not as another bordered box.</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const HEAD = [18, 34, 27, 52, 41, 63, 38, 46];
+    const BODY = [30, 47, 71, 55, 82, 61, 44, 58, 73, 49, 36, 66, 88, 70, 52, 39, 57, 80, 62, 45, 33, 51, 68, 84, 59, 42, 30, 48, 65, 77, 54, 40, 62, 86, 69, 47, 35, 53, 44, 29];
+    const WAVE = HEAD.concat(BODY, HEAD);
+    const PEAK = 78;
+    const bars = WAVE.map((h, i) => {
+      let c = 'rgba(236,234,229,0.25)';
+      if (h >= PEAK) c = '#e2574c';
+      else if (i < HEAD.length || i >= HEAD.length + BODY.length) c = '#5ec8c0';
+      return { style: 'display:block;flex:1 1 0;height:' + (h * 2) + 'px;background:' + c };
+    });
+    return { bars };
+  }
+}
+</script>
+</body>
+</html>

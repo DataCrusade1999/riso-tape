@@ -10,7 +10,7 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 
 | Thing | Location |
 |---|---|
-| Design canvas: directions A to E, B1 to B7, B5L live DNS, and the rejected current site | https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx |
+| Design canvas: directions A to E, B1 to B7, B5L live DNS, and the rejected current site | https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx (source); a versioned copy in `design/canvas/` |
 | Spec | `DESIGN.md` (section 11 has every decision and the defaults for the smaller questions) |
 | Tokens | `tokens/tokens.json` (W3C DTCG, 486 tokens) |
 | React Three Fiber prototype (hero cassette, live reels) | `playground/` (`npm install`, then `npm run dev`) |
@@ -18,6 +18,8 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 | Repo security settings and contribution files | `SECURITY.md`, `.github/` (see "Repository settings" below) |
 
 ## Decisions made
+
+Design review loop (owner, 2026-12-08): visual changes are drawn on the design canvas first, as a new or changed board, and the owner gives an opinion there before the spec, tokens or code change. The repo copy in `design/canvas/` is refreshed in the same PR as the change that follows.
 
 Scope and audience (owner, 2026-12-08):
 - riso-tape is public: anyone may use it, and ashutosh-pandey.com is only its first consumer. A component belongs here only if a second project could use it unchanged; everything comes in through props, and nothing fetches data or names a product. Site-specific pages and compositions live in the consuming app (`supreme-enigma` for the site). Full rule in `DESIGN.md` 10.1.

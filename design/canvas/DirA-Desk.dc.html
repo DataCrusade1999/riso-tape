@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction A: Mixing desk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+body{margin:0;background:#c9ccc8}
+a{color:#1c1e20}a:hover{color:#24498a}
+a:focus-visible{outline:3px solid #24498a;outline-offset:3px}
+.press{transition:transform 110ms ease,box-shadow 110ms ease;box-shadow:3px 3px 0 #1c1e20}
+.press:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #1c1e20}
+.press:active{transform:translate(3px,3px);box-shadow:0 0 0 #1c1e20;transition-duration:80ms}
+a.press.dark,a.press.dark:hover{color:#f5f6f4}
+.card{transition:transform 140ms ease,box-shadow 140ms ease;box-shadow:3px 3px 0 #9a9d99}
+.card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #9a9d99}
+.mono{font-family:ui-monospace,Consolas,'Courier New',monospace;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.press,.card{transition:none}.press:hover,.card:hover{transform:none}}
+</style>
+</helmet>
+<div style="min-height: 1700px; background: #c9ccc8; color: #1c1e20; font-family: Archivo, 'Arial Narrow', sans-serif">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-direction: column; gap: 56px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0">
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-stretch: 75%; font-weight: 800; font-size: 22px; text-decoration: none">Ashutosh Pandey</a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="#" class="press" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #d9dbd7; border: 1px solid #9a9d99; font-weight: 600; font-size: 15px; text-decoration: none">Projects</a>
+        <a href="#" class="press" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #d9dbd7; border: 1px solid #9a9d99; font-weight: 600; font-size: 15px; text-decoration: none">Blog</a>
+        <a href="#" class="press" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #d9dbd7; border: 1px solid #9a9d99; font-weight: 600; font-size: 15px; text-decoration: none">Resume</a>
+        <a href="#" class="press dark" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; background: #1c1e20; border: 1px solid #1c1e20; font-weight: 600; font-size: 15px; text-decoration: none">Tools</a>
+      </nav>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <div style="background: #f5f6f4; padding: 18px 28px 10px; transform: rotate(-0.6deg); box-shadow: 0 1px 0 #9a9d99; align-self: flex-start; max-width: 100%">
+        <h1 style="margin: 0; font-stretch: 62%; font-weight: 900; font-size: clamp(56px, 11vw, 148px); line-height: 0.9; letter-spacing: -0.01em">Ashutosh Pandey</h1>
+      </div>
+      <p style="margin: 0; font-stretch: 75%; font-weight: 800; font-size: 30px; line-height: 1.2">QA engineer, growing into DevOps.</p>
+      <p style="margin: 0; max-width: 700px; font-size: 20px; line-height: 1.5">I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with Terraform, and a dev, stage, main pipeline that tests every change before it ships.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h2 style="margin: 0; font-stretch: 75%; font-weight: 800; font-size: 40px">Tools</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+        <sc-for list="{{strips}}" as="st" hint-placeholder-count="5">
+          <article class="card" style="background: #d9dbd7; border: 1px solid #9a9d99; display: flex; flex-direction: column">
+            <div style="{{st.cap}}"></div>
+            <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px; flex: 1">
+              <h3 style="margin: 0; align-self: flex-start; background: #f5f6f4; padding: 6px 10px; font-stretch: 70%; font-weight: 800; font-size: 26px; transform: rotate(-0.8deg)">{{st.name}}</h3>
+              <p style="margin: 0; font-size: 15px; line-height: 1.45; flex: 1">{{st.text}}</p>
+              <sc-if value="{{st.led}}" hint-placeholder-val="{{ false }}">
+                <div aria-hidden="true" style="display: flex; gap: 2px; background: #1c1e20; padding: 4px; align-self: flex-start">
+                  <sc-for list="{{st.leds}}" as="l" hint-placeholder-count="10"><span style="{{l}}"></span></sc-for>
+                </div>
+              </sc-if>
+              <a href="#" class="press dark" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: #1c1e20; font-weight: 600; text-decoration: none">{{st.action}}</a>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-stretch: 75%; font-weight: 700; font-size: 20px">How this site ships</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <sc-for list="{{stages}}" as="s" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <sc-if value="{{s.sep}}" hint-placeholder-val="{{ true }}">
+              <svg aria-hidden="true" width="28" height="12" viewBox="0 0 28 12" fill="none" stroke="#1c1e20" stroke-width="2"><path d="M0 6h24M19 1l5 5-5 5"></path></svg>
+            </sc-if>
+            <div style="background: #d9dbd7; border: 1px solid #9a9d99; display: flex; flex-direction: column">
+              <div style="{{s.cap}}"></div>
+              <div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 2px">
+                <span style="align-self: flex-start; background: #f5f6f4; padding: 1px 8px; font-stretch: 75%; font-weight: 800; font-size: 18px">{{s.name}}</span>
+                <a href="#" class="mono" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 14px">{{s.host}}</a>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-stretch: 75%; font-weight: 800; font-size: 40px">Writing</h2>
+      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+        <sc-for list="{{posts}}" as="p" hint-placeholder-count="2">
+          <a href="#" class="card" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; min-height: 44px; padding: 14px 18px; background: #d9dbd7; border: 1px solid #9a9d99; text-decoration: none">
+            <span style="font-stretch: 75%; font-weight: 800; font-size: 24px">{{p.title}}</span>
+            <span style="font-size: 15px; color: #45494c; font-variant-numeric: tabular-nums">{{p.date}}</span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; gap: 8px 24px; padding-top: 20px; border-top: 1px solid #9a9d99; font-weight: 600">
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px">Resume</a>
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px">GitHub</a>
+      <a href="#" style="display: inline-flex; align-items: center; min-height: 44px">Email</a>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cap = (c) => 'height:14px;background:' + c + ';border-bottom:1px solid #1c1e20';
+    const strip = (name, text, color, action, led) => ({ name, text, action, led, cap: cap(color), leds: [] });
+    const strips = [
+      strip('BGM Looper', 'Upload a background-music track and get back a seamless, loudness-normalized loop.', '#e8b923', 'Open', true),
+      strip('News Desk', 'Headlines and India’s economic indicators, with questions you can ask about them.', '#2f5ea8', 'Sign in', false),
+      strip('Money Planner', 'Monthly expenses, planned ahead.', '#2f7a40', 'Sign in', false),
+      strip('DNS', 'Private, encrypted DNS for my own devices.', '#c63a2e', 'Sign in', false),
+      strip('VPN', 'Server status and new peer configs.', '#f5f6f4', 'Sign in', false)
+    ];
+    const lit = [5, 7, 4, 6, 8, 5, 3, 7, 6, 4];
+    const leds = lit.map((n) => 'display:block;width:6px;height:' + (4 + n * 2) + 'px;background:' + (n >= 8 ? '#e0442f' : n >= 7 ? '#e8b923' : '#4fb05e'));
+    const stages = [
+      { name: 'dev', host: 'dev.ashutosh-pandey.com', cap: cap('#e8b923'), sep: false },
+      { name: 'stage', host: 'stage.ashutosh-pandey.com', cap: cap('#2f5ea8'), sep: true },
+      { name: 'main', host: 'ashutosh-pandey.com', cap: cap('#2f7a40'), sep: true }
+    ];
+    const posts = [{ title: '[POST TITLE]', date: '[DATE]' }, { title: '[POST TITLE]', date: '[DATE]' }];
+    strips[0].leds = leds;
+    return { strips, stages, posts };
+  }
+}
+</script>
+</body>
+</html>

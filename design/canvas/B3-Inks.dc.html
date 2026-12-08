@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B3. Ink pairs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+a{color:var(--dp)}a:hover{color:var(--dk);text-decoration-color:var(--i2)}
+a:focus-visible{outline:3px solid var(--dk);outline-offset:3px}
+.press{transition:transform 110ms ease,box-shadow 110ms ease;box-shadow:4px 4px 0 var(--dk)}
+.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--dk)}
+.press:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--dk);transition-duration:80ms}
+@media (prefers-reduced-motion:reduce){.press{transition:none}}
+@media (max-width:900px){.ov{display:none}.spine{flex:1 1 100%!important;padding:12px 16px!important}.spine span{writing-mode:horizontal-tb!important;transform:none!important;font-size:20px!important;white-space:normal!important}}
+</style>
+</helmet>
+<div style="{{st.root}}">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px 72px; display: flex; flex-direction: column; gap: 64px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 20px 0 0">
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; font-size: 22px; color: var(--dk); text-decoration: none">Ashutosh Pandey</a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Projects</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Blog</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Resume</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Tools</a>
+      </nav>
+    </header>
+
+    <section style="display: flex; flex-wrap: wrap; min-height: 480px">
+      <div class="spine" style="flex: 0 0 96px; background: var(--i2); display: flex; align-items: center; justify-content: center; padding: 24px 0">
+        <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 800; font-size: 26px; font-stretch: 75%; color: var(--t2); white-space: nowrap">Side A: Tools / Side B: Writing</span>
+      </div>
+      <div style="flex: 999 1 520px; position: relative; overflow: hidden; background-color: var(--i1); background-image: radial-gradient(rgba(0,0,0,0.18) 1px, transparent 1.4px); background-size: 6px 6px; padding: clamp(28px,5vw,48px) clamp(24px,4vw,48px) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+        <div class="ov" aria-hidden="true" style="position: absolute; right: -60px; top: -60px; width: 340px; height: 340px; border-radius: 50%; mix-blend-mode: multiply; background-image: radial-gradient(var(--i2) 1.6px, transparent 2px); background-size: 7px 7px"></div>
+        <div class="ov" aria-hidden="true" style="position: absolute; right: 56px; bottom: 40px; width: 150px; height: 150px; border-radius: 50%; mix-blend-mode: multiply; background: var(--i2)"></div>
+        <div class="ov" aria-hidden="true" style="position: absolute; right: 70px; bottom: 54px; width: 150px; height: 150px; border-radius: 50%; border: 6px solid var(--dk); box-sizing: border-box; mix-blend-mode: multiply"></div>
+        <h1 style="position: relative; margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: clamp(52px, 10vw, 150px); line-height: 0.86; color: var(--t1)">Ashutosh<br>Pandey</h1>
+        <p style="position: relative; margin: 0; font-weight: 700; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; color: var(--t1); max-width: 520px">QA engineer, growing into DevOps.</p>
+      </div>
+      <div style="flex: 1 1 300px; border: 3px solid var(--i1); border-left-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 20px; background: #f1f2ee">
+        <p style="margin: 0; font-weight: 700; font-size: 20px">About</p>
+        <p style="margin: 0; font-size: 18px; line-height: 1.55">I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with Terraform, and a dev, stage, main pipeline that tests every change before it ships.</p>
+        <div aria-hidden="true" style="margin-top: auto; height: 72px; background-image: radial-gradient(var(--i1) 1.3px, transparent 1.7px); background-size: 6px 6px; opacity: 0.55"></div>
+      </div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 56px 48px; align-items: start">
+      <div>
+        <h2 style="margin: 0 0 24px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 44px; font-stretch: 75%"><span style="display: inline-flex; width: 52px; height: 52px; border-radius: 50%; background: var(--i2); color: var(--t2); align-items: center; justify-content: center; font-size: 30px">A</span>Tools</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px">
+          <sc-for list="{{tools}}" as="t" hint-placeholder-count="5">
+            <li style="display: flex"><a href="#" class="press" style="flex: 1; box-sizing: border-box; min-height: 150px; display: flex; flex-direction: column; gap: 10px; padding: 18px 18px 16px; background: #f1f2ee; border: 2px solid var(--dk); border-radius: 6px; text-decoration: none; color: var(--dk)"><span style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-weight: 800; font-size: 24px">{{t.name}}</span><span style="{{t.chip}}">{{t.state}}</span></span><span style="font-size: 16px; line-height: 1.5">{{t.desc}}</span></a></li>
+          </sc-for>
+          <li aria-hidden="true" style="min-height: 150px; border: 2px dashed var(--i1); border-radius: 6px; background-image: radial-gradient(var(--i1) 1.3px, transparent 1.7px); background-size: 6px 6px; opacity: 0.45"></li>
+        </ul>
+      </div>
+      <div>
+        <h2 style="margin: 0 0 24px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 44px; font-stretch: 75%"><span style="display: inline-flex; width: 52px; height: 52px; border-radius: 50%; background: var(--i1); color: var(--t1); align-items: center; justify-content: center; font-size: 30px">B</span>Writing</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px">
+          <sc-for list="{{posts}}" as="p" hint-placeholder-count="2">
+            <li><a href="#" class="press" style="box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 18px; padding: 16px; background: #f1f2ee; border: 2px solid var(--dk); border-radius: 6px; text-decoration: none; color: var(--dk)"><span aria-hidden="true" style="flex: 0 0 148px; min-height: 120px; border-radius: 6px; background-color: #f1f2ee; background-image: radial-gradient(var(--i2) 2px, transparent 2.5px), radial-gradient(var(--i1) 1.4px, transparent 1.8px); background-size: 8px 8px, 8px 8px; background-position: 0 0, 4px 4px"></span><span style="flex: 1 1 200px; display: flex; flex-direction: column; justify-content: center; gap: 8px"><span style="font-weight: 800; font-size: 26px; line-height: 1.15">[POST TITLE]</span><span style="font-size: 16px; color: var(--dp); font-variant-numeric: tabular-nums">[DATE]</span></span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="ships" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 20px 24px; border: 2px dotted var(--i1); border-radius: 6px">
+      <h2 id="ships" style="margin: 0; font-weight: 700; font-size: 20px">How this site ships</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+        <sc-for list="{{envs}}" as="e" hint-placeholder-count="3">
+          <li style="display: flex; align-items: center; gap: 12px"><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 700; font-size: 16px">{{e.name}}</span><span style="font-family: ui-monospace, Consolas, monospace; font-size: 14px; color: var(--dp)">{{e.host}}</span></span><span aria-hidden="true" style="{{e.sep}}"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg></span></li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <section aria-labelledby="swatches" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+      <h2 id="swatches" style="margin: 0; font-weight: 700; font-size: 20px">Current inks: {{pairName}}</h2>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 16px 28px">
+        <sc-for list="{{swatches}}" as="s" hint-placeholder-count="3">
+          <li style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="{{s.style}}"></span><span style="display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 700; font-size: 16px">{{s.label}}</span><span style="font-family: ui-monospace, Consolas, monospace; font-size: 14px; color: var(--dp)">{{s.hex}}</span></span></li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 3px solid var(--i1)">
+      <span style="font-weight: 800; font-size: 20px">Ashutosh Pandey</span>
+      <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Resume</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Email</a>
+      </nav>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"inks":{"editor":"enum","options":["Blue + Pink","Green + Orange","Purple + Yellow","Red + Blue"],"default":"Blue + Pink"},"$preview":{"width":1440,"height":1920}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const PAPER = '#f1f2ee';
+    const pairs = {
+      'Blue + Pink': { i1: '#0078BF', i2: '#FF48B0', dk: '#1d2340', dp: '#00558a', n1: 'Federal Blue', n2: 'Fluorescent Pink' },
+      'Green + Orange': { i1: '#00A95C', i2: '#FF7477', dk: '#10301f', dp: '#0b4a2a', n1: 'Green', n2: 'Fluorescent Orange' },
+      'Purple + Yellow': { i1: '#765BA7', i2: '#FFE800', dk: '#2a1d4a', dp: '#4a3478', n1: 'Purple', n2: 'Yellow' },
+      'Red + Blue': { i1: '#F15060', i2: '#3255A4', dk: '#3a0f18', dp: '#8a1f2e', n1: 'Bright Red', n2: 'Medium Blue' }
+    };
+    const name = (this.props && pairs[this.props.inks]) ? this.props.inks : 'Blue + Pink';
+    const c = pairs[name];
+    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    const lum = h => { const v = rgb(h).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const best = bg => ratio(PAPER, bg) >= ratio(c.dk, bg) ? PAPER : c.dk;
+    const hex = v => '#' + v.map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const a = rgb(c.i1), b = rgb(c.i2);
+    const ov = hex(a.map((x, i) => Math.round(x * b[i] / 255)));
+    const t1 = best(c.i1), t2 = best(c.i2);
+    const root = 'min-height:1920px;background:' + PAPER + ';color:' + c.dk + ';font-family:\'Bricolage Grotesque\',\'Trebuchet MS\',sans-serif;--i1:' + c.i1 + ';--i2:' + c.i2 + ';--dk:' + c.dk + ';--dp:' + c.dp + ';--t1:' + t1 + ';--t2:' + t2;
+    const open = 'flex:0 0 auto;padding:3px 10px;border-radius:6px;background:var(--dk);color:#f1f2ee;font-size:14px;font-weight:700';
+    const sign = 'flex:0 0 auto;padding:1px 9px;border-radius:6px;border:2px solid var(--dp);color:var(--dp);font-size:14px;font-weight:700';
+    const tools = [
+      { name: 'BGM Looper', desc: 'Upload a background-music track and get back a seamless, loudness-normalized loop.', state: 'Open', chip: open },
+      { name: 'News Desk', desc: "Headlines and India's economic indicators, with questions you can ask about them.", state: 'Sign in', chip: sign },
+      { name: 'Money Planner', desc: 'Monthly expenses, planned ahead.', state: 'Sign in', chip: sign },
+      { name: 'DNS', desc: 'Private, encrypted DNS for my own devices.', state: 'Sign in', chip: sign },
+      { name: 'VPN', desc: 'Server status and new peer configs.', state: 'Sign in', chip: sign }
+    ];
+    const posts = [{}, {}];
+    const envs = [
+      { name: 'dev', host: 'dev.ashutosh-pandey.com', sep: 'display:flex' },
+      { name: 'stage', host: 'stage.ashutosh-pandey.com', sep: 'display:flex' },
+      { name: 'main', host: 'ashutosh-pandey.com', sep: 'display:none' }
+    ];
+    const sw = 'flex:0 0 auto;width:56px;height:56px;border-radius:6px;border:2px solid ' + c.dk + ';background:';
+    const swatches = [
+      { label: c.n1, hex: c.i1.toUpperCase(), style: sw + c.i1 },
+      { label: c.n2, hex: c.i2.toUpperCase(), style: sw + c.i2 },
+      { label: 'Overprint (multiply)', hex: ov, style: sw + ov }
+    ];
+    return { st: { root }, tools, posts, envs, swatches, pairName: name };
+  }
+}
+</script>
+</body>
+</html>
