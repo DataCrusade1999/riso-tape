@@ -21,6 +21,7 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 
 Scope and audience (owner, 2026-12-08):
 - riso-tape is public: anyone may use it, and ashutosh-pandey.com is only its first consumer. A component belongs here only if a second project could use it unchanged; everything comes in through props, and nothing fetches data or names a product. Site-specific pages and compositions live in the consuming app (`supreme-enigma` for the site). Full rule in `DESIGN.md` 10.1.
+- Site-specific screens (the DNS, live panel, the cassette hero, the tools grid and other pages from ashutosh-pandey.com) stay in this repo as showcase examples on fake data, built only from the public components; they are never published to npm (`DESIGN.md` 10.1).
 - Outside users ask questions and report bugs in GitHub Discussions (on since 2026-12-08, with a Q&A category). Issues and PRs stay owner-only; a confirmed report becomes an issue.
 - Releases stay 0.x while the components settle; 1.0 comes once batch 1 and the rest (items 5 and 6) have shipped and their props have held.
 
@@ -77,7 +78,7 @@ Components and tooling:
 8. **Canvas boards still to draw:** ghost and danger buttons, switch, select list, error toast, dark theme, and B4/B5L redrawn with the red Down status. The proposed display-face minimums need one board per face to confirm.
 9. **DONE (2026-12-08)** CI, releases and security audit in GitHub Actions; see "Branches, CI and releases" below.
 10. **Publish** both packages to npm under `@datacrusade1999`. The npm account exists (2026-12-08, 2FA with a security key). `release.yml` gets a "Publish to npm" step (issue #11) using trusted publishing (GitHub OIDC, no token, automatic provenance); it skips until the package exists. v0.1.0 is published by hand once, then the trusted publisher is set up on npmjs.com (repo `DataCrusade1999/riso-tape`, workflow `release.yml`). It expires unless a publish happens within 2 days, so save it only when the next release is ready.
-10a. **Make it usable by others:** a README usage guide (install, CSS imports, Tailwind setup, fonts, theming, one component example) once the first components ship; Storybook built in CI and published to GitHub Pages on each release, as the public docs; a short "Questions and bugs" pointer to Discussions in the README.
+10a. **Make it usable by others:** a README usage guide (install, CSS imports, Tailwind setup, fonts, theming, one component example) once the first components ship; Storybook built in CI and published to GitHub Pages on each release, as the public docs, with an "Examples" section for the site-shaped screens; the playground deployed beside it as the live showcase, rebuilt from the components once batch 1 lands so it uses the system the way a consumer would; a short "Questions and bugs" pointer to Discussions in the README.
 11. **Bring riso-tape into ashutosh-pandey.com** through an issue and a PR in `supreme-enigma`, following that repo's dev, stage, main flow. The site's pages are assembled there from riso-tape's components, per `DESIGN.md` 10.1:
     - replace `web/app/globals.css` tokens and the fonts in `web/app/layout.tsx` (next/font for Bricolage, Grenze Gotisch, Sixtyfour);
     - update `web/lib/portfolio-tokens.test.ts`;
