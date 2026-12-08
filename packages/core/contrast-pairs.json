@@ -221,6 +221,7 @@
     "fg": "ink.deep",
     "bg": "ink.sky",
     "spec": 4.07,
+    "banned": true,
     "use": "Banned: links on sky are navy"
   },
   {
@@ -247,16 +248,19 @@
     "fg": "ink.navy",
     "bg": "overprint.light",
     "spec": 1.14,
+    "banned": true,
     "use": "Banned"
   },
   {
     "id": "navy on blue screen",
     "theme": "light",
-    "fg": "ink.navy",
+    "fg": {
+      "ground": "screen-blue",
+      "role": "text"
+    },
     "bg": {
-      "color": "ink.blue",
-      "alpha": 0.2,
-      "over": "paper.base"
+      "ground": "screen-blue",
+      "screen": true
     },
     "spec": 10.52,
     "min": 4.5,
@@ -265,11 +269,13 @@
   {
     "id": "deep on blue screen",
     "theme": "light",
-    "fg": "ink.deep",
+    "fg": {
+      "ground": "screen-blue",
+      "role": "link"
+    },
     "bg": {
-      "color": "ink.blue",
-      "alpha": 0.2,
-      "over": "paper.base"
+      "ground": "screen-blue",
+      "screen": true
     },
     "spec": 5.39,
     "min": 4.5,
@@ -278,11 +284,13 @@
   {
     "id": "navy on pink screen",
     "theme": "light",
-    "fg": "ink.navy",
+    "fg": {
+      "ground": "screen-pink",
+      "role": "text"
+    },
     "bg": {
-      "color": "ink.pink",
-      "alpha": 0.2,
-      "over": "paper.base"
+      "ground": "screen-pink",
+      "screen": true
     },
     "spec": 10.94,
     "min": 4.5,
@@ -291,11 +299,13 @@
   {
     "id": "deep on pink screen",
     "theme": "light",
-    "fg": "ink.deep",
+    "fg": {
+      "ground": "screen-pink",
+      "role": "link"
+    },
     "bg": {
-      "color": "ink.pink",
-      "alpha": 0.2,
-      "over": "paper.base"
+      "ground": "screen-pink",
+      "screen": true
     },
     "spec": 5.61,
     "min": 4.5,

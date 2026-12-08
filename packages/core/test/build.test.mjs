@@ -312,11 +312,39 @@ describe("contrast check", () => {
     expect(r.stderr).toContain("DRIFT stale");
   });
 
+  it("fails on a gated pair with no minimum", () => {
+    const file = tmpPairs([{ id: "no min", theme: "light", fg: "ink.deep", bg: "ink.sky", spec: 4.07, use: "test" }]);
+    const r = run(file);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('Pair "no min" is gated but has no numeric min');
+  });
+
   it("fails on a token path that does not exist", () => {
     const file = tmpPairs([{ id: "typo", theme: "light", fg: "ink.navvy", bg: "paper.base", spec: 1, min: 4.5, use: "test" }]);
     const r = run(file);
     expect(r.status).toBe(1);
     expect(r.stderr).toContain("ink.navvy");
+  });
+
+  it("reads screen pairings from the ground and dither tokens", async () => {
+    const { checkPairs } = await import("../scripts/contrast.mjs");
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const link = pairs.find((p) => p.id === "deep on blue screen");
+    expect(link.bg).toEqual({ ground: "screen-blue", screen: true });
+    // Opaque dots: deep ink sits on solid blue, which must fail the gate.
+    const opaque = structuredClone(tree);
+    opaque.dither.shade.light.$value = 1;
+    const [r] = checkPairs([link], opaque);
+    expect(r.computed).toBeCloseTo(1.66, 2);
+    expect(r.status).toBe("FAIL");
+    // A ground whose link ink changes is followed too.
+    const relinked = structuredClone(tree);
+    relinked.ground["screen-blue"].link.$value = "{ink.pink}";
+    expect(checkPairs([link], relinked)[0].status).toBe("FAIL");
+    // A shade that is not an opacity stops the gate instead of passing as NaN.
+    const garbled = structuredClone(tree);
+    garbled.dither.shade.light.$value = "lots";
+    expect(() => checkPairs([link], garbled)).toThrow(/dither.shade.light/);
   });
 
   it("computes WCAG ratios", async () => {
