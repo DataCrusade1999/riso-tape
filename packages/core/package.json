@@ -15,6 +15,7 @@
   "exports": {
     "./css/tokens.css": "./dist/css/tokens.css",
     "./css/theme.css": "./dist/css/theme.css",
+    "./css/grounds.css": "./dist/css/grounds.css",
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
