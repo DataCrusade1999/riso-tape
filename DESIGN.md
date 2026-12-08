@@ -288,7 +288,7 @@ Gaps and section gaps grow with width. Vertical rhythm inside a group does not c
 
 ### 2.11 Grounds (owner direction 2026-12-08, boards B9a–c)
 
-Cool paper is riso-tape's own ground and the default everywhere. Every other ground is an option a site may pick per section; nothing requires them. They come from `css/grounds.css`: put `data-rt-ground="<name>"` on a section and it gets that ground's surface plus the colours for text, links, strong borders and the focus ring, and hard offset shadows sitting directly on it (`--rt-ground-text`, `--rt-ground-link`, `--rt-ground-border`, `--rt-ground-shadow`, and `--rt-ground-blend` for overprints). Cards, fields, chips and labels keep their own paper surface, so only what sits on the ground itself changes.
+Cool paper is riso-tape's own ground and the default everywhere. Every other ground is an option a site may pick per section; nothing requires them. They come from `css/grounds.css`: put `data-rt-ground="<name>"` on a section and it gets that ground's surface plus the colours for text, links, strong borders and the focus ring, and hard offset shadows sitting directly on it (`--rt-ground-text`, `--rt-ground-link`, `--rt-ground-border`, `--rt-ground-shadow`, and `--rt-ground-blend` for overprints). Cards, fields, chips and labels keep their own paper surface, so only what sits on the ground itself changes. Plain links (an `a` with no class) take the ground's link ink automatically; a link the site styles with its own class sets `color: var(--rt-ground-link)` itself, since a design system cannot tell a site's text-link classes from its button classes.
 
 | Ground | Surface | Text, links | Use and limits |
 |---|---|---|---|
