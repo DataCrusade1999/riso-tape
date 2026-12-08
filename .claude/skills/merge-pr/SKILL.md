@@ -73,9 +73,9 @@ node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 ```
 
 - `running`: wait, as for Codex below. A large PR can take 10 minutes.
-- `stale`: no review of the head and nothing running (CodeRabbit may skip a push). Comment `@coderabbitai review` and wait.
+- `stale`: no review of the head and nothing running (CodeRabbit may skip a push). Comment `@coderabbitai review` and wait. The script also says `stale` when the head moved while it ran; then just run it again.
 - `none`: CodeRabbit has not seen the PR. Ask with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
-- `quota`: it posted a rate-limit notice. Carry on and say the PR had no CodeRabbit review.
+- `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then carry on and say the head had no CodeRabbit review.
 - `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
 - `done-found`: triage every finding the script lists: each finding in an open thread, and each body-only finding. Treat Critical and Major as P1 for the blocking rule, Minor and Trivial as P2 and below.
 
@@ -116,8 +116,14 @@ To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-i
 
 ## 6. Merge
 
-- **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
-- **Promotion:** note the PR's head SHA first (`gh pr view <n> --json headRefOid`), then `gh pr merge <n> --rebase`.
+First gate once more, on everything step 3 let through, now that the bots are done:
+
+- Note the head SHA: `gh pr view <n> --json headRefOid`. It must be the head both review scripts last reported.
+- `gh pr checks <n>` must show every check, `CodeRabbit` included, as `pass` or `skipping`. If CodeRabbit's check failed, treat it like any failed check in step 3.
+- Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
+
+- **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch --match-head-commit <sha>`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
+- **Promotion:** `gh pr merge <n> --rebase --match-head-commit <sha>`, with the head SHA noted above (it is also used to put dev back on main).
   - Rebase only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them.
   - Never pass `--delete-branch`, because `dev` is a permanent branch.
 

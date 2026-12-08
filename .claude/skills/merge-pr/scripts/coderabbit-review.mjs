@@ -10,7 +10,8 @@
 //   done-clean   the head is reviewed, no CodeRabbit thread is open and its review has no body-only finding
 //   done-found   the head is reviewed and has findings (listed below)
 //   running      the CodeRabbit check on the head is still pending
-//   stale        no review of the head yet and no check running: comment "@coderabbitai review"
+//   stale        no review of the head yet and no check running: comment "@coderabbitai review";
+//                or the head moved while the script ran: run it again
 //   quota        CodeRabbit posted a rate-limit notice instead of reviewing
 //   none         CodeRabbit has not touched this PR at all
 // Findings follow, one block each: open threads with the comment id to reply to,
@@ -26,12 +27,15 @@ const isBotGql = (a) => a?.login === "coderabbitai" && a?.__typename === "Bot";
 const run = (...a) => execFileSync("gh", a, { encoding: "utf8", maxBuffer: 64 << 20 });
 const gh = (...a) => JSON.parse(run(...a));
 const [owner, name] = gh("repo", "view", "--json", "nameWithOwner").nameWithOwner.split("/");
-const head = gh("pr", "view", n, "--json", "headRefOid").headRefOid;
+const headNow = () => gh("pr", "view", n, "--json", "headRefOid").headRefOid;
+const head = headNow();
 
+// Read the check before the reviews: a review that lands after the check is read
+// is then still collected, never missed behind an already-finished check.
+const check = gh("pr", "checks", n, "--json", "name,state").find((c) => c.name === "CodeRabbit");
 const pages = (path) => gh("api", "--paginate", "--slurp", path).flat();
 const comments = pages(`repos/${owner}/${name}/issues/${n}/comments`).filter((c) => isBotRest(c.user));
 const reviews = pages(`repos/${owner}/${name}/pulls/${n}/reviews`).filter((r) => isBotRest(r.user));
-const check = gh("pr", "checks", n, "--json", "name,state").find((c) => c.name === "CodeRabbit");
 
 // Follow the cursor: one page of 100 can hide an open thread behind resolved ones.
 const threads = [];
@@ -67,7 +71,9 @@ for (const r of headReviews) {
 
 const reviewedHead = headReviews.length > 0;
 let state;
-if (!comments.length && !reviews.length && !check) state = "none";
+// A push during collection makes everything above describe an older head.
+if (headNow() !== head) state = "stale";
+else if (!comments.length && !reviews.length && !check) state = "none";
 else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) state = "running";
 else if (comments.some((c) => /rate limit/i.test(c.body)) && !reviewedHead) state = "quota";
 else if (!reviewedHead && !(check && check.state === "SUCCESS")) state = "stale";
