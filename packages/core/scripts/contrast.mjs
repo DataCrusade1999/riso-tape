@@ -64,6 +64,7 @@ function resolveColour(tree, spec) {
  */
 export function checkPairs(pairs, tree) {
   return pairs.map((p) => {
+    if (!p.banned && typeof p.min !== "number") throw new Error(`Pair "${p.id}" is gated but has no numeric min; set min or banned: true`);
     const computed = ratio(resolveColour(tree, p.fg), resolveColour(tree, p.bg));
     const drift = Math.abs(computed - p.spec);
     const gated = !p.banned;

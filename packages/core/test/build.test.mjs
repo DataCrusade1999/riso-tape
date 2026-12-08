@@ -312,6 +312,13 @@ describe("contrast check", () => {
     expect(r.stderr).toContain("DRIFT stale");
   });
 
+  it("fails on a gated pair with no minimum", () => {
+    const file = tmpPairs([{ id: "no min", theme: "light", fg: "ink.deep", bg: "ink.sky", spec: 4.07, use: "test" }]);
+    const r = run(file);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('Pair "no min" is gated but has no numeric min');
+  });
+
   it("fails on a token path that does not exist", () => {
     const file = tmpPairs([{ id: "typo", theme: "light", fg: "ink.navvy", bg: "paper.base", spec: 1, min: 4.5, use: "test" }]);
     const r = run(file);
