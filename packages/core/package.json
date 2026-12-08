@@ -34,6 +34,7 @@
     "check": "npm run build && npm run contrast && npm run test"
   },
   "devDependencies": {
+    "fast-check": "^4.11.0",
     "postcss": "^8.5.0",
     "style-dictionary": "^5.8.0",
     "tailwindcss": "^4.1.0",
