@@ -1,6 +1,7 @@
 // Token build: Style Dictionary v4 reads tokens/tokens.json (DTCG) and emits
 //   dist/css/tokens.css  CSS variables, light in :root, dark in [data-theme="dark"]
 //   dist/css/theme.css   Tailwind v4 @theme, every value a var(--rt-*) except breakpoints
+//   dist/css/grounds.css opt-in grounds: data-rt-ground="<name>" re-points the --rt-ground-* roles
 //   dist/tokens.js + dist/tokens.d.ts   nested object of resolved values
 //   dist/tokens.json     verbatim copy of the source
 import { copyFileSync, mkdirSync } from "node:fs";
@@ -173,7 +174,77 @@ const tokensJs = ({ dictionary }) =>
 const tokensDts = ({ dictionary }) =>
   `// ${GENERATED}\nexport declare const tokens: ${tsType(nest(dictionary.allTokens), "")};\n\nexport type Tokens = typeof tokens;\n\nexport default tokens;\n`;
 
+// Grounds (DESIGN.md 2.11): data-rt-ground="<name>" re-points the --rt-ground-* roles for a
+// section. :root holds the paper set, so the roles also work with no ground at all.
+const GROUND_ROLES = ["surface", "text", "link", "border", "shadow"];
+
+function groundsCss() {
+  const tree = loadTokens();
+  const { ground, dither } = tree;
+  const names = Object.keys(ground).filter((k) => !k.startsWith("$"));
+  const roleVars = (name, roles = GROUND_ROLES) =>
+    roles.map((r) => `  --rt-ground-${r}: var(${varName(["ground", name, r])});`);
+  const blend = (name) => `  --rt-ground-blend: ${ground[name].surface.$extensions?.["riso-tape"]?.blend ?? "multiply"};`;
+  const dots = (name) => {
+    const screen = ground[name].surface.$extensions?.["riso-tape"]?.screen;
+    if (!screen) return [];
+    const pitch = `var(${varName(["dither", "pitch", screen.size])})`;
+    const dot = `var(${varName(["dither", "dot", screen.size])})`;
+    const edge = dither.dot[screen.size].$extensions["riso-tape"].edge;
+    const ink = (role) => {
+      const v = `var(${varName(["ground", name, role])})`;
+      return screen.shade ? `color-mix(in srgb, ${v} calc(var(${varName(["dither", "shade", screen.shade])}) * 100%), transparent)` : v;
+    };
+    const layer = (role) => `radial-gradient(${ink(role)} ${dot}, transparent ${edge})`;
+    if (!screen.second) return [`  background-image: ${layer("dot")};`, `  background-size: ${pitch} ${pitch};`];
+    return [
+      `  background-image: ${layer("dot")}, ${layer("dot-2")};`,
+      `  background-size: ${pitch} ${pitch};`,
+      `  background-position: 0 0, calc(${pitch} / 2) calc(${pitch} / 2);`,
+      "  background-blend-mode: multiply;",
+    ];
+  };
+  const lines = [
+    `/* ${GENERATED} */`,
+    "/* Needs css/tokens.css loaded as well. Cool paper is the default ground; every other ground is opt-in. */",
+    ":root,",
+    '[data-rt-ground="paper"],',
+    "[data-rt-ground-label] {",
+    ...roleVars("paper"),
+    blend("paper"),
+    "}",
+    "",
+    "[data-rt-ground],",
+    "[data-rt-ground-label] {",
+    "  background-color: var(--rt-ground-surface);",
+    "  color: var(--rt-ground-text);",
+    "}",
+  ];
+  for (const name of names.filter((n) => n !== "paper")) {
+    const labelOnly = ground[name].surface.$extensions?.["riso-tape"]?.labelOnly;
+    lines.push("", `/* ${ground[name].$description}${labelOnly ? " Put text in a [data-rt-ground-label]." : ""} */`);
+    lines.push(`[data-rt-ground="${name}"] {`, ...roleVars(name), blend(name), ...dots(name), "}");
+  }
+  lines.push(
+    "",
+    "/* Your own flat ground: set --rt-ground-surface yourself and pick the ink set that reaches 4.5:1 on it.",
+    "   custom-light takes the paper inks (navy text), custom-dark the overprint inks (paper text). */",
+    '[data-rt-ground="custom-light"] {',
+    ...roleVars("paper", GROUND_ROLES.slice(1)),
+    blend("paper"),
+    "}",
+    "",
+    '[data-rt-ground="custom-dark"] {',
+    ...roleVars("overprint", GROUND_ROLES.slice(1)),
+    blend("overprint"),
+    "}",
+    "",
+  );
+  return lines.join("\n");
+}
+
 for (const [name, format] of [
+  ["riso/css-grounds", groundsCss],
   ["riso/css-tokens", tokensCss],
   ["riso/tailwind-theme", themeCss],
   ["riso/js-tokens", tokensJs],
@@ -210,6 +281,7 @@ const sd = new StyleDictionary({
       files: [
         { destination: "css/tokens.css", format: "riso/css-tokens" },
         { destination: "css/theme.css", format: "riso/tailwind-theme" },
+        { destination: "css/grounds.css", format: "riso/css-grounds" },
         { destination: "tokens.js", format: "riso/js-tokens" },
         { destination: "tokens.d.ts", format: "riso/dts-tokens" },
       ],

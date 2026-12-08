@@ -16,6 +16,7 @@ const all = leaves(tree);
 
 const tokensCss = read("css/tokens.css");
 const themeCss = read("css/theme.css");
+const groundsCss = read("css/grounds.css");
 const tokensCssRoot = postcss.parse(tokensCss);
 const themeRoot = postcss.parse(themeCss);
 
@@ -33,7 +34,7 @@ const namesFor = ({ path, type }) =>
 
 describe("build output", () => {
   it("writes every file the package exports", () => {
-    for (const f of ["css/tokens.css", "css/theme.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
+    for (const f of ["css/tokens.css", "css/theme.css", "css/grounds.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
       expect(existsSync(dist(f)), f).toBe(true);
     }
     const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
@@ -46,8 +47,8 @@ describe("build output", () => {
     expect(readFileSync(dist("tokens.json"))).toEqual(readFileSync(TOKENS_PATH));
   });
 
-  it("sees all 486 tokens in the source", () => {
-    expect(all).toHaveLength(486);
+  it("sees all 553 tokens in the source", () => {
+    expect(all).toHaveLength(553);
   });
 });
 
@@ -105,7 +106,7 @@ describe("css/tokens.css", () => {
 
 describe("no unresolved aliases", () => {
   // dist/tokens.json is the verbatim source, so it keeps its {alias} strings on purpose.
-  const outputs = { "css/tokens.css": tokensCss, "css/theme.css": themeCss, "tokens.js": read("tokens.js"), "tokens.d.ts": read("tokens.d.ts") };
+  const outputs = { "css/tokens.css": tokensCss, "css/theme.css": themeCss, "css/grounds.css": groundsCss, "tokens.js": read("tokens.js"), "tokens.d.ts": read("tokens.d.ts") };
   for (const [file, text] of Object.entries(outputs)) {
     it(`${file} has no {alias} strings`, () => {
       expect(text).not.toMatch(/\{[a-z0-9][a-z0-9.\-]*\}/i);
@@ -117,6 +118,57 @@ describe("no unresolved aliases", () => {
     for (const [file, text] of [["tokens.css", tokensCss], ["theme.css", themeCss]]) {
       for (const [, name] of text.matchAll(/var\((--[a-z0-9-]+)/gi)) expect(declared.has(name), `${file}: ${name}`).toBe(true);
     }
+  });
+});
+
+describe("css/grounds.css", () => {
+  const root = postcss.parse(groundsCss);
+  const ROLES = ["surface", "text", "link", "border", "shadow", "blend"].map((r) => `--rt-ground-${r}`);
+  const rule = (selector) => {
+    let found;
+    root.walkRules((r) => {
+      if (r.selectors.includes(selector)) found = r;
+    });
+    return found;
+  };
+  const props = (r) => new Set(r.nodes.filter((n) => n.type === "decl").map((d) => d.prop));
+  const grounds = Object.keys(tree.ground).filter((k) => !k.startsWith("$"));
+
+  it("keeps paper as the default: :root carries the paper roles", () => {
+    const r = rule(":root");
+    expect(r.selectors).toContain('[data-rt-ground="paper"]');
+    for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
+    for (const d of r.nodes) if (d.prop !== "--rt-ground-blend") expect(d.value).toMatch(/^var\(--rt-ground-paper-/);
+  });
+
+  it("gives every ground in the tokens a selector that sets all its roles", () => {
+    for (const name of grounds) {
+      const r = rule(`[data-rt-ground="${name}"]`);
+      expect(r, name).toBeDefined();
+      for (const role of ROLES) expect(props(r).has(role), `${name} ${role}`).toBe(true);
+    }
+  });
+
+  it("draws the screens from the dither tokens", () => {
+    for (const name of grounds.filter((n) => n.startsWith("screen-"))) {
+      const r = rule(`[data-rt-ground="${name}"]`);
+      const image = r.nodes.find((d) => d.prop === "background-image").value;
+      expect(image, name).toMatch(/var\(--rt-dither-dot-/);
+      expect(r.nodes.find((d) => d.prop === "background-size").value, name).toMatch(/var\(--rt-dither-pitch-/);
+    }
+  });
+
+  it("lets a site bring its own surface: the custom inks never set one", () => {
+    for (const name of ["custom-light", "custom-dark"]) {
+      const p = props(rule(`[data-rt-ground="${name}"]`));
+      expect(p.has("--rt-ground-surface"), name).toBe(false);
+      expect(p.has("--rt-ground-text"), name).toBe(true);
+    }
+  });
+
+  it("points every var() at a token or a ground role", () => {
+    const declared = new Set([...light.keys(), ...ROLES]);
+    for (const [, name] of groundsCss.matchAll(/var\((--[a-z0-9-]+)/gi)) expect(declared.has(name), name).toBe(true);
   });
 });
 
@@ -218,7 +270,7 @@ describe("contrast check", () => {
         expect(byId.get(id).spec, id).toBe(ratios[i]);
       });
     }
-    expect(rows).toBe(17);
+    expect(rows).toBe(32);
     const dark = section.slice(section.indexOf("Dark:"));
     for (const [, a, b, ratio] of dark.matchAll(/(?:^|[.,:]\s+)(?:Night )?(\w+) on (?:screened )?(\w+) (\d+\.\d+)/g)) {
       expect(pairs.some((p) => p.spec === Number(ratio)), `dark ${a} on ${b} ${ratio}`).toBe(true);

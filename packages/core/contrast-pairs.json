@@ -153,6 +153,155 @@
     "use": "Banned"
   },
   {
+    "id": "navy on blue wash",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "paper.wash-blue",
+    "spec": 11.18,
+    "min": 4.5,
+    "use": "Text on the blue wash ground"
+  },
+  {
+    "id": "deep on blue wash",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": "paper.wash-blue",
+    "spec": 5.73,
+    "min": 4.5,
+    "use": "Links on the blue wash ground"
+  },
+  {
+    "id": "blue on blue wash",
+    "theme": "light",
+    "fg": "ink.blue",
+    "bg": "paper.wash-blue",
+    "spec": 3.44,
+    "min": 3,
+    "use": "Shadows and rules on the blue wash ground"
+  },
+  {
+    "id": "navy on pink wash",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "paper.wash-pink",
+    "spec": 11.86,
+    "min": 4.5,
+    "use": "Text on the pink wash ground"
+  },
+  {
+    "id": "deep on pink wash",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": "paper.wash-pink",
+    "spec": 6.08,
+    "min": 4.5,
+    "use": "Links on the pink wash ground"
+  },
+  {
+    "id": "blue on pink wash",
+    "theme": "light",
+    "fg": "ink.blue",
+    "bg": "paper.wash-pink",
+    "spec": 3.65,
+    "min": 3,
+    "use": "Shadows and rules on the pink wash ground"
+  },
+  {
+    "id": "navy on sky ground",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "ink.sky",
+    "spec": 7.94,
+    "min": 4.5,
+    "use": "Text and links on the sky ground"
+  },
+  {
+    "id": "deep on sky ground",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": "ink.sky",
+    "spec": 4.07,
+    "use": "Banned: links on sky are navy"
+  },
+  {
+    "id": "sky on overprint",
+    "theme": "light",
+    "fg": "ink.sky",
+    "bg": "overprint.light",
+    "spec": 6.95,
+    "min": 4.5,
+    "use": "Links on the overprint ground"
+  },
+  {
+    "id": "pink on overprint",
+    "theme": "light",
+    "fg": "ink.pink",
+    "bg": "overprint.light",
+    "spec": 4.36,
+    "min": 3,
+    "use": "Shadows on the overprint ground, non-text"
+  },
+  {
+    "id": "navy on overprint",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": "overprint.light",
+    "spec": 1.14,
+    "use": "Banned"
+  },
+  {
+    "id": "navy on blue screen",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": {
+      "color": "ink.blue",
+      "alpha": 0.2,
+      "over": "paper.base"
+    },
+    "spec": 10.52,
+    "min": 4.5,
+    "use": "Text on the fine blue screen (dots at 0.2)"
+  },
+  {
+    "id": "deep on blue screen",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": {
+      "color": "ink.blue",
+      "alpha": 0.2,
+      "over": "paper.base"
+    },
+    "spec": 5.39,
+    "min": 4.5,
+    "use": "Links on the fine blue screen"
+  },
+  {
+    "id": "navy on pink screen",
+    "theme": "light",
+    "fg": "ink.navy",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.2,
+      "over": "paper.base"
+    },
+    "spec": 10.94,
+    "min": 4.5,
+    "use": "Text on the pink screen (dots at 0.2)"
+  },
+  {
+    "id": "deep on pink screen",
+    "theme": "light",
+    "fg": "ink.deep",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.2,
+      "over": "paper.base"
+    },
+    "spec": 5.61,
+    "min": 4.5,
+    "use": "Links on the pink screen"
+  },
+  {
     "id": "paper on ground",
     "theme": "dark",
     "fg": "paper.base",
