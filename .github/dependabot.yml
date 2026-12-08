@@ -1,10 +1,12 @@
 version: 2
 
 # Monthly, minor and patch bumps grouped per ecosystem so they arrive as one PR
-# and don't conflict on the shared lock file. Majors stay ungrouped.
+# and don't conflict on the shared lock file. Majors stay ungrouped. PRs target
+# dev, like all work; dev is promoted to main by PR.
 updates:
   - package-ecosystem: npm
     directory: /
+    target-branch: dev
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
@@ -18,6 +20,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /playground
+    target-branch: dev
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
@@ -31,6 +34,7 @@ updates:
 
   - package-ecosystem: github-actions
     directory: /
+    target-branch: dev
     schedule:
       interval: monthly
     commit-message:
