@@ -46,12 +46,13 @@ jobs:
         run: |
           npm ci
           npm run build
-      # Project pages are served under /riso-tape/, the playground below it.
+      # A relative base, so the playground works wherever the site is served
+      # (the domain root, or /riso-tape/ on github.io).
       - name: Build the playground
         working-directory: playground
         run: |
           npm ci
-          npm run build -- --base=/riso-tape/playground/
+          npm run build -- --base=./
       - name: Assemble the site
         run: |
           set -euo pipefail

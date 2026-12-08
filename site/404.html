@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Not found · riso-tape</title>
+    <link rel="icon" href="data:," />
+    <!-- GitHub Pages serves this page for any missing path, so links are absolute. -->
+    <link rel="stylesheet" href="/tokens.css" />
+    <link rel="stylesheet" href="/site.css" />
+    <script>
+      // The site moved from /riso-tape/ to the domain root (#34): send old links on.
+      (function () {
+        var p = location.pathname;
+        if (p === "/riso-tape" || p.indexOf("/riso-tape/") === 0) {
+          // Collapse leading slashes: "//host" would leave this origin.
+          var to = new URL("/" + p.slice("/riso-tape".length).replace(/^[\/\\]+/, "") + location.search + location.hash, location.origin);
+          if (to.origin === location.origin) location.replace(to.href);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Not found</h1>
+      <p>There is no page at this address. Go to the <a href="/">riso-tape docs</a> or the <a href="/playground/">playground</a>.</p>
+    </main>
+  </body>
+</html>
