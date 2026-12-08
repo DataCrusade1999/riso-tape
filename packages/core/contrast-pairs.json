@@ -221,6 +221,7 @@
     "fg": "ink.deep",
     "bg": "ink.sky",
     "spec": 4.07,
+    "banned": true,
     "use": "Banned: links on sky are navy"
   },
   {
@@ -247,6 +248,7 @@
     "fg": "ink.navy",
     "bg": "overprint.light",
     "spec": 1.14,
+    "banned": true,
     "use": "Banned"
   },
   {
