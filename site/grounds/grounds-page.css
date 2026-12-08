@@ -6,10 +6,10 @@
 .band-intro { padding-top: 0; padding-bottom: var(--rt-space-24); }
 
 /* Content sitting directly on any ground. */
-[data-rt-ground] a,
-[data-rt-ground-label] a { color: var(--rt-ground-link); text-decoration-thickness: 2px; }
-[data-rt-ground] a:hover,
-[data-rt-ground-label] a:hover { color: var(--rt-ground-text); text-decoration-thickness: 3px; }
+[data-rt-ground] a:not([class]),
+[data-rt-ground-label] a:not([class]) { text-decoration-thickness: 2px; }
+[data-rt-ground] a:not([class]):hover,
+[data-rt-ground-label] a:not([class]):hover { color: var(--rt-ground-text); text-decoration-thickness: 3px; }
 [data-rt-ground] a:focus-visible { outline-color: var(--rt-ground-border); }
 
 .band { margin-top: 0; padding: var(--rt-space-56) 0; }

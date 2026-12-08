@@ -220,9 +220,10 @@ function groundsCss() {
     "  color: var(--rt-ground-text);",
     "}",
     "",
-    "/* Links on a ground take its link ink; a site's own link colour may fail contrast there. */",
-    "[data-rt-ground] a,",
-    "[data-rt-ground-label] a {",
+    "/* Plain links on a ground take its link ink; a site's own link colour may fail contrast there.",
+    "   Classed links (buttons, chips) keep their own colours on their own surfaces. */",
+    "[data-rt-ground] a:not([class]),",
+    "[data-rt-ground-label] a:not([class]) {",
     "  color: var(--rt-ground-link);",
     "}",
   ];

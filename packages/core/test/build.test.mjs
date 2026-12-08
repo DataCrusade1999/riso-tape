@@ -167,8 +167,8 @@ describe("css/grounds.css", () => {
   });
 
   it("gives links on a ground the ground's link ink", () => {
-    const r = rule("[data-rt-ground] a");
-    expect(r?.selectors).toContain("[data-rt-ground-label] a");
+    const r = rule("[data-rt-ground] a:not([class])");
+    expect(r?.selectors).toContain("[data-rt-ground-label] a:not([class])");
     expect(r.nodes.find((d) => d.prop === "color").value).toBe("var(--rt-ground-link)");
   });
 
