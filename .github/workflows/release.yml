@@ -1,10 +1,23 @@
-# Cuts a GitHub Release when main carries a version of @datacrusade1999/riso-tape
-# that has no tag yet. Bump the version on dev (`npm version <x> -w
-# packages/core --no-git-tag-version`) and promote; a promotion without a bump
-# releases nothing. Nothing is committed to main from here.
+# Fully automatic semantic-versioned releases of @datacrusade1999/riso-tape.
+# Every push to main (a dev -> main promotion) is checked; nobody bumps a
+# version by hand.
 #
-# The release holds the `npm pack` tarball and a Sigstore build-provenance
-# attestation for it (`gh attestation verify <tgz> -R DataCrusade1999/riso-tape`).
+# The bump comes from the Conventional Commit subjects since the last v* tag,
+# as in looper's deploy.yml:
+#   type!: ... or a "BREAKING CHANGE:" footer   -> major
+#   feat: ...                                    -> minor
+#   fix: / perf: / revert: ...                   -> patch
+# A promotion holding only other types (ci, docs, chore, test, style,
+# refactor, build) changes nothing for consumers and releases nothing. The
+# first release takes the version in packages/core/package.json.
+#
+# The tag is the source of truth for the version: it is stamped into
+# package.json on the runner before packing, never committed, so main needs
+# no bot commits. The release notes are generated from the same commits.
+#
+# The release holds the `npm pack` tarball, its Sigstore build-provenance
+# bundle as <tarball>.sigstore.json, and the attestation
+# (`gh attestation verify <tgz> -R DataCrusade1999/riso-tape`).
 # npm publishing is added once the npm account exists (trusted publishing).
 name: Release
 
@@ -34,22 +47,47 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Version and tag
+      - name: Determine next version
         id: version
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=$(node -p "require('./packages/core/package.json').version")
-          TAG="v$VERSION"
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
-            echo "$TAG already exists - nothing to release."
+          set -euo pipefail
+          LAST_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo "")
+          RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
+          SUBJECTS=$(git log "$RANGE" --no-merges --pretty=format:'%s')
+          BODIES=$(git log "$RANGE" --no-merges --pretty=format:'%b')
+
+          BUMP=none
+          if echo "$SUBJECTS" | grep -qE '^(fix|perf|revert)(\(.+\))?:'; then BUMP=patch; fi
+          if echo "$SUBJECTS" | grep -qE '^feat(\(.+\))?:'; then BUMP=minor; fi
+          if echo "$SUBJECTS" | grep -qE '^[a-z]+(\(.+\))?!:' || echo "$BODIES" | grep -qE '^BREAKING[ -]CHANGE:'; then BUMP=major; fi
+
+          if [ "$BUMP" = none ]; then
+            echo "No feat, fix, perf, revert or breaking commits since ${LAST_TAG:-the start} - nothing to release."
             echo "release=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "release=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+
+          if [ -z "$LAST_TAG" ]; then
+            VERSION=$(node -p "require('./packages/core/package.json').version")
+          else
+            IFS='.' read -r MAJOR MINOR PATCH <<< "${LAST_TAG#v}"
+            case "$BUMP" in
+              major) MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=0 ;;
+              minor) MINOR=$((MINOR + 1)); PATCH=0 ;;
+              patch) PATCH=$((PATCH + 1)) ;;
+            esac
+            VERSION="$MAJOR.$MINOR.$PATCH"
+          fi
+          echo "Last tag: ${LAST_TAG:-none}. Bump: $BUMP. Next: v$VERSION"
+          {
+            echo "release=true"
+            echo "version=$VERSION"
+            echo "tag=v$VERSION"
+            echo "last_tag=$LAST_TAG"
+          } >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.version.outputs.release == 'true'
@@ -64,11 +102,17 @@ jobs:
           npm ci
           npm run check
 
-      - name: Pack
+      - name: Stamp the version and pack
         if: steps.version.outputs.release == 'true'
         id: pack
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          FILE=$(npm pack -w packages/core --pack-destination . --json | node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0))[0].filename)')
+          set -euo pipefail
+          npm version "$VERSION" -w packages/core --no-git-tag-version --allow-same-version
+          npm pack -w packages/core --pack-destination .
+          FILE="datacrusade1999-riso-tape-$VERSION.tgz"
+          test -f "$FILE"
           echo "file=$FILE" >> "$GITHUB_OUTPUT"
 
       - name: Attest
@@ -77,6 +121,33 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ steps.pack.outputs.file }}
+
+      - name: Release notes
+        if: steps.version.outputs.release == 'true'
+        env:
+          LAST_TAG: ${{ steps.version.outputs.last_tag }}
+        run: |
+          set -euo pipefail
+          RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
+          section() {
+            local title="$1" pattern="$2" lines
+            lines=$(git log "$RANGE" --no-merges --pretty=format:'%s (%h)' | grep -E "$pattern" || true)
+            if [ -n "$lines" ]; then
+              printf '## %s\n\n' "$title"
+              printf '%s\n' "$lines" | sed -E 's/^[a-z]+(\([^)]*\))?!?: /- /'
+              printf '\n'
+            fi
+          }
+          {
+            section "Breaking changes" '^[a-z]+(\(.+\))?!:'
+            section "Features" '^feat(\(.+\))?:'
+            section "Fixes" '^(fix|perf|revert)(\(.+\))?:'
+            section "Other changes" '^(build|chore|ci|docs|refactor|style|test)(\(.+\))?:'
+            if [ -n "$LAST_TAG" ]; then
+              echo "**Full diff:** https://github.com/$GITHUB_REPOSITORY/compare/$LAST_TAG...${{ steps.version.outputs.tag }}"
+            fi
+          } > notes.md
+          cat notes.md
 
       # The bundle rides along as <tarball>.sigstore.json, the extension
       # OpenSSF Scorecard counts as a signed release.
@@ -88,5 +159,6 @@ jobs:
           FILE: ${{ steps.pack.outputs.file }}
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
+          set -euo pipefail
           cp "$BUNDLE" "$FILE.sigstore.json"
-          gh release create "$TAG" "$FILE" "$FILE.sigstore.json" --target "$GITHUB_SHA" --title "$TAG" --generate-notes
+          gh release create "$TAG" "$FILE" "$FILE.sigstore.json" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
