@@ -1,0 +1,46 @@
+# OpenSSF Scorecard: grades token permissions, action pinning, branch
+# protection and dangerous workflow patterns, and uploads the results to
+# Security > Code scanning. Gates nothing.
+#
+# Scorecard reads the default branch (dev), so it runs on pushes to dev and
+# weekly. With publish_results the action refuses a workflow that has
+# top-level env or defaults, or steps other than checkout, scorecard and the
+# uploads.
+name: Scorecard
+
+on:
+  push:
+    branches: [dev]
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      # A job-level block replaces the default, so checkout needs this.
+      contents: read
+      # Upload the SARIF to code scanning.
+      security-events: write
+      # Publish the results to the OpenSSF API, which backs the badge.
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run Scorecard
+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+
+      - name: Upload to code scanning
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: results.sarif

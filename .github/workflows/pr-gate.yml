@@ -1,0 +1,31 @@
+# Only the owner (and Dependabot) may open pull requests here. Anyone else's PR
+# is closed with a comment. The collaborators-only interaction limit does the
+# same at the door; this is the backstop for when that limit lapses (it lasts
+# at most six months).
+#
+# pull_request_target runs in this repository's context so it can close the
+# PR. It never checks out or runs the PR's code, which is what keeps it safe.
+name: PR gate
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions: {}
+
+jobs:
+  gate:
+    if: >-
+      github.event.pull_request.user.login != 'DataCrusade1999' &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Close the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          gh pr close "$PR" -R "$GITHUB_REPOSITORY" --comment "Thanks for the interest. This repository does not take outside contributions. Security reports go through the process in SECURITY.md."
