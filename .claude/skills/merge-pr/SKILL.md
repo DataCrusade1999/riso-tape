@@ -66,20 +66,21 @@ Two bots review PRs here, and both must be settled before a merge: the owner add
 
 ### CodeRabbit
 
-`coderabbitai[bot]` reviews every push on its own and shows a `CodeRabbit` check while it works. Most findings are inline review threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. The review body lists all of them by severity (Critical, Major, Minor, Trivial). Check its state for the current head:
+`coderabbitai[bot]` runs on `.coderabbit.yaml`, which is its whole configuration (the web app's settings are ignored). It reviews a PR once, when it opens, and shows a `CodeRabbit` check while it works; like Codex, it doesn't re-review later pushes on its own. With the `quiet` profile, only Critical and Major findings get inline threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. Minor and Trivial findings are folded into collapsed sections of the review body; the script lists them as `folded`. Skim them and act on one only if it blocks by the rule below; they need no reply each. Before the merge, file **one combined `review-followup` issue per PR** for the folded findings that hold up: list each with its first sentence and file. Skip the ones that don't hold up, and don't file an issue if none do. The script also lists `earlier-review` findings: rows of the latest review when the head has moved past it. Check that each was triaged. Check its state:
 
 ```
 node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 ```
 
 - `running`: wait, as for Codex below. A large PR can take 10 minutes.
-- `stale`: no review of the head and nothing running (CodeRabbit may skip a push). Comment `@coderabbitai review` and wait. The script also says `stale` when the head moved while it ran; then just run it again.
-- `none`: CodeRabbit has not seen the PR. Ask with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
+- `earlier`: CodeRabbit reviewed an earlier commit of this PR and no thread is open. Before treating it as settled, look at what it hasn't seen: `git diff <last reviewed>..<head> --stat`, using the SHA the script prints. If those commits only fix findings, it is settled; don't ask again. If they add new logic, comment `@coderabbitai review` once and wait for that review.
+- `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
+- `stale`: the head moved while the script ran. Run it again.
 - `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then carry on and say the head had no CodeRabbit review.
 - `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
-- `done-found`: triage every finding the script lists: each finding in an open thread, and each body-only finding. CodeRabbit's severity (Critical, Major, Minor, Trivial) is only an input: the triage below decides what blocks.
+- `done-found`: triage every finding the script lists: each finding in an open thread (from any review of the PR), and each body-only finding of the head's review. CodeRabbit's severity (Critical, Major, Minor, Trivial) is only an input: the triage below decides what blocks.
 
-A thread you resolve stays resolved; CodeRabbit may also resolve its own threads once a push fixes them. After a fix, CodeRabbit re-reviews the new head without being asked.
+A thread you resolve stays resolved. Re-reviews are on request only: after a push that changes behaviour beyond a small triage fix (new logic, a rewrite, a new file), comment `@coderabbitai review` once to review the new commits, or `@coderabbitai full review` to review the whole PR again. Don't ask after a small fix for a finding.
 
 ### Codex
 
@@ -105,13 +106,13 @@ Confirm the problem yourself before deciding anything: read the code it points a
 |---|---|---|
 | **Fix on the branch** | The problem is real, the fix is small (a few lines, no design decision) and it belongs to this PR's change | Fix it on the PR's branch. On a promotion the branch is `dev`, which takes changes through issue branches, so open a quick issue branch into `dev` for the fix, merge it, and the promotion picks it up. Push, reply in the finding's thread naming the fixing commit, and resolve the thread. |
 | **Follow-up issue** | The problem is real, but the fix is large, outside this PR's scope or needs a decision | `gh issue create` with the finding, a link to the comment and a `review-followup` label (create it with `gh label create review-followup` if it is missing). Reply in the thread with the issue link. |
-| **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. |
+| **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. CodeRabbit learns from replies in its threads, so when the reason is a rule for this repo, say it as one ("In this repo, ... because ..."). |
 
 A body-only CodeRabbit finding has no thread to reply in or resolve. Record its outcome in one PR comment (`gh pr comment <n>`) that quotes each such finding's first sentence with its outcome; the next review of the head no longer lists it unless CodeRabbit raises it again.
 
 Blocking rule: **our triage decides what blocks, not the bot's label.** A bot's P1 or Critical/Major badge only says how urgent it thinks the finding is. Judge each finding on its own merit. It blocks only if you confirmed, in triage, that this PR introduces a bug or security problem with real impact: data loss, a wrong or broken release, a security hole, or a workflow that silently does the wrong thing in normal use. A blocking finding is fixed on this PR, even if the fix is bigger than a "fix on the branch" normally is. Everything else that is real goes to a `review-followup` issue, and the PR merges: narrow races, unlikely edge cases, hardening, and anything outside this PR's change. Don't keep pushing fixes just because a bot keeps raising findings. List the follow-ups in the report.
 
-Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit needs no prompt), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean`, or once no remaining finding blocks by the rule above, and every one is declined or filed as a follow-up. Then merge.
+Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit is re-asked only as described above), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean` or `earlier`, or once no remaining finding blocks by the rule above, and every one is declined or filed as a follow-up. Then merge.
 
 To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
 
@@ -119,7 +120,7 @@ To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-i
 
 First gate once more, on everything step 3 let through, now that the bots are done:
 
-- Note the head SHA: `gh pr view <n> --json headRefOid`. It must be the head both review scripts last reported.
+- Note the head SHA: `gh pr view <n> --json headRefOid --jq .headRefOid`, the full 40-character SHA (`--match-head-commit` rejects a short one). Its first 12 characters must match the head both review scripts last reported.
 - `gh pr checks <n>` must show every check, `CodeRabbit` included, as `pass` or `skipping`. If CodeRabbit's check failed, treat it like any failed check in step 3.
 - Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
 
