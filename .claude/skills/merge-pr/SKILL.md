@@ -29,7 +29,7 @@ Anything else: stop and explain why. Examples are a PR into `main` from a branch
 
 ## 3. Gate on checks and mergeability
 
-- `gh pr checks <n>`. If any check is pending, wait with `gh pr checks <n> --watch`. The `CodeRabbit` check is CodeRabbit's review in progress; step 5 waits for it, so don't hold this step on it.
+- `gh pr checks <n>`. If any check other than `CodeRabbit` is pending, wait for those checks only. `gh pr checks <n> --watch` would also wait on `CodeRabbit`, which is CodeRabbit's review in progress and is waited for in step 5, in parallel with Codex. So use Monitor with an until-loop on `gh pr checks <n> --json name,bucket --jq '[.[] | select(.name != "CodeRabbit" and .bucket == "pending")] | length'` reaching `0`.
 - If anything failed, stop and don't merge. Show the failing job's log with `gh run view <run-id> --log-failed`, summarise the cause, and propose a fix. Fixes land on `dev`, never on `main`.
 - A check reported as `skipping` counts as passing. Dependency review and the promotion guard skip on push runs.
 - `mergeable` must be `MERGEABLE`. If it is `CONFLICTING`, stop.
@@ -66,7 +66,7 @@ Two bots review PRs here, and both must be settled before a merge: the owner add
 
 ### CodeRabbit
 
-`coderabbitai[bot]` reviews every push on its own and shows a `CodeRabbit` check while it works. Each finding is an inline review thread; its review summary also lists them by severity (Critical, Major, Minor, Trivial). Check its state for the current head:
+`coderabbitai[bot]` reviews every push on its own and shows a `CodeRabbit` check while it works. Most findings are inline review threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. The review body lists all of them by severity (Critical, Major, Minor, Trivial). Check its state for the current head:
 
 ```
 node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
@@ -76,8 +76,8 @@ node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 - `stale`: no review of the head and nothing running (CodeRabbit may skip a push). Comment `@coderabbitai review` and wait.
 - `none`: CodeRabbit has not seen the PR. Ask with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
 - `quota`: it posted a rate-limit notice. Carry on and say the PR had no CodeRabbit review.
-- `done-clean`: no open CodeRabbit thread.
-- `done-found`: triage each open thread the script lists. Treat Critical and Major as P1 for the blocking rule, Minor and Trivial as P2 and below.
+- `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
+- `done-found`: triage every finding the script lists: each finding in an open thread, and each body-only finding. Treat Critical and Major as P1 for the blocking rule, Minor and Trivial as P2 and below.
 
 A thread you resolve stays resolved; CodeRabbit may also resolve its own threads once a push fixes them. After a fix, CodeRabbit re-reviews the new head without being asked.
 
@@ -105,6 +105,8 @@ Confirm the problem yourself before deciding anything: read the code it points a
 | **Fix on the branch** | The problem is real, the fix is small (a few lines, no design decision) and it belongs to this PR's change | Fix it on the PR's branch. On a promotion the branch is `dev`, which takes changes through issue branches, so open a quick issue branch into `dev` for the fix, merge it, and the promotion picks it up. Push, reply in the finding's thread naming the fixing commit, and resolve the thread. |
 | **Follow-up issue** | The problem is real, but the fix is large, outside this PR's scope or needs a decision | `gh issue create` with the finding, a link to the comment and a `review-followup` label (create it with `gh label create review-followup` if it is missing). Reply in the thread with the issue link. |
 | **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. |
+
+A body-only CodeRabbit finding has no thread to reply in or resolve. Record its outcome in one PR comment (`gh pr comment <n>`) that quotes each such finding's first sentence with its outcome; the next review of the head no longer lists it unless CodeRabbit raises it again.
 
 Blocking rule: a P1 finding (a bug or security problem that this PR introduces) must be fixed before the merge, even if the fix is bigger than a "fix on the branch" normally is. If it can't be fixed reasonably now, leave the PR open, file the follow-up and report it. Follow-ups for P2 and below don't block, but list them in the report.
 

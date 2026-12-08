@@ -2,47 +2,76 @@
 // Reports the CodeRabbit review state of a PR for its current head commit.
 // Usage: node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <pr-number>
 //
-// CodeRabbit reviews every push on its own (unlike Codex), posts a "CodeRabbit"
-// check on the head, and files each finding as an inline review thread.
+// CodeRabbit reviews every push on its own (unlike Codex) and posts a "CodeRabbit"
+// check on the head. Most findings are inline review threads; some (architecture
+// findings) appear only in the review body, with no thread.
 //
 // First line is one of:
-//   done-clean   the head is reviewed and no CodeRabbit thread is open
-//   done-found   the head is reviewed and CodeRabbit threads are open (listed below)
+//   done-clean   the head is reviewed, no CodeRabbit thread is open and its review has no body-only finding
+//   done-found   the head is reviewed and has findings (listed below)
 //   running      the CodeRabbit check on the head is still pending
 //   stale        no review of the head yet and no check running: comment "@coderabbitai review"
 //   quota        CodeRabbit posted a rate-limit notice instead of reviewing
 //   none         CodeRabbit has not touched this PR at all
-// Open threads follow, one block each, with the comment id to reply to.
+// Findings follow, one block each: open threads with the comment id to reply to,
+// then body-only findings with their severity and the review they came from.
 import { execFileSync } from "node:child_process";
 
 const n = process.argv[2];
 if (!n) throw new Error("usage: coderabbit-review.mjs <pr-number>");
-const BOT = "coderabbitai";
+// Match the GitHub App's bot account, not a login prefix a person could register.
+// REST reports it as "coderabbitai[bot]" (type Bot), GraphQL as "coderabbitai" (__typename Bot).
+const isBotRest = (u) => u?.login === "coderabbitai[bot]" && u?.type === "Bot";
+const isBotGql = (a) => a?.login === "coderabbitai" && a?.__typename === "Bot";
 const run = (...a) => execFileSync("gh", a, { encoding: "utf8", maxBuffer: 64 << 20 });
 const gh = (...a) => JSON.parse(run(...a));
 const [owner, name] = gh("repo", "view", "--json", "nameWithOwner").nameWithOwner.split("/");
 const head = gh("pr", "view", n, "--json", "headRefOid").headRefOid;
-const isBot = (login) => login?.startsWith(BOT);
 
 const pages = (path) => gh("api", "--paginate", "--slurp", path).flat();
-const comments = pages(`repos/${owner}/${name}/issues/${n}/comments`).filter((c) => isBot(c.user.login));
-const reviews = pages(`repos/${owner}/${name}/pulls/${n}/reviews`).filter((r) => isBot(r.user.login));
+const comments = pages(`repos/${owner}/${name}/issues/${n}/comments`).filter((c) => isBotRest(c.user));
+const reviews = pages(`repos/${owner}/${name}/pulls/${n}/reviews`).filter((r) => isBotRest(r.user));
 const check = gh("pr", "checks", n, "--json", "name,state").find((c) => c.name === "CodeRabbit");
 
-const threads = gh(
-  "api", "graphql", "-F", `owner=${owner}`, "-F", `name=${name}`, "-F", `n=${n}`, "-f",
-  `query=query($owner:String!,$name:String!,$n:Int!){repository(owner:$owner,name:$name){pullRequest(number:$n){
-    reviewThreads(first:100){nodes{isResolved path line comments(first:1){nodes{author{login} databaseId body}}}}}}}`,
-).data.repository.pullRequest.reviewThreads.nodes
-  .filter((t) => !t.isResolved && isBot(t.comments.nodes[0]?.author?.login));
+// Follow the cursor: one page of 100 can hide an open thread behind resolved ones.
+const threads = [];
+for (let after = null; ; ) {
+  const page = gh(
+    "api", "graphql", "-F", `owner=${owner}`, "-F", `name=${name}`, "-F", `n=${n}`,
+    ...(after ? ["-f", `after=${after}`] : []), "-f",
+    `query=query($owner:String!,$name:String!,$n:Int!,$after:String){repository(owner:$owner,name:$name){pullRequest(number:$n){
+      reviewThreads(first:100,after:$after){pageInfo{hasNextPage endCursor}
+        nodes{isResolved path line comments(first:1){nodes{author{login __typename} databaseId body}}}}}}}`,
+  ).data.repository.pullRequest.reviewThreads;
+  threads.push(...page.nodes.filter((t) => !t.isResolved && isBotGql(t.comments.nodes[0]?.author)));
+  if (!page.pageInfo.hasNextPage) break;
+  after = page.pageInfo.endCursor;
+}
 
-const reviewedHead = reviews.some((r) => r.commit_id === head);
+// Body-only findings: rows under a severity badge in the "Actionable comments" part of
+// a review of the head. Rows that link to an inline thread ("actionable-inline") are
+// already covered by the threads above.
+const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")
+  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+const headReviews = reviews.filter((r) => r.commit_id === head);
+const bodyFindings = [];
+for (const r of headReviews) {
+  const actionable = r.body.split(/^## Actionable comments/m)[1]?.split(/^---$/m)[0] ?? "";
+  for (const section of actionable.split("<details>").slice(1)) {
+    const severity = section.match(/alt="([A-Za-z]+)"/)?.[1] ?? "?";
+    for (const row of section.split("<!-- actionable-architecture-row:start -->").slice(1)) {
+      bodyFindings.push({ severity, review: r.id, text: strip(row.split(/<\/li>|<li>|<\/ol>/)[0]) });
+    }
+  }
+}
+
+const reviewedHead = headReviews.length > 0;
 let state;
 if (!comments.length && !reviews.length && !check) state = "none";
 else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) state = "running";
 else if (comments.some((c) => /rate limit/i.test(c.body)) && !reviewedHead) state = "quota";
 else if (!reviewedHead && !(check && check.state === "SUCCESS")) state = "stale";
-else state = threads.length ? "done-found" : "done-clean";
+else state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
 
 const last = reviews.at(-1)?.commit_id;
 console.log(state);
@@ -50,5 +79,8 @@ console.log(`head ${head.slice(0, 12)}, last reviewed ${last ? last.slice(0, 12)
 for (const t of threads) {
   const c = t.comments.nodes[0];
   const title = c.body.match(/\*\*([^*\n]{8,200})\*\*\s*\n/g)?.at(-1)?.replace(/\*\*/g, "").trim() ?? "";
-  console.log(`\n--- ${t.path}:${t.line ?? "?"} (comment ${c.databaseId})\n${title}\n${c.body.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "").trim().slice(0, 1500)}`);
+  console.log(`\n--- thread ${t.path}:${t.line ?? "?"} (comment ${c.databaseId})\n${title}\n${strip(c.body)}`);
+}
+for (const f of bodyFindings) {
+  console.log(`\n--- body-only ${f.severity} (review ${f.review}, no thread)\n${f.text}`);
 }
