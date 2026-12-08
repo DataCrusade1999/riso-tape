@@ -38,7 +38,7 @@ The local machine is slow, so prefer letting CI run full builds: push to `dev` a
 
 ## Workflow rules
 
-- Work on `dev` (default branch; direct pushes are fine). `main` only takes `dev` via PR, merged with a merge commit. Required checks: `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review`, `promotion guard`. Renaming a CI job means updating the `main-promotion` ruleset.
+- Work on `dev` (default branch; direct pushes are fine). `main` only takes `dev` via PR, merged with a merge commit. Required checks: `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review`, `promotion guard`. Renaming a CI job means updating the `main-promotion` ruleset. Merge PRs with `/merge-pr [n]` (`.claude/skills/merge-pr`): it gates on the checks, previews the release and verifies it afterwards.
 - **Commit subjects must be Conventional Commits.** `.github/workflows/release.yml` derives the semver bump from them on every push to `main`: `!`/`BREAKING CHANGE` gives major, `feat` minor, `fix`/`perf`/`revert` patch, anything else nothing. It only counts commits touching `packages/core` or `tokens`. The version is stamped on the runner; never bump `package.json` by hand.
 - End commit messages with `Signed-off-by: Ashutosh Pandey <ashutosh.pandeyhlr007@gmail.com>`.
 - Actions must be pinned by full SHA, and only GitHub-owned actions and `ossf/*` are allowed. Add any other action owner to the repo's allowed list first.
