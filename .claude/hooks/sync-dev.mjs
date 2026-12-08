@@ -39,8 +39,15 @@ const local = out(["rev-parse", "--verify", "--quiet", "refs/heads/dev"]);
 const remote = out(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/dev"]);
 if (!local || !remote || local === remote) process.exit(0);
 
-const current = out(["symbolic-ref", "--quiet", "--short", "HEAD"]);
-const onDev = current === "dev";
+// The worktree that has dev checked out, if any (this one or a linked one).
+// dev then moves there with `reset --keep`, which refuses rather than touch
+// uncommitted edits that would conflict; otherwise `branch -f` moves it.
+let devDir = null;
+for (const block of (out(["worktree", "list", "--porcelain"]) ?? "").split(/\n\n+/)) {
+  if (/^branch refs\/heads\/dev$/m.test(block)) devDir = block.match(/^worktree (.+)$/m)[1];
+}
+const moveDev = (to) =>
+  devDir ? git(["reset", "--keep", to], { cwd: devDir }) : git(["branch", "-f", "dev", to]);
 const isAncestor = (a, b) => git(["merge-base", "--is-ancestor", a, b]).status === 0;
 
 // Local commits whose patch is not already on origin/dev ("+" lines).
@@ -49,7 +56,7 @@ const unique = (out(["cherry", "origin/dev", "dev"]) ?? "").split("\n").filter((
 if (isAncestor(remote, local)) process.exit(0); // only unpushed work on top; leave it
 
 if (isAncestor(local, remote) || unique.length === 0) {
-  const r = onDev ? git(["reset", "--keep", "origin/dev"]) : git(["branch", "-f", "dev", "origin/dev"]);
+  const r = moveDev("origin/dev");
   if (r.status === 0) say(`local dev moved to origin/dev (${remote.slice(0, 7)}).`);
   else say(`could not move local dev to origin/dev: ${r.stderr.trim()}`);
   process.exit(0);
@@ -68,9 +75,9 @@ try {
     say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\` on dev.`);
   } else {
     const rebased = out(["rev-parse", "HEAD"], { cwd: dir });
-    const move = onDev ? git(["reset", "--keep", rebased]) : git(["branch", "-f", "dev", rebased]);
+    const move = moveDev(rebased);
     if (move.status === 0) say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
-    else say(`rebased dev's commits but could not move dev (uncommitted changes would conflict); dev is unchanged: ${move.stderr.trim()}`);
+    else say(`rebased dev's commits but could not move dev; it is unchanged: ${move.stderr.trim()}`);
   }
 } finally {
   git(["worktree", "remove", "--force", dir]);
