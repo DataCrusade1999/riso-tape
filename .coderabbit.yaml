@@ -56,6 +56,9 @@ reviews:
         unless the result loses work silently in normal use. Prefer failing safe (do nothing and report) over adding locking.
   # Our own CI checks the PR title; the issue link is part of the workflow.
   pre_merge_checks:
+    # Deprecated in the schema but still on by default: a docstring-coverage warning on every PR.
+    docstrings:
+      mode: "off"
     title:
       mode: "off"
     description:
