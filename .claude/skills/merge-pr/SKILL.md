@@ -90,7 +90,8 @@ node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
 ```
 
 - `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand.
-- `stale`: the head moved since the last review. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
+- `approved`: Codex already passed this PR, with a clean review ("Didn't find any major issues") or a 👍 reaction on the PR, at an earlier commit. **Don't ask it to review again**; CodeRabbit covers later pushes. Treat this like `done-clean`.
+- `stale`: the head moved since the last review, and Codex hasn't passed the PR yet. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
 - `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, carry on and say there was no bot review.
 - `quota`: Codex posted a usage-limit notice instead of reviewing. Carry on, and say in the report that the PR had no bot review.
 - `done-clean`: nothing to triage.
@@ -110,7 +111,7 @@ A body-only CodeRabbit finding has no thread to reply in or resolve. Record its 
 
 Blocking rule: a P1 finding (a bug or security problem that this PR introduces) must be fixed before the merge, even if the fix is bigger than a "fix on the branch" normally is. If it can't be fixed reasonably now, leave the PR open, file the follow-up and report it. Follow-ups for P2 and below don't block, but list them in the report.
 
-Each fix pushed means a new head, so go back to the top of this step: `@codex review` (CodeRabbit needs no prompt), wait for both, triage again. Stop once each bot's review of the head is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
+Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit needs no prompt), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
 
 To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
 
