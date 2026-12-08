@@ -55,6 +55,13 @@ const unique = (out(["cherry", "origin/dev", "dev"]) ?? "").split("\n").filter((
 
 if (isAncestor(remote, local)) process.exit(0); // only unpushed work on top; leave it
 
+// `git cherry` skips merge commits, so a local merge's own edits would be invisible
+// to `unique` and lost by a reset. Leave dev alone if it has any unpushed merge.
+if (!isAncestor(local, remote) && out(["rev-list", "--merges", "origin/dev..dev"])) {
+  say("local dev has merge commits that are not on origin/dev; dev is unchanged. Rebase or reset it yourself.");
+  process.exit(0);
+}
+
 if (isAncestor(local, remote) || unique.length === 0) {
   const r = moveDev("origin/dev");
   if (r.status === 0) say(`local dev moved to origin/dev (${remote.slice(0, 7)}).`);
