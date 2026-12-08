@@ -23,9 +23,12 @@ The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens
 The package isn't on npm yet. Until it is, install the tarball from the [latest release](https://github.com/DataCrusade1999/riso-tape/releases/latest):
 
 ```sh
-gh release download -R DataCrusade1999/riso-tape -p "datacrusade1999-riso-tape-*.tgz"
-npm install ./datacrusade1999-riso-tape-*.tgz
+V=$(gh release view -R DataCrusade1999/riso-tape --json tagName -q .tagName | sed 's/^v//')
+gh release download "v$V" -R DataCrusade1999/riso-tape -p "datacrusade1999-riso-tape-$V.tgz" -D vendor
+npm install "./vendor/datacrusade1999-riso-tape-$V.tgz"
 ```
+
+npm records this as a `file:` dependency, so commit `vendor/` along with `package.json`; otherwise `npm ci` fails on a fresh checkout.
 
 ```css
 /* CSS variables: light in :root, dark under [data-theme="dark"] */
@@ -62,7 +65,7 @@ Every export is listed in the [package README](packages/core/README.md).
 **Signed and verifiable.** Releases are immutable and carry a Sigstore build-provenance attestation. Check the tarball you downloaded:
 
 ```sh
-gh attestation verify datacrusade1999-riso-tape-*.tgz -R DataCrusade1999/riso-tape
+gh attestation verify "vendor/datacrusade1999-riso-tape-$V.tgz" -R DataCrusade1999/riso-tape
 ```
 
 ## Roadmap
