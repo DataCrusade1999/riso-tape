@@ -150,7 +150,8 @@ GitHub's rebase merge re-creates each commit with a new SHA. Until `dev` is rese
    `gh run list -w Release -b main -L 1 --json databaseId,headSha,status`. Confirm its `headSha` is `git rev-parse origin/main`, then watch it with `gh run watch <id> --exit-status`.
 2. If the preview said `release=true`:
    - `gh release view vX.Y.Z --json url,assets` should list `datacrusade1999-riso-tape-X.Y.Z.tgz` and the matching `.sigstore.json`.
-   - Download the tarball into the session scratchpad, not the repo, and run `gh attestation verify <tgz> -R DataCrusade1999/riso-tape`.
+   - Download the tarball into the session scratchpad, not the repo, and run `gh attestation verify <tgz> -R DataCrusade1999/riso-tape` (the build provenance).
+   - The release must be immutable and signed: `gh release verify vX.Y.Z` checks GitHub's release attestation, and `gh release verify-asset vX.Y.Z <tgz>` checks the tarball against it. `gh api repos/{owner}/{repo}/releases/tags/vX.Y.Z --jq .immutable` must print `true`.
 3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). If the tag exists but the release is missing or incomplete, create the missing release for that tag with the same steps the workflow uses: pack from the tagged commit, attest, then `gh release create <tag> --verify-tag`. Don't delete or recreate anything; the tag rules forbid it anyway.
 
 ### Issue branch and dependency update
