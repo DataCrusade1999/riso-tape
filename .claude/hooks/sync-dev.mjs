@@ -10,8 +10,9 @@
 //   drops the ones already applied. On a conflict, or if uncommitted edits
 //   would clash, it changes nothing and reports.
 //
-// It also sets pull.rebase and rebase.autoStash for this repo, so a plain
-// `git pull` on dev does the same rebase. It prints a line only when it
+// It also sets pull.rebase and rebase.autoStash for this repo when they are
+// unset, so a plain `git pull` on dev does the same rebase; a value already
+// set in the repo's config is left alone. It prints a line only when it
 // changes something or needs attention. Offline or no dev branch: no-op.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
@@ -31,7 +32,7 @@ const origin = out(["remote", "get-url", "origin"]) ?? "";
 if (!/^(https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)DataCrusade1999\/riso-tape(\.git)?$/i.test(origin)) process.exit(0);
 
 for (const [key, value] of [["pull.rebase", "true"], ["rebase.autoStash", "true"]]) {
-  if (out(["config", "--local", key]) !== value) git(["config", "--local", key, value]);
+  if (out(["config", "--local", key]) === null) git(["config", "--local", key, value]);
 }
 
 // Bounded so an unreachable remote cannot hold session start for the whole hook timeout.
@@ -41,30 +42,54 @@ const remote = out(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/dev
 if (!local || !remote || local === remote) process.exit(0);
 
 // The worktree that has dev checked out, if any (this one or a linked one).
-// dev then moves there with `reset --keep`, which refuses rather than touch
-// uncommitted edits that would conflict; otherwise `branch -f` moves it.
 let devDir = null;
 for (const block of (out(["worktree", "list", "--porcelain"]) ?? "").split(/\n\n+/)) {
   if (/^branch refs\/heads\/dev$/m.test(block)) devDir = block.match(/^worktree (.+)$/m)[1];
 }
-const moveDev = (to) =>
-  devDir ? git(["reset", "--keep", to], { cwd: devDir }) : git(["branch", "-f", "dev", to]);
-const isAncestor = (a, b) => git(["merge-base", "--is-ancestor", a, b]).status === 0;
+
+// Moves dev from the tip read above (`local`) to `to`, or refuses and changes nothing.
+// Another terminal may act while this runs, so every guard is checked right before the move.
+// Not checked out: update-ref with the old value is an atomic compare-and-swap.
+// Checked out: the worktree must still be on dev at `local` with nothing staged, and
+// `reset --keep` then refuses rather than touch working-tree edits that would conflict.
+const moveDev = (to) => {
+  if (!devDir) return git(["update-ref", "refs/heads/dev", to, local]);
+  const refuse = (why) => ({ status: 1, stderr: why });
+  if (out(["symbolic-ref", "-q", "HEAD"], { cwd: devDir }) !== "refs/heads/dev") return refuse(`${devDir} no longer has dev checked out`);
+  if (out(["rev-parse", "HEAD"], { cwd: devDir }) !== local) return refuse("dev gained a commit meanwhile");
+  if (git(["diff", "--cached", "--quiet"], { cwd: devDir }).status !== 0) return refuse(`${devDir} has staged changes`);
+  return git(["reset", "--keep", to], { cwd: devDir });
+};
+// Any git failure in the history checks below stops the script with dev unchanged:
+// reading a failure as "no unique commits" or "not an ancestor" could discard work.
+const bail = (what) => {
+  say(`could not ${what}; dev is unchanged.`);
+  process.exit(0);
+};
+const isAncestor = (a, b) => {
+  const { status } = git(["merge-base", "--is-ancestor", a, b]);
+  if (status !== 0 && status !== 1) bail(`check whether ${a.slice(0, 7)} is an ancestor of ${b.slice(0, 7)}`);
+  return status === 0;
+};
 
 // Local commits whose patch is not already on origin/dev ("+" lines).
-const unique = (out(["cherry", "origin/dev", "dev"]) ?? "").split("\n").filter((l) => l.startsWith("+"));
+const cherry = out(["cherry", remote, local]);
+if (cherry === null) bail("compare local dev with origin/dev");
+const unique = cherry.split("\n").filter((l) => l.startsWith("+"));
 
 if (isAncestor(remote, local)) process.exit(0); // only unpushed work on top; leave it
 
 // `git cherry` skips merge commits, so a local merge's own edits would be invisible
 // to `unique` and lost by a reset. Leave dev alone if it has any unpushed merge.
-if (!isAncestor(local, remote) && out(["rev-list", "--merges", "origin/dev..dev"])) {
+const merges = out(["rev-list", "--merges", `${remote}..${local}`]);
+if (merges === null) bail("list local dev's merge commits");
+if (!isAncestor(local, remote) && merges) {
   say("local dev has merge commits that are not on origin/dev; dev is unchanged. Rebase or reset it yourself.");
   process.exit(0);
 }
 
 if (isAncestor(local, remote) || unique.length === 0) {
-  const r = moveDev("origin/dev");
+  const r = moveDev(remote);
   if (r.status === 0) say(`local dev moved to origin/dev (${remote.slice(0, 7)}).`);
   else say(`could not move local dev to origin/dev: ${r.stderr.trim()}`);
   process.exit(0);
@@ -76,7 +101,7 @@ if (isAncestor(local, remote) || unique.length === 0) {
 // changes nothing) if the edits would conflict.
 const dir = mkdtempSync(join(tmpdir(), "sync-dev-"));
 try {
-  execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, "dev"]);
+  execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, local]);
   const r = git(["rebase", "--no-update-refs", "origin/dev"], { cwd: dir });
   if (r.status !== 0) {
     git(["rebase", "--abort"], { cwd: dir });
