@@ -19,7 +19,9 @@
 #
 # The release holds the `npm pack` tarball, its Sigstore build-provenance
 # bundle as <tarball>.sigstore.json, and the attestation
-# (`gh attestation verify <tgz> -R DataCrusade1999/riso-tape`).
+# (`gh attestation verify <tgz> -R DataCrusade1999/riso-tape`). Releases are
+# immutable, so GitHub also signs a release attestation over the tag and
+# assets (`gh release verify <tag>`, `gh release verify-asset <tag> <tgz>`).
 # The same tarball is then published to npm with trusted publishing: OIDC,
 # no stored token, and npm adds provenance on its own. A trusted publisher
 # can only be configured on a package that already exists, so the very
@@ -163,6 +165,12 @@ jobs:
 
       # The bundle rides along as <tarball>.sigstore.json, the extension
       # OpenSSF Scorecard counts as a signed release.
+      # Releases are immutable (#32): once published, the tag and assets are
+      # locked and GitHub signs a release attestation (`gh release verify`).
+      # Assets can't be added after publishing, so the release is created as a
+      # draft, given its assets, then published. A draft left by a run that
+      # died part-way is deleted and rebuilt; a draft has no tag yet, so
+      # nothing published is touched.
       - name: Create the release
         if: steps.version.outputs.release == 'true'
         env:
@@ -172,8 +180,30 @@ jobs:
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
           set -euo pipefail
+          # Only a missing release counts as "none". Any other gh failure (an
+          # outage, rate limiting, a token problem) stops here rather than
+          # rebuilding a release that may already exist.
+          if OUT=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>&1); then
+            DRAFT="$OUT"
+          elif [ "$OUT" = "release not found" ]; then
+            DRAFT=none
+          else
+            echo "::error::gh release view $TAG failed: $OUT"
+            exit 1
+          fi
+          case "$DRAFT" in
+            false)
+              echo "$TAG is already released - nothing to do."
+              exit 0
+              ;;
+            true)
+              echo "Deleting the draft $TAG left by an earlier attempt."
+              gh release delete "$TAG" --yes
+              ;;
+          esac
           cp "$BUNDLE" "$FILE.sigstore.json"
-          gh release create "$TAG" "$FILE" "$FILE.sigstore.json" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
+          gh release create "$TAG" "$FILE" "$FILE.sigstore.json" --draft --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
+          gh release edit "$TAG" --draft=false
 
       # Publishes the attested tarball from this commit's GitHub Release. It
       # runs on every run, not only when a version was just cut: on a re-run
