@@ -101,24 +101,122 @@ h2 { margin: 0 0 20px; font-family: var(--name); font-weight: 800; font-size: 44
   .track-desc { flex: 1; }
 }
 
-/* DNS, live */
-.dns-card { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 20px; border: 3px solid var(--navy); border-radius: 6px; box-shadow: 5px 5px 0 var(--blue); }
-.dns-side { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; flex: 1 1 280px; }
-.status { margin: 0; display: flex; align-items: center; gap: 10px; min-height: 28px; font-weight: 800; font-size: 22px; }
-.dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--navy); background: var(--paper); }
-.dot-live { background: var(--blue); animation: pulse 1.5s ease-in-out infinite; }
-@keyframes pulse { 50% { box-shadow: 0 0 0 5px rgba(0, 120, 191, 0.25); } }
-.counters { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; align-self: stretch; }
-.counters > div { flex: 1 1 var(--layout-track-min-counter); }
-.counters dt { font-size: 15px; font-weight: 700; }
-.counters dd { margin: 4px 0 0; font-family: var(--count); font-size: 24px; font-variant-numeric: tabular-nums; min-width: 4ch; }
+/* DNS, live (DESIGN.md 3.6, 3.14 to 3.16). Summary strip first, then chart and log 7:5, then the breakdowns. */
+.dns-card { display: flex; flex-direction: column; gap: 20px; padding: 20px; border: 3px solid var(--navy); border-radius: 6px; box-shadow: 5px 5px 0 var(--blue); }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.strip-main { flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px; }
+.counters { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
+.counters > div { flex: 1 1 140px; }
+.counters dt { font-size: 16px; font-weight: 700; }
+.counters dd { margin: 4px 0 0; font-family: var(--count); font-size: 28px; font-variant-numeric: tabular-nums; min-width: 6ch; }
 .btn { min-height: 48px; min-width: 120px; padding: 0 24px; border: 2px solid var(--navy); border-radius: 6px; background: var(--deep); color: var(--paper); font: 800 18px var(--body); cursor: pointer; }
-.caption { flex: 1 0 100%; margin: 0; font-size: 16px; line-height: 1.5; }
+.caption { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* Heartbeat and status badge */
+.hb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 56px; }
+.hb-dot { position: relative; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--navy); background: var(--pink); }
+.hb-dot::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--pink); opacity: 0; }
+.hb-p0 { animation: beat0 900ms ease-out; }
+.hb-p1 { animation: beat1 900ms ease-out; }
+.hb-p0::after { animation: ring0 900ms ease-out; }
+.hb-p1::after { animation: ring1 900ms ease-out; }
+.hb-off { background: var(--paper); }
+@keyframes beat0 { from { transform: scale(1.35); } }
+@keyframes beat1 { from { transform: scale(1.35); } }
+@keyframes ring0 { from { inset: -2px; opacity: 1; } to { inset: -14px; opacity: 0; } }
+@keyframes ring1 { from { inset: -2px; opacity: 1; } to { inset: -14px; opacity: 0; } }
+@keyframes fill0 { from, to { background: var(--navy); } }
+@keyframes fill1 { from, to { background: var(--navy); } }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 6px; font-size: 18px; font-weight: 800; }
+.badge-live { background: var(--navy); color: var(--paper); }
+.badge-paused { padding: 1px 10px; border: 2px solid var(--deep); color: var(--deep); }
+.hb-since { min-width: 190px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.since-short { display: none; }
+
+/* Stale banner: red fill, navy text, triangle */
+.stale { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #f56a76; color: var(--navy); border: 2px solid var(--navy); border-radius: 6px; }
+.stale p { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
+
+/* Panels */
+.dash, .dash-low { display: flex; flex-wrap: wrap; gap: 20px var(--layout-grid-gap); }
+.panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.panel h3 { margin: 0; font-size: 22px; font-weight: 800; }
+.dash { flex-direction: column; }
+.box { flex: 1 1 min(280px, 100%); padding: 14px; border: 2px solid var(--navy); border-radius: 6px; }
+.summary, .note, .readout { margin: 0; font-size: 16px; line-height: 1.45; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Live chart */
+.legend { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 700; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.sw { position: relative; display: inline-block; width: 16px; height: 16px; background: var(--blue); border-radius: 2px; overflow: hidden; }
+.sw-ink { position: absolute; inset: 50% 0 0; background: var(--pink); mix-blend-mode: multiply; }
+.frame { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(240px, 1fr) auto; gap: 4px 8px; }
+.yaxis { position: relative; width: 3.5ch; font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.yaxis span { position: absolute; right: 0; transform: translateY(-50%); }
+.yaxis span:last-child { transform: translateY(50%); }
+.plot { display: flex; align-items: flex-end; height: 100%; min-height: 240px; padding: 0 2px; border: 2px solid var(--navy); border-bottom-width: 3px; background: linear-gradient(var(--navy), var(--navy)) 0 75% / 100% 1px no-repeat; cursor: crosshair; }
+.plot:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+.col { flex: 1; display: flex; align-items: flex-end; height: 100%; padding: 0 1px; }
+.col[data-sel='true'] { background: rgba(29, 35, 64, 0.08); }
+.bar { position: relative; width: 100%; min-height: 2px; background: var(--blue); border-radius: 2px 2px 0 0; overflow: hidden; }
+.bar .ink { position: absolute; left: 0; right: 0; bottom: 0; background: var(--pink); mix-blend-mode: multiply; }
+.bar-ghost { height: 100%; border: 2px dotted var(--deep); background: radial-gradient(circle, rgba(0, 120, 191, 0.3) 1.2px, transparent 1.6px) 0 0 / 6px 6px; border-radius: 2px 2px 0 0; }
+.col[data-sel='true'] .bar { outline: 2px solid var(--navy); }
+.xaxis { grid-column: 2; display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; }
+.chart-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; }
+.readout { font-variant-numeric: tabular-nums; }
+.textbtn { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--deep); font: 700 16px var(--body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.textbtn:hover { color: var(--navy); text-decoration-color: var(--pink); }
+.tablewrap { max-height: 360px; overflow: auto; border: 2px solid var(--navy); }
+.tablewrap table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tablewrap th, .tablewrap td { padding: 6px 10px; border-bottom: 1px solid rgba(29, 35, 64, 0.25); text-align: left; }
+.tablewrap thead th { position: sticky; top: 0; background: var(--paper); border-bottom: 2px solid var(--navy); }
+.tablewrap .num { text-align: right; }
+
+/* Live log */
+.log-box { min-height: calc(12 * 48px + 4px); overflow: hidden; border: 2px solid var(--navy); container-type: inline-size; }
+.log-box ul { margin: 0; padding: 0; list-style: none; }
+.row { display: grid; grid-template-columns: 72px 96px minmax(0, 1fr) 112px; align-items: center; gap: 0 10px; min-height: 48px; padding: 4px 10px; border-bottom: 1px solid rgba(29, 35, 64, 0.2); }
+.row-new { animation: slidein 420ms ease-out; }
+@keyframes slidein { from { transform: translateY(-100%); opacity: 0; } }
+.r-time { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 15px; font-variant-numeric: tabular-nums; }
+.r-dev { font-size: 15px; font-weight: 700; }
+.r-dom { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 16px; overflow-wrap: anywhere; }
+.res { justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 1px 8px; border-radius: 6px; font-size: 16px; font-weight: 800; }
+.res-allowed { border: 2px solid var(--navy); }
+.res-cached { border: 2px dotted var(--deep); color: var(--deep); }
+.res-blocked { padding-left: 0; }
+.mark { position: relative; display: inline-block; width: 24px; height: 24px; background: var(--blue); }
+.mark span { position: absolute; left: 6px; top: 6px; width: 12px; height: 12px; background: var(--pink); mix-blend-mode: multiply; }
+/* A log narrower than 440px: two lines, time and chip, then source and domain. */
+@container (max-width: 439px) {
+  .row { grid-template-columns: auto minmax(0, 1fr) auto; min-height: 56px; gap: 2px 10px; }
+  .r-time { grid-row: 1; grid-column: 1 / 3; }
+  .res { grid-row: 1; grid-column: 3; }
+  .r-dev { grid-row: 2; grid-column: 1; }
+  .r-dom { grid-row: 2; grid-column: 2 / -1; }
+}
+
+/* Top blocked domains: a real order, so the rank column stays */
+.rank, .dm { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.rank li { display: grid; grid-template-columns: 2ch minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; }
+.rk-n { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rk-dom { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 15px; overflow-wrap: anywhere; }
+.rk-cnt { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gauge { grid-column: 2 / -1; height: 10px; border: 2px solid var(--navy); background: var(--paper); }
+.gauge span { display: block; height: 100%; background: var(--pink) linear-gradient(var(--blue), var(--blue)) 0 0 / 100% 50% no-repeat; background-blend-mode: multiply; }
+
+/* Breakdowns: dot-matrix bars */
+.dm li { display: grid; grid-template-columns: minmax(7ch, auto) minmax(0, 1fr) 4ch; gap: 10px; align-items: center; }
+.dm-label { font-size: 15px; font-weight: 700; }
+.dm-bar { height: 14px; background: radial-gradient(circle, rgba(29, 35, 64, 0.18) 1.4px, transparent 1.8px) 0 50% / 7px 7px; }
+.dm-bar span { display: block; height: 100%; background: radial-gradient(circle, var(--blue) 2.6px, transparent 3px) 0 50% / 7px 7px; }
+.dm-pct { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
 
 /* md and up: the section pair and the tool list use the grid gap */
 @media (min-width: 900px) {
   .tools ol { gap: var(--layout-grid-gap); }
-  .dns-card { gap: 20px var(--layout-grid-gap); }
 }
 
 /* lg: hero splits 6 and 6 */
@@ -127,9 +225,9 @@ h2 { margin: 0 0 20px; font-family: var(--name); font-weight: 800; font-size: 44
   .hero-art { grid-column: span 6; }
   .hero-text { grid-column: span 6; }
   h1 { font-size: clamp(48px, 6.5vw, 112px); }
-  /* live panel: reels 5 parts, readout 7 parts, each at least the panel minimum */
-  .slot-reels { flex: 5 1 var(--layout-track-min-panel); width: auto; max-width: var(--layout-cassette-max); }
-  .dns-side { flex: 7 1 var(--layout-track-min-panel); }
+  /* chart beside the log, 7:5; the plot grows to fill the row, up to 520px */
+  .dash { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .frame { grid-template-rows: minmax(240px, 520px) auto; }
 }
 
 /* xl: hero cassette 5, text 7 */
@@ -140,9 +238,21 @@ h2 { margin: 0 0 20px; font-family: var(--name); font-weight: 800; font-size: 44
 
 @media (max-width: 767px) {
   h2 { font-size: 36px; }
+  /* Phones: summary first. The reels are hidden (no WebGL; the heartbeat and counters carry the state). */
+  .dns-card { padding: 14px; }
+  .strip .slot-reels { display: none; }
+  .counters > div { flex: 1 1 40%; }
+  .counters dd { font-size: 24px; }
+  .since-long { display: none; }
+  .since-short { display: inline; }
+  .plot, .frame { min-height: 200px; grid-template-rows: 200px auto; }
+  .log-box { min-height: calc(8 * 56px + 4px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .press { transition: none; }
-  .spin, .dot-live { animation: none; }
+  .spin, .row-new, .hb-dot::after { animation: none; }
+  /* No scale or ring: the dot fills navy for 900ms on each report. */
+  .hb-p0 { animation: fill0 900ms steps(1, end); }
+  .hb-p1 { animation: fill1 900ms steps(1, end); }
 }

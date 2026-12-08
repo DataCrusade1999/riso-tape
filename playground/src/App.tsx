@@ -3,7 +3,7 @@ import { shouldLoad3D, useMedia } from './capability'
 import { useSim } from './sim'
 import ThreeBoundary from './ThreeBoundary'
 import HeroFallback from './fallbacks/HeroFallback'
-import ReelsFallback from './fallbacks/ReelsFallback'
+import DnsPanel from './DnsPanel'
 
 // The whole 3D module (three, R3F, drei) lives behind this import.
 const Scene3D = lazy(() => import('./three/Scene'))
@@ -28,7 +28,7 @@ export default function App() {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const narrow = useMedia('(max-width: 767px)')
   const coarse = useMedia('(pointer: coarse)')
-  const sim = useSim()
+  const sim = useSim(narrow, reduced)
 
   // Decide after first paint, so the 3D chunk never competes with it.
   useEffect(() => {
@@ -110,35 +110,14 @@ export default function App() {
 
         <section className="dns" aria-labelledby="dns-h">
           <h2 id="dns-h">DNS, live</h2>
-          <div className="dns-card">
-            <div className="slot slot-reels" ref={setReelsSlot} aria-hidden="true" data-ready={enabled && ready.reels}>
-              <ReelsFallback />
-            </div>
-            <div className="dns-side">
-              <p className="status" role="status">
-                <span className={sim.paused ? 'dot' : 'dot dot-live'} aria-hidden="true" />
-                {sim.paused ? 'Paused' : 'Live'}
-              </p>
-              <dl className="counters">
-                <div>
-                  <dt>Queries/s</dt>
-                  <dd>{sim.snap.qps}</dd>
-                </div>
-                <div>
-                  <dt>Queries today</dt>
-                  <dd>{sim.snap.today.toLocaleString('en-IN')}</dd>
-                </div>
-                <div>
-                  <dt>Blocked</dt>
-                  <dd>{sim.snap.blocked.toFixed(1)}%</dd>
-                </div>
-              </dl>
-              <button type="button" className="press btn" onClick={sim.toggle}>
-                {sim.paused ? 'Resume' : 'Pause'}
-              </button>
-            </div>
-            <p className="caption">Simulated data. The real page reads the VM&rsquo;s report every [N] seconds.</p>
-          </div>
+          <DnsPanel
+            state={sim.state}
+            cfg={sim.cfg}
+            paused={sim.state.paused}
+            onToggle={sim.toggle}
+            reelsSlotRef={setReelsSlot}
+            reelsReady={enabled && ready.reels}
+          />
         </section>
       </main>
 
