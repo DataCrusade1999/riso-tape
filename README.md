@@ -20,15 +20,9 @@ Most design systems look like software. **riso-tape looks like print**: two inks
 
 The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module.
 
-The package isn't on npm yet. Until it is, install the tarball from the [latest release](https://github.com/DataCrusade1999/riso-tape/releases/latest):
-
 ```sh
-V=$(gh release view -R DataCrusade1999/riso-tape --json tagName -q .tagName | sed 's/^v//')
-gh release download "v$V" -R DataCrusade1999/riso-tape -p "datacrusade1999-riso-tape-$V.tgz" -D vendor
-npm install "./vendor/datacrusade1999-riso-tape-$V.tgz"
+npm install @datacrusade1999/riso-tape
 ```
-
-npm records this as a `file:` dependency, so commit `vendor/` along with `package.json`; otherwise `npm ci` fails on a fresh checkout.
 
 ```css
 /* CSS variables: light in :root, dark under [data-theme="dark"] */
@@ -62,10 +56,11 @@ Every export is listed in the [package README](packages/core/README.md).
 
 <a href="https://ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
 
-**Signed and verifiable.** Releases are immutable and carry a Sigstore build-provenance attestation. Check the tarball you downloaded:
+**Signed and verifiable.** Every [GitHub release](https://github.com/DataCrusade1999/riso-tape/releases) carries the tarball with a Sigstore build-provenance attestation, and every release from v0.1.1 on is immutable. Check the latest yourself:
 
 ```sh
-gh attestation verify "vendor/datacrusade1999-riso-tape-$V.tgz" -R DataCrusade1999/riso-tape
+gh release download -R DataCrusade1999/riso-tape -p "datacrusade1999-riso-tape-*.tgz" -O riso-tape.tgz --clobber
+gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 ```
 
 ## Roadmap
@@ -76,7 +71,7 @@ gh attestation verify "vendor/datacrusade1999-riso-tape-$V.tgz" -R DataCrusade19
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Specified in [DESIGN.md](DESIGN.md), not built yet |
 | 3D layer (`@datacrusade1999/riso-tape-3d`): React Three Fiber, lazy-loaded behind a capability check | Planned |
-| npm publish | Next |
+| npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing
 
