@@ -164,7 +164,7 @@ Rules for display faces:
 
 1. Only for the identity mark, hero lockups, section titles and big numerals. Never for body text, buttons, labels, table cells, form fields or navigation.
 2. Never below the face's minimum size. Below it, use Bricolage 800 at wdth 75.
-3. One display face per page, plus Sixtyfour when the page has readouts. A third face is a defect.
+3. One display face per page, plus Sixtyfour when the page has readouts. A third face is a defect. The one exception is a type specimen in the docs (`site/type/`), which shows every face so people can choose.
 4. The real text is in the DOM in the display face. The ghost is `aria-hidden`.
 5. Sentences in a display face are titles of at most 6 words.
 6. Wet Paint, Kablammo and Climate Crisis 2050 always have a plain readable alternative beside them, and are off on the phone tier (Climate Crisis may appear at YEAR 1979 only). B7 rule 1 sets 40px as the floor for every display face except the Sixtyfour readout, which is why Climate Crisis is 40 and not the 24 to 28px of the B6 previews.
