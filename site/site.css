@@ -170,3 +170,5 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .button { transition: none; }
 }
+
+p code { font-family: var(--rt-font-family-mono); font-size: 0.9em; }
