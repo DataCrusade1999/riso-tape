@@ -41,30 +41,39 @@ const local = out(["rev-parse", "--verify", "--quiet", "refs/heads/dev"]);
 const remote = out(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/dev"]);
 if (!local || !remote || local === remote) process.exit(0);
 
+// Any git failure in the checks below stops the script with dev unchanged: reading a
+// failure as "not checked out", "no unique commits" or "not an ancestor" could discard work.
+const bail = (what) => {
+  say(`could not ${what}; dev is unchanged.`);
+  process.exit(0);
+};
+
 // The worktree that has dev checked out, if any (this one or a linked one).
-let devDir = null;
-for (const block of (out(["worktree", "list", "--porcelain"]) ?? "").split(/\n\n+/)) {
-  if (/^branch refs\/heads\/dev$/m.test(block)) devDir = block.match(/^worktree (.+)$/m)[1];
-}
+const findDevDir = () => {
+  const list = out(["worktree", "list", "--porcelain"]);
+  if (list === null) bail("list worktrees");
+  const block = list.split(/\n\n+/).find((b) => /^branch refs\/heads\/dev$/m.test(b));
+  return block ? block.match(/^worktree (.+)$/m)[1] : null;
+};
+const devDir = findDevDir();
 
 // Moves dev from the tip read above (`local`) to `to`, or refuses and changes nothing.
 // Another terminal may act while this runs, so every guard is checked right before the move.
-// Not checked out: update-ref with the old value is an atomic compare-and-swap.
+// Not checked out: it must still not be checked out anywhere, and update-ref with the old
+// value is an atomic compare-and-swap.
 // Checked out: the worktree must still be on dev at `local` with nothing staged, and
 // `reset --keep` then refuses rather than touch working-tree edits that would conflict.
 const moveDev = (to) => {
-  if (!devDir) return git(["update-ref", "refs/heads/dev", to, local]);
   const refuse = (why) => ({ status: 1, stderr: why });
+  if (!devDir) {
+    const now = findDevDir();
+    if (now) return refuse(`dev was checked out in ${now} meanwhile`);
+    return git(["update-ref", "refs/heads/dev", to, local]);
+  }
   if (out(["symbolic-ref", "-q", "HEAD"], { cwd: devDir }) !== "refs/heads/dev") return refuse(`${devDir} no longer has dev checked out`);
   if (out(["rev-parse", "HEAD"], { cwd: devDir }) !== local) return refuse("dev gained a commit meanwhile");
   if (git(["diff", "--cached", "--quiet"], { cwd: devDir }).status !== 0) return refuse(`${devDir} has staged changes`);
   return git(["reset", "--keep", to], { cwd: devDir });
-};
-// Any git failure in the history checks below stops the script with dev unchanged:
-// reading a failure as "no unique commits" or "not an ancestor" could discard work.
-const bail = (what) => {
-  say(`could not ${what}; dev is unchanged.`);
-  process.exit(0);
 };
 const isAncestor = (a, b) => {
   const { status } = git(["merge-base", "--is-ancestor", a, b]);
@@ -102,7 +111,8 @@ if (isAncestor(local, remote) || unique.length === 0) {
 const dir = mkdtempSync(join(tmpdir(), "sync-dev-"));
 try {
   execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, local]);
-  const r = git(["rebase", "--no-update-refs", "origin/dev"], { cwd: dir });
+  // Onto the origin/dev commit checked above, not the name, which a concurrent fetch may move.
+  const r = git(["rebase", "--no-update-refs", remote], { cwd: dir });
   if (r.status !== 0) {
     git(["rebase", "--abort"], { cwd: dir });
     say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\` on dev.`);
