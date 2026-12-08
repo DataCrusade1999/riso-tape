@@ -35,9 +35,25 @@ const mix = (top, under, alpha, blend) =>
     return layer * alpha + under[i] * (1 - alpha);
   });
 
-/** Background is a token path or { color, alpha, over, blend? }: a translucent ink over another colour. */
+/**
+ * A colour is a token path, { color, alpha, over, blend? } (a translucent ink over another colour),
+ * { ground, role } (that role of a ground, e.g. its link ink) or { ground, screen: true }: the
+ * ground's dot ink at the dither shade it uses, over its surface, read from the same tokens
+ * css/grounds.css uses. A screen with no shade prints opaque dots, so alpha 1.
+ */
 function resolveColour(tree, spec) {
   if (typeof spec === "string") return parseHex(resolveValue(tree, spec));
+  if (spec.ground) {
+    const ground = tree.ground[spec.ground];
+    if (!ground) throw new Error(`No ground named ${spec.ground}`);
+    const path = (role) => `ground.${spec.ground}.${role}`;
+    if (!spec.screen) return parseHex(resolveValue(tree, path(spec.role)));
+    const screen = ground.surface.$extensions?.["riso-tape"]?.screen;
+    if (!screen || screen.second) throw new Error(`Ground ${spec.ground} has no single-ink screen`);
+    const alpha = screen.shade ? Number(resolveValue(tree, `dither.shade.${screen.shade}`)) : 1;
+    if (!(alpha >= 0 && alpha <= 1)) throw new Error(`dither.shade.${screen.shade} is not an opacity from 0 to 1`);
+    return mix(parseHex(resolveValue(tree, path("dot"))), parseHex(resolveValue(tree, path("surface"))), alpha);
+  }
   return mix(parseHex(resolveValue(tree, spec.color)), parseHex(resolveValue(tree, spec.over)), spec.alpha, spec.blend);
 }
 
