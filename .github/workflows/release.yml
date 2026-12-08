@@ -64,8 +64,24 @@ jobs:
 
       - name: Determine next version
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          # A run that died between creating the draft release and publishing
+          # it may leave the tag at HEAD (#32). Resume that version: the
+          # release step deletes the draft and rebuilds it.
+          HEAD_TAG=$(git describe --exact-match --match 'v[0-9]*' HEAD 2>/dev/null || true)
+          if [ -n "$HEAD_TAG" ] && [ "$(gh release view "$HEAD_TAG" --json isDraft --jq .isDraft 2>/dev/null)" = true ]; then
+            echo "$HEAD_TAG is still a draft - finishing it."
+            {
+              echo "release=true"
+              echo "version=${HEAD_TAG#v}"
+              echo "tag=$HEAD_TAG"
+              echo "last_tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^ 2>/dev/null || true)"
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           LAST_TAG=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || echo "")
           RANGE=${LAST_TAG:+$LAST_TAG..}HEAD
           SUBJECTS=$(git log "$RANGE" --no-merges --pretty=format:'%s' -- $PKG_PATHS)
@@ -222,6 +238,11 @@ jobs:
           if [ -z "$TAG" ]; then
             echo "No release at this commit - nothing to publish."
             exit 0
+          fi
+          # Never publish from a release that is still a draft.
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != false ]; then
+            echo "::error::The release $TAG is missing or still a draft - not publishing to npm."
+            exit 1
           fi
           VERSION=${TAG#v}
           PKG=@datacrusade1999/riso-tape
