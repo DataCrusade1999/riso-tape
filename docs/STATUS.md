@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated 2026-12-08. Read this first when picking the work up again, then run `git status` and `git log`. Work happens on `dev` (the default branch); `main` only takes `dev` through a PR. Anything committed is done; the lists below say what was planned around it.
+Last updated 2026-12-08. Read this first when picking the work up again, then run `git status` and `git log`. Work happens on issue branches off `dev` (the default branch); `main` only takes `dev` through a PR. Anything committed is done; the lists below say what was planned around it.
 
 ## What riso-tape is
 
@@ -91,8 +91,9 @@ Components and tooling:
 
 Set up 2026-12-08, modelled on looper (`E:\Personal\looper\.github\workflows`). The local machine is slow, so the heavy work runs in Actions.
 
-- **Branches:** `dev` is the default branch; push to it directly. Promote with a PR from `dev` into `main`, merged with a merge commit (squash is turned off on main so the two branches don't diverge). Ruleset `main-promotion`: PR required, 0 approvals, required checks `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review` and `promotion guard`, no bypass.
-- **`ci.yml`:** on pushes and PRs to `dev` and `main`: `npm run check` for core, and the playground's `tsc` + Vite build + oxlint. On PRs: dependency review (fails at high and up; style-dictionary's bundled glob has open moderate advisories with no fix) and the promotion guard (PRs into main must come from `dev`).
+- **Branches (owner's rules, 2026-12-08):** every change except a minor docs fix gets a GitHub issue and a branch off `dev` (`<type>/<issue>-<slug>`). It goes back into `dev` by a PR that closes the issue and is squash-merged; the PR title, a Conventional Commit, becomes the commit subject. Minor docs fixes go straight to `dev`. History is linear: both branches carry GitHub's linear-history rule, and merge commits are turned off for the repo.
+- **Promotion:** a PR from `dev` into `main`, merged with **rebase** so each commit's `feat`/`fix` subject reaches `main` for the release. Then `dev` is force-reset onto `main` with a lease, because the rebase gives the commits new SHAs; this uses the owner's admin bypass on `permanent-branches`. `/merge-pr` (`.claude/skills/merge-pr`) does all of this. Ruleset `main-promotion`: PR required, 0 approvals, rebase only, linear history, required checks `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review` and `promotion guard`, no bypass.
+- **`ci.yml`:** on pushes and PRs to `dev` and `main`: `npm run check` for core, and the playground's `tsc` + Vite build + oxlint. On PRs: dependency review (fails at high and up; style-dictionary's bundled glob has open moderate advisories with no fix) the promotion guard (PRs into main must come from `dev`) and the PR title check (PRs into `dev` need a Conventional Commit title).
 - **`release.yml`:** fully automatic semver on every push to `main`. The bump comes from Conventional Commit subjects since the last `v*` tag: `type!:` or `BREAKING CHANGE:` gives major, `feat` minor, `fix`/`perf`/`revert` patch; any other type releases nothing. Only commits touching `packages/core` or `tokens` count, so playground and docs work never cuts a version. The first release takes `packages/core/package.json`'s version (0.1.0). The version is stamped on the runner and never committed. The GitHub Release carries the `npm pack` tarball, a Sigstore build-provenance attestation and the bundle as `.sigstore.json`, with notes grouped from the commits. There is no CHANGELOG.md file; the release notes take its place. **So commit subjects must follow Conventional Commits.**
 - **`scorecard.yml`:** OpenSSF Scorecard on pushes to `dev` and weekly, results in Security > Code scanning and on the OpenSSF API.
 - **CodeQL:** GitHub's default setup (no workflow file), as on looper; enabled 2026-12-08.
