@@ -66,14 +66,14 @@ Two bots review PRs here, and both must be settled before a merge: the owner add
 
 ### CodeRabbit
 
-`coderabbitai[bot]` runs on `.coderabbit.yaml`, which is its whole configuration (the web app's settings are ignored). It reviews a PR once, when it opens, and shows a `CodeRabbit` check while it works; like Codex, it doesn't re-review later pushes on its own. With the `quiet` profile, only Critical and Major findings get inline threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. Minor and Trivial findings are folded into collapsed sections of the review body: skim them, and act on one only if it blocks by the rule below; they need no reply, outcome or issue each. Check its state:
+`coderabbitai[bot]` runs on `.coderabbit.yaml`, which is its whole configuration (the web app's settings are ignored). It reviews a PR once, when it opens, and shows a `CodeRabbit` check while it works; like Codex, it doesn't re-review later pushes on its own. With the `quiet` profile, only Critical and Major findings get inline threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. Minor and Trivial findings are folded into collapsed sections of the review body; the script lists them as `folded`. Skim them and act on one only if it blocks by the rule below; they need no reply each. Before the merge, file **one combined `review-followup` issue per PR** for the folded findings that hold up: list each with its first sentence and file. Skip the ones that don't hold up, and don't file an issue if none do. The script also lists `earlier-review` findings: rows of the latest review when the head has moved past it. Check that each was triaged. Check its state:
 
 ```
 node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 ```
 
 - `running`: wait, as for Codex below. A large PR can take 10 minutes.
-- `earlier`: CodeRabbit reviewed an earlier commit of this PR and no thread is open. Settled: don't ask it to review again (but see re-reviews below).
+- `earlier`: CodeRabbit reviewed an earlier commit of this PR and no thread is open. Before treating it as settled, look at what it hasn't seen: `git diff <last reviewed>..<head> --stat`, using the SHA the script prints. If those commits only fix findings, it is settled; don't ask again. If they add new logic, comment `@coderabbitai review` once and wait for that review.
 - `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
 - `stale`: the head moved while the script ran. Run it again.
 - `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then carry on and say the head had no CodeRabbit review.

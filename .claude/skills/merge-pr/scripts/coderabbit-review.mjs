@@ -54,22 +54,36 @@ for (let after = null; ; ) {
   after = page.pageInfo.endCursor;
 }
 
-// Body-only findings: rows under a severity badge in the "Actionable comments" part of
-// a review of the head. Rows that link to an inline thread ("actionable-inline") are
-// already covered by the threads above.
+// Findings in a review body: rows under a severity badge in its "Actionable comments" part.
+// Rows that link to an inline thread ("actionable-inline") are covered by the threads above.
+// Critical and Major rows of the head's review are body-only findings (state done-found).
+// With the quiet profile, Minor and Trivial findings are folded in here ("cr-comment" rows):
+// they are listed as folded and don't change the state. Rows of the latest review, when the
+// head has moved past it, are listed as earlier-review so they stay visible.
 const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")
-  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+  .replace(/\n\s*\n+/g, "\n").trim();
 const headReviews = reviews.filter((r) => r.commit_id === head);
-const bodyFindings = [];
-for (const r of headReviews) {
-  const actionable = r.body.split(/^## Actionable comments/m)[1]?.split(/^---$/m)[0] ?? "";
+const rowsOf = (r) => {
+  const actionable = r.body.split(/^## Actionable comments/m)[1]
+    ?.split(/^---$|^> \[!NOTE\]|<!-- This is an auto-generated comment/m)[0] ?? "";
+  const rows = [];
   for (const section of actionable.split("<details>").slice(1)) {
     const severity = section.match(/alt="([A-Za-z]+)"/)?.[1] ?? "?";
-    for (const row of section.split("<!-- actionable-architecture-row:start -->").slice(1)) {
-      bodyFindings.push({ severity, review: r.id, text: strip(row.split(/<\/li>|<li>|<\/ol>/)[0]) });
+    for (const row of section.split("<li>").slice(1)) {
+      if (row.includes("actionable-inline")) continue;
+      rows.push({ severity, review: r.id, commit: r.commit_id, text: strip(row.split(/<\/li>|<\/ol>/)[0]) });
     }
   }
-}
+  return rows;
+};
+const blocking = (f) => /^(Critical|Major)$/i.test(f.severity);
+const latest = reviews.filter((r) => /^## Actionable comments/m.test(r.body)).at(-1);
+const rows = latest ? rowsOf(latest) : [];
+const onHead = latest?.commit_id === head;
+const bodyFindings = onHead ? rows.filter(blocking) : [];
+const folded = onHead ? rows.filter((f) => !blocking(f)) : [];
+const fromEarlier = onHead ? [] : rows;
 
 const reviewedHead = headReviews.length > 0;
 let state;
@@ -92,4 +106,10 @@ for (const t of threads) {
 }
 for (const f of bodyFindings) {
   console.log(`\n--- body-only ${f.severity} (review ${f.review}, no thread)\n${f.text}`);
+}
+for (const f of folded) {
+  console.log(`\n--- folded ${f.severity} (review ${f.review})\n${f.text}`);
+}
+for (const f of fromEarlier) {
+  console.log(`\n--- earlier-review ${f.severity} (review ${f.review} of ${f.commit.slice(0, 12)}; check it was triaged)\n${f.text}`);
 }
