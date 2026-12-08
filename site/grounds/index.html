@@ -25,7 +25,7 @@
 @import "@datacrusade1999/riso-tape/css/grounds.css";
 
 &lt;section data-rt-ground="wash-blue"&gt;…&lt;/section&gt;</code></pre>
-        <p>Style content on a ground with the role variables: <code>--rt-ground-text</code>, <code>--rt-ground-link</code>, <code>--rt-ground-border</code>, <code>--rt-ground-shadow</code> and <code>--rt-ground-blend</code>. Cards, fields and labels keep their own paper surface. The rules and limits are in <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/DESIGN.md">DESIGN.md</a> 2.11.</p>
+        <p>Style content on a ground with the role variables: <code>--rt-ground-text</code>, <code>--rt-ground-link</code>, <code>--rt-ground-border</code>, <code>--rt-ground-shadow</code> and <code>--rt-ground-blend</code>. Cards, fields and labels on a ground carry <code>data-rt-ground-label</code>, which gives them paper and the paper inks again. The rules and limits are in <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/DESIGN.md">DESIGN.md</a> 2.11.</p>
       </div>
 
       <h2 class="page band-title">Section rhythm</h2>
@@ -44,9 +44,9 @@
           <p class="tag">wash-blue</p>
           <h3>An alternate band of cards</h3>
           <ul class="mini-cards">
-            <li><h4>DNS, live</h4><p>Cards keep their own paper.</p></li>
-            <li><h4>News desk</h4><p>Shadows come from the ground.</p></li>
-            <li><h4>Looper</h4><p>Links stay deep blue here.</p></li>
+            <li data-rt-ground-label><h4>DNS, live</h4><p>Cards carry <code>data-rt-ground-label</code>.</p></li>
+            <li data-rt-ground-label><h4>News desk</h4><p>That resets them to the paper inks.</p></li>
+            <li data-rt-ground-label><h4>Looper</h4><p>So this <a href="#">link</a> is deep blue on any ground.</p></li>
           </ul>
         </div>
       </section>
