@@ -20,11 +20,12 @@ Most design systems look like software. **riso-tape looks like print**: two inks
 
 The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module.
 
-```sh
-npm install https://github.com/DataCrusade1999/riso-tape/releases/download/v0.1.1/datacrusade1999-riso-tape-0.1.1.tgz
-```
+The package isn't on npm yet. Until it is, install the tarball from the [latest release](https://github.com/DataCrusade1999/riso-tape/releases/latest):
 
-The package isn't on npm yet; until it is, install it from the [latest release](https://github.com/DataCrusade1999/riso-tape/releases/latest) as above.
+```sh
+gh release download -R DataCrusade1999/riso-tape -p "datacrusade1999-riso-tape-*.tgz"
+npm install ./datacrusade1999-riso-tape-*.tgz
+```
 
 ```css
 /* CSS variables: light in :root, dark under [data-theme="dark"] */
@@ -58,10 +59,10 @@ Every export is listed in the [package README](packages/core/README.md).
 
 <a href="https://ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
 
-**Signed and verifiable.** Releases are immutable and carry a Sigstore build-provenance attestation:
+**Signed and verifiable.** Releases are immutable and carry a Sigstore build-provenance attestation. Check the tarball you downloaded:
 
 ```sh
-gh attestation verify datacrusade1999-riso-tape-0.1.1.tgz -R DataCrusade1999/riso-tape
+gh attestation verify datacrusade1999-riso-tape-*.tgz -R DataCrusade1999/riso-tape
 ```
 
 ## Roadmap
