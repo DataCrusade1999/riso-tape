@@ -38,6 +38,7 @@ Colour:
 - Red `#F56A76` with navy text is for failures (Down, Stale banner, errors) and destructive actions. Down is red, not pink (the canvas boards still draw it pink).
 - Ink pair stays blue and pink (B3 showed alternatives: green and orange, purple and yellow, red and blue).
 - Dark theme (Night stock, ground `#0C2269`) is specified but not shipped until it is drawn on a canvas board and reviewed.
+- Grounds (2026-12-08, boards B9a–c, `DESIGN.md` 2.11): cool paper stays riso-tape's own default ground. Every other explored ground ships as an opt-in option a site picks per section through `css/grounds.css` (`data-rt-ground`): sunk, blue and pink washes, sky, pink, blue, overprint, and the fine blue, pink, double and coarse reversed screens. Sites can also bring their own flat ground (`custom-light`, `custom-dark`). Section rhythm (B9b) is a documented pattern, not a requirement. The owner's principle: a design system offers every option that passes its rules and lets the user choose; it does not narrow them to one.
 
 Type ("mixed", faces chosen by role):
 - Bricolage Grotesque for all text and UI.

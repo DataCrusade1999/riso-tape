@@ -37,10 +37,12 @@ riso-tape is the visual and interaction system behind ashutosh-pandey.com, built
 | `ink.deep` | `#00558A` | Links, secondary text, outlined chips |
 | `ink.red` | `#F56A76` | Failures (Down, Stale banner, errors) and destructive actions. Fill with navy text only |
 | `ink.dim` | `#5A6075` | Disabled and placeholder only |
-| `ink.sky` | `#91C1DB` | Dark theme text, links, outlines. Blue mixed 60% toward paper |
+| `ink.sky` | `#91C1DB` | Dark theme text, links, outlines; in light, the sky ground and links on the overprint ground. Blue mixed 60% toward paper |
 | `ink.sky-mid` | `#78B5D6` | Dark theme dotted rules and chart axes. Blue mixed 50% toward paper |
 | `paper.base` | `#F1F2EE` | Page and card ground, text on dark fills |
 | `paper.sunk` | `#E6E8E2` | Inset paper, error row, row hover |
+| `paper.wash-blue` | `#CDDFE5` | Blue wash ground: blue at 15% multiplied over paper (2.11) |
+| `paper.wash-pink` | `#F1DDE5` | Pink wash ground: pink at 12% multiplied over paper (2.11) |
 | `overprint.light` | `#002284` | `multiply(blue, pink)`. Text on it is paper |
 | `overprint.dark` | `#FF9EEB` | `screen(blue, pink)`. Text on it is navy |
 
@@ -91,6 +93,17 @@ Text needs 4.5:1, or 3:1 at 24px and up (18.67px at weight 700). Non-text needs 
 | red on paper | 2.59 | Banned as text or lone border |
 | deep on blue | 1.66 | Banned |
 | deep on pink-tint | 3.77 | Large only, avoid |
+| navy on blue wash, deep on blue wash | 11.18, 5.73 | Text and links on the blue wash ground |
+| blue on blue wash | 3.44 | Shadows and rules there, non-text |
+| navy on pink wash, deep on pink wash | 11.86, 6.08 | Text and links on the pink wash ground |
+| blue on pink wash | 3.65 | Shadows and rules there, non-text |
+| navy on sky ground | 7.94 | Text and links on the sky ground |
+| deep on sky ground | 4.07 | Banned: links on sky are navy |
+| sky on overprint | 6.95 | Links on the overprint ground |
+| pink on overprint | 4.36 | Shadows on the overprint ground, non-text |
+| navy on overprint | 1.14 | Banned |
+| navy on blue screen, deep on blue screen | 10.52, 5.39 | Text and links on the fine blue screen (dots at 0.2) |
+| navy on pink screen, deep on pink screen | 10.94, 5.61 | Text and links on the pink screen (dots at 0.2) |
 
 Dark: paper on ground 12.89, sky on ground 7.49, sky on raised 6.14, navy on paper 13.66, navy on pink 4.98, navy on sky 7.94, navy on screened overprint 8.30. Night dim on ground 4.80, on sunk 5.02, on raised 3.94. Placeholders and disabled text therefore sit on ground or sunk only; a field on a raised surface gets a sunk fill. Banned in dark: blue on raised (2.51), deep on ground (1.84), navy on ground (1.06). Pink on ground is 4.70 and is non-text only. A tracklist row under hover or press (pink bar at 0.45 or 0.6 over paper) gives navy 8.00 and 6.70 but deep 4.10 and 3.43, so text on a row is navy, never deep.
 
@@ -272,6 +285,31 @@ Gaps and section gaps grow with width. Vertical rhythm inside a group does not c
 - Keep margin and padding. The page margin and the 4 to 64 spacing steps are never removed to gain width.
 
 **3D.** The shared canvas stays one fixed layer. Each `View` slot is a DOM cell in the grid and resizes with it. The hero cassette keeps its 520 by 330 footprint ratio and scales with its column: `clamp(0.85, column width / 520, 1.46)`, so it reaches the 760px `layout.cassette-max` at a 760px column and then stays that size, centred in its column (the ceiling-width column is 898px). The 2D and 3D builds scale the same way, so swapping causes no layout shift. The 3D budgets are set for the 760px maximum, so a wider screen does not raise the render cost. The J-card unfolds by its own container width, not the viewport: at 880px of container or more. The home text column reaches that at 1680 (898px), so below it the J-card shows its stacked form.
+
+### 2.11 Grounds (owner direction 2026-12-08, boards B9a–c)
+
+Cool paper is riso-tape's own ground and the default everywhere. Every other ground is an option a site may pick per section; nothing requires them. They come from `css/grounds.css`: put `data-rt-ground="<name>"` on a section and it gets that ground's surface plus the colours for text, links, strong borders and the focus ring, and hard offset shadows sitting directly on it (`--rt-ground-text`, `--rt-ground-link`, `--rt-ground-border`, `--rt-ground-shadow`, and `--rt-ground-blend` for overprints). Cards, fields, chips and labels sitting on a ground carry `data-rt-ground-label`: it gives them a paper surface and resets every role to the paper set, so their own text and links stay navy and deep. Without it they would inherit the ground's inks (sky links on paper, for instance, are 1.72:1). Plain links (an `a` with no class) take the ground's link ink automatically; a link the site styles with its own class sets `color: var(--rt-ground-link)` itself, since a design system cannot tell a site's text-link classes from its button classes.
+
+| Ground | Surface | Text, links | Use and limits |
+|---|---|---|---|
+| `paper` | paper base | navy, deep | The default |
+| `sunk` | paper sunk | navy, deep | Footers and quiet bands |
+| `wash-blue` | `#CDDFE5` | navy, deep | Alternate bands, sidebars, code blocks |
+| `wash-pink` | `#F1DDE5` | navy, deep | Highlight and what's-new bands |
+| `sky` | sky | navy, navy | A loud hero. Deep fails (4.07), so links are navy and always underlined |
+| `pink` | pink | navy, navy | Stamp bands and the live strip. Navy is 4.98, so short text only. Pink stays a ground, never a text colour |
+| `blue` | blue | paper, paper | Headline bands only: paper is 4.21, so 24px, or 18.67px at 700+. No body copy |
+| `overprint` | overprint | paper, sky | Inverse sections and footers. Overprints switch to `screen` |
+| `screen-blue` | paper with blue `dither.*.fine` dots at shade light | navy, deep | A quiet textured band. Text sits on it directly |
+| `screen-pink` | paper with pink `dither.*.base` dots at shade light | navy, deep | A warmer textured band. Text sits on it directly |
+| `screen-double` | paper with solid blue and pink `dither.*.coarse` dots, half a pitch apart, multiplied | on a label | Decorative; text only inside a `data-rt-ground-label` |
+| `screen-coarse` | blue with paper `dither.*.coarse` dots knocked out | on a label | The coarse reversed screen: a hero that reads as print. Text only inside a `data-rt-ground-label` |
+
+Night stock is not a ground: it is the dark theme (2.2), still unshipped.
+
+**Your own ground.** A site may use any flat colour: set `--rt-ground-surface` on the section and add `data-rt-ground="custom-light"` (paper inks: navy text, deep links, blue shadows) or `data-rt-ground="custom-dark"` (overprint inks: paper text, sky links, pink shadows, `screen`). The site checks its own colour reaches 4.5:1 with that ink set; the contrast gate only covers riso-tape's grounds. No green, even here.
+
+**Section rhythm (B9b).** A page may change ground from section to section, for example: hero on paper, a band of cards on `wash-blue`, a live strip on `pink`, an inverse list on `overprint`, one headline on `blue`, the footer on `sunk`. Rules: the hero and long reading stay on paper; no two neighbouring sections share a non-paper ground; at most one `pink` and one `blue` section per page; a section's ground runs the full width, edge to edge.
 
 ## 3. Components
 
