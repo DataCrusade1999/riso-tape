@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B7. Type lab: funky and spooky</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@100..900&amp;family=Jacquard+24&amp;family=Rubik+Wet+Paint&amp;family=Rubik+Distressed&amp;family=Tilt+Warp:XROT,YROT@-45..45,-45..45&amp;family=Tilt+Prism&amp;family=Climate+Crisis:YEAR@1979..2050&amp;family=Danfo&amp;family=Shrikhand&amp;family=Sixtyfour:BLED,SCAN@0..100,-53..100&amp;family=Kablammo&amp;family=Bungee+Shade&amp;display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+a{color:#00558a}a:hover{color:#1d2340;text-decoration-color:#ff48b0}
+a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+.logo{color:#1d2340;text-decoration:none}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 6000px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) 64px; display: flex; flex-direction: column; gap: 56px">
+
+    <header style="display: flex; flex-direction: column; gap: 14px; padding: 20px 0 0">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px">
+        <a href="#" class="logo" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; font-size: 22px">Ashutosh Pandey</a>
+        <a href="#rules" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 18px; text-decoration-thickness: 3px; text-underline-offset: 6px">Jump to the rules</a>
+      </div>
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: clamp(44px, 6vw, 80px); line-height: 0.95; display: grid">
+        <span aria-hidden="true" style="grid-area: 1 / 1; color: #ff48b0; transform: translate(5px, 4px)">Type lab: funky and spooky</span>
+        <span style="grid-area: 1 / 1; color: #0078bf; mix-blend-mode: multiply">Type lab: funky and spooky</span>
+      </h1>
+      <p style="margin: 0; max-width: 760px; font-size: 18px; line-height: 1.5">Each panel sets the home lockup in one display face: my name in blue ink with a pink misregistered ghost, the role line in Bricolage Grotesque, and one tool name at section-heading size. The note under it says what the face feels like and what it risks. Sixtyfour moves on purpose; everything else is still.</p>
+    </header>
+
+    <section style="display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 40px; font-stretch: 75%"><span aria-hidden="true" style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #f1f2ee; border: 3px solid #1d2340; box-sizing: border-box; box-shadow: 4px 3px 0 #ff48b0; align-items: center; justify-content: center; font-size: 28px">A</span>Spooky</h2>
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 32px">
+        <sc-for list="{{spooky}}" as="p" hint-placeholder-count="4">
+          <li style="position: relative; box-sizing: border-box; overflow: hidden; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340; padding: 18px 20px 30px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px">
+              <h3 style="margin: 0; font-weight: 800; font-size: 20px">{{p.face}}</h3>
+              <span style="font-size: 15px; color: #00558a; font-weight: 700">{{p.kind}}</span>
+            </div>
+            <div aria-label="Ashutosh Pandey" role="img" style="{{p.boxStyle}}">
+              <span aria-hidden="true" style="{{p.nameGhost}}">Ashutosh Pandey</span>
+              <span aria-hidden="true" style="{{p.nameInk}}">Ashutosh Pandey</span>
+            </div>
+            <p style="margin: 0; font-weight: 700; font-size: 20px; color: #00558a">QA engineer, growing into DevOps.</p>
+            <div style="display: grid; border-top: 2px dashed #1d2340; padding-top: 14px">
+              <span aria-hidden="true" style="{{p.toolGhost}}">News Desk</span>
+              <span style="{{p.toolInk}}">News Desk</span>
+            </div>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">{{p.note}}</p>
+            <span style="{{p.riskStyle}}">{{p.risk}}</span>
+            <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background-color: #0078bf; background-image: radial-gradient(rgba(29,35,64,0.3) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 40px; font-stretch: 75%"><span aria-hidden="true" style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #00558a; color: #f1f2ee; align-items: center; justify-content: center; font-size: 28px">B</span>Funky</h2>
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 32px">
+        <sc-for list="{{funky}}" as="p" hint-placeholder-count="9">
+          <li style="position: relative; box-sizing: border-box; overflow: hidden; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340; padding: 18px 20px 30px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px">
+              <h3 style="margin: 0; font-weight: 800; font-size: 20px">{{p.face}}</h3>
+              <span style="font-size: 15px; color: #00558a; font-weight: 700">{{p.kind}}</span>
+            </div>
+            <div aria-label="Ashutosh Pandey" role="img" style="{{p.boxStyle}}">
+              <span aria-hidden="true" style="{{p.nameGhost}}">Ashutosh Pandey</span>
+              <span aria-hidden="true" style="{{p.nameInk}}">Ashutosh Pandey</span>
+            </div>
+            <p style="margin: 0; font-weight: 700; font-size: 20px; color: #00558a">QA engineer, growing into DevOps.</p>
+            <div style="display: grid; border-top: 2px dashed #1d2340; padding-top: 14px">
+              <span aria-hidden="true" style="{{p.toolGhost}}">News Desk</span>
+              <span style="{{p.toolInk}}">News Desk</span>
+            </div>
+            <p style="margin: 0; font-size: 16px; line-height: 1.5">{{p.note}}</p>
+            <span style="{{p.riskStyle}}">{{p.risk}}</span>
+            <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background-color: #0078bf; background-image: radial-gradient(rgba(29,35,64,0.3) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 24px">
+      <h2 style="margin: 0; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 40px; font-stretch: 75%"><span aria-hidden="true" style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #f1f2ee; border: 3px solid #1d2340; box-sizing: border-box; box-shadow: 4px 3px 0 #ff48b0; align-items: center; justify-content: center; font-size: 28px">C</span>Mixed</h2>
+      <div style="position: relative; box-sizing: border-box; overflow: hidden; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340; padding: 24px 24px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 28px 40px; align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; font-weight: 800; font-size: 20px">Grenze Gotisch, Sixtyfour and Bricolage together</h3>
+          <div aria-label="Ashutosh Pandey" role="img" style="display: grid">
+            <span aria-hidden="true" style="grid-area: 1 / 1; color: #ff48b0; transform: translate(6px, 4px); font-family: 'Grenze Gotisch', serif; font-weight: 800; font-size: min(96px, 16vw); line-height: 0.95">Ashutosh<br>Pandey</span>
+            <span aria-hidden="true" style="grid-area: 1 / 1; color: #0078bf; mix-blend-mode: multiply; font-family: 'Grenze Gotisch', serif; font-weight: 800; font-size: min(96px, 16vw); line-height: 0.95">Ashutosh<br>Pandey</span>
+          </div>
+          <p style="margin: 0; font-weight: 700; font-size: 20px; color: #00558a">QA engineer, growing into DevOps.</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5">The name carries the spooky voice. Sixtyfour is used only for big numerals and readouts, where its pixel grid reads as a machine. All sentences, labels and buttons stay in Bricolage. Two display faces on one page is the limit; a third would turn it into a poster.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <h3 style="margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-weight: 800; font-size: 20px">Ship path readout<span style="font-size: 15px; font-weight: 700; color: #00558a">Simulated values, not real data</span></h3>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="3">
+              <li style="display: flex; flex-direction: column; gap: 6px; border: 2px solid #1d2340; border-radius: 6px; padding: 10px 14px; background: #f1f2ee">
+                <span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px">
+                  <span style="font-weight: 800; font-size: 18px">{{r.env}}</span>
+                  <span style="font-weight: 700; font-size: 15px; color: #00558a">{{r.label}}</span>
+                </span>
+                <span style="{{r.numStyle}}">{{r.value}}</span>
+                <span aria-hidden="true" style="display: block; height: 14px; border: 2px solid #1d2340; box-sizing: border-box; border-radius: 7px; overflow: hidden"><span style="{{r.fillStyle}}"></span></span>
+              </li>
+            </sc-for>
+          </ol>
+          <p style="margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; line-height: 1.4"><span aria-hidden="true" class="pulse" style="flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: #0078bf"></span>{{liveNote}}</p>
+        </div>
+        <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background-color: #0078bf; background-image: radial-gradient(rgba(29,35,64,0.3) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+      </div>
+    </section>
+
+    <section id="rules" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 32px 48px; align-items: start; border-top: 3px solid #0078bf; padding-top: 32px">
+      <h2 style="margin: 0; font-weight: 800; font-size: 40px; font-stretch: 75%">Rules if we use one</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+        <sc-for list="{{rules}}" as="u" hint-placeholder-count="8">
+          <li style="display: flex; align-items: flex-start; gap: 14px">
+            <span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #00558a; color: #f1f2ee; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums">{{u.no}}</span>
+            <span style="font-size: 17px; line-height: 1.5; padding-top: 3px">{{u.text}}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 3px solid #0078bf">
+      <span style="font-weight: 800; font-size: 20px">Ashutosh Pandey</span>
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-size: 18px">Back to top</a>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    const calm = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) { this.setState({ calm: true }); return; }
+    this.timer = setInterval(() => this.setState(s => ({ t: s.t + 1 })), 120);
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  renderVals() {
+    const t = (this.state && this.state.t) || 0;
+    const calm = 'flex:0 0 auto;padding:1px 9px;border-radius:6px;border:2px solid #00558a;color:#00558a;font-size:14px;font-weight:700;align-self:flex-start';
+    const danger = 'flex:0 0 auto;padding:3px 10px;border-radius:6px;background:#F56A76;color:#1d2340;font-size:14px;font-weight:700;align-self:flex-start';
+    const mk = (face, kind, family, size, extra, toolSize, nameBox, note, risk, high) => {
+      const ns = "font-family:'" + family + "',serif;font-weight:400;font-size:min(" + size + 'px,11vw);line-height:1.05;overflow-wrap:anywhere;' + extra;
+      const ts = "font-family:'" + family + "',serif;font-weight:400;font-size:min(" + toolSize + 'px,11vw);line-height:1.1;overflow-wrap:anywhere;' + extra;
+      return {
+      face, kind, note, risk,
+      boxStyle: 'display:grid;align-items:start',
+      nameGhost: 'grid-area:1/1;color:#ff48b0;transform:translate(6px,4px);' + ns,
+      nameInk: 'grid-area:1/1;color:#0078bf;mix-blend-mode:multiply;' + ns,
+      toolGhost: 'grid-area:1/1;color:#ff48b0;transform:translate(3px,2px);' + ts,
+      toolInk: 'grid-area:1/1;color:#0078bf;mix-blend-mode:multiply;' + ts,
+      riskStyle: high ? danger : calm
+    }; };
+
+    const spooky = [
+      mk('Grenze Gotisch', 'Blackletter', 'Grenze Gotisch', 92, 'font-weight:800;', 44, 110,
+        'Reads as a gig poster or a church register. Warm and a little grave, and the weight axis lets the name go heavy.',
+        'Risk: low. Capital A and P get ornate, so the name is still readable at 92px but not below 40px.', false),
+      mk('Jacquard 24', 'Pixel blackletter', 'Jacquard 24', 104, '', 52, 120,
+        'Blackletter drawn on a pixel grid, which fits the dither dots better than any other face here. It runs small, so it is sized up.',
+        'Risk: medium. Thin pixel strokes break up where blue and pink overprint.', false),
+      mk('Rubik Wet Paint', 'Dripping', 'Rubik Wet Paint', 76, '', 44, 100,
+        'Slime and horror-movie drips. The loudest spooky option and the least like a quiet portfolio.',
+        'Risk: high. It can read as a Halloween page and the drips crowd the line below the name.', true),
+      mk('Rubik Distressed', 'Worn, eroded', 'Rubik Distressed', 76, '', 44, 100,
+        'A heavy sans with chewed edges, so it looks like a worn print rather than a theme. Close to riso, where ink skips.',
+        'Risk: low. The edge noise hides at small sizes, so keep it at 40px and above.', false)
+    ];
+
+    const sc = Math.round(30 + 40 * Math.sin(t / 14));
+    const bl = Math.round(50 + 50 * Math.sin(t / 9));
+    const funky = [
+      mk('Tilt Warp', 'Warped, bouncy', 'Tilt Warp', 84, "font-variation-settings:'XROT' -18,'YROT' 12;", 44, 100,
+        'Letters lean and bulge as if printed on a curved surface. Friendly and a little cartoonish.',
+        'Risk: low. The rotation axes are optional; set them to 0 for a plain, safer cut.', false),
+      mk('Tilt Prism', 'Warped, faceted', 'Tilt Prism', 84, '', 44, 100,
+        'The Tilt Warp shape cut into facets, which looks like two-colour overprint without any help from us.',
+        'Risk: medium. The facets fight our own pink ghost, so drop the ghost or accept the noise.', false),
+      mk('Climate Crisis, year 1979', 'Variable, YEAR axis', 'Climate Crisis', 58, "font-variation-settings:'YEAR' 1979;", 40, 90,
+        'Wide, heavy and solid at the 1979 end of the axis.',
+        'Risk: medium. It is very wide, so the name needs the whole panel.', false),
+      mk('Climate Crisis, year 2050', 'Variable, YEAR axis', 'Climate Crisis', 58, "font-variation-settings:'YEAR' 2050;", 40, 90,
+        'The same face melted at the 2050 end. A good joke for a QA engineer about things that degrade over time.',
+        'Risk: high. The melted letters lose their counters and the name gets harder to read.', true),
+      mk('Danfo', 'Playful, Lagos signage', 'Danfo', 84, '', 44, 100,
+        'Hand-painted minibus lettering with soft, rounded shapes. Cheerful without being childish.',
+        'Risk: low. The shapes are friendly but the x-height is small, so keep it large.', false),
+      mk('Shrikhand', 'Fat italic script', 'Shrikhand', 84, '', 44, 100,
+        'Bold, curvy and retro. It feels like a diner sign and sits well on a cassette label.',
+        'Risk: low. Only one weight, and a lot of sheer ink, so it can look heavy beside Bricolage.', false),
+      mk('Sixtyfour', 'Variable, scanline and blur', 'Sixtyfour', 52, "font-variation-settings:'BLED' " + bl + ",'SCAN' " + sc + ';', 40, 90,
+        'Pixel type with a scanline axis, moving here on purpose: the scan sweeps and the bleed breathes. It stops if your system asks for reduced motion.',
+        'Risk: medium. Scanlines thin the letters, so it works for the name and big numerals but nothing smaller.', false),
+      mk('Kablammo', 'Morphing, explosive', 'Kablammo', 84, '', 44, 100,
+        'Letters look like they are bursting out of a comic panel. It is the funkiest one here.',
+        'Risk: high. The shapes are inconsistent on purpose, so the name can be misread at a glance.', true),
+      mk('Bungee Shade', 'Signage with shadow', 'Bungee Shade', 62, '', 40, 90,
+        'Capitals with a built-in drop shadow, like a shop sign. It already does what the pink ghost does.',
+        'Risk: medium. The built-in shadow doubles up with our ghost, so use one or the other.', false)
+    ];
+
+    const num = (v, pad) => String(v).padStart(pad, '0');
+    const base = [
+      { env: 'dev', label: 'Last run, simulated', s: 14, w: 'width:' },
+      { env: 'stage', label: 'Last run, simulated', s: 36, w: 'width:' },
+      { env: 'main', label: 'Last run, simulated', s: 52, w: 'width:' }
+    ];
+    const rows = base.map((b, i) => {
+      const prog = (t * (2 + i) + b.s * 3) % 100;
+      const secs = b.s + Math.floor(t / (8 - i * 2)) % 40;
+      return {
+        env: b.env,
+        label: b.label,
+        value: '00:' + num(secs, 2) + '  ' + num(prog, 2) + '%',
+        numStyle: "color:#00558a;mix-blend-mode:multiply;font-family:'Sixtyfour',monospace;font-weight:400;font-size:clamp(18px,5.5vw,30px);line-height:1.1;overflow-wrap:anywhere;font-variation-settings:'BLED' 20,'SCAN' 0;",
+        fillStyle: 'display:block;height:100%;width:' + prog + '%;background-color:#0078bf;background-image:radial-gradient(rgba(29,35,64,0.35) 1px, transparent 1.4px);background-size:5px 5px'
+      };
+    });
+
+    const rules = [
+      { no: '1', text: 'Display face only at 40px and above, and only for the name and section titles.' },
+      { no: '2', text: 'Never use it for body text, buttons, tables or labels. Bricolage Grotesque stays the text face everywhere else.' },
+      { no: '3', text: 'One display face per page, plus Sixtyfour for numerals if the page shows readouts. No third face.' },
+      { no: '4', text: 'Keep the misregistered pink ghost behind the name, and drop it when the face has its own shadow, as Bungee Shade and Tilt Prism do.' },
+      { no: '5', text: 'Check each face has the glyphs we use before shipping it: the letters in the name, the tool names, digits, colon and percent sign. The rupee sign is not needed. This lab was written without rendering it, so check by eye in a browser.' },
+      { no: '6', text: 'Treat the red chips above as hard warnings. Those faces fail the readability test on first glance and need a plain fallback beside them.' },
+      { no: '7', text: 'Load only the faces in use, with only the axes in use. Thirteen families in one request is for this lab, not for the site.' },
+      { no: '8', text: 'Any moving type, such as the Sixtyfour scan, stops when the system asks for reduced motion.' }
+    ];
+
+    const still = !!(this.state && this.state.calm);
+    const liveNote = still ? 'Motion is off because your system asks for reduced motion. The readout shows one frozen, simulated frame.' : 'Numbers above tick every 120 milliseconds as a simulation of a pipeline readout.';
+    return { spooky, funky, rows, rules, liveNote };
+  }
+}
+</script>
+</body>
+</html>
