@@ -3,8 +3,9 @@
 ## Reporting a vulnerability
 
 Report it privately through GitHub: open the repository's **Security** tab and
-click **Report a vulnerability**. Please do not open a public issue, pull
-request or discussion for it.
+click **Report a vulnerability**, or go straight to
+<https://github.com/DataCrusade1999/riso-tape/security/advisories/new>. Please
+do not open a public issue, pull request or discussion for it.
 
 Include what you found, where (a file, package or component), the steps to
 reproduce it, and what an attacker could do with it.
@@ -12,7 +13,8 @@ reproduce it, and what an attacker could do with it.
 ## Scope
 
 The code in this repository: the published packages built from `packages/`,
-the `playground/` app, and `.github/workflows/`.
+the `playground/` app, and `.github/workflows/`. The docs site and live
+playground at <https://ashutosh-pandey.is-a.dev/> are built from the same code.
 
 Out of scope: findings in third-party dependencies that aren't caused by how
 this project uses them (report those upstream), denial-of-service and volume
