@@ -77,7 +77,7 @@ node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 - `none`: CodeRabbit has not seen the PR. Ask with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
 - `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then carry on and say the head had no CodeRabbit review.
 - `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
-- `done-found`: triage every finding the script lists: each finding in an open thread, and each body-only finding. Treat Critical and Major as P1 for the blocking rule, Minor and Trivial as P2 and below.
+- `done-found`: triage every finding the script lists: each finding in an open thread, and each body-only finding. CodeRabbit's severity (Critical, Major, Minor, Trivial) is only an input: the triage below decides what blocks.
 
 A thread you resolve stays resolved; CodeRabbit may also resolve its own threads once a push fixes them. After a fix, CodeRabbit re-reviews the new head without being asked.
 
@@ -109,9 +109,9 @@ Confirm the problem yourself before deciding anything: read the code it points a
 
 A body-only CodeRabbit finding has no thread to reply in or resolve. Record its outcome in one PR comment (`gh pr comment <n>`) that quotes each such finding's first sentence with its outcome; the next review of the head no longer lists it unless CodeRabbit raises it again.
 
-Blocking rule: a P1 finding (a bug or security problem that this PR introduces) must be fixed before the merge, even if the fix is bigger than a "fix on the branch" normally is. If it can't be fixed reasonably now, leave the PR open, file the follow-up and report it. Follow-ups for P2 and below don't block, but list them in the report.
+Blocking rule: **our triage decides what blocks, not the bot's label.** A bot's P1 or Critical/Major badge only says how urgent it thinks the finding is. Judge each finding on its own merit. It blocks only if you confirmed, in triage, that this PR introduces a bug or security problem with real impact: data loss, a wrong or broken release, a security hole, or a workflow that silently does the wrong thing in normal use. A blocking finding is fixed on this PR, even if the fix is bigger than a "fix on the branch" normally is. Everything else that is real goes to a `review-followup` issue, and the PR merges: narrow races, unlikely edge cases, hardening, and anything outside this PR's change. Don't keep pushing fixes just because a bot keeps raising findings. List the follow-ups in the report.
 
-Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit needs no prompt), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
+Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit needs no prompt), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean`, or once no remaining finding blocks by the rule above, and every one is declined or filed as a follow-up. Then merge.
 
 To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
 
