@@ -56,7 +56,7 @@ Every export is listed in the [package README](packages/core/README.md).
 
 <a href="https://ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
 
-**Signed and verifiable.** Every [GitHub release](https://github.com/DataCrusade1999/riso-tape/releases) is immutable and carries the tarball with a Sigstore build-provenance attestation, which you can check yourself:
+**Signed and verifiable.** Every [GitHub release](https://github.com/DataCrusade1999/riso-tape/releases) carries the tarball with a Sigstore build-provenance attestation, and every release from v0.1.1 on is immutable. Check the latest yourself:
 
 ```sh
 gh release download -R DataCrusade1999/riso-tape -p "datacrusade1999-riso-tape-*.tgz" -O riso-tape.tgz --clobber
