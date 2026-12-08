@@ -30,6 +30,8 @@ jobs:
       pull-requests: write
     steps:
       - name: Close PRs not opened by the owner or Dependabot
+        # Explicit bash adds pipefail, so a failed `gh pr list` fails the run instead of sweeping nothing.
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
