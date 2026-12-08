@@ -23,7 +23,7 @@ In this repo the owner has given standing approval (2026-12-08) for Claude to me
 | Dependency update | `dev` | `dependabot/...` | `dependabot[bot]` |
 | Promotion | `main` | `dev`, from this repo | the owner |
 
-History is linear on both branches. Work reaches `dev` as one squashed commit per PR, and reaches `main` by rebasing `dev`'s commits onto it one by one.
+Work reaches `dev` as one squashed commit per PR (signed by GitHub), and reaches `main` through a merge commit (also signed by GitHub), so every commit on `main` is Verified and so is the commit each release tag points at.
 
 Anything else: stop and explain why. Examples are a PR into `main` from a branch other than `dev`, a PR from a fork, or a draft. The promotion guard and the PR gate exist so these never merge. Don't work around them.
 
@@ -44,7 +44,7 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
 - `release=true` with `tag=vX.Y.Z`: say which version this merge will publish. A minor or patch release goes ahead.
   - If the bump is **major** (before 1.0 that includes the jump from `0.x` to `1.0.0`), check that it is meant. List the commits that caused it: `git log <last_tag>..origin/dev --no-merges --format='%h %s' -- packages/core tokens`. A breaking change is real when the commit removes or renames something consumers use: an export, a token path, a `--rt-*` variable or a CSS file.
     - If it is real, go ahead.
-    - If a stray `!` or `BREAKING CHANGE` caused it, fix the subject on `dev` before promoting: reword the commit with a non-interactive rebase, then force-push `dev` with a lease, as in "put dev back on main". The tag can't be undone afterwards.
+    - If a stray `!` or `BREAKING CHANGE` caused it, fix the subject on `dev` before promoting: reword the commit with a non-interactive rebase (it is re-signed with the owner's key), then `git push --force-with-lease=dev:<old dev SHA> origin HEAD:refs/heads/dev`, which uses the owner's admin bypass of `permanent-branches`. The tag can't be undone afterwards.
 
 ### Issue branch: check the title and the issue
 
@@ -125,22 +125,18 @@ First gate once more, on everything step 3 let through, now that the bots are do
 - Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
 
 - **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch --match-head-commit <sha>`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
-- **Promotion:** `gh pr merge <n> --rebase --match-head-commit <sha>`, with the head SHA noted above (it is also used to put dev back on main).
-  - Rebase only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them.
+- **Promotion:** `gh pr merge <n> --merge --match-head-commit <sha>`, with the head SHA noted above.
+  - Merge commit only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them; a rebase would re-create `dev`'s commits unsigned, so the release tag would not be Verified.
   - Never pass `--delete-branch`, because `dev` is a permanent branch.
 
-### After a promotion: put dev back on main
+### After a promotion: fast-forward dev to main
 
-GitHub's rebase merge re-creates each commit with a new SHA. Until `dev` is reset onto `main`, the two branches look different, and the next promotion PR would show the same changes again. Reset it straight after the merge:
+`main` now holds `dev`'s commits plus the merge commit. Move `dev` up to it so the next promotion PR shows only new work:
 
 1. `git fetch origin`
-2. Compare `git rev-parse origin/dev` with the head SHA you noted.
-   - If they are equal, `main` now holds exactly `dev`'s content: `git push --force-with-lease=dev:<head-sha> origin origin/main:refs/heads/dev`.
-   - If `dev` moved on during the merge, replay only the new commits: `git rebase --onto origin/main <head-sha> origin/dev` (this leaves a detached HEAD), then `git push --force-with-lease=dev:<current origin/dev SHA> origin HEAD:refs/heads/dev`.
-
-   The lease makes the push fail rather than overwrite a commit you haven't seen. The force push uses the owner's admin bypass of the `permanent-branches` ruleset, which is the only reason that bypass exists.
-3. Bring the local `dev` along without losing anything. If `git log origin/dev@{1}..dev` shows no unpushed local commits, run `git checkout dev && git reset --keep origin/dev`; `--keep` refuses rather than discard uncommitted changes. If there are unpushed commits, `git rebase --onto origin/dev <head-sha> dev`.
-4. Check: `git rev-list --count origin/main..origin/dev` should be 0, or the number of commits that moved on, and `git diff origin/main origin/dev` should be empty in the first case.
+2. `git push origin origin/main:refs/heads/dev`. This is a fast-forward (main's merge commit has `dev`'s head as a parent), so no force and no bypass. If `dev` moved on during the merge the push is rejected as non-fast-forward; leave `dev` as it is, because the next promotion carries main's merge commit along anyway.
+3. Bring the local `dev` along: `git checkout dev && git merge --ff-only origin/dev`. If that refuses because local `dev` has unpushed commits, `git rebase origin/dev` instead.
+4. Check: `git rev-list --count origin/dev..origin/main` should be 0.
 
 ## 7. Verify afterwards
 
@@ -162,7 +158,7 @@ Watch the CI run on `dev` that the merge started: `gh run list -w CI -b dev -L 1
 
 Keep the report to a few lines:
 
-- what was merged (PR number, kind, resulting commit), and that `dev` was reset onto `main` after a promotion;
+- what was merged (PR number, kind, resulting commit), and that `dev` was fast-forwarded to `main` after a promotion;
 - the Codex and CodeRabbit reviews: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), or "no review" from a bot (quota or none);
 - the release (version and URL, with the attestation verified) or "no release" and why;
 - anything left for the user, such as a failed run.
