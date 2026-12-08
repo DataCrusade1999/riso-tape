@@ -1,0 +1,46 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+riso-tape is a design system (two-colour risograph look: blue and fluorescent pink ink on cool paper) built for ashutosh-pandey.com and reusable elsewhere. **Read `docs/STATUS.md` first**: it holds every decision, the ordered plan and the known issues. Keep it current when work lands or a decision changes. `DESIGN.md` is the spec; section 11 records decisions and defaults.
+
+## Commands
+
+Root (npm workspaces: `packages/*` only):
+
+```
+npm ci
+npm run build      # token build -> packages/core/dist
+npm test           # vitest; its global setup rebuilds dist first
+npm run check      # build + contrast check + tests (what CI and the release run)
+npm run contrast -w @datacrusade1999/riso-tape
+```
+
+Single test: `cd packages/core && npx vitest run -t "<test name>"`.
+
+The playground is **not** a workspace. It has its own lockfile:
+
+```
+cd playground && npm ci
+npm run dev        # http://localhost:5173
+npm run build      # tsc -b + vite build; prints chunk sizes
+npm run lint       # oxlint
+```
+
+The local machine is slow, so prefer letting CI run full builds: push to `dev` and read `gh run` output.
+
+## Architecture
+
+- **Tokens:** `tokens/tokens.json` (W3C DTCG) is the single source. `packages/core/scripts/build.mjs` (Style Dictionary 5) emits `dist/css/tokens.css` (`--rt-*` vars; light in `:root`, dark in `[data-theme="dark"]`), `dist/css/theme.css` (Tailwind v4 `@theme` blocks that only reference `--rt-*` vars, plus literal breakpoints), `dist/tokens.js` + `.d.ts`, and a copy of `tokens.json`. `scripts/tokens-lib.mjs` holds the shared alias resolution and naming.
+- **Contrast gate:** `packages/core/contrast-pairs.json` mirrors the table in `DESIGN.md` 2.3. `scripts/contrast.mjs` fails if a gated pair is under its minimum **or** if a computed ratio no longer matches the ratio the spec prints, so a colour change means updating the tokens, `DESIGN.md` and the pairs file together. Never lower a threshold to pass.
+- **Playground** (`playground/`, the R3F prototype): `App.tsx` lazy-loads `three/Scene.tsx` only after first paint and only on desktop with WebGL; phones and touch devices never request it and keep the SVG fallbacks in `src/fallbacks/`. One shared WebGL canvas with drei `View`s portalled into HTML slots. `three/RisoMaterial.ts` does the riso look in a shader (Bayer dither, multiply overprint, misregistration), with no postprocessing. `sim.ts` is a pure, seeded `step(state, cfg)` simulation. Its state drives `DnsPanel.tsx`, and a mutable `shared` ref feeds the 3D reels every frame. Budget: the lazy `Scene` chunk stays under 200 kB gzip.
+- Planned (see STATUS): React components under `packages/core`'s `./react` export, styled with plain CSS on the token variables, with Storybook. Also a separate `packages/3d` (`@datacrusade1999/riso-tape-3d`).
+
+## Workflow rules
+
+- Work on `dev` (default branch; direct pushes are fine). `main` only takes `dev` via PR, merged with a merge commit. Required checks: `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review`, `promotion guard`. Renaming a CI job means updating the `main-promotion` ruleset.
+- **Commit subjects must be Conventional Commits.** `.github/workflows/release.yml` derives the semver bump from them on every push to `main`: `!`/`BREAKING CHANGE` gives major, `feat` minor, `fix`/`perf`/`revert` patch, anything else nothing. It only counts commits touching `packages/core` or `tokens`. The version is stamped on the runner; never bump `package.json` by hand.
+- End commit messages with `Signed-off-by: Ashutosh Pandey <ashutosh.pandeyhlr007@gmail.com>`.
+- Actions must be pinned by full SHA, and only GitHub-owned actions and `ossf/*` are allowed. Add any other action owner to the repo's allowed list first.
+- Design bans and rules (no green, pink never carries text, red only for failures, banned fonts and patterns, display faces only at 40px+) are listed in `DESIGN.md` and the "Decisions made" section of `docs/STATUS.md`. Check them before any visual change.
+- Browser checks: verify layout at 1120, 1440, 1920 and 390 px. Save screenshots under `.shots/` (gitignored). Delete any `.playwright-mcp/` folder a Playwright session leaves behind.
