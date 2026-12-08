@@ -7,8 +7,8 @@
 // - local dev equal to or behind origin/dev: fast-forward;
 // - every local commit already upstream (same patch under a new SHA): reset;
 // - local commits that are not upstream: rebase them onto origin/dev, which
-//   drops the ones already applied. On a conflict it aborts and reports, and
-//   leaves dev as it was.
+//   drops the ones already applied. On a conflict, or if uncommitted edits
+//   would clash, it changes nothing and reports.
 //
 // It also sets pull.rebase and rebase.autoStash for this repo, so a plain
 // `git pull` on dev does the same rebase. It prints a line only when it
@@ -55,27 +55,22 @@ if (isAncestor(local, remote) || unique.length === 0) {
   process.exit(0);
 }
 
-// Some local commits are not upstream: replay them onto origin/dev.
-if (onDev) {
-  const r = git(["rebase", "--autostash", "origin/dev"]);
-  if (r.status === 0) say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
-  else {
-    git(["rebase", "--abort"]);
-    say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\`.`);
-  }
-  process.exit(0);
-}
-
+// Some local commits are not upstream: replay them onto origin/dev in a
+// temporary worktree, so uncommitted edits are never stashed or touched. Then
+// move dev: a checked-out dev moves with `reset --keep`, which refuses (and
+// changes nothing) if the edits would conflict.
 const dir = mkdtempSync(join(tmpdir(), "sync-dev-"));
 try {
   execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, "dev"]);
   const r = git(["rebase", "origin/dev"], { cwd: dir });
-  if (r.status === 0) {
-    git(["branch", "-f", "dev", out(["rev-parse", "HEAD"], { cwd: dir })]);
-    say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
-  } else {
+  if (r.status !== 0) {
     git(["rebase", "--abort"], { cwd: dir });
-    say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged.`);
+    say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\` on dev.`);
+  } else {
+    const rebased = out(["rev-parse", "HEAD"], { cwd: dir });
+    const move = onDev ? git(["reset", "--keep", rebased]) : git(["branch", "-f", "dev", rebased]);
+    if (move.status === 0) say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
+    else say(`rebased dev's commits but could not move dev (uncommitted changes would conflict); dev is unchanged: ${move.stderr.trim()}`);
   }
 } finally {
   git(["worktree", "remove", "--force", dir]);
