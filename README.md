@@ -49,7 +49,7 @@ Every export is listed in the [package README](packages/core/README.md).
 
 **Two inks, overprinted.** Blue and fluorescent pink multiply where they overlap, like real riso ink. Pink is decoration only and never carries text.
 
-**Accessible by construction.** All 50 text and ink pairings in the spec are checked for contrast on every build, and the build fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
+**Accessible by construction.** CI checks all 50 text and ink pairings in the spec for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.
 
