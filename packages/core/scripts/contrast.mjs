@@ -51,6 +51,7 @@ function resolveColour(tree, spec) {
     const screen = ground.surface.$extensions?.["riso-tape"]?.screen;
     if (!screen || screen.second) throw new Error(`Ground ${spec.ground} has no single-ink screen`);
     const alpha = screen.shade ? Number(resolveValue(tree, `dither.shade.${screen.shade}`)) : 1;
+    if (!(alpha >= 0 && alpha <= 1)) throw new Error(`dither.shade.${screen.shade} is not an opacity from 0 to 1`);
     return mix(parseHex(resolveValue(tree, path("dot"))), parseHex(resolveValue(tree, path("surface"))), alpha);
   }
   return mix(parseHex(resolveValue(tree, spec.color)), parseHex(resolveValue(tree, spec.over)), spec.alpha, spec.blend);

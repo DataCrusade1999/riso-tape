@@ -80,8 +80,8 @@ for (const w of worktrees()) {
   if (!w.lockReason?.startsWith(LOCK_PREFIX)) continue;
   const pid = Number(w.lockReason.slice(LOCK_PREFIX.length));
   if (!Number.isInteger(pid) || alive(pid)) continue;
+  // Only git removes it: if git refuses (the folder is no longer that worktree), nothing is deleted.
   git(["worktree", "remove", "--force", "--force", w.path]);
-  rmSync(w.path, { recursive: true, force: true });
 }
 
 // Bounded so an unreachable remote cannot hold session start for the whole hook timeout.

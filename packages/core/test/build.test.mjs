@@ -334,6 +334,10 @@ describe("contrast check", () => {
     const relinked = structuredClone(tree);
     relinked.ground["screen-blue"].link.$value = "{ink.pink}";
     expect(checkPairs([link], relinked)[0].status).toBe("FAIL");
+    // A shade that is not an opacity stops the gate instead of passing as NaN.
+    const garbled = structuredClone(tree);
+    garbled.dither.shade.light.$value = "lots";
+    expect(() => checkPairs([link], garbled)).toThrow(/dither.shade.light/);
   });
 
   it("computes WCAG ratios", async () => {
