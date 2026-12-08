@@ -2,18 +2,20 @@
 // Reports the CodeRabbit review state of a PR for its current head commit.
 // Usage: node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <pr-number>
 //
-// CodeRabbit reviews every push on its own (unlike Codex) and posts a "CodeRabbit"
-// check on the head. Most findings are inline review threads; some (architecture
+// CodeRabbit reviews a PR once, when it opens (.coderabbit.yaml turns off re-reviews of later
+// pushes), and posts a "CodeRabbit" check while it works. Most findings are inline review threads; some (architecture
 // findings) appear only in the review body, with no thread.
 //
 // First line is one of:
 //   done-clean   the head is reviewed, no CodeRabbit thread is open and its review has no body-only finding
-//   done-found   the head is reviewed and has findings (listed below)
+//   done-found   there are findings to triage (listed below): open threads from any review, and
+//                body-only findings of the head's review
+//   earlier      CodeRabbit reviewed an earlier commit of this PR and no thread is open: settled,
+//                do not ask it to review again
 //   running      the CodeRabbit check on the head is still pending
-//   stale        no review of the head yet and no check running: comment "@coderabbitai review";
-//                or the head moved while the script ran: run it again
-//   quota        CodeRabbit posted a rate-limit notice instead of reviewing
-//   none         CodeRabbit has not touched this PR at all
+//   quota        CodeRabbit posted a rate-limit notice and has not reviewed the head
+//   none         CodeRabbit has not reviewed any commit of this PR: comment "@coderabbitai review" once
+//   stale        the head moved while the script ran: run it again
 // Findings follow, one block each: open threads with the comment id to reply to,
 // then body-only findings with their severity and the review they came from.
 import { execFileSync } from "node:child_process";
@@ -52,32 +54,47 @@ for (let after = null; ; ) {
   after = page.pageInfo.endCursor;
 }
 
-// Body-only findings: rows under a severity badge in the "Actionable comments" part of
-// a review of the head. Rows that link to an inline thread ("actionable-inline") are
-// already covered by the threads above.
+// Findings in a review body: rows under a severity badge in its "Actionable comments" part.
+// Rows that link to an inline thread ("actionable-inline") are covered by the threads above.
+// Critical and Major rows of the head's review are body-only findings (state done-found).
+// With the quiet profile, Minor and Trivial findings are folded in here ("cr-comment" rows):
+// they are listed as folded and don't change the state. Rows of the latest review, when the
+// head has moved past it, are listed as earlier-review so they stay visible.
 const strip = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")
-  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").trim();
+  .replace(/&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+  .replace(/\n\s*\n+/g, "\n").trim();
 const headReviews = reviews.filter((r) => r.commit_id === head);
-const bodyFindings = [];
-for (const r of headReviews) {
-  const actionable = r.body.split(/^## Actionable comments/m)[1]?.split(/^---$/m)[0] ?? "";
+const rowsOf = (r) => {
+  const actionable = r.body.split(/^## Actionable comments/m)[1]
+    ?.split(/^---$|^> \[!NOTE\]|<!-- This is an auto-generated comment/m)[0] ?? "";
+  const rows = [];
   for (const section of actionable.split("<details>").slice(1)) {
     const severity = section.match(/alt="([A-Za-z]+)"/)?.[1] ?? "?";
-    for (const row of section.split("<!-- actionable-architecture-row:start -->").slice(1)) {
-      bodyFindings.push({ severity, review: r.id, text: strip(row.split(/<\/li>|<li>|<\/ol>/)[0]) });
+    for (const row of section.split("<li>").slice(1)) {
+      if (row.includes("actionable-inline")) continue;
+      rows.push({ severity, review: r.id, commit: r.commit_id, text: strip(row.split(/<\/li>|<\/ol>/)[0]) });
     }
   }
-}
+  return rows;
+};
+const blocking = (f) => /^(Critical|Major)$/i.test(f.severity);
+const latest = reviews.filter((r) => /^## Actionable comments/m.test(r.body)).at(-1);
+const rows = latest ? rowsOf(latest) : [];
+const onHead = latest?.commit_id === head;
+const bodyFindings = onHead ? rows.filter(blocking) : [];
+const folded = onHead ? rows.filter((f) => !blocking(f)) : [];
+const fromEarlier = onHead ? [] : rows;
 
 const reviewedHead = headReviews.length > 0;
 let state;
 // A push during collection makes everything above describe an older head.
 if (headNow() !== head) state = "stale";
-else if (!comments.length && !reviews.length && !check) state = "none";
 else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) state = "running";
-else if (comments.some((c) => /rate limit/i.test(c.body)) && !reviewedHead) state = "quota";
-else if (!reviewedHead && !(check && check.state === "SUCCESS")) state = "stale";
-else state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
+else if (reviewedHead) state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
+else if (comments.some((c) => /rate limit/i.test(c.body))) state = "quota";
+// Reviewed an earlier commit only: later pushes are not re-reviewed, by design.
+else if (reviews.length) state = threads.length ? "done-found" : "earlier";
+else state = "none";
 
 const last = reviews.at(-1)?.commit_id;
 console.log(state);
@@ -89,4 +106,10 @@ for (const t of threads) {
 }
 for (const f of bodyFindings) {
   console.log(`\n--- body-only ${f.severity} (review ${f.review}, no thread)\n${f.text}`);
+}
+for (const f of folded) {
+  console.log(`\n--- folded ${f.severity} (review ${f.review})\n${f.text}`);
+}
+for (const f of fromEarlier) {
+  console.log(`\n--- earlier-review ${f.severity} (review ${f.review} of ${f.commit.slice(0, 12)}; check it was triaged)\n${f.text}`);
 }

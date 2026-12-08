@@ -1,0 +1,91 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit settings for riso-tape (#27). This file is the whole configuration: it sets no
+# `inheritance`, so CodeRabbit ignores the web app's repository and organization settings.
+# Unset keys take the schema defaults. The merge-pr skill triages every finding and decides
+# what blocks a merge; these settings keep reviews to what that triage needs.
+language: "en-US"
+tone_instructions: "Be concise. For each finding, say whether this PR introduces it and how likely it is in normal use."
+reviews:
+  # Inline threads only for Critical and Major findings; Minor and Trivial fold into the review summary.
+  profile: "quiet"
+  # No approvals or change requests from CodeRabbit: the merge-pr skill gates merges.
+  auto_approvals:
+    enabled: false
+  auto_review:
+    enabled: true
+    drafts: false
+    # Review a PR once, when it opens, like Codex. Later pushes (usually triage fixes) are not
+    # re-reviewed; ask with "@coderabbitai review" when a push changes a lot.
+    auto_incremental_review: false
+    # Dependency bumps are checked by the merge-pr skill against release notes.
+    ignore_usernames:
+      - "dependabot[bot]"
+  # Keep the status messages (skipped, paused, rate limited) and the check: the skill reads them.
+  review_status: true
+  review_progress: true
+  commit_status: true
+  # Trim the walkthrough comment to the summary and the changed files.
+  high_level_summary: true
+  high_level_summary_in_walkthrough: true
+  review_info: false
+  collapse_walkthrough: true
+  changed_files_summary: true
+  sequence_diagrams: false
+  estimate_code_review_effort: false
+  assess_linked_issues: false
+  related_issues: false
+  related_prs: false
+  suggested_labels: false
+  suggested_reviewers: false
+  in_progress_fortune: false
+  poem: false
+  enable_prompt_for_ai_agents: false
+  # Copies of the design-canvas artifacts; the canvas itself is the source.
+  path_filters:
+    - "!design/canvas/**"
+  path_instructions:
+    - path: "**/*"
+      instructions: |
+        Comment only on problems this PR introduces that would break behaviour, lose data, ship a wrong
+        release or open a security hole in normal use. Skip style, naming, speculative hardening and
+        anything the PR did not change. Mention a repeated pattern once, not on every occurrence.
+    - path: ".claude/**"
+      instructions: |
+        Local developer tooling (Claude Code hooks, skills and scripts) for a single owner on one machine.
+        Races between terminals or sessions running at the same moment are unlikely: rate them Minor at most
+        unless the result loses work silently in normal use. Prefer failing safe (do nothing and report) over adding locking.
+  # Our own CI checks the PR title; the issue link is part of the workflow.
+  pre_merge_checks:
+    # Deprecated in the schema but still on by default: a docstring-coverage warning on every PR.
+    docstrings:
+      mode: "off"
+    title:
+      mode: "off"
+    description:
+      mode: "off"
+    issue_assessment:
+      mode: "off"
+  # Fixes go through our own triage, not CodeRabbit commits.
+  finishing_touches:
+    unit_tests:
+      enabled: false
+    autofix:
+      enabled: false
+    fix_ci:
+      enabled: false
+    resolve_merge_conflict:
+      enabled: false
+chat:
+  art: false
+knowledge_base:
+  code_guidelines:
+    # CLAUDE.md is read by default; DESIGN.md holds the visual rules (inks, contrast, type sizes).
+    filePatterns:
+      - files: "DESIGN.md"
+        applyTo: "tokens/**"
+      - files: "DESIGN.md"
+        applyTo: "packages/**"
+      - files: "DESIGN.md"
+        applyTo: "site/**"
+      - files: "DESIGN.md"
+        applyTo: "playground/**"
