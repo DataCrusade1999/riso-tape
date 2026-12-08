@@ -8,7 +8,7 @@ Repo: `DataCrusade1999/riso-tape`. Planned npm packages, both built from this on
 
 Docs: <https://ashutosh-pandey.is-a.dev/>. Live showcase: <https://ashutosh-pandey.is-a.dev/playground/> (the playground, on fake data).
 
-Questions and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only.
+Questions and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only. Changes go through a PR into `dev` and must pass CI. New functionality must come with tests in `packages/core/test`; `npm run check` runs the build, the contrast gate and the tests.
 
 Status: specification, plus the token build in `packages/core` (CSS variables, Tailwind `@theme`, a typed module and a contrast check; not published yet). No components are written and nothing is measured. Values are marked in `DESIGN.md` as drawn on a board, derived from one, or proposed. `DESIGN.md` is the system and `tokens/tokens.json` holds its 486 tokens in W3C Design Tokens format.
 
