@@ -1,0 +1,172 @@
+/* The docs landing page. Uses only riso-tape's own tokens (tokens.css). */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--rt-color-surface-page);
+  color: var(--rt-color-text-primary);
+  font-family: var(--rt-font-family-text);
+  font-size: var(--rt-typography-desktop-body-font-size);
+  line-height: var(--rt-typography-desktop-body-line-height);
+}
+
+.page {
+  max-width: var(--rt-layout-ceiling);
+  margin: 0 auto;
+  padding: var(--rt-space-64) var(--rt-layout-page-margin-desktop) var(--rt-space-48);
+}
+
+section { margin-top: var(--rt-layout-section-gap-desktop); }
+section > * { max-width: var(--rt-layout-measure-prose); }
+
+/* Hero: the name in a display face (40px and up only), a misregistered plate. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--rt-space-48);
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--rt-font-family-grenze-gotisch);
+  font-weight: 800;
+  font-size: clamp(64px, 9vw, 120px);
+  line-height: 0.9;
+  /* Pink ghost behind the name: allowed at 40px and up (tokens misreg). */
+  text-shadow: var(--rt-misreg-md-x) var(--rt-misreg-md-y) 0 var(--rt-ink-pink);
+}
+
+.lead {
+  margin: var(--rt-space-24) 0 0;
+  max-width: var(--rt-layout-measure-prose);
+  font-size: var(--rt-typography-desktop-lead-font-size);
+  font-weight: var(--rt-typography-desktop-lead-font-weight);
+  line-height: var(--rt-typography-desktop-lead-line-height);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-16);
+  margin-top: var(--rt-space-32);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--rt-space-12) var(--rt-space-24);
+  border: var(--rt-border-width-strong) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--rt-shadow-rest);
+  transition: transform 120ms, box-shadow 120ms;
+}
+.button:hover { transform: translate(-2px, -2px); box-shadow: var(--rt-shadow-hover); }
+.button:active { transform: translate(4px, 4px); box-shadow: var(--rt-shadow-press); }
+.button.primary { background: var(--rt-color-fill-primary); color: var(--rt-color-fill-on-primary); }
+.button.secondary { background: var(--rt-color-surface-page); color: var(--rt-color-text-primary); box-shadow: var(--rt-shadow-rest-secondary); }
+.button.secondary:hover { box-shadow: var(--rt-shadow-hover-secondary); }
+
+/* Two dithered inks, overprinted and slightly out of register. */
+.plate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 440px;
+  justify-self: end;
+}
+.ink {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  border-radius: var(--rt-radius-md);
+  mix-blend-mode: multiply;
+}
+.ink.blue {
+  top: 0;
+  left: 0;
+  background-color: var(--rt-ink-blue);
+  background-image: radial-gradient(var(--rt-paper-base) var(--rt-dither-dot-coarse), transparent 0);
+  background-size: var(--rt-dither-pitch-coarse) var(--rt-dither-pitch-coarse);
+}
+.ink.pink {
+  right: 0;
+  bottom: 0;
+  background-color: var(--rt-ink-pink);
+  background-image: radial-gradient(var(--rt-paper-base) var(--rt-dither-dot-medium), transparent 0);
+  background-size: var(--rt-dither-pitch-medium) var(--rt-dither-pitch-medium);
+  transform: translate(3px, -2px);
+}
+
+h2 {
+  margin: 0 0 var(--rt-space-16);
+  font-size: var(--rt-typography-desktop-h2-font-size);
+  font-weight: 800;
+  line-height: 1.1;
+}
+h3 { margin: 0 0 var(--rt-space-8); font-size: var(--rt-typography-desktop-lead-font-size); line-height: 1.2; }
+
+p { margin: 0 0 var(--rt-space-16); }
+
+a { color: var(--rt-color-link-default); text-underline-offset: 3px; }
+a:hover { color: var(--rt-color-link-hover); }
+a:focus-visible,
+.button:focus-visible {
+  outline: var(--rt-focus-width) solid var(--rt-color-focus-ring);
+  outline-offset: var(--rt-focus-offset-button);
+}
+
+pre {
+  margin: 0 0 var(--rt-space-16);
+  padding: var(--rt-space-16) var(--rt-space-20);
+  overflow-x: auto;
+  background: var(--rt-color-surface-sunk);
+  border-left: var(--rt-border-width-strong) solid var(--rt-color-border-rule);
+  border-radius: var(--rt-radius-xs);
+  font-family: var(--rt-font-family-mono);
+  font-size: var(--rt-typography-desktop-small-font-size);
+  line-height: 1.5;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--rt-space-24);
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cards li {
+  padding: var(--rt-space-24);
+  background: var(--rt-color-surface-raised);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-md);
+  box-shadow: var(--rt-shadow-panel);
+}
+.cards p { margin: 0; }
+
+footer {
+  margin-top: var(--rt-layout-section-gap-desktop);
+  padding-top: var(--rt-space-24);
+  border-top: var(--rt-border-width-rule) solid var(--rt-color-border-rule);
+  font-size: var(--rt-typography-desktop-small-font-size);
+}
+
+@media (max-width: 767px) {
+  .page { padding: var(--rt-space-40) var(--rt-layout-page-margin-mobile) var(--rt-space-32); }
+  section, footer { margin-top: var(--rt-layout-section-gap-mobile); }
+  .hero { grid-template-columns: 1fr; }
+  .plate { max-width: 280px; justify-self: start; }
+  h2 { font-size: 32px; }
+  .lead { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>riso-tape, a risograph design system</title>
+    <meta name="description" content="riso-tape: a design system that prints like a two-colour risograph, blue and fluorescent pink ink on cool paper." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Grenze+Gotisch:wght@100..900&display=swap" />
+    <!-- tokens.css is copied in from packages/core/dist by pages.yml. -->
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./site.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="hero-text">
+          <h1>riso-tape</h1>
+          <p class="lead">A design system that prints like a two-colour risograph: blue and fluorescent pink ink on cool paper, with dither dots, hard offset shadows and slightly misregistered type.</p>
+          <div class="actions">
+            <a class="button primary" href="./playground/">Open the playground</a>
+            <a class="button secondary" href="https://github.com/DataCrusade1999/riso-tape">Source on GitHub</a>
+          </div>
+        </div>
+        <div class="plate" aria-hidden="true">
+          <span class="ink blue"></span>
+          <span class="ink pink"></span>
+        </div>
+      </header>
+
+      <section>
+        <h2>Install</h2>
+        <pre><code>npm install @datacrusade1999/riso-tape</code></pre>
+        <p>Use the tokens as CSS variables or with Tailwind v4. A typed JavaScript module of the same values is exported too.</p>
+        <pre><code>/* CSS variables: light in :root, dark under [data-theme="dark"] */
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+
+/* Tailwind v4: a @theme block built from the same tokens */
+@import "tailwindcss";
+@import "@datacrusade1999/riso-tape/css/theme.css";</code></pre>
+        <p>Fonts: Bricolage Grotesque for text and UI, with display faces such as Grenze Gotisch at 40px and up. The <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/packages/core/README.md">package README</a> lists every export.</p>
+      </section>
+
+      <section>
+        <h2>What is here</h2>
+        <ul class="cards">
+          <li>
+            <h3>Tokens</h3>
+            <p>Colour, type, spacing, shadows, motion and dither, from one W3C Design Tokens file. Every text and ink pair is contrast-checked on each build.</p>
+          </li>
+          <li>
+            <h3><a href="./playground/">Playground</a></h3>
+            <p>The system at full stretch on fake data: the 3D cassette hero, a streaming DNS dashboard and the phone layout.</p>
+          </li>
+          <li>
+            <h3>Components</h3>
+            <p>React components on Radix are in progress. Their Storybook will replace this page, with an examples section for whole screens.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Spec and questions</h2>
+        <p>The whole system, including its bans, is written down in <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/DESIGN.md">DESIGN.md</a>. Ask questions or report bugs in <a href="https://github.com/DataCrusade1999/riso-tape/discussions">Discussions</a>.</p>
+      </section>
+
+      <footer>
+        <p>MIT licence. Releases and their signed packages are on <a href="https://github.com/DataCrusade1999/riso-tape/releases">GitHub</a>.</p>
+      </footer>
+    </main>
+  </body>
+</html>
