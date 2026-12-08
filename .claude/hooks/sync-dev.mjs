@@ -28,7 +28,7 @@ const say = (msg) => console.log(`[sync-dev] ${msg}`);
 // Scoped to riso-tape: the hook is defined in this repo's .claude/settings.json,
 // and this check makes the script a no-op in any other repository too.
 const origin = out(["remote", "get-url", "origin"]) ?? "";
-if (!/[/:]DataCrusade1999\/riso-tape(\.git)?$/i.test(origin)) process.exit(0);
+if (!/^(https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)DataCrusade1999\/riso-tape(\.git)?$/i.test(origin)) process.exit(0);
 
 for (const [key, value] of [["pull.rebase", "true"], ["rebase.autoStash", "true"]]) {
   if (out(["config", "--local", key]) !== value) git(["config", "--local", key, value]);
