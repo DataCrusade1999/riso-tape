@@ -34,7 +34,8 @@ for (const [key, value] of [["pull.rebase", "true"], ["rebase.autoStash", "true"
   if (out(["config", "--local", key]) !== value) git(["config", "--local", key, value]);
 }
 
-if (git(["fetch", "--quiet", "origin"]).status !== 0) process.exit(0);
+// Bounded so an unreachable remote cannot hold session start for the whole hook timeout.
+if (git(["fetch", "--quiet", "origin"], { timeout: 15000 }).status !== 0) process.exit(0);
 const local = out(["rev-parse", "--verify", "--quiet", "refs/heads/dev"]);
 const remote = out(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/dev"]);
 if (!local || !remote || local === remote) process.exit(0);
