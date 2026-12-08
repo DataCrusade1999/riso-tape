@@ -13,7 +13,9 @@
       (function () {
         var p = location.pathname;
         if (p === "/riso-tape" || p.indexOf("/riso-tape/") === 0) {
-          location.replace((p.slice("/riso-tape".length) || "/") + location.search + location.hash);
+          // Collapse leading slashes: "//host" would leave this origin.
+          var to = new URL("/" + p.slice("/riso-tape".length).replace(/^[\/\\]+/, "") + location.search + location.hash, location.origin);
+          if (to.origin === location.origin) location.replace(to.href);
         }
       })();
     </script>
