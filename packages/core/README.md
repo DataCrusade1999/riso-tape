@@ -9,7 +9,7 @@ Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug
 | Import | What it is |
 |---|---|
 | `@datacrusade1999/riso-tape/css/tokens.css` | Every token as a `--rt-*` variable. `:root` holds the light theme and the theme-independent tokens. `[data-theme="dark"]` overrides the semantic colour roles (dark is specified, not shipped). Aliases stay `var(--rt-...)` references. |
-| `@datacrusade1999/riso-tape/css/theme.css` | A Tailwind v4 `@theme inline` block mapping tokens to `--color-*`, `--font-*`, `--text-*`, `--spacing-*`, `--radius-*`, `--shadow-*` and `--ease-*`, each pointing at a `--rt-*` variable, plus a plain `@theme` block with literal `--breakpoint-*` values. |
+| `@datacrusade1999/riso-tape/css/theme.css` | A Tailwind v4 `@theme inline` block mapping tokens to `--color-*`, `--font-*`, `--text-*`, `--radius-*`, `--shadow-*` and `--ease-*`, each pointing at a `--rt-*` variable, plus a plain `@theme` block with literal `--breakpoint-*` values. |
 | `@datacrusade1999/riso-tape/tokens` | ESM module with `tokens`, a nested object of resolved values, and its `.d.ts`. |
 | `@datacrusade1999/riso-tape/tokens.json` | The source file, copied unchanged. |
 
@@ -33,7 +33,7 @@ tokens.color.light.text.primary;    // "#1d2340"
 
 Notes on the Tailwind mapping:
 
-- Spacing steps are named by pixels, so `p-16` is 16px and `p-4` is 4px. Steps the tokens do not define (`p-3`) keep Tailwind's default.
+- Spacing is left to Tailwind's default 4px scale, so `p-4` is 16px as in any Tailwind project (until 0.2.0 the theme renamed the steps by pixels and `p-16` was 16px). Every riso-tape spacing step has a default utility: `p-0.5` 2px, `p-1` 4px, `p-2` 8px, `p-3` 12px, `p-4` 16px, `p-5` 20px, `p-6` 24px, `p-8` 32px, `p-10` 40px, `p-12` 48px, `p-14` 56px, `p-16` 64px, `p-18` 72px. The `--rt-space-*` variables in `tokens.css` keep the pixel names.
 - `text-h1` and the other type roles use the desktop sizes, with line height, weight and letter spacing. The mobile sizes are `--rt-typography-mobile-*` in `tokens.css`.
 - Breakpoints are literal because `var()` does not work in a media query.
 - No `--animate-*` entries: no token describes keyframes.

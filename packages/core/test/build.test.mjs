@@ -178,6 +178,9 @@ describe("css/grounds.css", () => {
   });
 });
 
+// Tailwind's own theme sets the spacing base; theme.css no longer does.
+const TAILWIND_SPACING = "@theme { --spacing: 0.25rem; }";
+
 describe("css/theme.css", () => {
   const atRules = [];
   themeRoot.walkAtRules("theme", (r) => atRules.push(r));
@@ -190,7 +193,7 @@ describe("css/theme.css", () => {
     const names = [];
     themeRoot.walkDecls((d) => names.push(d.prop));
     expect(names.length).toBeGreaterThan(100);
-    for (const n of names) expect(n, n).toMatch(/^--(color|font|text|spacing|radius|shadow|breakpoint|ease)-/);
+    for (const n of names) expect(n, n).toMatch(/^--(color|font|text|radius|shadow|breakpoint|ease)-/);
     expect(names).toContain("--color-ink-blue");
     expect(names).toContain("--color-surface-page");
     expect(names).toContain("--shadow-rest");
@@ -206,13 +209,25 @@ describe("css/theme.css", () => {
   });
 
   it("compiles under Tailwind v4 into utilities that follow the tokens", async () => {
-    const compiler = await compile(`${themeCss}\n@tailwind utilities;`);
+    const compiler = await compile(`${TAILWIND_SPACING}\n${themeCss}\n@tailwind utilities;`);
     const css = compiler.build(["bg-surface-page", "text-ink-navy", "shadow-rest", "rounded-md", "md:p-16", "text-h1", "font-text"]);
     expect(css).toContain("background-color: var(--rt-color-surface-page)");
     expect(css).toContain("var(--rt-ink-navy)");
     expect(css).toContain("--tw-shadow: var(--rt-shadow-rest)");
     expect(css).toContain("@media (width >= 900px)");
     expect(css).toContain("font-size: var(--rt-typography-desktop-h1-font-size)");
+  });
+
+  it("leaves Tailwind's spacing scale alone, and every space step has a default utility", async () => {
+    expect(themeCss).not.toMatch(/--spacing/);
+    const compiler = await compile(`${TAILWIND_SPACING}\n${themeCss}\n@tailwind utilities;`);
+    expect(compiler.build(["p-4"])).toContain("padding: calc(var(--spacing) * 4)");
+    const steps = all.filter((t) => t.path[0] === "space");
+    expect(steps.length).toBeGreaterThan(10);
+    for (const t of steps) {
+      const px = parseFloat(t.token.$value);
+      expect(px % 2, t.path.join(".")).toBe(0);
+    }
   });
 });
 
