@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grounds, riso-tape</title>
+    <meta name="description" content="riso-tape's grounds: cool paper by default, and opt-in washes, floods, overprint and dot screens a site can pick per section." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Grenze+Gotisch:wght@100..900&display=swap" />
+    <!-- tokens.css and grounds.css are copied in from packages/core/dist by pages.yml. -->
+    <link rel="stylesheet" href="../tokens.css" />
+    <link rel="stylesheet" href="../grounds.css" />
+    <link rel="stylesheet" href="../site.css" />
+    <link rel="stylesheet" href="./grounds-page.css" />
+  </head>
+  <body>
+    <main>
+      <div class="page">
+        <p class="crumb"><a href="../">riso-tape</a></p>
+        <h1>Grounds</h1>
+        <p class="lead">Cool paper is riso-tape's own ground and the default everywhere. Every other ground is an option: a site picks one per section, and the text, links, borders, focus ring and shadows on it switch to inks that pass contrast there.</p>
+        <pre><code>@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css";
+
+&lt;section data-rt-ground="wash-blue"&gt;…&lt;/section&gt;</code></pre>
+        <p>Style content on a ground with the role variables: <code>--rt-ground-text</code>, <code>--rt-ground-link</code>, <code>--rt-ground-border</code>, <code>--rt-ground-shadow</code> and <code>--rt-ground-blend</code>. Cards, fields and labels keep their own paper surface. The rules and limits are in <a href="https://github.com/DataCrusade1999/riso-tape/blob/main/DESIGN.md">DESIGN.md</a> 2.11.</p>
+      </div>
+
+      <h2 class="page band-title">Section rhythm</h2>
+      <p class="page band-intro">One page can change ground from section to section. The bands below are live: each is a <code>data-rt-ground</code> section.</p>
+
+      <section class="band" data-rt-ground="paper">
+        <div class="band-inner">
+          <p class="tag">paper</p>
+          <h3>The hero stays on paper</h3>
+          <p>The first thing anyone sees is the print itself. <a href="#">A link</a></p>
+          <a class="button chip" href="#">A button</a>
+        </div>
+      </section>
+      <section class="band" data-rt-ground="wash-blue">
+        <div class="band-inner">
+          <p class="tag">wash-blue</p>
+          <h3>An alternate band of cards</h3>
+          <ul class="mini-cards">
+            <li><h4>DNS, live</h4><p>Cards keep their own paper.</p></li>
+            <li><h4>News desk</h4><p>Shadows come from the ground.</p></li>
+            <li><h4>Looper</h4><p>Links stay deep blue here.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="band" data-rt-ground="pink">
+        <div class="band-inner row">
+          <p class="tag">pink</p>
+          <p class="strip">Live strip: short navy text on fluorescent pink. <a href="#">Open the log</a></p>
+        </div>
+      </section>
+      <section class="band" data-rt-ground="overprint">
+        <div class="band-inner">
+          <p class="tag">overprint</p>
+          <h3>An inverse section</h3>
+          <p>Paper text, sky links and pink shadows; overprints switch to screen. <a href="#">A link</a></p>
+          <a class="button chip" href="#">A button</a>
+        </div>
+      </section>
+      <section class="band" data-rt-ground="blue">
+        <div class="band-inner">
+          <p class="tag big">blue</p>
+          <h3 class="headline">One headline band, no body copy.</h3>
+        </div>
+      </section>
+      <section class="band" data-rt-ground="screen-coarse">
+        <div class="band-inner">
+          <div class="label" data-rt-ground-label>
+            <p class="tag">screen-coarse</p>
+            <h3>Coarse reversed screen</h3>
+            <p>Paper dots knocked out of a blue flood. Words sit on a paper label. <a href="#">A link</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="band" data-rt-ground="sunk">
+        <div class="band-inner">
+          <p class="tag">sunk</p>
+          <p>Sunk paper for the footer. <a href="#">A link</a></p>
+        </div>
+      </section>
+
+      <div class="page">
+        <section>
+          <h2>Every ground</h2>
+          <ul class="grounds">
+            <li data-rt-ground="paper"><p class="tag">paper</p><p>The default. Navy 13.66, deep 7.00.</p><a href="#">A link</a></li>
+            <li data-rt-ground="sunk"><p class="tag">sunk</p><p>Footers, quiet bands. Navy 12.44.</p><a href="#">A link</a></li>
+            <li data-rt-ground="wash-blue"><p class="tag">wash-blue</p><p>Alternate bands, sidebars. Navy 11.18, deep 5.73.</p><a href="#">A link</a></li>
+            <li data-rt-ground="wash-pink"><p class="tag">wash-pink</p><p>Highlight bands. Navy 11.86, deep 6.08.</p><a href="#">A link</a></li>
+            <li data-rt-ground="sky"><p class="tag">sky</p><p>A loud hero. Navy 7.94; links are navy too.</p><a href="#">A link</a></li>
+            <li data-rt-ground="pink"><p class="tag">pink</p><p>Short text only. Navy 4.98.</p><a href="#">A link</a></li>
+            <li data-rt-ground="blue"><p class="tag big">blue</p><p class="big">Headlines only. Paper 4.21.</p><a class="big" href="#">A link</a></li>
+            <li data-rt-ground="overprint"><p class="tag">overprint</p><p>Inverse sections. Paper 11.96, sky 6.95.</p><a href="#">A link</a></li>
+            <li data-rt-ground="screen-blue"><p class="tag">screen-blue</p><p>Fine blue dots at 0.2. Navy 10.52.</p><a href="#">A link</a></li>
+            <li data-rt-ground="screen-pink"><p class="tag">screen-pink</p><p>Pink dots at 0.2. Navy 10.94.</p><a href="#">A link</a></li>
+            <li data-rt-ground="screen-double"><div class="label" data-rt-ground-label><p class="tag">screen-double</p><p>Two inks, off register. Text on a label.</p></div></li>
+            <li data-rt-ground="screen-coarse"><div class="label" data-rt-ground-label><p class="tag">screen-coarse</p><p>Reversed blue screen. Text on a label.</p></div></li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Bring your own ground</h2>
+          <p>Any flat colour works: set <code>--rt-ground-surface</code> and pick the ink set. <code>custom-light</code> gives navy text, deep links and blue shadows; <code>custom-dark</code> gives paper text, sky links and pink shadows. Check your colour reaches 4.5:1 with its inks; riso-tape's contrast gate only covers its own grounds.</p>
+          <pre><code>&lt;section data-rt-ground="custom-light" style="--rt-ground-surface: #efe9df"&gt;…&lt;/section&gt;</code></pre>
+          <ul class="grounds two">
+            <li data-rt-ground="custom-light" style="--rt-ground-surface: #efe9df"><p class="tag">custom-light, #EFE9DF</p><p>A warm stock with the paper inks.</p><a href="#">A link</a></li>
+            <li data-rt-ground="custom-dark" style="--rt-ground-surface: #2b2d42"><p class="tag">custom-dark, #2B2D42</p><p>A dark stock with the overprint inks.</p><a href="#">A link</a></li>
+          </ul>
+        </section>
+
+        <footer>
+          <p>MIT licence. <a href="../">Back to riso-tape</a>.</p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
