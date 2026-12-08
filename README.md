@@ -1,6 +1,6 @@
 # riso-tape
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DataCrusade1999/riso-tape/badge)](https://scorecard.dev/viewer/?uri=github.com/DataCrusade1999/riso-tape)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DataCrusade1999/riso-tape/badge)](https://scorecard.dev/viewer/?uri=github.com/DataCrusade1999/riso-tape) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17777/badge)](https://www.bestpractices.dev/projects/17777)
 
 A design system that looks like a two-colour risograph print on tape-label stock. Blue and fluorescent pink ink on cool paper, dither dots, hard offset shadows, slightly misregistered type, and live dashboards that stream and pulse.
 
