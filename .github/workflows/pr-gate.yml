@@ -3,15 +3,19 @@
 # already limit PR and issue creation to collaborators; this is the backstop
 # if a setting is ever loosened or doesn't cover a path.
 #
-# pull_request_target runs in this repository's context so it can close the
-# PR. It never checks out or runs the PR's code, which is what keeps it safe.
+# PRs are swept on a schedule instead of on pull_request_target: GitHub's
+# default event policy blocks pull_request_target in public repositories
+# (enforced since 2026-12-02, #60), and plain pull_request gives fork PRs a
+# read-only token that can't close them. The sweep never checks out or runs
+# any PR's code. An outside PR stays open for up to 15 minutes.
 # Security reports go through private vulnerability reporting (SECURITY.md),
 # which is not an issue and is unaffected.
 name: Gate
 
 on:
-  pull_request_target:
-    types: [opened, reopened]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
   issues:
     types: [opened, reopened]
 
@@ -19,21 +23,22 @@ permissions: {}
 
 jobs:
   pr:
-    if: >-
-      github.event_name == 'pull_request_target' &&
-      github.event.pull_request.user.login != 'DataCrusade1999' &&
-      github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.event_name != 'issues'
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     permissions:
       pull-requests: write
     steps:
-      - name: Close the PR
+      - name: Close PRs not opened by the owner or Dependabot
         env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
         run: |
-          gh pr close "$PR" -R "$GITHUB_REPOSITORY" --comment "Thanks for the interest. This repository does not take outside contributions. Security reports go through the process in SECURITY.md."
+          gh pr list -R "$GITHUB_REPOSITORY" --state open --limit 200 --json number,author \
+            --jq '.[] | select(.author.login != "DataCrusade1999" and .author.login != "app/dependabot") | .number' |
+          while read -r PR; do
+            echo "Closing #$PR"
+            gh pr close "$PR" -R "$GITHUB_REPOSITORY" --comment "Thanks for the interest. This repository does not take outside contributions. Security reports go through the process in SECURITY.md."
+          done
 
   issue:
     if: >-
