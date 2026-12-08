@@ -2,11 +2,13 @@ version: 2
 
 # Monthly, minor and patch bumps grouped per ecosystem so they arrive as one PR
 # and don't conflict on the shared lock file. Majors stay ungrouped. PRs target
-# dev, like all work; dev is promoted to main by PR.
+# the default branch (dev), like all work; dev is promoted to main by PR. No
+# `target-branch`: it would make GitHub ignore the security-update groups.
+# Security updates can't wait for the month, so they open when an advisory
+# lands, but grouped too: one PR per ecosystem instead of one per advisory.
 updates:
   - package-ecosystem: npm
     directory: /
-    target-branch: dev
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
@@ -17,10 +19,12 @@ updates:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: npm
     directory: /playground
-    target-branch: dev
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
@@ -31,10 +35,12 @@ updates:
       npm:
         patterns: ["*"]
         update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
-    target-branch: dev
     schedule:
       interval: monthly
     commit-message:
@@ -44,3 +50,6 @@ updates:
       github-actions:
         patterns: ["*"]
         update-types: [minor, patch]
+      github-actions-security:
+        applies-to: security-updates
+        patterns: ["*"]

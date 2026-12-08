@@ -6,5 +6,9 @@
     "build": "npm run build --workspace @datacrusade1999/riso-tape",
     "test": "npm run test --workspace @datacrusade1999/riso-tape",
     "check": "npm run check --workspace @datacrusade1999/riso-tape"
+  },
+  "overrides": {
+    "glob": "^14.0.8",
+    "minimatch": "^11.0.11"
   }
 }
