@@ -16,7 +16,7 @@ The `.dc.html` files are the canvas's board files and `canvas.json` its layout. 
 | B6 Cassette 3D | The 3D cassette hero |
 | B7 Type lab | The spooky and funky display faces, and the "mixed" rules |
 | B8 Type specimen | Review board for the docs `/type/` page (proposed) |
-| B9a–c Grounds | Background experiments: nine grounds, section rhythm, screened grounds (proposed, not decided) |
+| B9a–c Grounds | Grounds: all of them ship as opt-in options, paper stays the default; section rhythm is a pattern (DESIGN.md 2.11) |
 
 ## Review loop
 
