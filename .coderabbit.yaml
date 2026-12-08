@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit settings for riso-tape (#27). Our merge-pr skill triages every finding
+# and decides what blocks a merge; these settings keep the reviews to what matters.
+language: "en-US"
+tone_instructions: "Be concise. For each finding, say whether this PR introduces it or it already existed, and how likely it is in normal use."
+reviews:
+  # Inline threads only for Critical and Major findings; the rest go into the summary.
+  profile: "quiet"
+  auto_review:
+    # Stop reviewing every fix push after 3 reviewed commits; ask with @coderabbitai review.
+    auto_pause_after_reviewed_commits: 3
+  path_instructions:
+    - path: ".claude/**"
+      instructions: |
+        Local developer tooling (Claude Code hooks, skills and scripts) for a single owner on one machine.
+        Races between terminals or sessions running at the same moment are unlikely: rate them Minor at most
+        unless the result loses work silently in normal use. Prefer failing safe (do nothing and report) over adding locking.
+    - path: "tokens/**"
+      instructions: |
+        Design tokens and the published package. Check the rules in DESIGN.md:
+        pink (ink.pink) never carries text or information alone; red only for failures and destructive actions,
+        with navy text; no green anywhere; display faces only at their listed minimum size (mostly 40px).
+        A colour change must update tokens/tokens.json, the DESIGN.md 2.3 contrast table and
+        packages/core/contrast-pairs.json together; never lower a contrast threshold to pass.
+    - path: "packages/core/**"
+      instructions: |
+        Design tokens and the published package. Check the rules in DESIGN.md:
+        pink (ink.pink) never carries text or information alone; red only for failures and destructive actions,
+        with navy text; no green anywhere; display faces only at their listed minimum size (mostly 40px).
+        A colour change must update tokens/tokens.json, the DESIGN.md 2.3 contrast table and
+        packages/core/contrast-pairs.json together; never lower a contrast threshold to pass.
+    - path: ".github/workflows/**"
+      instructions: |
+        Actions must be pinned by full commit SHA, and only GitHub-owned actions and ossf/* are allowed.
+        release.yml derives the version from Conventional Commit subjects touching packages/core or tokens.
