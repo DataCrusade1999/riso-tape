@@ -291,5 +291,16 @@ jobs:
           gh release download "$TAG" -p "$FILE" -D npm-dist --clobber
           # The trusted publisher may only stage: the version goes live once
           # the owner approves it with their security key.
-          npm stage publish "./npm-dist/$FILE" --access public
+          # A staged version is invisible to npm view but holds its version
+          # number, so a re-run before approval gets a publish conflict:
+          # treat that as already staged.
+          if ! OUT=$(npm stage publish "./npm-dist/$FILE" --access public 2>&1); then
+            echo "$OUT" >&2
+            if grep -qE 'E409|EPUBLISHCONFLICT' <<< "$OUT"; then
+              echo "::notice::$PKG@$VERSION is already staged or published - nothing to do."
+              exit 0
+            fi
+            exit 1
+          fi
+          echo "$OUT"
           echo "::notice::$PKG@$VERSION is staged on npm. Approve it at https://www.npmjs.com/package/$PKG or with npm stage list / npm stage approve <id>."
