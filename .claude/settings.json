@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node .claude/hooks/sync-dev.mjs",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/sync-dev.mjs\"",
             "timeout": 60
           }
         ]
