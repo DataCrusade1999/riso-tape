@@ -1,5 +1,6 @@
-# Publishes the playground to GitHub Pages as riso-tape's live showcase.
-# It deploys from main only (the github-pages environment allows no other
+# Publishes riso-tape's site to GitHub Pages: the docs at the root (for now
+# the landing page in site/, built on the tokens; Storybook later) and the
+# playground showcase under /playground/. It deploys from main only (the github-pages environment allows no other
 # branch), so the showcase matches the released system. The playground runs
 # on fake, seeded data and is never part of an npm package.
 name: Pages
@@ -9,6 +10,11 @@ on:
     branches: [main]
     paths:
       - "playground/**"
+      - "site/**"
+      - "packages/core/**"
+      - "tokens/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -32,16 +38,30 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: playground/package-lock.json
-      # Project pages are served under /riso-tape/.
-      - name: Build
+          cache-dependency-path: |
+            package-lock.json
+            playground/package-lock.json
+      # The landing page uses the built tokens.css.
+      - name: Build the tokens
+        run: |
+          npm ci
+          npm run build
+      # Project pages are served under /riso-tape/, the playground below it.
+      - name: Build the playground
         working-directory: playground
         run: |
           npm ci
-          npm run build -- --base=/riso-tape/
+          npm run build -- --base=/riso-tape/playground/
+      - name: Assemble the site
+        run: |
+          set -euo pipefail
+          mkdir -p _site/playground
+          cp site/* _site/
+          cp packages/core/dist/css/tokens.css _site/
+          cp -r playground/dist/. _site/playground/
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: playground/dist
+          path: _site
 
   deploy:
     needs: build
