@@ -99,8 +99,8 @@ jobs:
             echo "last_tag=$LAST_TAG"
           } >> "$GITHUB_OUTPUT"
 
+      # Always set up: the npm step also runs on a re-run of a released commit.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.version.outputs.release == 'true'
         with:
           # Trusted publishing needs npm 11.5.1+ on Node 22.14+.
           node-version: 24
@@ -175,27 +175,43 @@ jobs:
           cp "$BUNDLE" "$FILE.sigstore.json"
           gh release create "$TAG" "$FILE" "$FILE.sigstore.json" --target "$GITHUB_SHA" --title "$TAG" --notes-file notes.md
 
-      # Publishes the exact tarball attested above. Skips when the package is
-      # not on npm yet (first version is published by hand) and when this
-      # version is already there, so a re-run is safe.
+      # Publishes the attested tarball from this commit's GitHub Release. It
+      # runs on every run, not only when a version was just cut: on a re-run
+      # the commit already carries its tag (the version step then finds
+      # nothing new), so a publish that failed last time is retried here.
+      # Skips when the commit has no release, when the package is not on npm
+      # yet (the first version is published by hand) and when this version is
+      # already there. A registry error other than "not found" fails the step.
       - name: Publish to npm
-        if: steps.version.outputs.release == 'true'
         env:
-          FILE: ${{ steps.pack.outputs.file }}
-          VERSION: ${{ steps.version.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          NEW_TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
+          TAG=${NEW_TAG:-$(git describe --exact-match --match 'v[0-9]*' HEAD 2>/dev/null || true)}
+          if [ -z "$TAG" ]; then
+            echo "No release at this commit - nothing to publish."
+            exit 0
+          fi
+          VERSION=${TAG#v}
           PKG=@datacrusade1999/riso-tape
+          FILE=datacrusade1999-riso-tape-$VERSION.tgz
           # Node 24 ships npm 11; upgrade only if it is older than 11.5.1.
           if ! node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);process.exit(a>11||(a===11&&(b>5||(b===5&&c>=1)))?0:1)' "$(npm --version)"; then
             npm install -g npm@^11.5.1
           fi
-          if ! npm view "$PKG" name >/dev/null 2>&1; then
-            echo "::notice::$PKG is not on npm yet. Publish the first version by hand; later releases publish here."
-            exit 0
+          if ! OUT=$(npm view "$PKG" name 2>&1); then
+            if grep -q E404 <<< "$OUT"; then
+              echo "::notice::$PKG is not on npm yet. Publish the first version by hand; later releases publish here."
+              exit 0
+            fi
+            echo "$OUT" >&2
+            exit 1
           fi
-          if npm view "$PKG@$VERSION" version >/dev/null 2>&1; then
+          if [ "$(npm view "$PKG@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
             echo "$PKG@$VERSION is already on npm - nothing to do."
             exit 0
           fi
-          npm publish "./$FILE" --access public
+          mkdir -p npm-dist
+          gh release download "$TAG" -p "$FILE" -D npm-dist --clobber
+          npm publish "./npm-dist/$FILE" --access public
