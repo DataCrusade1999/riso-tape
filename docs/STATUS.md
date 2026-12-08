@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated 2026-12-07 (end of day). Read this first when picking the work up again, then run `git status` and `git log`. Anything committed is done; the lists below say what was planned around it.
+Last updated 2026-12-08. Read this first when picking the work up again, then run `git status` and `git log`. Work happens on `dev` (the default branch); `main` only takes `dev` through a PR. Anything committed is done; the lists below say what was planned around it.
 
 ## What riso-tape is
 
@@ -77,8 +77,8 @@ Components and tooling:
 6. **React components, the rest:** Link, Checkbox, RadioGroup, Switch, Select (Radix on desktop, native on phones), Chip and Tag, ToolCard, Tracklist, Toast (working to done, undo), Dialog and ConfirmDialog (typed confirmation), CommandBar (palette on desktop, bottom sheet on phones), Table (stacked records on phones), LiveChart, Counter and Readout, Heartbeat, Skeleton (dither shimmer), ProgressBar, Tooltip, EmptyState and ErrorState, SiteHeader, BottomBar, Footer, the 2D SVG Cassette.
 7. **`packages/3d`** (`@datacrusade1999/riso-tape-3d`): move the playground's Root, View setup, RisoMaterial, Cassette and Reels into a package once the 2D cassette exists. Add the tool-card objects and the pipeline cassettes.
 8. **Canvas boards still to draw:** ghost and danger buttons, switch, select list, error toast, dark theme, and B4/B5L redrawn with the red Down status. The proposed display-face minimums need one board per face to confirm.
-9. **CI for riso-tape** (GitHub Actions; minutes are free on a public repo): build, test, contrast check, lint, playground build. Pin every action by SHA (the repo requires it) and add any non-GitHub action to the allowed list first.
-10. **Publish** both packages to npm under `@datacrusade1999` (needs an npm account and token; consider provenance via GitHub OIDC). Tag releases `v*`; tags are immutable.
+9. **DONE (2026-12-08)** CI, releases and security audit in GitHub Actions; see "Branches, CI and releases" below.
+10. **Publish** both packages to npm under `@datacrusade1999`: needs an npm account. Then add an `npm publish --provenance` step to `release.yml` using npm trusted publishing (GitHub OIDC, no token). Tagging and GitHub Releases are already automatic.
 11. **Bring riso-tape into ashutosh-pandey.com** through an issue and a PR in `supreme-enigma`, following that repo's dev, stage, main flow:
     - replace `web/app/globals.css` tokens and the fonts in `web/app/layout.tsx` (next/font for Bricolage, Grenze Gotisch, Sixtyfour);
     - update `web/lib/portfolio-tokens.test.ts`;
@@ -94,10 +94,22 @@ Components and tooling:
 - The B3 ink-pair tweak and the B6 display tweak rely on the canvas runtime's `this.props`; if they don't switch, that is why.
 - Workflow scripts used to make the boards and the spec are saved under `C:\Users\ashut\.claude\projects\E--Personal-looper\7518b1d5-eafa-4c21-a4f0-00fc344b794b\workflows\scripts\` and can be rerun.
 
+## Branches, CI and releases
+
+Set up 2026-12-08, modelled on looper (`E:\Personal\looper\.github\workflows`). The local machine is slow, so the heavy work runs in Actions.
+
+- **Branches:** `dev` is the default branch; push to it directly. Promote with a PR from `dev` into `main`, merged with a merge commit (squash is turned off on main so the two branches don't diverge). Ruleset `main-promotion`: PR required, 0 approvals, required checks `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review` and `promotion guard`, no bypass.
+- **`ci.yml`:** on pushes and PRs to `dev` and `main`: `npm run check` for core, and the playground's `tsc` + Vite build + oxlint. On PRs: dependency review (fails at high and up; style-dictionary's bundled glob has open moderate advisories with no fix) and the promotion guard (PRs into main must come from `dev`).
+- **`release.yml`:** fully automatic semver on every push to `main`. The bump comes from Conventional Commit subjects since the last `v*` tag: `type!:` or `BREAKING CHANGE:` gives major, `feat` minor, `fix`/`perf`/`revert` patch; any other type releases nothing. The first release takes `packages/core/package.json`'s version (0.1.0). The version is stamped on the runner and never committed. The GitHub Release carries the `npm pack` tarball, a Sigstore build-provenance attestation and the bundle as `.sigstore.json`, with notes grouped from the commits. There is no CHANGELOG.md file; the release notes take its place. **So commit subjects must follow Conventional Commits.**
+- **`scorecard.yml`:** OpenSSF Scorecard on pushes to `dev` and weekly, results in Security > Code scanning and on the OpenSSF API.
+- **`pr-gate.yml`:** closes any PR not opened by DataCrusade1999 or dependabot[bot] (backstop to the repo setting below).
+
 ## Repository settings
 
 Copied from `supreme-enigma` on 2026-12-07:
 - Secret scanning and push protection on. Dependabot alerts and security updates on. Private vulnerability reporting on (`SECURITY.md`).
 - Actions: only GitHub-owned actions allowed, SHA pinning required, workflow token read-only, approval required before workflows run for every outside contributor's PR. (Unlike `supreme-enigma`, Actions cannot approve PR reviews here; nothing needs it.)
 - Rulesets: `permanent-branches` (no deletion or force-push on `main`) and `release-tags` (`v*` tags cannot be moved or deleted), both with a repository-admin bypass.
+- Added 2026-12-08: PR creation limited to collaborators (`pull_request_creation_policy: collaborators_only`, permanent, unlike an interaction limit); `ossf/*` added to the allowed actions; `dev` added to `permanent-branches`; Dependabot targets `dev`. Not yet confirmed whether the collaborators-only setting lets Dependabot open PRs; watch the next monthly run (the PR gate already lets it through).
+- Dependabot alerts: the 2 critical and 2 high were fixed on 2026-12-08 (style-dictionary 5.8, vitest 5.1). 4 moderate remain (glob, minimatch), bundled by style-dictionary with no fixed release; Dependabot's security update for them fails for that reason.
 - Sign-off required on web commits. Wiki, projects and discussions off. Blank issues off; bug, feature and chore templates; PR template; monthly grouped Dependabot updates for npm (root and `playground/`) and GitHub Actions.
