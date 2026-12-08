@@ -71,6 +71,24 @@ jobs:
         with:
           fail-on-severity: high
 
+  # A PR into dev is squashed, so its title becomes the commit subject that
+  # release.yml later reads on main. It must be a Conventional Commit.
+  # Skipped (which counts as passing) on promotions into main.
+  pr-title:
+    name: pr title
+    if: github.event_name == 'pull_request' && github.base_ref == 'dev'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Title is a Conventional Commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if ! printf '%s' "$TITLE" | grep -qE '^(feat|fix|perf|revert|refactor|build|chore|ci|docs|style|test)(\([a-z0-9._/-]+\))?!?: [^ ].*'; then
+            echo "::error::PR title must be a Conventional Commit, e.g. 'feat(core): add the spacing scale' (got: $TITLE)."
+            exit 1
+          fi
+
   # main only takes promotions from dev. Skipped (which counts as passing) on
   # PRs into dev.
   promotion-guard:

@@ -1,27 +1,29 @@
 ---
 name: merge-pr
-description: Merge a pull request in riso-tape. Covers a dev to main promotion (which cuts an automatic release) and a Dependabot PR into dev. Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Run only when the user types /merge-pr.
+description: Merge a pull request in riso-tape, after waiting for the Codex review and triaging its findings. Covers an issue branch into dev, a Dependabot PR into dev, and a dev to main promotion (which cuts an automatic release). Checks the gates, previews the release, merges with the method the rules allow, and verifies the release afterwards. Use it whenever a riso-tape PR is ready to merge, or when the user types /merge-pr; Claude merges and releases on its own here.
 argument-hint: "[PR number]"
-disable-model-invocation: true
 ---
 
 # Merge a pull request in riso-tape
 
-The user typing `/merge-pr` is their go-ahead to merge **this one PR**. It does not cover any other PR, and it does not cover the stop-and-ask cases below. A merge into `main` triggers `release.yml`, which creates a `v*` tag. Tags here can't be moved or deleted, so a mistaken merge leaves a permanent release. That is why the gates come before the merge, not after.
+In this repo the owner has given standing approval (2026-12-08) for Claude to merge PRs and cut releases without asking. So this skill decides on its own wherever it would otherwise ask, by the rules below, and reports what it decided. A merge into `main` triggers `release.yml`, which creates a `v*` tag. Tags here can't be moved or deleted, so a mistaken merge leaves a permanent release. That is why the gates come before the merge, not after, and why a gate that fails means *don't merge yet*, not *ask*.
 
 ## 1. Find the PR
 
 - Use the number in the arguments if there is one. Otherwise, list open PRs: `gh pr list --json number,title,baseRefName,headRefName,author`.
   - If there is exactly one, use it.
-  - If there are several, ask which one.
+  - If there are several, take them in dependency order: issue branches and Dependabot PRs into `dev` first, then the promotion, so the promotion carries them.
 - Read it: `gh pr view <n> --json number,title,state,baseRefName,headRefName,headRepositoryOwner,author,mergeable,mergeStateStatus,isDraft,url`.
 
 ## 2. Classify it
 
 | Kind | Base | Head | Author |
 |---|---|---|---|
-| Promotion | `main` | `dev`, from this repo | the owner |
+| Issue branch | `dev` | a branch from this repo, e.g. `feat/12-dns-tooltip` | the owner |
 | Dependency update | `dev` | `dependabot/...` | `dependabot[bot]` |
+| Promotion | `main` | `dev`, from this repo | the owner |
+
+History is linear on both branches. Work reaches `dev` as one squashed commit per PR, and reaches `main` by rebasing `dev`'s commits onto it one by one.
 
 Anything else: stop and explain why. Examples are a PR into `main` from a branch other than `dev`, a PR from a fork, or a draft. The promotion guard and the PR gate exist so these never merge. Don't work around them.
 
@@ -40,40 +42,95 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
 
 - `release=false`: nothing under `packages/core` or `tokens` changed with a `feat`, `fix`, `perf`, `revert` or breaking commit. The merge ships no release. Say so and continue.
 - `release=true` with `tag=vX.Y.Z`: say which version this merge will publish. A minor or patch release goes ahead.
-  - If the bump is **major**, stop and ask. Before 1.0 that includes the jump from `0.x` to `1.0.0`. Show which commits caused it: `git log <last_tag>..origin/dev --no-merges --format='%h %s' -- packages/core tokens`. A stray `!` in one subject is an easy mistake to make, and the tag can't be undone.
+  - If the bump is **major** (before 1.0 that includes the jump from `0.x` to `1.0.0`), check that it is meant. List the commits that caused it: `git log <last_tag>..origin/dev --no-merges --format='%h %s' -- packages/core tokens`. A breaking change is real when the commit removes or renames something consumers use: an export, a token path, a `--rt-*` variable or a CSS file.
+    - If it is real, go ahead.
+    - If a stray `!` or `BREAKING CHANGE` caused it, fix the subject on `dev` before promoting: reword the commit with a non-interactive rebase, then force-push `dev` with a lease, as in "put dev back on main". The tag can't be undone afterwards.
+
+### Issue branch: check the title and the issue
+
+- The PR title becomes the squashed commit's subject on `dev`, and later on `main`, where `release.yml` reads it to choose the version. So it must be a Conventional Commit: `type(scope)!: summary`, with type one of feat, fix, perf, revert, refactor, build, chore, ci, docs, style, test. The `pr title` check in CI enforces the format. Also check that the type fits the change; a feature titled `chore:` would ship without a release. If the title is wrong, fix it with `gh pr edit <n> --title ...` and say what you changed.
+- The PR must close an issue: `gh pr view <n> --json closingIssuesReferences` should list one. If it lists none, find the matching open issue (`gh issue list`) and add `Closes #<issue>` to the body. If no issue fits, open one that describes the change and link it.
 
 ### Dependency update: check the size of the bump
 
 - Read the version change from the PR title and body ("from 5.1.2 to 5.2.0"). A grouped PR lists several packages; check every one.
 - If every package moves within its major version, continue.
-- If any package moves to a new major, stop and ask. First read that package's release notes or changelog for the versions in between (`gh release view` on its repo, or the PR body's release notes section). Summarise the breaking changes that touch how this repo uses the package, then wait for a yes.
+- If any package moves to a new major, read its release notes or changelog for the versions in between (`gh release view` on its repo, or the PR body's release notes section). Check each breaking change against how this repo uses the package.
+  - If none applies and CI is green, merge.
+  - If one applies and the fix is small, fix it on the Dependabot branch, then go back to step 3.
+  - If the fix is larger, leave the PR open, open an issue for the migration, and report it.
 
-## 5. Merge
+## 5. Wait for the Codex review, then triage it
 
-- **Promotion:** `gh pr merge <n> --merge`
-  - Use a merge commit only. The `main-promotion` ruleset rejects squash and rebase, and a squash would split `dev` and `main` apart at the next promotion.
+The `chatgpt-codex-connector[bot]` reviews PRs here, but only when a PR is **opened**, not on later pushes. Check its state for the current head:
+
+```
+node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
+```
+
+- `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand.
+- `stale`: the head moved since the last review. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
+- `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, carry on and say there was no bot review.
+- `quota`: Codex posted a usage-limit notice instead of reviewing. Carry on, and say in the report that the PR had no bot review.
+- `done-clean`: nothing to triage.
+- `done-found`: triage every finding the script lists, as below. Its inline comments can lag the summary by a minute; if the script says `done-found` but lists nothing, run it again.
+
+### Triage each finding
+
+Confirm the problem yourself before deciding anything: read the code it points at, run it, or check the docs. Codex's problem reports are usually right, but its suggested fixes are sometimes wrong, so judge the fix separately. Then choose one outcome per finding:
+
+| Outcome | When | What to do |
+|---|---|---|
+| **Fix on the branch** | The problem is real, the fix is small (a few lines, no design decision) and it belongs to this PR's change | Fix it on the PR's branch. On a promotion the branch is `dev`, which takes changes through issue branches, so open a quick issue branch into `dev` for the fix, merge it, and the promotion picks it up. Push, reply in the finding's thread naming the fixing commit, and resolve the thread. |
+| **Follow-up issue** | The problem is real, but the fix is large, outside this PR's scope or needs a decision | `gh issue create` with the finding, a link to the comment and a `review-followup` label (create it with `gh label create review-followup` if it is missing). Reply in the thread with the issue link. |
+| **Decline** | The problem does not hold up | Reply in the thread with the evidence (file and line, command output or a doc link), and resolve it. |
+
+Blocking rule: a P1 finding (a bug or security problem that this PR introduces) must be fixed before the merge, even if the fix is bigger than a "fix on the branch" normally is. If it can't be fixed reasonably now, leave the PR open, file the follow-up and report it. Follow-ups for P2 and below don't block, but list them in the report.
+
+Each fix pushed means a new head, so go back to the top of this step: `@codex review`, wait, triage again. Stop once a review of the head is `done-clean`, or every remaining finding is declined or a non-blocking follow-up.
+
+To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
+
+## 6. Merge
+
+- **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
+- **Promotion:** note the PR's head SHA first (`gh pr view <n> --json headRefOid`), then `gh pr merge <n> --rebase`.
+  - Rebase only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them.
   - Never pass `--delete-branch`, because `dev` is a permanent branch.
-- **Dependency update:** `gh pr merge <n> --squash --delete-branch`. The squash subject is the PR title (`chore(deps): ...`), which keeps dev's history in Conventional Commit form.
 
-## 6. Verify afterwards
+### After a promotion: put dev back on main
+
+GitHub's rebase merge re-creates each commit with a new SHA. Until `dev` is reset onto `main`, the two branches look different, and the next promotion PR would show the same changes again. Reset it straight after the merge:
+
+1. `git fetch origin`
+2. Compare `git rev-parse origin/dev` with the head SHA you noted.
+   - If they are equal, `main` now holds exactly `dev`'s content: `git push --force-with-lease=dev:<head-sha> origin origin/main:refs/heads/dev`.
+   - If `dev` moved on during the merge, replay only the new commits: `git rebase --onto origin/main <head-sha> origin/dev` (this leaves a detached HEAD), then `git push --force-with-lease=dev:<current origin/dev SHA> origin HEAD:refs/heads/dev`.
+
+   The lease makes the push fail rather than overwrite a commit you haven't seen. The force push uses the owner's admin bypass of the `permanent-branches` ruleset, which is the only reason that bypass exists.
+3. Bring the local `dev` along without losing anything. If `git log origin/dev@{1}..dev` shows no unpushed local commits, run `git checkout dev && git reset --keep origin/dev`; `--keep` refuses rather than discard uncommitted changes. If there are unpushed commits, `git rebase --onto origin/dev <head-sha> dev`.
+4. Check: `git rev-list --count origin/main..origin/dev` should be 0, or the number of commits that moved on, and `git diff origin/main origin/dev` should be empty in the first case.
+
+## 7. Verify afterwards
 
 ### Promotion
 
-1. Find the release run for the merge commit:
-   `gh run list -w Release -b main -L 1 --json databaseId,headSha,status`. Confirm its `headSha` is the merge commit from `gh pr view <n> --json mergeCommit`, then watch it with `gh run watch <id> --exit-status`.
+1. Find the release run for the new head of `main`:
+   `gh run list -w Release -b main -L 1 --json databaseId,headSha,status`. Confirm its `headSha` is `git rev-parse origin/main`, then watch it with `gh run watch <id> --exit-status`.
 2. If the preview said `release=true`:
    - `gh release view vX.Y.Z --json url,assets` should list `datacrusade1999-riso-tape-X.Y.Z.tgz` and the matching `.sigstore.json`.
    - Download the tarball into the session scratchpad, not the repo, and run `gh attestation verify <tgz> -R DataCrusade1999/riso-tape`.
-3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). If the tag exists but the release is missing or incomplete, stop and tell the user. Don't delete or recreate anything; the tag rules forbid it anyway.
+3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). If the tag exists but the release is missing or incomplete, create the missing release for that tag with the same steps the workflow uses: pack from the tagged commit, attest, then `gh release create <tag> --verify-tag`. Don't delete or recreate anything; the tag rules forbid it anyway.
 
-### Dependency update
+### Issue branch and dependency update
 
 Watch the CI run on `dev` that the merge started: `gh run list -w CI -b dev -L 1`, then `gh run watch <id> --exit-status`.
 
-## 7. Report
+## 8. Report
 
 Keep the report to a few lines:
 
-- what was merged (PR number, kind, merge commit);
+- what was merged (PR number, kind, resulting commit), and that `dev` was reset onto `main` after a promotion;
+- the Codex review: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), or "no bot review" (quota or none);
 - the release (version and URL, with the attestation verified) or "no release" and why;
 - anything left for the user, such as a failed run.
