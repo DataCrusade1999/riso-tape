@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction C: Bahi khata</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap">
+<style>
+body{margin:0;background:#f5e6a3}
+a{color:#1f2a5a}a:hover{color:#a3141e}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:104px;padding:0 18px;border:2px solid #1f2a5a;border-radius:2px;box-shadow:4px 4px 0 #1f2a5a;font-weight:700;font-size:17px;text-decoration:none;transition:transform 100ms,box-shadow 100ms}
+.btn-open{background:#b3202a;color:#fbf3e0}
+.btn-in{background:#fbf3e0;color:#1f2a5a}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1f2a5a}
+.btn-open:hover{color:#fbf3e0}.btn-in:hover{color:#1f2a5a}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 #1f2a5a}
+a:focus-visible{outline:3px solid #a3141e;outline-offset:3px}
+.nav a:focus-visible{outline-color:#fbf3e0}
+.nav a:hover{text-decoration:underline}
+.h1{font-size:clamp(40px,9vw,128px);line-height:72px}
+@media (min-width:600px){.h1{line-height:108px}}
+@media (min-width:1100px){.h1{line-height:144px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover,.btn:active{transform:none}}
+</style>
+</helmet>
+<div style="min-height: 2200px; background-color: #f5e6a3; background-image: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(46,84,160,0.28) 35px 36px); color: #1f2a5a; font-family: Mukta, 'Segoe UI', sans-serif">
+  <header style="background: #b3202a; padding: 10px">
+    <div style="border-top: 3px dashed #fbf3e0; border-bottom: 3px dashed #fbf3e0; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="#" style="font-family: 'Rozha One', Georgia, serif; font-size: 30px; color: #fbf3e0; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center">Ashutosh Pandey</a>
+      <nav class="nav" style="display: flex; flex-wrap: wrap; gap: 24px; font-weight: 600; font-size: 17px">
+        <a href="#" style="color: #f2dc7a; min-height: 44px; display: inline-flex; align-items: center">Projects</a>
+        <a href="#" style="color: #f2dc7a; min-height: 44px; display: inline-flex; align-items: center">Blog</a>
+        <a href="#" style="color: #f2dc7a; min-height: 44px; display: inline-flex; align-items: center">Resume</a>
+        <a href="#" style="color: #f2dc7a; min-height: 44px; display: inline-flex; align-items: center">Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px 108px; display: flex; flex-direction: column; gap: 72px">
+    <section style="border-left: 6px double #c2343c; padding-left: 32px; display: flex; flex-direction: column">
+      <h1 class="h1" style="margin: 0; font-family: 'Rozha One', Georgia, serif; font-weight: 400; color: #a3141e">Ashutosh Pandey</h1>
+      <p style="margin: 0; font-size: 26px; line-height: 36px; font-weight: 600">QA engineer, growing into DevOps.</p>
+      <p style="margin: 36px 0 0; max-width: 700px; font-size: 20px; line-height: 36px">I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with Terraform, and a dev, stage, main pipeline that tests every change before it ships.</p>
+    </section>
+
+    <section style="border-left: 6px double #c2343c; padding-left: 32px">
+      <h2 style="margin: 0; font-family: 'Rozha One', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 72px">Tools</h2>
+      <div style="border-top: 4px double #a3141e">
+        <sc-for list="{{tools}}" as="t" hint-placeholder-count="5">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 18px 0 18px; border-bottom: 1px solid #a3141e">
+            <div style="flex: 1 1 320px; min-width: 0">
+              <span style="display: block; font-weight: 700; font-size: 22px; line-height: 36px">{{t.name}}</span>
+              <span style="display: block; font-size: 18px; line-height: 36px; max-width: 640px">{{t.text}}</span>
+            </div>
+            <a href="#" class="{{t.cls}}">{{t.action}}</a>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="border-left: 6px double #c2343c; padding-left: 32px; max-width: 760px">
+      <h2 style="margin: 0; font-family: 'Rozha One', Georgia, serif; font-weight: 400; font-size: 24px; line-height: 72px">How this site ships</h2>
+      <p style="margin: 0 0 18px; font-size: 17px; line-height: 36px">Each change goes dev, then stage, then main. Each is a live environment.</p>
+      <div style="border-top: 4px double #1f2a5a; border-bottom: 4px double #1f2a5a">
+        <sc-for list="{{envs}}" as="e" hint-placeholder-count="3">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; border-bottom: 1px solid rgba(31,42,90,0.35)">
+            <span style="font-weight: 700; font-size: 18px; line-height: 44px">{{e.branch}}</span>
+            <a href="#" style="font-family: ui-monospace, Consolas, monospace; font-size: 16px; min-height: 44px; display: inline-flex; align-items: center">{{e.host}}</a>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="border-left: 6px double #c2343c; padding-left: 32px">
+      <h2 style="margin: 0; font-family: 'Rozha One', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 72px">Writing</h2>
+      <div style="border-top: 4px double #a3141e">
+        <sc-for list="{{posts}}" as="p" hint-placeholder-count="2">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 24px; border-bottom: 1px solid #a3141e">
+            <a href="#" style="font-weight: 700; font-size: 20px; min-height: 44px; display: inline-flex; align-items: center">{{p.title}}</a>
+            <span style="font-size: 17px; font-variant-numeric: tabular-nums">{{p.date}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <footer style="border-left: 6px double #c2343c; padding-left: 32px; display: flex; flex-wrap: wrap; gap: 8px 32px; font-weight: 600; font-size: 17px">
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Resume</a>
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Email</a>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tools = [
+      { name: 'BGM Looper', text: 'Upload a background-music track and get back a seamless, loudness-normalized loop.', action: 'Open', cls: 'btn btn-open' },
+      { name: 'News Desk', text: 'Headlines and India’s economic indicators, with questions you can ask about them.', action: 'Sign in', cls: 'btn btn-in' },
+      { name: 'Money Planner', text: 'Monthly expenses, planned ahead.', action: 'Sign in', cls: 'btn btn-in' },
+      { name: 'DNS', text: 'Private, encrypted DNS for my own devices.', action: 'Sign in', cls: 'btn btn-in' },
+      { name: 'VPN', text: 'Server status and new peer configs.', action: 'Sign in', cls: 'btn btn-in' }
+    ];
+    const envs = [
+      { branch: 'dev', host: 'dev.ashutosh-pandey.com' },
+      { branch: 'stage', host: 'stage.ashutosh-pandey.com' },
+      { branch: 'main', host: 'ashutosh-pandey.com' }
+    ];
+    const posts = [
+      { title: '[POST TITLE]', date: '[DATE]' },
+      { title: '[POST TITLE]', date: '[DATE]' }
+    ];
+    return { tools, envs, posts };
+  }
+}
+</script>
+</body>
+</html>

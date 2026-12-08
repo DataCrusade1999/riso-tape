@@ -44,5 +44,6 @@ The local machine is slow, so prefer letting CI run full builds: push to `dev` a
 - End commit messages with `Signed-off-by: Ashutosh Pandey <ashutosh.pandeyhlr007@gmail.com>`.
 - Actions must be pinned by full SHA, and only GitHub-owned actions and `ossf/*` are allowed. Add any other action owner to the repo's allowed list first.
 - riso-tape is public and generic. Before adding a component, check `DESIGN.md` 10.1: it belongs here only if another project could use it unchanged (props in, no fetching, no product names or site copy). Site-specific pages are built in the consuming app (`supreme-enigma` for ashutosh-pandey.com).
+- Visual changes start on the design canvas (https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx, copy in `design/canvas/`): draw the new or changed board, get the owner's opinion, then change `DESIGN.md`, the tokens and the code, and refresh the copy.
 - Design bans and rules (no green, pink never carries text, red only for failures, banned fonts and patterns, display faces only at 40px+) are listed in `DESIGN.md` and the "Decisions made" section of `docs/STATUS.md`. Check them before any visual change.
 - Browser checks: verify layout at 1120, 1440, 1920 and 390 px. Save screenshots under `.shots/` (gitignored). Delete any `.playwright-mcp/` folder a Playwright session leaves behind.
