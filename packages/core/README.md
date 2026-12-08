@@ -1,6 +1,6 @@
 # @datacrusade1999/riso-tape
 
-The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module. Built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Not published to npm yet.
+The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module. Built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
 
 Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
