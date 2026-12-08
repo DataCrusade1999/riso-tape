@@ -9,7 +9,9 @@
     "url": "git+https://github.com/DataCrusade1999/riso-tape.git",
     "directory": "packages/core"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     "./css/tokens.css": "./dist/css/tokens.css",
     "./css/theme.css": "./dist/css/theme.css",
@@ -28,8 +30,8 @@
   },
   "devDependencies": {
     "postcss": "^8.5.0",
-    "style-dictionary": "^4.4.0",
+    "style-dictionary": "^5.8.0",
     "tailwindcss": "^4.1.0",
-    "vitest": "^3.2.0"
+    "vitest": "^5.1.2"
   }
 }
