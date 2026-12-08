@@ -1,0 +1,83 @@
+#!/usr/bin/env node
+// Keeps the local `dev` branch in step with origin/dev, which is force-reset
+// onto main after every promotion (the rebase merge gives dev's commits new
+// SHAs on main). Runs from a Claude Code SessionStart hook, so nobody has to
+// do it by hand. Safe to run any time:
+//
+// - local dev equal to or behind origin/dev: fast-forward;
+// - every local commit already upstream (same patch under a new SHA): reset;
+// - local commits that are not upstream: rebase them onto origin/dev, which
+//   drops the ones already applied. On a conflict it aborts and reports, and
+//   leaves dev as it was.
+//
+// It also sets pull.rebase and rebase.autoStash for this repo, so a plain
+// `git pull` on dev does the same rebase. It prints a line only when it
+// changes something or needs attention. Offline or no dev branch: no-op.
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const git = (args, opts = {}) => spawnSync("git", args, { encoding: "utf8", ...opts });
+const out = (args, opts) => {
+  const r = git(args, opts);
+  return r.status === 0 ? r.stdout.trim() : null;
+};
+const say = (msg) => console.log(`[sync-dev] ${msg}`);
+
+// Scoped to riso-tape: the hook is defined in this repo's .claude/settings.json,
+// and this check makes the script a no-op in any other repository too.
+const origin = out(["remote", "get-url", "origin"]) ?? "";
+if (!/[/:]DataCrusade1999\/riso-tape(\.git)?$/i.test(origin)) process.exit(0);
+
+for (const [key, value] of [["pull.rebase", "true"], ["rebase.autoStash", "true"]]) {
+  if (out(["config", "--local", key]) !== value) git(["config", "--local", key, value]);
+}
+
+if (git(["fetch", "--quiet", "origin"]).status !== 0) process.exit(0);
+const local = out(["rev-parse", "--verify", "--quiet", "refs/heads/dev"]);
+const remote = out(["rev-parse", "--verify", "--quiet", "refs/remotes/origin/dev"]);
+if (!local || !remote || local === remote) process.exit(0);
+
+const current = out(["symbolic-ref", "--quiet", "--short", "HEAD"]);
+const onDev = current === "dev";
+const isAncestor = (a, b) => git(["merge-base", "--is-ancestor", a, b]).status === 0;
+
+// Local commits whose patch is not already on origin/dev ("+" lines).
+const unique = (out(["cherry", "origin/dev", "dev"]) ?? "").split("\n").filter((l) => l.startsWith("+"));
+
+if (isAncestor(remote, local)) process.exit(0); // only unpushed work on top; leave it
+
+if (isAncestor(local, remote) || unique.length === 0) {
+  const r = onDev ? git(["reset", "--keep", "origin/dev"]) : git(["branch", "-f", "dev", "origin/dev"]);
+  if (r.status === 0) say(`local dev moved to origin/dev (${remote.slice(0, 7)}).`);
+  else say(`could not move local dev to origin/dev: ${r.stderr.trim()}`);
+  process.exit(0);
+}
+
+// Some local commits are not upstream: replay them onto origin/dev.
+if (onDev) {
+  const r = git(["rebase", "--autostash", "origin/dev"]);
+  if (r.status === 0) say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
+  else {
+    git(["rebase", "--abort"]);
+    say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged. Resolve with \`git rebase origin/dev\`.`);
+  }
+  process.exit(0);
+}
+
+const dir = mkdtempSync(join(tmpdir(), "sync-dev-"));
+try {
+  execFileSync("git", ["worktree", "add", "--quiet", "--detach", dir, "dev"]);
+  const r = git(["rebase", "origin/dev"], { cwd: dir });
+  if (r.status === 0) {
+    git(["branch", "-f", "dev", out(["rev-parse", "HEAD"], { cwd: dir })]);
+    say(`rebased ${unique.length} local dev commit(s) onto origin/dev.`);
+  } else {
+    git(["rebase", "--abort"], { cwd: dir });
+    say(`rebasing ${unique.length} local dev commit(s) onto origin/dev hit a conflict; dev is unchanged.`);
+  }
+} finally {
+  git(["worktree", "remove", "--force", dir]);
+  rmSync(dir, { recursive: true, force: true });
+}
