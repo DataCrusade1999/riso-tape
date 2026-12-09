@@ -5,6 +5,7 @@ paths:
   - packages/core/contrast-pairs.json
   - packages/core/package.json
   - packages/core/test/*.mjs
+  - packages/core/test/properties.test.js
   - docs/tokens.md
 ---
 
