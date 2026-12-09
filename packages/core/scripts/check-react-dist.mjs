@@ -21,9 +21,42 @@ export function textBannedVars(tree = loadTokens()) {
   return new Set(leaves(tree).filter((l) => l.type === "color" && inks.has(value(l))).map((l) => varName(l.path)));
 }
 
-// Colours come from variables. Literal colours are banned; keywords such as transparent,
-// currentColor and the forced-colours system colours stay allowed.
+// Colours come from variables. Literal colours are banned: hex, colour functions and the CSS
+// named colours. Keywords such as transparent, currentColor and the forced-colours system colours
+// (Canvas, CanvasText, ButtonText, ...) stay allowed.
 const COLOUR_LITERAL = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
+const NAMED_COLOURS = new Set(
+  (
+    "aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood " +
+    "cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray " +
+    "darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen " +
+    "darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue " +
+    "firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew " +
+    "hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan " +
+    "lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray " +
+    "lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue " +
+    "mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred " +
+    "midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid " +
+    "palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple " +
+    "rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue " +
+    "slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white " +
+    "whitesmoke yellow yellowgreen"
+  ).split(" "),
+);
+
+// A declaration value without its strings, url() contents and variable names, so
+// content: "#123", url(#fade) and var(--rt-ink-red) are not read as colours.
+const colourText = (value) =>
+  value
+    .replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, " ")
+    .replace(/url\([^)]*\)/gi, " ")
+    .replace(/--[\w-]+/g, " ");
+
+function colourLiteral(value) {
+  const text = colourText(value);
+  if (COLOUR_LITERAL.test(text)) return true;
+  return (text.match(/[a-z]+/gi) || []).some((word) => NAMED_COLOURS.has(word.toLowerCase()));
+}
 
 export const CSS_MAX_BYTES = 30 * 1024;
 
@@ -58,7 +91,7 @@ function leadingDirectives(code) {
 export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   const errors = [];
   postcss.parse(css).walkDecls((d) => {
-    if (COLOUR_LITERAL.test(d.value)) errors.push(`styles.css: colour literal in ${d.prop}: ${d.value} (use a --rt-* variable)`);
+    if (colourLiteral(d.value)) errors.push(`styles.css: colour literal in ${d.prop}: ${d.value} (use a --rt-* variable)`);
     if (d.prop === "color") {
       for (const [, name] of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
         if (bannedTextVars.has(name)) errors.push(`styles.css: ${name} is pink or red and never carries text (color: ${d.value})`);

@@ -26,7 +26,7 @@ const good = {
   "src/toggle.tsx": '"use client";\nimport { useState } from "react";\nexport const Toggle = () => useState(0);',
   "dist/box.js": "const Box = () => null;\nexport { Box };",
   "dist/toggle.js": '"use client";\nimport { useState } from "react";\nexport const Toggle = () => useState(0);',
-  "dist/styles.css": "/* a/a.css */\n.a { color: navy; }\n",
+  "dist/styles.css": "/* a/a.css */\n.a { color: var(--rt-color-text-primary); }\n",
 };
 
 describe("checkReactDist", () => {
@@ -78,8 +78,8 @@ describe("checkBuiltCss", () => {
 
   test.each([
     [".a { filter: blur(4px); }", /blur/],
-    [".a { box-shadow: 0 2px 8px navy; }", /blur radius/],
-    [".a { background: linear-gradient(red, blue); }", /gradient/],
+    [".a { box-shadow: 0 2px 8px var(--x); }", /blur radius/],
+    [".a { background: linear-gradient(var(--a), var(--b)); }", /gradient/],
     [".a { letter-spacing: 0.1em; }", /letter-spacing/],
     [".a { text-transform: uppercase; }", /uppercase/],
     [".a:focus { outline: none; }", /outline/],
@@ -93,8 +93,15 @@ describe("checkBuiltCss", () => {
     [".a { border-color: rgb(0 120 191); }"],
     [".a { background: hsl(200 100% 40%); }"],
     [".a { box-shadow: 4px 4px 0 oklch(0.5 0.1 250); }"],
+    [".a { color: navy; }"],
+    [".a { border: 2px solid Red; }"],
   ])("bans the colour literal in %s", (css) => {
     expect(checkBuiltCss(css)).toEqual([expect.stringMatching(/colour literal/)]);
+  });
+
+  test("ignores strings, url() fragments and variable names", () => {
+    const css = '.a::before { content: "#123 red"; } .b { filter: url(#fade); } .c { color: var(--rt-ink-navy); transition: color 110ms; }';
+    expect(checkBuiltCss(css)).toEqual([]);
   });
 
   test("allows colour keywords and variables", () => {
