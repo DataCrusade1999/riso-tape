@@ -67,6 +67,7 @@ describe("pink never carries text", () => {
     expect(pinkErrors({ "a/a.css": ".a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
     expect(pinkErrors({ "a/a.css": ".a { -webkit-text-fill-color: var(--rt-ink-pink-tint); }" })).toHaveLength(1);
     expect(pinkErrors({ "a/a.css": ".a { caret-color: var(--rt-color-state-live); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".a { COLOR: var(--rt-ink-pink); }" })).toHaveLength(1);
   });
 
   test("follows privates declared in the file or in styles/", () => {
@@ -96,6 +97,7 @@ describe("there is no green", () => {
   test("flags a green colour token", () => {
     expect(greenTokens(":root { --rt-ink-ok: #2e9e4f; }")).toHaveLength(1);
     expect(greenTokens(":root { --rt-ink-lime: #8f6; }")).toHaveLength(1);
+    expect(greenTokens(":root { --rt-ink-extra: #002800; }")).toHaveLength(1);
   });
 
   test("passes the riso inks, greys and near-whites", () => {

@@ -17,7 +17,7 @@ const declared = (css) => new Set([...stripComments(css).matchAll(/(--[\w-]+)\s*
 const pxValues = (css, re) => [...css.matchAll(re)].map((m) => Number(m[1]));
 
 const PINK = new Set(["--rt-ink-pink", "--rt-ink-pink-tint"]);
-const TEXT_COLOUR = /(?:^|[;{\s])(color|-webkit-text-fill-color|caret-color)\s*:\s*([^;}]+)/g;
+const TEXT_COLOUR = /(?:^|[;{\s])(color|-webkit-text-fill-color|caret-color)\s*:\s*([^;}]+)/gi; // property names are case-insensitive
 
 // Every value each custom property takes, across all blocks (light, dark, grounds).
 function valuesOf(css) {
@@ -52,12 +52,12 @@ function hsl(hex) {
   return { h: (h + 360) % 360, s, l };
 }
 
-/** Colour tokens whose hue reads as green (90° to 160°, not near-grey). */
+/** Colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
 export function greenTokens(tokenCss) {
   const out = [];
   for (const [, name, hex] of stripComments(tokenCss).matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b)/g)) {
     const { h, s, l } = hsl(hex);
-    if (h >= 90 && h <= 160 && s >= 0.15 && l > 0.08 && l < 0.95) out.push(`${name}: ${hex} is green (hue ${Math.round(h)}°); DESIGN.md 2.1 has no green`);
+    if (h >= 90 && h <= 160 && s >= 0.15 && l < 0.95) out.push(`${name}: ${hex} is green (hue ${Math.round(h)}°); DESIGN.md 2.1 has no green`);
   }
   return out;
 }
