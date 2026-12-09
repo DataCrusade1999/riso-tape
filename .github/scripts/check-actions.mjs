@@ -14,6 +14,8 @@ export function checkWorkflow(text) {
   text.split(/\r?\n/).forEach((raw, i) => {
     // A `uses` key at a key position: block style (`uses:`, `- uses:`), flow style (`{ uses: ... }`,
     // `, uses: ...`), with the key quoted or not. Text inside a value (`run: echo uses: x`) is not a key.
+    // Forms a line scanner cannot read are refused rather than skipped: write steps in block style.
+    if (/^\s*(?:-\s+)?\?(?:\s|$)/.test(raw)) problems.push({ line: i + 1, ref: raw.trim(), reason: "explicit YAML key (?): write the step in block style" });
     for (const m of raw.matchAll(/(?:^\s*(?:-\s+)?|[{,]\s*)["']?uses["']?\s*:\s*["']?([^\s"',}#]+)/g)) check(m[1], i);
   });
   function check(ref, i) {

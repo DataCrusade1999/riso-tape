@@ -44,6 +44,13 @@ test("flow-style steps and quoted keys are checked", () => {
   assert.deepEqual(checkWorkflow(`      - { uses: actions/checkout@${sha} }\n`), []);
 });
 
+test("forms the scanner cannot read are refused", () => {
+  const explicit = checkWorkflow("      - ? uses\n        : someone/action@v1\n");
+  assert.equal(explicit.length, 1);
+  assert.match(explicit[0].reason, /explicit YAML key/);
+  assert.equal(checkWorkflow("      ? uses\n      : someone/action@v1\n").length, 1);
+});
+
 test("comments and other keys are ignored", () => {
   assert.deepEqual(checkWorkflow("# uses: actions/checkout@v5\n  - run: echo uses: x@y\n"), []);
 });
