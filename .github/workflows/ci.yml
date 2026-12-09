@@ -31,7 +31,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # Only the core package and the root, with no install scripts: the same
+      # install the release job uses, so every PR proves it still builds (#76).
+      - run: npm ci -w packages/core --include-workspace-root --ignore-scripts
       - run: npm run check
 
   playground:
