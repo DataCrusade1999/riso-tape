@@ -6,6 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import postcss from "postcss";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
+import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
 import { cssValue, isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
@@ -63,6 +64,12 @@ describe("build output", () => {
     const groups = Object.keys(tree).filter((k) => !k.startsWith("$"));
     expect(rows).toHaveLength(3);
     expect([...listed].sort()).toEqual([...groups].sort());
+  });
+
+  it("uses no CSS feature above the README's browser floor", () => {
+    for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss })) {
+      expect(css.match(ABOVE_FLOOR)?.[0], file).toBeUndefined();
+    }
   });
 });
 
