@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import postcss from "postcss";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
-import { isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
+import { cssValue, isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 const dist = (p) => join(PKG, "dist", p);
@@ -230,7 +230,7 @@ describe("css/theme.css", () => {
     const steps = all.filter((t) => t.path[0] === "space");
     expect(steps.length).toBeGreaterThan(10);
     for (const t of steps) {
-      const px = parseFloat(t.token.$value);
+      const px = parseFloat(cssValue(t.token.$value));
       expect(px % 2, t.path.join(".")).toBe(0);
     }
   });
@@ -246,11 +246,23 @@ describe("tokens module", () => {
     expect(tokens.shadow.rest.color).toBe("#0078bf");
     expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", "Trebuchet MS", "sans-serif"]);
     for (const t of all) {
-      if (typeof t.token.$value !== "string" || t.type === "typography") continue;
+      if (t.type === "typography" || t.type === "shadow") continue; // composites hold aliases resolveValue does not follow
       let node = tokens;
       for (const k of t.path) node = node[k];
-      expect(node, t.path.join(".")).toBe(resolveValue(tree, t.path.join(".")));
+      expect(node, t.path.join(".")).toEqual(resolveValue(tree, t.path.join(".")));
     }
+  });
+
+  it("writes DTCG 2025.10 object forms for colours, dimensions and durations", () => {
+    const forms = { color: "colorSpace", dimension: "unit", duration: "unit" };
+    for (const t of all) {
+      const v = t.token.$value;
+      if (!(t.type in forms) || (typeof v === "string" && v.startsWith("{"))) continue;
+      expect(v, t.path.join(".")).toHaveProperty(forms[t.type]);
+    }
+    expect(cssValue({ value: 16, unit: "px" })).toBe("16px");
+    expect(cssValue({ colorSpace: "srgb", components: [0, 0.4706, 0.749], hex: "#0078bf" })).toBe("#0078bf");
+    expect(() => cssValue({ colorSpace: "srgb", components: [0, 0, 0] })).toThrow(/hex/);
   });
 
   it("types the same values", () => {

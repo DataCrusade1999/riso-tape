@@ -690,7 +690,7 @@ Still open. Each question states the spec's default, which is the current decisi
 20. Hero pointer follow. Default unless changed: pointer parallax up to 6 degrees, plus idle tilt.
 21. Pull to refresh. Default unless changed: not used.
 22. Misregistration in the 3D pass. Default unless changed: 2px in screen space; the CSS cassette label keeps 4px 3px at 520px wide.
-23. DTCG string forms (Style Dictionary v4). Default unless changed: keep them and move to the 2025.10 object forms later.
+23. DTCG value forms. **Settled (#117, 2026-12-09):** colours, dimensions and durations use the 2025.10 object forms (`{ "colorSpace": "srgb", "components": [...], "hex": "#..." }`, `{ "value": 16, "unit": "px" }`); the build reads them through `cssValue` in `tokens-lib.mjs` and emits the same CSS, Tailwind theme and JS as before.
 24. Pause, Resume and Copy hostname buttons. Default unless changed: keep the Deep variant until B5L is redrawn.
 25. Proposed display minimums (Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56). Default unless changed: as listed, until confirmed against a board per face.
 
