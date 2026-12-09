@@ -854,7 +854,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 12. The spec says Error toasts are `role="alert"`; Radix uses `role="status"` with `aria-live="assertive"`. Treat the spec text as describing the behaviour and update the wording.
 13. Fonts: decided in STATUS item 6a (core ships `css/fonts.css`). Until it lands, the README states the `@font-face` requirement and Storybook loads Google Fonts like the playground.
 14. Grounds and components (1.3): **decided (owner, 2026-12-09)**: the proposal in 1.3 stands. Components with no surface follow the section ground; surface components keep their own paper roles without `data-rt-ground-label`. Still open: which shadow a surface component uses on a non-paper ground, decided on a board.
-15. Release timing for `./react`: **decided (owner, 2026-12-09)**: option (c). `dev` is not promoted to `main` until it holds something major (at the least, STATUS batch 1 complete); the owner says when. Component work merges into `dev` as usual, and no partial `./react` export is published.
+15. Release timing for `./react`: **decided (owner, 2026-12-09)**: option (c), held `dev` until batch 1 was complete. **Revised the same day:** the owner promotes when they ask for a release, whatever batch `dev` is on; component work merges into `dev` as usual, so a release can carry a partial `./react` export (v0.3.0 carried an empty one).
 
 ## 9. Revision notes (adversarial review, 2026-12-07)
 

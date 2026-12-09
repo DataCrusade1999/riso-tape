@@ -7,7 +7,7 @@ The board is the live view: <https://github.com/users/DataCrusade1999/projects/5
 | Milestone | Epic | What it covers |
 |---|---|---|
 | Foundations | [#125](https://github.com/DataCrusade1999/riso-tape/issues/125) | Token governance, accessibility standard, component definition of done, test harness, Playwright on Storybook, CSS lint, publint and attw |
-| Batch 1 (promotion gate) | [#126](https://github.com/DataCrusade1999/riso-tape/issues/126) | STATUS item 5: layout primitives, Button and Link, TextField and TextArea, StatusBadge, LiveLog, the Next and Vite consumer smokes, #76. `dev` is not promoted to `main` before this closes |
+| Batch 1 | [#126](https://github.com/DataCrusade1999/riso-tape/issues/126) | STATUS item 5: layout primitives, Button and Link, TextField and TextArea, StatusBadge, LiveLog, the Next and Vite consumer smokes, #76 |
 | Components, the rest | [#127](https://github.com/DataCrusade1999/riso-tape/issues/127) | STATUS item 6: plan batches 6 to 11 and the boards they wait for |
 | Docs and adoption | [#128](https://github.com/DataCrusade1999/riso-tape/issues/128) | STATUS items 6a and 10a: self-hosted fonts, Storybook as the public docs, foundations pages, README guide, examples rebuilt from components, contribution guide |
 | 1.0 | [#129](https://github.com/DataCrusade1999/riso-tape/issues/129) | Release hardening, versioning policy, dark theme, DTCG object forms, the site integration |
