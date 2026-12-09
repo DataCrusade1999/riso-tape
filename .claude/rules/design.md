@@ -3,6 +3,9 @@ paths:
   - DESIGN.md
   - design/**
   - "**/*.css"
+  - "**/*.html"
+  - site/**
+  - apps/storybook/**
   - packages/core/src/react/**
   - playground/src/**
 ---
