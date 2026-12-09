@@ -246,8 +246,10 @@ interface WrapListProps extends ComponentPropsWithoutRef<"ul"> {
 
 ```ts
 interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
-  variant?: "primary" | "secondary" | "deep" | "ghost" | "danger";   // default "secondary"; "primary" is the one main action per screen
+  variant?: "primary" | "secondary" | "deep" | "ghost" | "danger" | "quiet-danger";   // default "secondary"; "primary" is the one main action per screen; "quiet-danger" for list rows (B10)
+  ghostHover?: "border" | "fill" | "underline";   // ghost only; default "border" (dotted blue), the other two are the opt-in looks from B10
   loading?: boolean;
+  loader?: "bar" | "steps" | "reels";   // default "bar" (the ink bar); "steps" and "reels" are the opt-in looks from B12
   loadingLabel?: string;       // in-progress verb, e.g. "Saving"; optional (dev warning when loading without it). A conditional required-when-loading type fights ComponentPropsWithoutRef and asChild, so it is dropped
   icon?: ReactNode;            // 20px glyph, decorative
   fullWidthOnPhone?: boolean;  // default false; lone action at the bottom
@@ -257,10 +259,10 @@ interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
 ```
 
 - Radix: `Slot` from `radix-ui` when `asChild`.
-- Spec states: D 4px offset shadow by variant (primary blue, secondary navy, deep navy, danger navy, ghost none). H (in `@media (hover: hover)`): translate(-2px,-2px), shadow 6px, 110ms; ghost gets a dotted blue border and no movement. F: 3px ring, offset 4px, instant. A: translate(4px,4px), no shadow, 80ms. X: paper fill, dashed dim border, dim text, no shadow, implemented as `aria-disabled="true"` (not the `disabled` attribute) so it stays focusable and can carry `disabledReason`; the click handler is swallowed when disabled, and `type="submit"` is prevented. L: `aria-busy="true"`, label swaps to `loadingLabel`, 6px blue dot grid drifts 600ms; never a spinner. Width is held without JS: the button's content is a one-cell CSS grid holding both the label and the loading label, the inactive one `visibility: hidden` (so it is out of the accessibility tree and takes no clicks but still sizes the cell). The button is therefore as wide as the longer of the two at rest and while loading, so nothing shifts. The first draft measured the button in a `useLayoutEffect`, which needs a client component, a layout effect that warns on the server in older React and a measure-then-clear dance; the grid needs none of it. The cost is that a long `loadingLabel` widens the resting button, so keep it short ("Saving"). E: not a button state (spec); no prop.
+- Spec states: D 4px offset shadow by variant (primary blue, secondary navy, deep navy, danger navy, ghost none). H (in `@media (hover: hover)`): translate(-2px,-2px), shadow 6px, 110ms; ghost gets a dotted blue border and no movement. F: 3px ring, offset 4px, instant. A: translate(4px,4px), no shadow, 80ms. X: paper fill, dashed dim border, dim text, no shadow, implemented as `aria-disabled="true"` (not the `disabled` attribute) so it stays focusable and can carry `disabledReason`; the click handler is swallowed when disabled, and `type="submit"` is prevented. L: `aria-busy="true"`, label swaps to `loadingLabel`, a 4px ink bar slides along the bottom edge (pink on primary, blue on secondary, navy on danger; 1100ms); `loader="steps"` and `loader="reels"` are the opt-in looks from board B12. Width is held without JS: the button's content is a one-cell CSS grid holding both the label and the loading label, the inactive one `visibility: hidden` (so it is out of the accessibility tree and takes no clicks but still sizes the cell). The button is therefore as wide as the longer of the two at rest and while loading, so nothing shifts. The first draft measured the button in a `useLayoutEffect`, which needs a client component, a layout effect that warns on the server in older React and a measure-then-clear dance; the grid needs none of it. The cost is that a long `loadingLabel` widens the resting button, so keep it short ("Saving"). E: not a button state (spec); no prop.
 - A11y: native `button` default `type="button"` (prevents accidental submit; submit buttons set it explicitly). When loading, keep focus on the button. A name change on a focused button is not reliably announced, and `aria-busy` on a button has little screen reader support, so `Button` renders an always-present empty visually hidden `role="status"` element next to the button (outside it, since a button's children are presentational) and fills it with `loadingLabel` while loading. `asChild` + `aria-disabled` on an `<a>`: add `tabindex` handling and `onClick` preventDefault.
 - Mobile: 48px target on coarse or phone; `fullWidthOnPhone` makes it `inline-size: 100%` at 600px and below. The sticky bar for forms is a layout concern left to the consumer (`FormActions` is not in batch 1).
-- Reduced motion: transitions `0ms`; dither drift stops, the loading state shows a static dot grid. Offsets stay.
+- Reduced motion: transitions `0ms`; the loading bar, squares or reel show one still frame. Offsets stay.
 - Danger: spec says always inside a confirm; `ConfirmDialog` is the documented host and docs warn. No code enforcement.
 
 ### 3.3 Link
@@ -379,7 +381,7 @@ interface LiveStatusBadgeProps extends StatusBadgeProps {
 ```
 
 - Radix: none. Spec 3.1 says `role="status"` only where it changes.
-- Looks (section 3.6): Live navy fill, paper text, pink dot with navy border; Paused 2px deep outline with two 4px bars; Down red fill, navy text (5.27:1), navy square; Stale 2px dotted navy outline, sunk fill, hollow circle with one hand; Cached (needs a decision, see open items): per 2.1 "Cached a dotted border". Use a dotted deep border with a small dotted-ring glyph, paper fill.
+- Looks (section 3.6): Live navy fill, paper text, pink dot with navy border; Paused 2px deep outline with two 4px bars; Down red fill, navy text (5.27:1), navy square; Stale 2px dotted navy outline, sunk fill, hollow circle with one hand; Cached (agreed on board B11, 2026-12-09): 2px dashed deep border, paper fill, deep text, stacked-discs glyph.
 - Every status has a word and a distinct glyph or border style, so tests assert the text and the glyph test id for each variant.
 - Announcing: `StatusBadge` is static and server-safe. `LiveStatusBadge` (client) adds `announce` and `heartbeat`; with `announce`, content changes at most once per report interval and announcements go through `use-live-announce` (one per 10 s, polite).
 - States: D only; no hover, focus or press (not interactive). L: not applicable; a skeleton block is used by the parent. Reduced motion: no pulse; the Live dot fills solid.
@@ -772,7 +774,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
   | Button ghost | text, hover border | `text-primary`, `border-rule` (dotted) |
   | Button danger | fill, text, shadow | `state-danger`, `state-on-danger`, `shadow-secondary` |
   | Button disabled | fill, border, text | `surface-raised`, `border-disabled` (dashed), `text-disabled` |
-  | Button loading | dot grid | `--rt-ink-blue` |
+  | Button loading | ink bar, squares, reel | `--rt-ink-pink` (primary bar), `--rt-ink-blue`, `--rt-ink-navy` |
   | All controls | focus ring | `focus-ring` |
   | Link | text, hover, hover underline | `link-default`, `link-hover`, `link-underline-hover` |
   | TextField | border, fill, text, helper, placeholder | `border-strong`, `surface-raised`, `text-primary`, `text-secondary`, `text-disabled` |
@@ -782,11 +784,11 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
   | StatusBadge Paused | border, text | `border-outline`, `text-primary` |
   | StatusBadge Down | fill, text, glyph | `state-down`, `state-on-down` |
   | StatusBadge Stale | border, fill | `border-strong` (dotted), `surface-sunk` |
-  | StatusBadge Cached | border | `border-outline` (dotted), pending its board (open item 5) |
+  | StatusBadge Cached | border | `border-outline` (dashed, board B11) |
   | Chip public, sign in, down | fill or border, text | `fill-primary`/`fill-on-primary`; `border-outline`/`text-secondary`; `state-down`/`state-on-down` |
   | Filter chip on | fill, text | `fill-primary`, `fill-on-primary` |
   | Heartbeat | dot, edge, text | `--rt-ink-pink`, `border-strong`, `text-primary` |
-  | LiveLog | frame, Allowed, Cached, Blocked | `border-strong`; `border-strong`; `border-outline` (dotted); `--rt-ink-blue` square with `--rt-ink-pink` overprint |
+  | LiveLog | frame, Allowed, Cached, Blocked | `border-strong`; `border-strong`; `border-outline` (dashed, as the Cached badge); `--rt-ink-blue` square with `--rt-ink-pink` overprint |
 
   One naming trap: `--rt-color-state-live` is blue, but the Live badge is a navy fill (`DESIGN.md` 3.6), so the badge uses `fill-primary`, and `state-live` stays for live accents such as chart bars. No token changes.
 - Create `tsdown.react.config.ts`, `tsconfig.react.json`, the `react` project in `vitest.config.ts`, the scripts in 1.4, `src/react/index.ts` (empty), `styles/layers.css`, `styles/base.css`, `internal/` hooks, `test/setup.ts`, `test/axe.ts`, the root `workspaces` change, and the `apps/storybook` shell with the preview file from section 6.
@@ -800,14 +802,14 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 - Accept: one story per 2.10 composition; Playwright on bare stories asserts WrapList columns 2, 2, 2, 3, 3, 4, 5 at 900, 1120, 1280, 1440, 1680, 1920 and 2328 (tool-row track 400px; computed from the margin and gap rules, for example 1120 gives 1041.6px of content for two columns of 400px plus a 20px gap), the 2200px ceiling (the content box stops growing at a 2328px viewport and the ground keeps going), a 16px page margin at 390px and 600px (not the clamp's 21px), and the 60% fill assertion on the fixtures; `Page`, `Grid` and `WrapList` render from the Server Component in the batch-0 smoke app with no `"use client"` in their chunks.
 
 **Batch 2: Button and Link** (plus icons and `Misreg` stub if needed)
-- Gate (design review loop, `docs/STATUS.md` item 8): The ghost and danger buttons have no canvas board yet. Draw them on the design canvas and get the owner's opinion before this batch builds them; the rest of the batch may go ahead.
-- Accept: all five variants and every state in Storybook; hover lift 2px, shadow 6px, press 4px verified by computed style; `aria-disabled` focusable; loading keeps the same width and fills the status element; 44px/48px target assertions; reduced motion computed `transition-duration: 0s`; axe clean; Link underline 3px and offset 4px.
+- Ghost and danger buttons agreed on board B10 (2026-12-09): ghost hover is the dotted blue border by default, with the sunk fill and the blue underline as opt-in variants; danger is red with a navy shadow, plus a quiet danger (secondary look and a red square) for list rows.
+- Accept: all six variants, the three ghost hovers and the three loaders, and every state in Storybook; hover lift 2px, shadow 6px, press 4px verified by computed style; `aria-disabled` focusable; loading keeps the same width and fills the status element; 44px/48px target assertions; reduced motion computed `transition-duration: 0s`; axe clean; Link underline 3px and offset 4px.
 
 **Batch 3: TextField and TextArea** (with `FieldShell` and `focusFirstInvalid`)
 - Accept: label, helper and error ids wired; error block only when `error` is passed; focus to first invalid; the validate-on-blur recipe story works; phone attributes pass through; 3px error border; placeholder never replaces label; axe clean in each state; scroll-margin rule present in CSS.
 
 **Batch 4: StatusBadge, Chip and Heartbeat**
-- Gate: the Cached badge (open item 5) and the red Down status (B4/B5L still draw it pink) need boards before this batch ships them.
+- The Cached badge and the red Down status are agreed on board B11 (2026-12-09).
 - Accept: five statuses each with word and glyph; `StatusBadge` has no directive and `LiveStatusBadge` does; Down is red with navy text (assert token usage, not colour literals); `LiveStatusBadge` announcements debounce; heartbeat alternating keyframes and 500ms rate limit proven by fake timers; reduced-motion path; `deriveStatus` helper tested. (Chip and Heartbeat sit here because LiveLog and the dashboard need them.)
 
 **Batch 5: LiveLog** (with `useTick`, `use-live-announce`, `Toggle`)
@@ -842,7 +844,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 2. Variable names are settled (`--rt-*`, checked by `check-css-vars`). Whether a semantic role exists for every role a component needs is checked in batch 0.
 3. Toast Working to Done in place needs a screen-reader pass. Radix announces once at mount from a short-lived `role="status"` element (assertive for foreground, polite for background), so the resolution announcement comes from the provider's own hidden live regions.
 4. Select phone swap after hydration may flash the desktop trigger on phones; measured in batch 6, fall back to native-first rendering if visible.
-5. `Cached` status has no exact visual in the spec table (2.1 says dotted border only); this plan draws a dotted deep border with a small dotted-ring glyph. It sits close to Stale (dotted navy outline, sunk fill): they differ by word and glyph, with only a navy-versus-deep border colour on top. Confirm on a board.
+5. **Settled (B11, 2026-12-09):** `Cached` is a dashed deep border with a stacked-discs glyph, so its border differs from Stale's dotted one even without colour.
 6. The cassette is SVG here per the request, while spec 3.8 says CSS; update the spec when this ships.
 7. `cmdk` React 19 support and the exact `radix-ui` minor must be confirmed at install (cmdk was not looked up in this review). Radix umbrella dev-compile cost in a consumer is watched in the smoke app.
 8. Dark theme is not shipped; components use semantic role variables and the blend variable so it can ship without component changes (1.3).
