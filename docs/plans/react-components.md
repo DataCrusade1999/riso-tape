@@ -246,8 +246,10 @@ interface WrapListProps extends ComponentPropsWithoutRef<"ul"> {
 
 ```ts
 interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
-  variant?: "primary" | "secondary" | "deep" | "ghost" | "danger";   // default "secondary"; "primary" is the one main action per screen
+  variant?: "primary" | "secondary" | "deep" | "ghost" | "danger" | "quiet-danger";   // default "secondary"; "primary" is the one main action per screen; "quiet-danger" for list rows (B10)
+  ghostHover?: "border" | "fill" | "underline";   // ghost only; default "border" (dotted blue), the other two are the opt-in looks from B10
   loading?: boolean;
+  loader?: "bar" | "steps" | "reels";   // default "bar" (the ink bar); "steps" and "reels" are the opt-in looks from B12
   loadingLabel?: string;       // in-progress verb, e.g. "Saving"; optional (dev warning when loading without it). A conditional required-when-loading type fights ComponentPropsWithoutRef and asChild, so it is dropped
   icon?: ReactNode;            // 20px glyph, decorative
   fullWidthOnPhone?: boolean;  // default false; lone action at the bottom
@@ -801,7 +803,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 
 **Batch 2: Button and Link** (plus icons and `Misreg` stub if needed)
 - Ghost and danger buttons agreed on board B10 (2026-12-09): ghost hover is the dotted blue border by default, with the sunk fill and the blue underline as opt-in variants; danger is red with a navy shadow, plus a quiet danger (secondary look and a red square) for list rows.
-- Accept: all five variants and every state in Storybook; hover lift 2px, shadow 6px, press 4px verified by computed style; `aria-disabled` focusable; loading keeps the same width and fills the status element; 44px/48px target assertions; reduced motion computed `transition-duration: 0s`; axe clean; Link underline 3px and offset 4px.
+- Accept: all six variants, the three ghost hovers and the three loaders, and every state in Storybook; hover lift 2px, shadow 6px, press 4px verified by computed style; `aria-disabled` focusable; loading keeps the same width and fills the status element; 44px/48px target assertions; reduced motion computed `transition-duration: 0s`; axe clean; Link underline 3px and offset 4px.
 
 **Batch 3: TextField and TextArea** (with `FieldShell` and `focusFirstInvalid`)
 - Accept: label, helper and error ids wired; error block only when `error` is passed; focus to first invalid; the validate-on-blur recipe story works; phone attributes pass through; 3px error border; placeholder never replaces label; axe clean in each state; scroll-margin rule present in CSS.

@@ -22,7 +22,7 @@ body{margin:0;background:#f1f2ee}
 
   <section aria-labelledby="h-all">
     <h2 id="h-all" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">All five statuses</h2>
-    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">Badge: 18 px 800, for dashboards. Chip: 14 px 700, for tags in lists. Cached is drawn with option 1 below.</p>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">Badge: 18 px 800, for dashboards. Chip: 14 px 700, for tags in lists. Cached is drawn with option 2, the agreed look.</p>
     <div style="display: grid; grid-template-columns: 120px repeat(5, 1fr); gap: 24px 20px; align-items: center">
       <span style="font-weight: 800; font-size: 18px">Badge</span>
       <sc-for list="{{badges}}" as="b" hint-placeholder-count="5">
@@ -32,7 +32,7 @@ body{margin:0;background:#f1f2ee}
             <sc-if value="{{b.paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="4" height="10" fill="#00558a"/><rect x="8" y="2" width="4" height="10" fill="#00558a"/></svg></sc-if>
             <sc-if value="{{b.down}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg></sc-if>
             <sc-if value="{{b.stale}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 8V4"/></svg></sc-if>
-            <sc-if value="{{b.cached}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#00558a" stroke-width="2" stroke-dasharray="2.5 2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/></svg></sc-if>
+            <sc-if value="{{b.cached}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#00558a" stroke-width="2" aria-hidden="true"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4M2 8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></sc-if>
             {{b.word}}
           </span>
           <span style="font-size: 14px; color: #00558a; line-height: 1.4">{{b.note}}</span>
@@ -117,7 +117,7 @@ body{margin:0;background:#f1f2ee}
               <sc-if value="{{h.paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="4" height="10" fill="#00558a"/><rect x="8" y="2" width="4" height="10" fill="#00558a"/></svg></sc-if>
               <sc-if value="{{h.down}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg></sc-if>
               <sc-if value="{{h.stale}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 8V4"/></svg></sc-if>
-              <sc-if value="{{h.cached}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#00558a" stroke-width="2" stroke-dasharray="2.5 2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/></svg></sc-if>
+              <sc-if value="{{h.cached}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#00558a" stroke-width="2" aria-hidden="true"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4M2 8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></sc-if>
               {{h.word}}
             </span>
             <span style="font-size: 16px; font-weight: 700; color: #00558a; font-variant-numeric: tabular-nums">{{h.line}}</span>
@@ -162,7 +162,7 @@ class Component extends DCLogic {
       paused: 'padding:1px 12px;border:2px solid #00558a;color:#00558a',
       down: 'padding:3px 12px;background:#f56a76;color:#1d2340',
       stale: 'padding:1px 12px;border:2px dotted #1d2340;background:#e6e8e2;color:#1d2340',
-      cached: 'padding:1px 12px;border:2px dotted #00558a;background:#f1f2ee;color:#00558a'
+      cached: 'padding:1px 12px;border:2px dashed #00558a;background:#f1f2ee;color:#00558a'
     };
     const flags = (k) => ({ live: k === 'live', paused: k === 'paused', down: k === 'down', stale: k === 'stale', cached: k === 'cached' });
     const words = { live: 'Live', paused: 'Paused', down: 'Down', stale: 'Stale, 3 min', cached: 'Cached' };
@@ -171,7 +171,7 @@ class Component extends DCLogic {
       paused: '2px deep outline, two bars. Deep on paper 7.00',
       down: 'Red fill, navy square. Navy on red 5.27',
       stale: 'Dotted navy, sunk fill, clock with one hand. 12.44',
-      cached: 'Dotted deep, paper fill, dotted ring. 7.00'
+      cached: 'Dashed deep, paper fill, stacked discs. 7.00 (agreed)'
     };
     const keys = ['live', 'paused', 'down', 'stale', 'cached'];
     const badges = keys.map(k => Object.assign({ style: base + ';' + looks[k], word: words[k], note: notes[k] }, flags(k)));
