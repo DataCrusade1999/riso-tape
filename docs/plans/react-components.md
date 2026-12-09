@@ -134,7 +134,7 @@ Additions to the current file (2026-12-09): ESM (`type: module`), `files: ["dist
 ```
 
 - `build` and `check` take the React steps directly (the first draft added `build:all` and `check:all` because another agent was editing `build` at the time; that no longer applies). `check` is what CI's `core (build, contrast, test)` job and the release run, so React breakage blocks a promotion with no workflow change. `check:css-vars` reads `dist/css/tokens.css` and `grounds.css`, so it runs after `build`.
-- Vitest: `vitest.config.mjs` already exists, includes only `test/**/*.test.{mjs,js}` and has a `globalSetup` that rebuilds `dist` first. Batch 0 turns it into Vitest `projects`: `tokens` (node, the current include and global setup) and `react` (jsdom, `src/react/**/*.test.{ts,tsx}`, `setupFiles: src/react/test/setup.ts`), so `npm test` runs both. Check the `projects` API against Vitest 5's docs at that point.
+- Vitest: `vitest.config.mjs` already exists, includes only `test/**/*.test.{mjs,js}` and has a `globalSetup` that rebuilds `dist` first. Batch 0 turns it into Vitest `projects`: `tokens` (node, the current include and global setup) and `react` (jsdom, `src/react/**/*.test.{ts,tsx}`, `setupFiles: test/react/setup.ts`), so `npm test` runs both. Check the `projects` API against Vitest 5's docs at that point.
 - Pin real versions at install time. The Radix umbrella, cmdk and tsdown versions need a fresh check. The first draft's `latest` placeholders are removed.
 - `radix-ui` is a normal dependency, not a peer. Radix primitives use React context and portals per copy; a consumer that also installs `radix-ui` at a compatible range dedupes. State this in the README. Confirmed with Context7: `radix-ui` re-exports each primitive as a namespace (`import { Dialog, Toast, Slot, Label } from "radix-ui"`), and its entry names match this plan: `Dialog`, `AlertDialog`, `Select`, `Checkbox`, `RadioGroup`, `Switch`, `Toast`, `Tooltip`, `Toggle`, `ToggleGroup`, `Collapsible`, `Progress`, `Label`, `Slot`, `VisuallyHidden`. The alternative, individual `@radix-ui/react-*` packages, gives the same code with 13 dependencies instead of one; keep the umbrella. Cost to watch: dev-server compile time in the consumer, since the umbrella pulls every primitive's module graph until tree shaking in production. If that is slow in the Next smoke app, switch imports to the individual packages (mechanical).
 - `react` is a peer; `react/jsx-runtime` is external. `react-dom` stays a peer for Radix only.
@@ -181,7 +181,7 @@ packages/core/
     feedback/                     skeleton.tsx (server-safe) skeleton-region.tsx progress-bar.tsx tooltip.tsx empty-state.tsx (server-safe) error-state.tsx offline-bar.tsx
     nav/                          site-header.tsx (server-safe) bottom-bar.tsx (client) footer.tsx (server-safe) skip-link.tsx (server-safe)
     cassette/                     cassette.tsx cassette.css    (2D SVG)
-    test/                         setup.ts, axe.ts, matchmedia.ts, ssr.test.tsx (excluded from the build entry list)
+    (the harness lives outside src, in packages/core/test/react: setup.ts, media.ts, timers.ts, axe.ts, ssr.tsx; done in #82)
   scripts/                        build-react-css.mjs check-css-vars.mjs check-react-dist.mjs
   vitest.config.ts (projects: tokens, react)  tsdown.react.config.ts  tsconfig.react.json
 apps/storybook/                  reference app: .storybook/main.ts preview.ts (section 6). Stories sit next to components as *.stories.tsx

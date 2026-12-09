@@ -13,10 +13,12 @@ export default defineConfig({
         },
       },
       {
+        oxc: { jsx: { runtime: "automatic" } },
         test: {
           name: "react",
           environment: "jsdom",
-          include: ["src/react/**/*.test.{ts,tsx}"],
+          include: ["src/react/**/*.test.{ts,tsx}", "test/react/**/*.test.{ts,tsx}"],
+          setupFiles: ["test/react/setup.ts"],
         },
       },
     ],
