@@ -11,6 +11,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import postcss from "postcss";
 import { isClientSource, moduleId, sourceFiles } from "./react-build-options.mjs";
+import { ABOVE_FLOOR } from "./browser-floor.mjs";
 import { leaves, loadTokens, resolveValue, varName } from "./tokens-lib.mjs";
 
 // Every colour variable whose value, in either theme, is a pink or red ink: pink never carries
@@ -104,6 +105,7 @@ export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
     [/(linear|conic)-gradient\(/, "linear or conic gradient"],
     [/letter-spacing\s*:/, "letter-spacing"],
     [/text-transform\s*:\s*uppercase/, "text-transform: uppercase"],
+    [ABOVE_FLOOR, "a CSS feature above the browser floor (README, Browser support)"],
     [/outline\s*:\s*(none|0)\s*[;}]/, "outline: none without a replacement"],
   ];
   for (const [re, what] of banned) if (re.test(body)) errors.push(`styles.css: banned pattern: ${what}`);

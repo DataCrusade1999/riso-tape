@@ -82,6 +82,8 @@ describe("checkBuiltCss", () => {
     [".a { background: linear-gradient(var(--a), var(--b)); }", /gradient/],
     [".a { letter-spacing: 0.1em; }", /letter-spacing/],
     [".a { text-transform: uppercase; }", /uppercase/],
+    [".a { text-wrap: balance; }", /browser floor/],
+    ["@starting-style { .a { opacity: 0; } }", /browser floor/],
     [".a:focus { outline: none; }", /outline/],
     [".a { transition-timing-function: cubic-bezier(0.3, 1.4, 0.6, 1); }", /overshoots/],
   ])("bans %s", (css, re) => {
