@@ -760,7 +760,35 @@ Shape:
 Small batches; each ends with `build:react`, `check:css-vars`, `test:react` green and the Storybook stories for that batch visible. Any batch may stop there.
 
 **Batch 0: Tooling, skeleton and a one-off Next smoke (no components)**
-- Done in two parts (2026-12-09). Part 1 (#70): the tsdown build (`scripts/react-build-options.mjs`, used by `tsdown.react.config.mjs` and by a test that builds `test/fixtures/react-src` and checks the output, replacing the snippet in 1.2), `tsconfig.react.json`, `build-react-css.mjs`, `check-react-dist.mjs` and `check-css-vars.mjs` (each tested on fixtures), `styles/layers.css` and `styles/base.css`, Vitest `node` and `react` projects, and the React steps in `build` and `check`. React and React DOM are optional peers, so a tokens-only install does not pull them in. CI showed that Rolldown keeps a module's leading `"use client"` in its own chunk, so the `banner` in 1.2 is dropped (it emitted the directive twice); `check-react-dist` still asserts exactly one per client chunk. `publint` and `attw` are not wired yet (tsdown needs them installed). Part 2: the Storybook shell (with the root `workspaces` change) and the hand-run Next 16 smoke. The `internal/` hooks and `test/setup.ts` / `test/axe.ts` move to the batch that first uses them, since batch 0 has nothing to test them against. The roles audit (which `--rt-color-*` roles batches 1 to 5 need) comes as a table in part 2; any token it adds gets its own issue.
+- Done in two parts (2026-12-09). Part 1 (#70): the tsdown build (`scripts/react-build-options.mjs`, used by `tsdown.react.config.mjs` and by a test that builds `test/fixtures/react-src` and checks the output, replacing the snippet in 1.2), `tsconfig.react.json`, `build-react-css.mjs`, `check-react-dist.mjs` and `check-css-vars.mjs` (each tested on fixtures), `styles/layers.css` and `styles/base.css`, Vitest `node` and `react` projects, and the React steps in `build` and `check`. React and React DOM are optional peers, so a tokens-only install does not pull them in. CI showed that Rolldown keeps a module's leading `"use client"` in its own chunk, so the `banner` in 1.2 is dropped (it emitted the directive twice); `check-react-dist` still asserts exactly one per client chunk. `publint` and `attw` are not wired yet (tsdown needs them installed). Part 2 (#74): the Storybook 11 shell in `apps/storybook` (CSF 4; ground, motion and viewport toolbars; a colour-roles story), built in CI by a `storybook (build)` job, and the roles audit below. Storybook 11 accepts Vite 8 (`@storybook/react-vite` peer range `^6.3 || ^7 || ^8`), so open item 10 is settled. The Next 16 smoke moves to batch 1, where it has real components to import, and runs in CI rather than by hand (the local machine is slow). The `internal/` hooks and `test/setup.ts` / `test/axe.ts` move to the batch that first uses them, since batch 0 has nothing to test them against. The roles audit (which `--rt-color-*` roles batches 1 to 5 need) comes as a table in part 2; any token it adds gets its own issue.
+- Roles audit (2026-12-09). Every colour the batch 1 to 5 components draw maps to a role `tokens.css` already defines, so no token is added. Ink accents (dots, bars, dither) use raw `--rt-ink-*` as 1.3 allows.
+
+  | Component | State or part | Role |
+  |---|---|---|
+  | Page, Section | page | `surface-page` (or the section ground) |
+  | Button primary | fill, text, shadow | `fill-primary`, `fill-on-primary`, `shadow-primary` |
+  | Button secondary | fill, text, border, shadow | `surface-raised`, `text-primary`, `border-strong`, `shadow-secondary` |
+  | Button deep | fill, text, shadow | `fill-secondary`, `fill-on-secondary`, `shadow-secondary` |
+  | Button ghost | text, hover border | `text-primary`, `border-rule` (dotted) |
+  | Button danger | fill, text, shadow | `state-danger`, `state-on-danger`, `shadow-secondary` |
+  | Button disabled | fill, border, text | `surface-raised`, `border-disabled` (dashed), `text-disabled` |
+  | Button loading | dot grid | `--rt-ink-blue` |
+  | All controls | focus ring | `focus-ring` |
+  | Link | text, hover, hover underline | `link-default`, `link-hover`, `link-underline-hover` |
+  | TextField | border, fill, text, helper, placeholder | `border-strong`, `surface-raised`, `text-primary`, `text-secondary`, `text-disabled` |
+  | TextField | focus shadow | `shadow-primary` |
+  | Error block | fill, text, left bar | `surface-sunk`, `text-primary`, `--rt-ink-pink` |
+  | StatusBadge Live | fill, text, dot | `fill-primary`, `fill-on-primary`, `--rt-ink-pink` with a `border-strong` edge |
+  | StatusBadge Paused | border, text | `border-outline`, `text-primary` |
+  | StatusBadge Down | fill, text, glyph | `state-down`, `state-on-down` |
+  | StatusBadge Stale | border, fill | `border-strong` (dotted), `surface-sunk` |
+  | StatusBadge Cached | border | `border-outline` (dotted), pending its board (open item 5) |
+  | Chip public, sign in, down | fill or border, text | `fill-primary`/`fill-on-primary`; `border-outline`/`text-secondary`; `state-down`/`state-on-down` |
+  | Filter chip on | fill, text | `fill-primary`, `fill-on-primary` |
+  | Heartbeat | dot, edge, text | `--rt-ink-pink`, `border-strong`, `text-primary` |
+  | LiveLog | frame, Allowed, Cached, Blocked | `border-strong`; `border-strong`; `border-outline` (dotted); `--rt-ink-blue` square with `--rt-ink-pink` overprint |
+
+  One naming trap: `--rt-color-state-live` is blue, but the Live badge is a navy fill (`DESIGN.md` 3.6), so the badge uses `fill-primary`, and `state-live` stays for live accents such as chart bars. No token changes.
 - Create `tsdown.react.config.ts`, `tsconfig.react.json`, the `react` project in `vitest.config.ts`, the scripts in 1.4, `src/react/index.ts` (empty), `styles/layers.css`, `styles/base.css`, `internal/` hooks, `test/setup.ts`, `test/axe.ts`, the root `workspaces` change, and the `apps/storybook` shell with the preview file from section 6.
 - List the `--rt-color-*` roles each batch 1 to 5 component needs against what `dist/css/tokens.css` defines; add any missing role to `tokens/tokens.json` (with a contrast pair if it is a new text-on-fill combination) before writing component CSS.
 - Accept, build: a throwaway server-safe file and a throwaway client file build; `check-react-dist` proves exactly one `"use client"` on the client chunk and none on the server-safe one, and fails when a server-safe file gains a hook import; `publint` and `attw` (esm-only mode) pass through the tsdown options; `dts` is produced (or the `tsc` fallback is adopted and recorded here); `check-css-vars` fails on a deliberately wrong variable and on a `var()` inside an `@media` condition, and passes after fixing them; `npm test` still runs the token tests under node and the react project under jsdom, and `npm run check` is green.
@@ -768,6 +796,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 - Accept, Storybook: it builds and renders a token swatch story under the pinned Vite version; if Vite 8 is rejected, apply the fallback in section 6 and record it.
 
 **Batch 1: Layout primitives** (`Page`, `Section`, `Grid`, `GridItem`, `Measure`, `WrapList`; `SkipLink` is built with navigation)
+- Next 16 smoke (moved from batch 0): a CI job packs the core package, generates a throwaway Next 16 app with the Tailwind v4 layer block from 1.3, and runs a production build of a Server Component page that imports `Page`, `Grid` and `WrapList`. It checks that `styles.css` survives the build (the `sideEffects` fix) and that a Tailwind utility on a component beats the component rule. Add a client component to it as soon as one exists (batch 2).
 - Accept: one story per 2.10 composition; Playwright on bare stories asserts WrapList columns 2, 2, 2, 3, 3, 4, 5 at 900, 1120, 1280, 1440, 1680, 1920 and 2328 (tool-row track 400px; computed from the margin and gap rules, for example 1120 gives 1041.6px of content for two columns of 400px plus a 20px gap), the 2200px ceiling (the content box stops growing at a 2328px viewport and the ground keeps going), a 16px page margin at 390px and 600px (not the clamp's 21px), and the 60% fill assertion on the fixtures; `Page`, `Grid` and `WrapList` render from the Server Component in the batch-0 smoke app with no `"use client"` in their chunks.
 
 **Batch 2: Button and Link** (plus icons and `Misreg` stub if needed)
@@ -818,7 +847,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 7. `cmdk` React 19 support and the exact `radix-ui` minor must be confirmed at install (cmdk was not looked up in this review). Radix umbrella dev-compile cost in a consumer is watched in the smoke app.
 8. Dark theme is not shipped; components use semantic role variables and the blend variable so it can ship without component changes (1.3).
 9. Any component need not covered by a token (for example the Cached glyph size, literal query widths such as 680px) is added to `tokens/tokens.json` (and `DESIGN.md`) rather than hard-coded.
-10. Storybook 11 with Vite 8 is unconfirmed (section 6); the fallback is a pinned Vite 7 inside `apps/storybook`, then the Vite docs app.
+10. Settled (2026-12-09): Storybook 11 accepts Vite 8, and CI builds `apps/storybook` on Vite 8.
 11. Barrel versus Server Components: whether Next pulls unused client chunks for a barrel import is settled by the batch-0 smoke build, with `./react/layout` as the prepared remedy.
 12. The spec says Error toasts are `role="alert"`; Radix uses `role="status"` with `aria-live="assertive"`. Treat the spec text as describing the behaviour and update the wording.
 13. Fonts: decided in STATUS item 6a (core ships `css/fonts.css`). Until it lands, the README states the `@font-face` requirement and Storybook loads Google Fonts like the playground.
