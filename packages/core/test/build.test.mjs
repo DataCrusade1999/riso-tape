@@ -7,6 +7,7 @@ import postcss from "postcss";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
+import { FACES } from "../scripts/build-fonts.mjs";
 import { cssValue, isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
@@ -40,7 +41,8 @@ describe("build output", () => {
     }
     const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
     for (const target of Object.values(pkg.exports).flatMap((e) => (typeof e === "string" ? [e] : Object.values(e)))) {
-      if (target.startsWith("./dist/")) expect(existsSync(join(PKG, target)), target).toBe(true);
+      // A subpath pattern ("./dist/css/fonts/*") must point at a folder that exists.
+      if (target.startsWith("./dist/")) expect(existsSync(join(PKG, target.replace(/\*$/, ""))), target).toBe(true);
     }
   });
 
@@ -69,6 +71,32 @@ describe("build output", () => {
   it("uses no CSS feature above the README's browser floor", () => {
     for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss })) {
       expect(css.match(ABOVE_FLOOR)?.[0], file).toBeUndefined();
+    }
+  });
+});
+
+describe("css/fonts", () => {
+  it("ships one self-hosted face for every web font the tokens name", () => {
+    const named = new Set(
+      all.filter((t) => t.path[0] === "font" && t.path[1] === "family").map((t) => t.token.$value[0]).filter((f) => !/^ui-|monospace|sans-serif/.test(f)),
+    );
+    expect(new Set(Object.values(FACES).map(([, , family]) => family))).toEqual(named);
+  });
+
+  it("points every @font-face at a woff2 file that exists, with font-display: swap", () => {
+    for (const slug of Object.keys(FACES)) {
+      const css = read(`css/fonts/${slug}.css`);
+      const faces = postcss.parse(css).nodes.filter((n) => n.type === "atrule" && n.name === "font-face");
+      expect(faces.length, slug).toBeGreaterThan(0);
+      for (const face of faces) {
+        const decl = (prop) => face.nodes.find((d) => d.prop === prop)?.value;
+        expect(decl("font-family"), slug).toBe(`"${FACES[slug][2]}"`);
+        expect(decl("font-display"), slug).toBe("swap");
+        const url = decl("src").match(/url\(([^)]+)\)/)[1];
+        expect(url, slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
+        expect(existsSync(join(PKG, "dist", "css", "fonts", url)), url).toBe(true);
+      }
+      expect(existsSync(dist(`fonts/${slug}.LICENSE.txt`)), slug).toBe(true);
     }
   });
 });

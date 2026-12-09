@@ -3,6 +3,9 @@ import addonA11y from "@storybook/addon-a11y";
 import addonDocs from "@storybook/addon-docs";
 // Order matters: the layer statement first, then the files a consumer imports, in their order.
 import "./layers.css";
+import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
+import "@datacrusade1999/riso-tape/css/fonts/sixtyfour.css";
 import "@datacrusade1999/riso-tape/css/tokens.css";
 import "@datacrusade1999/riso-tape/css/grounds.css";
 import "@datacrusade1999/riso-tape/react/styles.css";

@@ -10,6 +10,7 @@ Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug
 |---|---|
 | `@datacrusade1999/riso-tape/css/tokens.css` | Every token as a `--rt-*` variable. `:root` holds the light theme and the theme-independent tokens. `[data-theme="dark"]` overrides the semantic colour roles (dark is specified, not shipped). Aliases stay `var(--rt-...)` references. |
 | `@datacrusade1999/riso-tape/css/theme.css` | A Tailwind v4 `@theme inline` block mapping tokens to `--color-*`, `--font-*`, `--text-*`, `--radius-*`, `--shadow-*` and `--ease-*`, each pointing at a `--rt-*` variable, plus a plain `@theme` block with literal `--breakpoint-*` values. |
+| `@datacrusade1999/riso-tape/css/fonts/<face>.css` | Self-hosted `@font-face` rules for one face (woff2, Latin and Latin Extended, `font-display: swap`), named as the tokens name it. Faces: `bricolage-grotesque` (opsz, wdth, wght), `sixtyfour` (BLED, SCAN), `grenze-gotisch` (wght), `climate-crisis` (YEAR), `tilt-warp` (XROT, YROT), and the static `tilt-prism`, `danfo`, `kablammo`, `jacquard-24`, `rubik-wet-paint`, `rubik-distressed`, `shrikhand`, `bungee-shade`. Files from Fontsource, each under the SIL Open Font License 1.1 (`dist/fonts/*.LICENSE.txt`). |
 | `@datacrusade1999/riso-tape/tokens` | ESM module with `tokens`, a nested object of resolved values, and its `.d.ts`. |
 | `@datacrusade1999/riso-tape/tokens.json` | The source file, copied unchanged. |
 
@@ -18,6 +19,10 @@ Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug
 ## Use
 
 ```css
+/* Bricolage Grotesque plus the one display face the page uses */
+@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+@import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
+
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
 @import "tailwindcss";

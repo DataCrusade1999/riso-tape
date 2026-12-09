@@ -25,6 +25,10 @@ npm install @datacrusade1999/riso-tape
 ```
 
 ```css
+/* The faces, self-hosted: Bricolage Grotesque plus the page's one display face */
+@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+@import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
+
 /* CSS variables: light in :root, dark under [data-theme="dark"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
