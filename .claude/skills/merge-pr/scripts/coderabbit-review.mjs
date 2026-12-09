@@ -8,11 +8,13 @@
 //
 // First line is one of:
 //   done-clean   the head is reviewed, no CodeRabbit thread is open and its review has no body-only finding
+//                (a clean review may post only the walkthrough comment, "No actionable comments ... up to <sha>")
 //   done-found   there are findings to triage (listed below): open threads from any review, and
 //                body-only findings of the head's review
 //   earlier      CodeRabbit reviewed an earlier commit of this PR and no thread is open: settled,
 //                do not ask it to review again
-//   running      the CodeRabbit check on the head is still pending
+//   running      CodeRabbit is still working: its check on the head is pending, or its walkthrough
+//                comment says "Currently processing" (it posts no check or review until it finishes)
 //   quota        CodeRabbit posted a rate-limit notice and has not reviewed the head
 //   none         CodeRabbit has not reviewed any commit of this PR: comment "@coderabbitai review" once
 //   stale        the head moved while the script ran: run it again
@@ -34,7 +36,16 @@ const head = headNow();
 
 // Read the check before the reviews: a review that lands after the check is read
 // is then still collected, never missed behind an already-finished check.
-const check = gh("pr", "checks", n, "--json", "name,state").find((c) => c.name === "CodeRabbit");
+// Right after a push GitHub has no checks yet and gh exits non-zero: read that as no CodeRabbit check.
+const checks = (() => {
+  try {
+    return gh("pr", "checks", n, "--json", "name,state");
+  } catch (e) {
+    if (/no checks reported/.test(String(e.stderr))) return [];
+    throw e;
+  }
+})();
+const check = checks.find((c) => c.name === "CodeRabbit");
 const pages = (path) => gh("api", "--paginate", "--slurp", path).flat();
 const comments = pages(`repos/${owner}/${name}/issues/${n}/comments`).filter((c) => isBotRest(c.user));
 const reviews = pages(`repos/${owner}/${name}/pulls/${n}/reviews`).filter((r) => isBotRest(r.user));
@@ -85,18 +96,27 @@ const bodyFindings = onHead ? rows.filter(blocking) : [];
 const folded = onHead ? rows.filter((f) => !blocking(f)) : [];
 const fromEarlier = onHead ? [] : rows;
 
-const reviewedHead = headReviews.length > 0;
+// A clean review can post no review object at all: the walkthrough comment then says
+// "No actionable comments were generated" and names the last commit it covered ("up to 5cc15").
+const cleanUpTo = comments
+  .filter((c) => /No actionable comments were generated/i.test(c.body))
+  .map((c) => c.body.match(/Merge Risk:[^\n]*?up to\s*(?:<code>|`)?([0-9a-f]{5,40})/i)?.[1])
+  .filter(Boolean);
+const cleanOnHead = cleanUpTo.some((sha) => head.startsWith(sha));
+const reviewedHead = headReviews.length > 0 || cleanOnHead;
 let state;
 // A push during collection makes everything above describe an older head.
 if (headNow() !== head) state = "stale";
 else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) state = "running";
+// The first review can run for minutes with no check yet; the walkthrough comment says so meanwhile.
+else if (comments.some((c) => /^>\s*Currently processing new changes in this PR/m.test(c.body))) state = "running";
 else if (reviewedHead) state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
 else if (comments.some((c) => /rate limit/i.test(c.body))) state = "quota";
 // Reviewed an earlier commit only: later pushes are not re-reviewed, by design.
-else if (reviews.length) state = threads.length ? "done-found" : "earlier";
+else if (reviews.length || cleanUpTo.length) state = threads.length ? "done-found" : "earlier";
 else state = "none";
 
-const last = reviews.at(-1)?.commit_id;
+const last = reviews.at(-1)?.commit_id ?? cleanUpTo.at(-1);
 console.log(state);
 console.log(`head ${head.slice(0, 12)}, last reviewed ${last ? last.slice(0, 12) : "never"}, check ${check?.state ?? "none"}`);
 for (const t of threads) {
