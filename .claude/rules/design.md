@@ -20,6 +20,6 @@ paths:
 - **Red only for failures and destructive actions**, as a fill with navy text; never as text or a lone border on paper.
 - **Status always has a word and a shape:** Down a square, danger a triangle, Cached a dashed border with stacked discs, Stale a dotted outline.
 - **Display faces only at 40px and up** (the Sixtyfour readout may go to 20px static). No misregistration ghost under 40px or on faces with their own shadow. Banned fonts and patterns are listed in `DESIGN.md` 2.6 and 11.
-- **Contrast pairs** in `DESIGN.md` 2.3 are gated by `npm run contrast` (see `tokens.md`); a banned pair in that table stays banned.
+- **Contrast pairs** in `DESIGN.md` 2.3 are gated by `npm run contrast -w @datacrusade1999/riso-tape` (see `tokens.md`); a banned pair in that table stays banned.
 - **Motion:** every animation has a reduced-motion form; the reels loader is the one rotating loader allowed.
 - **Layout** follows `DESIGN.md` 2.10: use the width, no empty space, track minimums, `flex-wrap` lists whose last row stretches. Verify at 1120, 1440, 1920 and 390 px.
