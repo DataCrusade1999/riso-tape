@@ -1,7 +1,8 @@
-// Rebuild before the suite so the tests always read fresh output.
-import { execFileSync } from "node:child_process";
+// Rebuild before the suite so the tests always read fresh output: the tokens and the ./react build,
+// since the export test checks every dist/ target in package.json.
+import { execSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 export default function setup() {
-  execFileSync(process.execPath, [fileURLToPath(new URL("../scripts/build.mjs", import.meta.url))], { stdio: "pipe" });
+  execSync("npm run build", { cwd: fileURLToPath(new URL("..", import.meta.url)), stdio: "pipe" });
 }

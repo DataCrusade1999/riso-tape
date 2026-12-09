@@ -1,0 +1,25 @@
+/* Shared helpers and the private variables components read. Values come from tokens.css. */
+@layer riso-tape.base {
+  :root {
+    --_target: var(--rt-target-min-desktop);
+    --_ring: var(--rt-focus-width) solid var(--rt-color-focus-ring);
+  }
+
+  @media (pointer: coarse), (max-width: 600px) {
+    :root {
+      --_target: var(--rt-target-min-coarse);
+    }
+  }
+
+  .rt-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

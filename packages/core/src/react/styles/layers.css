@@ -1,0 +1,4 @@
+/* Layer order for every riso-tape component rule. Unlayered consumer CSS beats all of it.
+   With Tailwind v4, declare `@layer theme, base, riso-tape, components, utilities;` before any import
+   (docs/plans/react-components.md 1.3). No element resets here: they would leak into the consumer's page. */
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;

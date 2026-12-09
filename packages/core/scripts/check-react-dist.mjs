@@ -1,0 +1,117 @@
+// Post-build gate for dist/react (docs/plans/react-components.md 1.4):
+// 1. a chunk built from a "use client" source starts with exactly one "use client"; no other chunk has one;
+// 2. a server-safe source (no directive) imports nothing from radix-ui or cmdk and no React hook,
+//    so a file that gained a hook but not the directive fails here;
+// 3. no JS chunk imports CSS;
+// 4. styles.css exists and is under the size cap;
+// 5. the built CSS has none of the banned patterns (DESIGN.md bans), and every file that animates
+//    also has a prefers-reduced-motion block and a [data-reduce-motion="true"] rule.
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { isClientSource, moduleId, sourceFiles } from "./react-build-options.mjs";
+
+export const CSS_MAX_BYTES = 30 * 1024;
+
+const DIRECTIVE_LINE = /^\s*["']use client["'];?\s*$/;
+const HOOK_IMPORT = /import\s*\{[^}]*\buse[A-Z]\w*[^}]*\}\s*from\s*["']react["']|\bReact\.use[A-Z]\w*\s*\(/;
+const CLIENT_ONLY_IMPORT = /from\s*["'](radix-ui|cmdk)(\/[^"']*)?["']/;
+const CSS_IMPORT = /(?:import|from)\s*["'][^"']+\.css["']|import\(\s*["'][^"']+\.css["']\s*\)/;
+
+function jsFiles(dir) {
+  const out = [];
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) out.push(...jsFiles(p));
+    else if (/\.js$/.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+// Lines before the first real statement: comments and blank lines are skipped.
+function leadingDirectives(code) {
+  const lines = code.replace(/\/\*[\s\S]*?\*\//g, "").split(/\r?\n/);
+  const found = [];
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t || t.startsWith("//")) continue;
+    if (DIRECTIVE_LINE.test(t)) found.push(t);
+    else break;
+  }
+  return found.length;
+}
+
+export function checkBuiltCss(css) {
+  const errors = [];
+  const body = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const banned = [
+    [/filter\s*:[^;]*blur\(/, "filter: blur()"],
+    [/(linear|conic)-gradient\(/, "linear or conic gradient"],
+    [/letter-spacing\s*:/, "letter-spacing"],
+    [/text-transform\s*:\s*uppercase/, "text-transform: uppercase"],
+    [/outline\s*:\s*(none|0)\s*[;}]/, "outline: none without a replacement"],
+  ];
+  for (const [re, what] of banned) if (re.test(body)) errors.push(`styles.css: banned pattern: ${what}`);
+  // A shadow layer's third length is its blur radius; riso shadows are hard offsets, so it must be 0.
+  for (const [, value] of body.matchAll(/box-shadow\s*:([^;}]*)/g)) {
+    for (const layer of value.replace(/\b[\w-]+\([^()]*\)/g, " ").replace(/#[\da-f]+/gi, " ").split(",")) {
+      const lengths = layer.match(/-?(?:\d*\.)?\d+(?:px|r?em)?\b/g) || [];
+      if (lengths.length >= 3 && Number.parseFloat(lengths[2]) !== 0) errors.push(`styles.css: banned pattern: box-shadow with a blur radius (${layer.trim()})`);
+    }
+  }
+  for (const [, x1, y1, x2, y2] of body.matchAll(/cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/g)) {
+    if ([y1, y2].some((y) => Number(y) < 0 || Number(y) > 1)) errors.push(`styles.css: cubic-bezier(${x1}, ${y1}, ${x2}, ${y2}) overshoots`);
+  }
+  // Motion pairing, per source file section ("/* path */" headers written by build-react-css.mjs).
+  const sections = css.split(/^\/\* ([\w./-]+\.css) \*\/$/m);
+  for (let i = 1; i < sections.length; i += 2) {
+    const [name, text] = [sections[i], sections[i + 1]];
+    if (/\b(animation|transition)(-[\w-]+)?\s*:/.test(text.replace(/animation\s*:\s*none/g, "").replace(/transition\s*:\s*none/g, ""))) {
+      if (!/prefers-reduced-motion\s*:\s*reduce/.test(text)) errors.push(`${name}: animates without a prefers-reduced-motion block`);
+      if (!/\[data-reduce-motion="true"\]/.test(text)) errors.push(`${name}: animates without a [data-reduce-motion="true"] rule`);
+    }
+  }
+  return errors;
+}
+
+export function checkReactDist({ srcDir, distDir, cssMaxBytes = CSS_MAX_BYTES }) {
+  const errors = [];
+  const sources = new Map(sourceFiles(srcDir).map((f) => [moduleId(srcDir, f), readFileSync(f, "utf8")]));
+
+  for (const [id, code] of sources) {
+    if (isClientSource(code)) continue;
+    if (HOOK_IMPORT.test(code)) errors.push(`src ${id}: server-safe file (no "use client") uses a React hook`);
+    if (CLIENT_ONLY_IMPORT.test(code)) errors.push(`src ${id}: server-safe file (no "use client") imports radix-ui or cmdk`);
+  }
+
+  if (!existsSync(distDir)) return [...errors, `${distDir} does not exist: run the build first`];
+  for (const file of jsFiles(distDir)) {
+    const id = relative(distDir, file).replace(/\\/g, "/").replace(/\.js$/, "");
+    const code = readFileSync(file, "utf8");
+    const count = leadingDirectives(code);
+    const src = sources.get(id);
+    const wantClient = src !== undefined && isClientSource(src);
+    if (wantClient && count !== 1) errors.push(`dist ${id}.js: client chunk has ${count} leading "use client" directives, expected 1`);
+    if (!wantClient && count !== 0) errors.push(`dist ${id}.js: server-safe chunk starts with "use client"`);
+    if (CSS_IMPORT.test(code)) errors.push(`dist ${id}.js: imports CSS; components must not import styles`);
+  }
+
+  const cssFile = join(distDir, "styles.css");
+  if (!existsSync(cssFile)) errors.push("dist styles.css is missing");
+  else {
+    const size = statSync(cssFile).size;
+    if (size > cssMaxBytes) errors.push(`dist styles.css is ${size} bytes, over the ${cssMaxBytes} byte cap`);
+    errors.push(...checkBuiltCss(readFileSync(cssFile, "utf8")));
+  }
+  return errors;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const errors = checkReactDist({ srcDir: join(root, "src/react"), distDir: join(root, "dist/react") });
+  if (errors.length) {
+    console.error(errors.join("\n"));
+    process.exit(1);
+  }
+  console.log("check-react-dist: ok");
+}
