@@ -1,0 +1,92 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { afterEach, describe, expect, test } from "vitest";
+import { checkBuiltCss, checkReactDist } from "../scripts/check-react-dist.mjs";
+
+let dirs = [];
+afterEach(() => {
+  for (const d of dirs) rmSync(d, { recursive: true, force: true });
+  dirs = [];
+});
+
+// Writes { "src/x.tsx": "...", "dist/x.js": "..." } into a fresh temp dir.
+function tree(files) {
+  const root = mkdtempSync(join(tmpdir(), "rt-dist-"));
+  dirs.push(root);
+  for (const [rel, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(root, rel)), { recursive: true });
+    writeFileSync(join(root, rel), text);
+  }
+  return { srcDir: join(root, "src"), distDir: join(root, "dist") };
+}
+
+const good = {
+  "src/box.tsx": "export const Box = () => null;",
+  "src/toggle.tsx": '"use client";\nimport { useState } from "react";\nexport const Toggle = () => useState(0);',
+  "dist/box.js": "const Box = () => null;\nexport { Box };",
+  "dist/toggle.js": '"use client";\nimport { useState } from "react";\nexport const Toggle = () => useState(0);',
+  "dist/styles.css": "/* a/a.css */\n.a { color: navy; }\n",
+};
+
+describe("checkReactDist", () => {
+  test("passes a correct build", () => {
+    expect(checkReactDist(tree(good))).toEqual([]);
+  });
+
+  test("fails a client chunk without its directive", () => {
+    const errors = checkReactDist(tree({ ...good, "dist/toggle.js": 'import { useState } from "react";' }));
+    expect(errors).toEqual([expect.stringMatching(/toggle\.js: client chunk has 0/)]);
+  });
+
+  test("fails a client chunk with two directives", () => {
+    const errors = checkReactDist(tree({ ...good, "dist/toggle.js": '"use client";\n"use client";\nexport {};' }));
+    expect(errors).toEqual([expect.stringMatching(/toggle\.js: client chunk has 2/)]);
+  });
+
+  test("fails a server-safe chunk that starts with the directive", () => {
+    const errors = checkReactDist(tree({ ...good, "dist/box.js": '/* c */\n"use client";\nexport {};' }));
+    expect(errors).toEqual([expect.stringMatching(/box\.js: server-safe chunk/)]);
+  });
+
+  test("fails a server-safe source that uses a hook or imports Radix", () => {
+    const errors = checkReactDist(
+      tree({ ...good, "src/box.tsx": 'import { useEffect } from "react";\nimport { Dialog } from "radix-ui";\nexport const Box = () => null;' }),
+    );
+    expect(errors).toEqual([expect.stringMatching(/uses a React hook/), expect.stringMatching(/imports radix-ui or cmdk/)]);
+  });
+
+  test("fails a chunk that imports CSS, and a missing or oversized styles.css", () => {
+    expect(checkReactDist(tree({ ...good, "dist/box.js": 'import "./box.css";\nexport {};' }))).toEqual([
+      expect.stringMatching(/imports CSS/),
+    ]);
+    const { "dist/styles.css": _, ...noCss } = good;
+    expect(checkReactDist(tree(noCss))).toEqual(["dist styles.css is missing"]);
+    expect(checkReactDist({ ...tree(good), cssMaxBytes: 10 })).toEqual([expect.stringMatching(/over the 10 byte cap/)]);
+  });
+});
+
+describe("checkBuiltCss", () => {
+  test("passes hard offset shadows and plain easing", () => {
+    expect(checkBuiltCss(".a { box-shadow: 4px 4px 0 var(--x); transition-timing-function: cubic-bezier(0.2, 0, 0, 1); }")).toEqual([]);
+  });
+
+  test.each([
+    [".a { filter: blur(4px); }", /blur/],
+    [".a { box-shadow: 0 2px 8px navy; }", /blur radius/],
+    [".a { background: linear-gradient(red, blue); }", /gradient/],
+    [".a { letter-spacing: 0.1em; }", /letter-spacing/],
+    [".a { text-transform: uppercase; }", /uppercase/],
+    [".a:focus { outline: none; }", /outline/],
+    [".a { transition-timing-function: cubic-bezier(0.3, 1.4, 0.6, 1); }", /overshoots/],
+  ])("bans %s", (css, re) => {
+    expect(checkBuiltCss(css)).toEqual([expect.stringMatching(re)]);
+  });
+
+  test("a file that animates needs both reduced-motion forms", () => {
+    const only = "/* a/a.css */\n.a { transition: translate 110ms; }\n@media (prefers-reduced-motion: reduce) { .a { transition: none; } }\n";
+    expect(checkBuiltCss(only)).toEqual(['a/a.css: animates without a [data-reduce-motion="true"] rule']);
+    const both = `${only}[data-reduce-motion="true"] .a { transition: none; }\n`;
+    expect(checkBuiltCss(both)).toEqual([]);
+  });
+});
