@@ -113,6 +113,7 @@ describe("checkBuiltCss", () => {
 
   test("bans pink and red variables as text colour, but not as fills or underlines", () => {
     expect(checkBuiltCss(".a { color: var(--rt-ink-pink); }")).toEqual([expect.stringMatching(/--rt-ink-pink is pink or red/)]);
+    expect(checkBuiltCss(".a { COLOR: var(--rt-ink-pink); }")).toEqual([expect.stringMatching(/--rt-ink-pink is pink or red/)]);
     expect(checkBuiltCss(".a { color: var(--rt-color-state-danger); }")).toEqual([expect.stringMatching(/state-danger/)]);
     const ok = ".a { background: var(--rt-color-state-danger); color: var(--rt-color-state-on-danger); text-decoration-color: var(--rt-color-link-underline-hover); }";
     expect(checkBuiltCss(ok)).toEqual([]);

@@ -1,8 +1,12 @@
 import { describe, expect, test } from "vitest";
-import { allowedQueryWidths, checkCssVars } from "../scripts/check-css-vars.mjs";
+import { allowedQueryWidths, checkCssVars, greenTokens } from "../scripts/check-css-vars.mjs";
 
 const tokenCss = `:root {
   --rt-ink-navy: #1d2340;
+  --rt-ink-pink: #ff48b0;
+  --rt-ink-pink-tint: #ff8fcc;
+  --rt-color-state-live: var(--rt-ink-pink);
+  --rt-ground-pink-text: var(--rt-ink-navy);
   --rt-breakpoint-sm: 600px;
   --rt-breakpoint-md: 900px;
   --rt-layout-track-min-card: 340px;
@@ -53,5 +57,56 @@ describe("checkCssVars", () => {
     expect([...min].sort((a, b) => a - b)).toEqual([340, 600, 680, 900]);
     expect(max.has(899)).toBe(true);
     expect(min.has(899)).toBe(false);
+  });
+});
+
+describe("pink never carries text", () => {
+  const pinkErrors = (files) => run(files).filter((e) => /pink as a text colour/.test(e));
+
+  test("fails pink as color, text fill or caret, directly or through a token", () => {
+    expect(pinkErrors({ "a/a.css": ".a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".a { -webkit-text-fill-color: var(--rt-ink-pink-tint); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".a { caret-color: var(--rt-color-state-live); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".a { COLOR: var(--rt-ink-pink); }" })).toHaveLength(1);
+  });
+
+  test("follows privates declared in the file or in styles/", () => {
+    expect(pinkErrors({ "a/a.css": ".a { --_fg: var(--rt-ink-pink); color: var(--_fg); }" })).toHaveLength(1);
+    expect(
+      pinkErrors({ "styles/base.css": ":root { --_accent: var(--rt-color-state-live); }", "a/a.css": ".a { color: var(--_accent); }" }),
+    ).toHaveLength(1);
+  });
+
+  test("allows pink as a fill, border, shadow or underline, and navy text on a pink ground", () => {
+    const css = `.a {
+      background-color: var(--rt-ink-pink);
+      border-color: var(--rt-ink-pink);
+      box-shadow: 4px 4px 0 var(--rt-ink-pink);
+      text-decoration-color: var(--rt-ink-pink);
+      color: var(--rt-ground-pink-text);
+    }`;
+    expect(pinkErrors({ "a/a.css": css })).toEqual([]);
+  });
+
+  test("ignores pink in comments", () => {
+    expect(pinkErrors({ "a/a.css": "/* color: var(--rt-ink-pink); */ .a { color: var(--rt-ink-navy); }" })).toEqual([]);
+  });
+});
+
+describe("there is no green", () => {
+  test("flags a green colour token", () => {
+    expect(greenTokens(":root { --rt-ink-ok: #2e9e4f; }")).toHaveLength(1);
+    expect(greenTokens(":root { --rt-ink-lime: #8f6; }")).toHaveLength(1);
+    expect(greenTokens(":root { --rt-ink-extra: #002800; }")).toHaveLength(1);
+  });
+
+  test("passes the riso inks, greys and near-whites", () => {
+    expect(greenTokens(tokenCss)).toEqual([]);
+    expect(greenTokens(":root { --a: #0078bf; --b: #f56a76; --c: #f1f2ee; --d: #91c1db; --e: #5a6075; }")).toEqual([]);
+  });
+
+  test("fails checkCssVars when tokens.css has a green token", () => {
+    const errors = checkCssVars({ files: {}, tokenCss: `${tokenCss}\n:root { --rt-ink-ok: #2e9e4f; }`, groundsCss });
+    expect(errors.some((e) => /is green/.test(e))).toBe(true);
   });
 });
