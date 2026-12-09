@@ -6,12 +6,12 @@ The board is the live view: <https://github.com/users/DataCrusade1999/projects/5
 
 | Milestone | Epic | What it covers |
 |---|---|---|
-| Foundations | #125 | Token governance, accessibility standard, component definition of done, test harness, Playwright on Storybook, CSS lint, publint and attw |
-| Batch 1 (promotion gate) | #126 | STATUS item 5: layout primitives, Button and Link, TextField and TextArea, StatusBadge, LiveLog, the Next and Vite consumer smokes, #76. `dev` is not promoted to `main` before this closes |
-| Components, the rest | #127 | STATUS item 6: plan batches 6 to 11 and the boards they wait for |
-| Docs and adoption | #128 | STATUS items 6a and 10a: self-hosted fonts, Storybook as the public docs, foundations pages, README guide, examples rebuilt from components, contribution guide |
-| 1.0 | #129 | Release hardening, versioning policy, dark theme, DTCG object forms, the site integration |
-| 3D package | #130 | STATUS item 7: `@datacrusade1999/riso-tape-3d`, its release, the playground's untested 3D paths, runtime cost |
+| Foundations | [#125](https://github.com/DataCrusade1999/riso-tape/issues/125) | Token governance, accessibility standard, component definition of done, test harness, Playwright on Storybook, CSS lint, publint and attw |
+| Batch 1 (promotion gate) | [#126](https://github.com/DataCrusade1999/riso-tape/issues/126) | STATUS item 5: layout primitives, Button and Link, TextField and TextArea, StatusBadge, LiveLog, the Next and Vite consumer smokes, #76. `dev` is not promoted to `main` before this closes |
+| Components, the rest | [#127](https://github.com/DataCrusade1999/riso-tape/issues/127) | STATUS item 6: plan batches 6 to 11 and the boards they wait for |
+| Docs and adoption | [#128](https://github.com/DataCrusade1999/riso-tape/issues/128) | STATUS items 6a and 10a: self-hosted fonts, Storybook as the public docs, foundations pages, README guide, examples rebuilt from components, contribution guide |
+| 1.0 | [#129](https://github.com/DataCrusade1999/riso-tape/issues/129) | Release hardening, versioning policy, dark theme, DTCG object forms, the site integration |
+| 3D package | [#130](https://github.com/DataCrusade1999/riso-tape/issues/130) | STATUS item 7: `@datacrusade1999/riso-tape-3d`, its release, the playground's untested 3D paths, runtime cost |
 
 Order inside a milestone comes from the "blocked by" links on each issue and from Priority. Issues labelled `needs board` wait for their `design board` issue; issues labelled `needs decision` wait for the owner.
 
