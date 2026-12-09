@@ -12,7 +12,8 @@
 //                body-only findings of the head's review
 //   earlier      CodeRabbit reviewed an earlier commit of this PR and no thread is open: settled,
 //                do not ask it to review again
-//   running      the CodeRabbit check on the head is still pending
+//   running      CodeRabbit is still working: its check on the head is pending, or its walkthrough
+//                comment says "Currently processing" (it posts no check or review until it finishes)
 //   quota        CodeRabbit posted a rate-limit notice and has not reviewed the head
 //   none         CodeRabbit has not reviewed any commit of this PR: comment "@coderabbitai review" once
 //   stale        the head moved while the script ran: run it again
@@ -90,6 +91,8 @@ let state;
 // A push during collection makes everything above describe an older head.
 if (headNow() !== head) state = "stale";
 else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) state = "running";
+// The first review can run for minutes with no check yet; the walkthrough comment says so meanwhile.
+else if (comments.some((c) => /Currently processing new changes/i.test(c.body))) state = "running";
 else if (reviewedHead) state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
 else if (comments.some((c) => /rate limit/i.test(c.body))) state = "quota";
 // Reviewed an earlier commit only: later pushes are not re-reviewed, by design.
