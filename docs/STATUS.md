@@ -94,7 +94,7 @@ Components and tooling:
 
 ## Open details and known issues
 
-- Playground: tilt and hover react only over the cassette, not the whole page (a drei `View` limit). Dev mode logs "R3F.createRoot should only be called once!" under StrictMode; production is unaffected. `events.disconnect` is not called explicitly on unmount. Not tested in a browser: the WebGL-failure fallback, the hidden-tab pause, window resize. three logs a `THREE.Clock` deprecation warning; the favicon is missing.
+- Playground: tilt and hover react only over the cassette, not the whole page (a drei `View` limit). Checked in Chromium on 2026-12-09 (#120): the no-WebGL and failed-context fallbacks, the hidden-tab pause (no draws while hidden) and live resizes at 1120, 1440 and 1920 px; 390 px gets the SVG fallbacks only. A failed context logs three's "Error creating WebGL context" a few times before the fallback, which is expected.
 - Layout spec values (track minimums, the 6/6 to 7/5 switch points, tracklist name size, chart height cap) are calculated, not measured; check them in the playground. A blog post with no notes or figures can leave the side column thin at 1680px and up. Long tool names at the 40px floor may wrap. A lone last row stretches to full width.
 - Placeholders in copy: [POST TITLE], [DATE], [YEAR], "[N] seconds".
 - The B3 ink-pair tweak and the B6 display tweak rely on the canvas runtime's `this.props`; if they don't switch, that is why.
