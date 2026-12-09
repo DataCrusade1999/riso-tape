@@ -1,0 +1,22 @@
+{
+  "name": "riso-tape-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@datacrusade1999/riso-tape": "*",
+    "@storybook/addon-a11y": "^11.0.3",
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/react-vite": "^11.0.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "storybook": "^11.0.3",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.2"
+  }
+}

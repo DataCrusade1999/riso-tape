@@ -6,7 +6,7 @@ riso-tape is a design system (two-colour risograph look: blue and fluorescent pi
 
 ## Commands
 
-Root (npm workspaces: `packages/*` only):
+Root (npm workspaces: `packages/*` and `apps/*`):
 
 ```
 npm ci
@@ -17,6 +17,8 @@ npm run contrast -w @datacrusade1999/riso-tape
 ```
 
 Single test: `cd packages/core && npx vitest run -t "<test name>"`.
+
+Storybook (`apps/storybook`, private workspace; CI builds it in the `storybook (build)` job): `npm run build` first, then `npm run storybook -w apps/storybook` (http://localhost:6006) or `npm run build -w apps/storybook`.
 
 The playground is **not** a workspace. It has its own lockfile:
 

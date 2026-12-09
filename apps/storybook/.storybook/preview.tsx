@@ -1,0 +1,68 @@
+import { definePreview } from "@storybook/react-vite";
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
+// Order matters: the layer statement first, then the files a consumer imports, in their order.
+import "./layers.css";
+import "@datacrusade1999/riso-tape/css/tokens.css";
+import "@datacrusade1999/riso-tape/css/grounds.css";
+import "@datacrusade1999/riso-tape/react/styles.css";
+import "./preview.css";
+
+// Every riso-tape ground (DESIGN.md 2.11). custom-light and custom-dark need a site colour, so they are left out.
+const GROUNDS = [
+  "paper", "sunk", "wash-blue", "wash-pink", "sky", "pink", "blue", "overprint",
+  "screen-blue", "screen-pink", "screen-double", "screen-coarse",
+];
+const WIDTHS = [390, 900, 1120, 1280, 1440, 1680, 1920];
+
+export default definePreview({
+  addons: [addonA11y(), addonDocs()],
+  globalTypes: {
+    ground: {
+      description: "Section ground (data-rt-ground)",
+      toolbar: {
+        title: "Ground",
+        icon: "paintbrush",
+        items: [{ value: "none", title: "No ground (page default)" }, ...GROUNDS.map((g) => ({ value: g, title: g }))],
+        dynamicTitle: true,
+      },
+    },
+    motion: {
+      description: 'Reduced motion through [data-reduce-motion="true"] on <html>',
+      toolbar: {
+        title: "Motion",
+        icon: "play",
+        items: [
+          { value: "full", title: "Full motion" },
+          { value: "reduce", title: "Reduced motion" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { ground: "none", motion: "full" },
+  parameters: {
+    layout: "fullscreen",
+    viewport: {
+      options: Object.fromEntries(
+        WIDTHS.map((w) => [`w${w}`, { name: `${w}px`, styles: { width: `${w}px`, height: "900px" }, type: w < 600 ? "mobile" : "desktop" }]),
+      ),
+    },
+  },
+  decorators: [
+    (Story, { globals }) => {
+      const root = document.documentElement;
+      if (globals.motion === "reduce") root.setAttribute("data-reduce-motion", "true");
+      else root.removeAttribute("data-reduce-motion");
+      return globals.ground && globals.ground !== "none" ? (
+        <div className="sb-ground" data-rt-ground={globals.ground}>
+          <Story />
+        </div>
+      ) : (
+        <div className="sb-ground">
+          <Story />
+        </div>
+      );
+    },
+  ],
+});

@@ -54,6 +54,24 @@ jobs:
       - run: npm run build
       - run: npm run lint
 
+  # The component reference app. Not a required check yet: it proves the shell builds
+  # against the package's built CSS; component stories arrive from batch 1.
+  storybook:
+    name: storybook (build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build -w apps/storybook
+
   # Fails a PR that adds a dependency with a known high or critical
   # vulnerability. Not moderate: style-dictionary bundles a glob with open
   # moderate advisories and no fixed release yet. PRs only: it diffs base
