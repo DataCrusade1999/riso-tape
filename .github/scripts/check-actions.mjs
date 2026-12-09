@@ -12,9 +12,11 @@ const SHA = /^[0-9a-f]{40}$/;
 export function checkWorkflow(text) {
   const problems = [];
   text.split(/\r?\n/).forEach((raw, i) => {
-    const m = raw.match(/^\s*(?:-\s+)?uses:\s*["']?([^\s"'#]+)/);
-    if (!m) return;
-    const ref = m[1];
+    // A `uses` key at a key position: block style (`uses:`, `- uses:`), flow style (`{ uses: ... }`,
+    // `, uses: ...`), with the key quoted or not. Text inside a value (`run: echo uses: x`) is not a key.
+    for (const m of raw.matchAll(/(?:^\s*(?:-\s+)?|[{,]\s*)["']?uses["']?\s*:\s*["']?([^\s"',}#]+)/g)) check(m[1], i);
+  });
+  function check(ref, i) {
     if (ref.startsWith("./")) return;
     if (ref.startsWith("docker://")) {
       problems.push({ line: i + 1, ref, reason: "docker actions are not allowed" });
@@ -26,7 +28,7 @@ export function checkWorkflow(text) {
     const owner = path.split("/")[0];
     if (!ALLOWED_OWNERS.has(owner)) problems.push({ line: i + 1, ref, reason: `owner "${owner}" is not allowed` });
     if (!SHA.test(version)) problems.push({ line: i + 1, ref, reason: "not pinned by a full 40-character commit SHA" });
-  });
+  }
   return problems;
 }
 

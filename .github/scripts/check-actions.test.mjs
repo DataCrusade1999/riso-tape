@@ -36,6 +36,14 @@ test("reusable workflows and docker actions are checked", () => {
   assert.equal(checkWorkflow("  - uses: docker://alpine:3\n").length, 1);
 });
 
+test("flow-style steps and quoted keys are checked", () => {
+  assert.equal(checkWorkflow("      - { uses: actions/checkout@v5 }\n").length, 1);
+  assert.equal(checkWorkflow("      - { name: x, uses: actions/checkout@v5 }\n").length, 1);
+  assert.equal(checkWorkflow('      - "uses": actions/checkout@v5\n').length, 1);
+  assert.equal(checkWorkflow("      - 'uses': someone/thing@v1\n").length, 2);
+  assert.deepEqual(checkWorkflow(`      - { uses: actions/checkout@${sha} }\n`), []);
+});
+
 test("comments and other keys are ignored", () => {
   assert.deepEqual(checkWorkflow("# uses: actions/checkout@v5\n  - run: echo uses: x@y\n"), []);
 });
