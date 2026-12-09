@@ -12,6 +12,7 @@ paths:
   - packages/core/test/check-css-vars.test.mjs
   - packages/core/test/check-react-dist.test.mjs
   - packages/core/tsconfig.react.json
+  - packages/core/package.json
   - apps/storybook/**
   - docs/plans/react-components.md
 ---

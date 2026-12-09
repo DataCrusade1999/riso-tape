@@ -3,6 +3,7 @@ paths:
   - tokens/**
   - packages/core/scripts/**
   - packages/core/contrast-pairs.json
+  - packages/core/package.json
   - packages/core/test/*.mjs
   - docs/tokens.md
 ---
