@@ -1,8 +1,8 @@
 // tsdown options for the ./react export, shared by tsdown.react.config.mjs and the build test.
 // One output module per source module (unbundle), so each keeps its own "use client" directive.
-// A module is a client component when its source starts with "use client"; the banner re-emits
-// the directive for exactly those output chunks, since bundlers drop module-level directives.
-import { readdirSync, readFileSync } from "node:fs";
+// Rolldown keeps a module's leading "use client" in its own output chunk (checked by
+// test/react-build.test.mjs), so no banner is needed; a banner would emit it twice.
+import { readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const CLIENT_DIRECTIVE = /^\s*["']use client["'];?/;
@@ -22,16 +22,7 @@ export function sourceFiles(dir) {
 // "button/button" for src/react/button/button.tsx: the output path without its extension.
 export const moduleId = (srcDir, file) => relative(srcDir, file).replace(/\\/g, "/").replace(SOURCE, "");
 
-export function clientModules(srcDir) {
-  return new Set(
-    sourceFiles(srcDir)
-      .filter((f) => CLIENT_DIRECTIVE.test(readFileSync(f, "utf8")))
-      .map((f) => moduleId(srcDir, f)),
-  );
-}
-
 export function reactBuildOptions({ srcDir, outDir, dts = true }) {
-  const client = clientModules(srcDir);
   return {
     entry: sourceFiles(srcDir),
     root: srcDir,
@@ -44,6 +35,5 @@ export function reactBuildOptions({ srcDir, outDir, dts = true }) {
     sourcemap: true,
     clean: true,
     external: [/^react($|\/)/, /^react-dom($|\/)/, "radix-ui", "cmdk"],
-    banner: ({ fileName }) => (client.has(fileName.replace(/\.[cm]?js$/, "")) ? '"use client";' : ""),
   };
 }

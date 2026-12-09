@@ -46,13 +46,19 @@ export function checkBuiltCss(css) {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const banned = [
     [/filter\s*:[^;]*blur\(/, "filter: blur()"],
-    [/box-shadow\s*:[^;]*?-?\d+(?:\.\d+)?px\s+-?\d+(?:\.\d+)?px\s+[1-9]\d*(?:\.\d+)?px/, "box-shadow with a blur radius"],
     [/(linear|conic)-gradient\(/, "linear or conic gradient"],
     [/letter-spacing\s*:/, "letter-spacing"],
     [/text-transform\s*:\s*uppercase/, "text-transform: uppercase"],
     [/outline\s*:\s*(none|0)\s*[;}]/, "outline: none without a replacement"],
   ];
   for (const [re, what] of banned) if (re.test(body)) errors.push(`styles.css: banned pattern: ${what}`);
+  // A shadow layer's third length is its blur radius; riso shadows are hard offsets, so it must be 0.
+  for (const [, value] of body.matchAll(/box-shadow\s*:([^;}]*)/g)) {
+    for (const layer of value.replace(/\b[\w-]+\([^()]*\)/g, " ").replace(/#[\da-f]+/gi, " ").split(",")) {
+      const lengths = layer.match(/-?(?:\d*\.)?\d+(?:px|r?em)?\b/g) || [];
+      if (lengths.length >= 3 && Number.parseFloat(lengths[2]) !== 0) errors.push(`styles.css: banned pattern: box-shadow with a blur radius (${layer.trim()})`);
+    }
+  }
   for (const [, x1, y1, x2, y2] of body.matchAll(/cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/g)) {
     if ([y1, y2].some((y) => Number(y) < 0 || Number(y) > 1)) errors.push(`styles.css: cubic-bezier(${x1}, ${y1}, ${x2}, ${y2}) overshoots`);
   }

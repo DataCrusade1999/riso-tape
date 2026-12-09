@@ -18,7 +18,7 @@ describe("checkCssVars", () => {
         "styles/base.css": ":root { --_gap: 16px; }",
         "button/button.css": `.rt-button { --_lift: 2px; color: var(--rt-ink-navy); gap: var(--_gap); translate: var(--_lift);
           mix-blend-mode: var(--rt-ground-blend, multiply); font-family: var(--rt-display-font); }
-          @media (min-width: 900px) and (max-width: 1119px) {} @media (max-width: 899px) {} @container (min-width: 680px) {}`,
+          @media (min-width: 600px) and (max-width: 899px) {} @media (max-width: 899px) {} @container (min-width: 680px) {}`,
       }),
     ).toEqual([]);
   });
