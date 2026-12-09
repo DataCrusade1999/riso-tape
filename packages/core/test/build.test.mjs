@@ -55,6 +55,15 @@ describe("build output", () => {
     };
     for (const [file, n] of Object.entries(printed)) expect(Number(n), file).toBe(all.length);
   });
+
+  it("assigns every top-level group exactly one tier in docs/tokens.md", () => {
+    const guide = readFileSync(join(PKG, "..", "..", "docs", "tokens.md"), "utf8");
+    const rows = guide.match(/^\| (Primitive|Semantic|Component) \|[^|]*\|/gm) ?? [];
+    const listed = rows.flatMap((row) => [...row.split("|")[2].matchAll(/`([^`]+)`/g)].map((m) => m[1]));
+    const groups = Object.keys(tree).filter((k) => !k.startsWith("$"));
+    expect(rows).toHaveLength(3);
+    expect([...listed].sort()).toEqual([...groups].sort());
+  });
 });
 
 describe("css/tokens.css", () => {
