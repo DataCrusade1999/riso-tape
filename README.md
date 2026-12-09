@@ -18,7 +18,7 @@ Most design systems look like software. **riso-tape looks like print**: two inks
 
 ## Use it today
 
-The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module.
+The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
