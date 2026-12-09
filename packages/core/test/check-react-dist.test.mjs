@@ -34,6 +34,11 @@ describe("checkReactDist", () => {
     expect(checkReactDist(tree(good))).toEqual([]);
   });
 
+  test("a client source may start with comments before its directive", () => {
+    const src = '// License: MIT\n/* header */\n"use client";\nimport { useState } from "react";\nexport const Toggle = () => useState(0);';
+    expect(checkReactDist(tree({ ...good, "src/toggle.tsx": src }))).toEqual([]);
+  });
+
   test("fails a client chunk without its directive", () => {
     const errors = checkReactDist(tree({ ...good, "dist/toggle.js": 'import { useState } from "react";' }));
     expect(errors).toEqual([expect.stringMatching(/toggle\.js: client chunk has 0/)]);

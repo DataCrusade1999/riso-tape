@@ -1,3 +1,4 @@
+// Fixture header comment: React allows comments before "use client".
 "use client";
 import { useState, type JSX } from "react";
 

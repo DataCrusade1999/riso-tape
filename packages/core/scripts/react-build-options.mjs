@@ -5,7 +5,11 @@
 import { readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
-export const CLIENT_DIRECTIVE = /^\s*["']use client["'];?/;
+// True when the module's first statement is "use client". Comments may come before it (React allows that).
+export function isClientSource(code) {
+  const body = code.replace(/^(?:\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/)*/, "");
+  return /^["']use client["']/.test(body);
+}
 const SOURCE = /\.tsx?$/;
 const NOT_ENTRY = /\.(test|stories)\.tsx?$/;
 

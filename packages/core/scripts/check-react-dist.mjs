@@ -9,7 +9,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CLIENT_DIRECTIVE, moduleId, sourceFiles } from "./react-build-options.mjs";
+import { isClientSource, moduleId, sourceFiles } from "./react-build-options.mjs";
 
 export const CSS_MAX_BYTES = 30 * 1024;
 
@@ -79,7 +79,7 @@ export function checkReactDist({ srcDir, distDir, cssMaxBytes = CSS_MAX_BYTES })
   const sources = new Map(sourceFiles(srcDir).map((f) => [moduleId(srcDir, f), readFileSync(f, "utf8")]));
 
   for (const [id, code] of sources) {
-    if (CLIENT_DIRECTIVE.test(code)) continue;
+    if (isClientSource(code)) continue;
     if (HOOK_IMPORT.test(code)) errors.push(`src ${id}: server-safe file (no "use client") uses a React hook`);
     if (CLIENT_ONLY_IMPORT.test(code)) errors.push(`src ${id}: server-safe file (no "use client") imports radix-ui or cmdk`);
   }
@@ -90,7 +90,7 @@ export function checkReactDist({ srcDir, distDir, cssMaxBytes = CSS_MAX_BYTES })
     const code = readFileSync(file, "utf8");
     const count = leadingDirectives(code);
     const src = sources.get(id);
-    const wantClient = src !== undefined && CLIENT_DIRECTIVE.test(src);
+    const wantClient = src !== undefined && isClientSource(src);
     if (wantClient && count !== 1) errors.push(`dist ${id}.js: client chunk has ${count} leading "use client" directives, expected 1`);
     if (!wantClient && count !== 0) errors.push(`dist ${id}.js: server-safe chunk starts with "use client"`);
     if (CSS_IMPORT.test(code)) errors.push(`dist ${id}.js: imports CSS; components must not import styles`);
