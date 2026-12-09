@@ -8,6 +8,7 @@
 //
 // First line is one of:
 //   done-clean   the head is reviewed, no CodeRabbit thread is open and its review has no body-only finding
+//                (a clean review may post only the walkthrough comment, "No actionable comments ... up to <sha>")
 //   done-found   there are findings to triage (listed below): open threads from any review, and
 //                body-only findings of the head's review
 //   earlier      CodeRabbit reviewed an earlier commit of this PR and no thread is open: settled,
@@ -86,17 +87,24 @@ const bodyFindings = onHead ? rows.filter(blocking) : [];
 const folded = onHead ? rows.filter((f) => !blocking(f)) : [];
 const fromEarlier = onHead ? [] : rows;
 
-const reviewedHead = headReviews.length > 0;
+// A clean review can post no review object at all: the walkthrough comment then says
+// "No actionable comments were generated" and names the last commit it covered ("up to 5cc15").
+const cleanUpTo = comments
+  .filter((c) => /No actionable comments were generated/i.test(c.body))
+  .map((c) => c.body.match(/Merge Risk:[^\n]*?up to\s*(?:<code>|`)?([0-9a-f]{5,40})/i)?.[1])
+  .filter(Boolean);
+const cleanOnHead = cleanUpTo.some((sha) => head.startsWith(sha));
+const reviewedHead = headReviews.length > 0 || cleanOnHead;
 let state;
 // A push during collection makes everything above describe an older head.
 if (headNow() !== head) state = "stale";
 else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) state = "running";
 // The first review can run for minutes with no check yet; the walkthrough comment says so meanwhile.
-else if (comments.some((c) => /Currently processing new changes/i.test(c.body))) state = "running";
+else if (comments.some((c) => /^>\s*Currently processing new changes in this PR/m.test(c.body))) state = "running";
 else if (reviewedHead) state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
 else if (comments.some((c) => /rate limit/i.test(c.body))) state = "quota";
 // Reviewed an earlier commit only: later pushes are not re-reviewed, by design.
-else if (reviews.length) state = threads.length ? "done-found" : "earlier";
+else if (reviews.length || cleanUpTo.length) state = threads.length ? "done-found" : "earlier";
 else state = "none";
 
 const last = reviews.at(-1)?.commit_id;
