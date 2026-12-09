@@ -36,7 +36,16 @@ const head = headNow();
 
 // Read the check before the reviews: a review that lands after the check is read
 // is then still collected, never missed behind an already-finished check.
-const check = gh("pr", "checks", n, "--json", "name,state").find((c) => c.name === "CodeRabbit");
+// Right after a push GitHub has no checks yet and gh exits non-zero: read that as no CodeRabbit check.
+const checks = (() => {
+  try {
+    return gh("pr", "checks", n, "--json", "name,state");
+  } catch (e) {
+    if (/no checks reported/.test(String(e.stderr))) return [];
+    throw e;
+  }
+})();
+const check = checks.find((c) => c.name === "CodeRabbit");
 const pages = (path) => gh("api", "--paginate", "--slurp", path).flat();
 const comments = pages(`repos/${owner}/${name}/issues/${n}/comments`).filter((c) => isBotRest(c.user));
 const reviews = pages(`repos/${owner}/${name}/pulls/${n}/reviews`).filter((r) => isBotRest(r.user));
@@ -107,7 +116,7 @@ else if (comments.some((c) => /rate limit/i.test(c.body))) state = "quota";
 else if (reviews.length || cleanUpTo.length) state = threads.length ? "done-found" : "earlier";
 else state = "none";
 
-const last = reviews.at(-1)?.commit_id;
+const last = reviews.at(-1)?.commit_id ?? cleanUpTo.at(-1);
 console.log(state);
 console.log(`head ${head.slice(0, 12)}, last reviewed ${last ? last.slice(0, 12) : "never"}, check ${check?.state ?? "none"}`);
 for (const t of threads) {
