@@ -149,8 +149,12 @@ jobs:
       # The same checks as CI, on exactly the commit being released.
       - name: Build and check
         if: steps.version.outputs.release == 'true'
+        # Install only the core package and the root, and run no install
+        # scripts, so no other workspace's dependencies (Storybook's esbuild
+        # hook) run before the tarball is packed and attested (#76). CI's core
+        # job installs the same way.
         run: |
-          npm ci
+          npm ci -w packages/core --include-workspace-root --ignore-scripts
           npm run check
 
       - name: Stamp the version and pack
