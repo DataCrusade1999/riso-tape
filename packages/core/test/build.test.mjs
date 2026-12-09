@@ -47,8 +47,13 @@ describe("build output", () => {
     expect(readFileSync(dist("tokens.json"))).toEqual(readFileSync(TOKENS_PATH));
   });
 
-  it("sees all 553 tokens in the source", () => {
-    expect(all).toHaveLength(553);
+  it("prints the source's token count wherever the docs state it", () => {
+    const doc = (f) => readFileSync(join(PKG, "..", "..", f), "utf8");
+    const printed = {
+      "README.md": doc("README.md").match(/\*\*(\d+) of them\*\*/)?.[1],
+      "DESIGN.md": doc("DESIGN.md").match(/W3C Design Tokens format, (\d+) tokens/)?.[1],
+    };
+    for (const [file, n] of Object.entries(printed)) expect(Number(n), file).toBe(all.length);
   });
 });
 
