@@ -8,6 +8,14 @@ import type { SimShared } from '../sim'
 import Root from './Root'
 import Cassette from './Cassette'
 import Reels from './Reels'
+import { setConsoleFunction } from 'three'
+
+// R3F 9.8 (the latest) still creates a THREE.Clock for its frame loop, and three r183+ warns that
+// Clock is deprecated on every root. Drop that one message; every other three log goes through.
+setConsoleFunction((type: 'log' | 'warn' | 'error', message: string, ...params: unknown[]) => {
+  if (type === 'warn' && message.startsWith('THREE.Clock: This module has been deprecated')) return
+  console[type](message, ...params)
+})
 
 export type SlotName = 'hero' | 'reels'
 

@@ -8,7 +8,7 @@ import {
   PlaneGeometry,
   type WebGLRenderer,
 } from 'three'
-import { createRoot, events, extend, type RenderProps, type RootState } from '@react-three/fiber'
+import { createRoot, events, extend, type ReconcilerRoot, type RenderProps, type RootState } from '@react-three/fiber'
 
 // <Canvas> calls extend(THREE) with the whole namespace, which keeps all of three in the bundle.
 // Register only the classes the scene uses as JSX intrinsics.
@@ -43,10 +43,19 @@ export default function Root({ eventSource, frameloop, onCreated, children }: Ro
 
   const latest = useRef({ eventSource, frameloop, onCreated, children })
   const sync = useRef<() => void>(() => {})
+  // One root per canvas. StrictMode runs this effect twice (mount, cleanup, mount); creating a
+  // second root on the same canvas made R3F log "createRoot should only be called once!", so
+  // the cleanup defers the unmount and a remount in the same tick takes the root back.
+  const rootRef = useRef<{ root: ReconcilerRoot<HTMLCanvasElement>; state: RootState | null; unmount?: number } | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current!
-    const root = createRoot(canvas)
+    const held = rootRef.current
+    if (held?.unmount !== undefined) clearTimeout(held.unmount)
+    const entry = held ?? { root: createRoot(canvas), state: null }
+    entry.unmount = undefined
+    rootRef.current = entry
+    const { root } = entry
     const apply = () => {
       const size = sizeRef.current
       if (size.width <= 0 || size.height <= 0) return
@@ -59,6 +68,7 @@ export default function Root({ eventSource, frameloop, onCreated, children }: Ro
         frameloop: cur.frameloop,
         size,
         onCreated: (state: RootState) => {
+          entry.state = state
           // Pointer position is read from the page root in client coordinates, as <Canvas eventSource eventPrefix="client"> does.
           state.events.connect?.(cur.eventSource)
           state.setEvents({
@@ -86,8 +96,13 @@ export default function Root({ eventSource, frameloop, onCreated, children }: Ro
     measure()
     return () => {
       ro.disconnect()
-      root.unmount()
       sync.current = () => {}
+      entry.unmount = window.setTimeout(() => {
+        // Pointer listeners sit on the page root, not the canvas, so take them off explicitly.
+        entry.state?.events.disconnect?.()
+        root.unmount()
+        rootRef.current = null
+      })
     }
   }, [])
 
