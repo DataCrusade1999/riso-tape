@@ -1,0 +1,21 @@
+---
+paths:
+  - tokens/**
+  - packages/core/scripts/**
+  - packages/core/contrast-pairs.json
+  - packages/core/test/*.mjs
+  - docs/tokens.md
+---
+
+# Tokens and the core build
+
+Commands live in the root `CLAUDE.md`. This file is the per-area detail.
+
+- **`tokens/tokens.json` (W3C DTCG) is the single source.** `scripts/build.mjs` (Style Dictionary 5) emits `dist/css/tokens.css` (`--rt-*` vars; light in `:root`, dark in `[data-theme="dark"]`), `dist/css/theme.css` (Tailwind v4 `@theme` blocks that only reference `--rt-*` vars, plus literal breakpoints), `dist/tokens.js` + `.d.ts`, and a copy of `tokens.json`. `scripts/tokens-lib.mjs` holds the shared alias resolution and naming. Never hand-edit `dist/`.
+- **Values use the DTCG 2025.10 object forms:** colour `{colorSpace, components, hex}`, dimension and duration `{value, unit}`. `cssValue()` in `tokens-lib.mjs` turns them into CSS strings; anything new that prints a value goes through it, or the output reads `[object Object]`. The exported `tokens.json` carries these forms too, so consumers see a change to them.
+- **Naming, tiers, adding, changing and deprecating tokens:** `docs/tokens.md`. A build test checks its tier table against the tokens.
+- **Contrast gate.** `contrast-pairs.json` mirrors the table in `DESIGN.md` 2.3. `scripts/contrast.mjs` fails if a gated pair is under its minimum **or** if a computed ratio no longer matches the ratio the spec prints. A colour change therefore means updating `tokens.json`, `DESIGN.md` 2.3 and the pairs file in the same PR. Never lower a threshold to pass. *(Enforced: `npm run contrast`, part of `check`.)*
+- **A colour change is a visual change**: it starts on the design canvas (see `design.md`).
+- **Fonts.** `scripts/build-fonts.mjs` copies Latin and Latin Extended woff2 files from the Fontsource dev dependencies into `dist/fonts/` and writes one `dist/css/fonts/<face>.css` per face: family renamed to the token's name, `font-display: swap`, licence copied. Its `FACES` map is the list of shipped faces. Adding a face to `font.family` means adding it to `FACES` and its Fontsource package. Use a static `@fontsource` package when no token uses the face's axes (the variable files are several times larger). Check glyph coverage (letters, digits, colon, percent) before shipping a face (`DESIGN.md` 2.6 rule 8). *(Enforced: build tests check every web font named in the tokens has a face file, swap and a licence; coverage is not checked.)*
+- **Release impact.** `release.yml` counts only commits touching `packages/core` or `tokens`. Renaming or removing a token path, a `--rt-*` variable, an export or a CSS file is a breaking change: the commit needs `!`, and the deprecation rules in `docs/tokens.md` apply first.
+- The build tests in `test/build.test.mjs` run against `dist/`; vitest's global setup rebuilds it. Locally the React dist may not be built (slow machine), so its test can fail there; CI is the reference.

@@ -1,0 +1,22 @@
+---
+paths:
+  - packages/core/src/react/**
+  - packages/core/test/react/**
+  - packages/core/tsdown.react.config.mjs
+  - apps/storybook/**
+  - docs/plans/react-components.md
+---
+
+# React components (`./react` export)
+
+Commands live in the root `CLAUDE.md`. The plan, props and batch order are in `docs/plans/react-components.md`.
+
+- **Belongs here only if another project could use it unchanged** (`DESIGN.md` 10.1): props in, no fetching, no product names or site copy. Site pages are built in the consuming app (`supreme-enigma`). Showcase examples on fake data are never published. *(Not checked: judge it before adding a component.)*
+- **Build.** tsdown (`tsdown.react.config.mjs`, options in `scripts/react-build-options.mjs`). Components never import CSS, so they work in Server Components without a bundler plugin. `scripts/build-react-css.mjs` concatenates every `src/react/**/*.css` into `dist/react/styles.css` in a fixed order: `styles/layers.css`, `styles/base.css`, other `styles/`, `layout/`, then every other folder alphabetically.
+- **Styling is plain CSS on `--rt-*` variables only.** No CSS-in-JS, no Tailwind in the components, no colour literals.
+  - `scripts/check-css-vars.mjs` fails on a `var()` that is not a token, a grounds variable, the consumer input `--rt-display-font` or a private `--_x` declared in the same file or in `src/react/styles/`; on `var()` inside an `@media`/`@container` condition; and on query widths that are not a breakpoint, stack breakpoint or track minimum. *(Enforced: `check:css-vars`.)*
+  - `scripts/check-react-dist.mjs` fails on colour literals (hex, `rgb()`, named colours) and on CSS above the browser floor: `ABOVE_FLOOR` in `scripts/browser-floor.mjs` (Chrome/Edge 111, Safari 16.4, Firefox 128; README "Browser support"). Using a newer feature means raising the floor in the README and that file together, as a decision. *(Enforced: `build:react`.)*
+- **Radix is plumbing only** (behaviour and accessibility), never its styles.
+- **Design rules apply to every component**: see `design.md` (pink never carries text, no green, red only for failures, a word and a shape on every status).
+- **Tests** (vitest project `react`, jsdom): component tests sit beside the source as `*.test.tsx`. Use the helpers in `test/react/`: `axe.ts` (`expectNoA11yViolations`; colour contrast is checked by the contrast gate instead), `ssr.tsx` (`expectCleanHydration` for every component), `timers.ts` (fake timers wrapped in `act`), `media.ts` (`setMedia` for `matchMedia`, reduced motion).
+- **Storybook** (`apps/storybook`) is the reference app: it loads the built `dist` CSS and the Bricolage, Grenze Gotisch and Sixtyfour faces from the package. Every component gets stories for each variant and state in the plan's acceptance list.

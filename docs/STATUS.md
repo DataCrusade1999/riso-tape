@@ -23,6 +23,8 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 
 Design review loop (owner, 2026-12-08): visual changes are drawn on the design canvas first, as a new or changed board, and the owner gives an opinion there before the spec, tokens or code change. The repo copy in `design/canvas/` is refreshed in the same PR as the change that follows.
 
+Decision record (owner, 2026-12-09, #110): this section stays the record of decisions; no ADRs. Per-area working rules live in path-scoped `.claude/rules/` files (#148), and rules that can be checked become checks (#149, #150).
+
 Scope and audience (owner, 2026-12-08):
 - riso-tape is public: anyone may use it, and ashutosh-pandey.com is only its first consumer. A component belongs here only if a second project could use it unchanged; everything comes in through props, and nothing fetches data or names a product. Site-specific pages and compositions live in the consuming app (`supreme-enigma` for the site). Full rule in `DESIGN.md` 10.1.
 - Site-specific screens (the DNS, live panel, the cassette hero, the tools grid and other pages from ashutosh-pandey.com) stay in this repo as showcase examples on fake data, built only from the public components; they are never published to npm (`DESIGN.md` 10.1).
