@@ -821,8 +821,8 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 11. Barrel versus Server Components: whether Next pulls unused client chunks for a barrel import is settled by the batch-0 smoke build, with `./react/layout` as the prepared remedy.
 12. The spec says Error toasts are `role="alert"`; Radix uses `role="status"` with `aria-live="assertive"`. Treat the spec text as describing the behaviour and update the wording.
 13. Fonts: decided in STATUS item 6a (core ships `css/fonts.css`). Until it lands, the README states the `@font-face` requirement and Storybook loads Google Fonts like the playground.
-14. Grounds and components (1.3): which components follow the section ground and which keep their own paper roles, and which shadow a surface component uses on a non-paper ground, is this plan's proposal, not a decision. The owner gives an opinion, on a board if anything looks different.
-15. Release timing for `./react` (owner's call): `files: ["dist"]` ships `dist/react` as soon as the build makes it, and `release.yml` cuts a release for any `feat`/`fix` touching `packages/core` once it reaches `main`. So the first promotion after batch 0 or batch 1 publishes a partial `./react` export. Options: (a) let it ship in 0.x and say so in the README (0.x already allows change); (b) keep `./react` out of `exports` and `files` until STATUS batch 1 (this plan's batches 0 to 5) is done; (c) hold promotions to `main` until then. Decide before batch 0 merges into `dev`.
+14. Grounds and components (1.3): **decided (owner, 2026-12-09)**: the proposal in 1.3 stands. Components with no surface follow the section ground; surface components keep their own paper roles without `data-rt-ground-label`. Still open: which shadow a surface component uses on a non-paper ground, decided on a board.
+15. Release timing for `./react`: **decided (owner, 2026-12-09)**: option (c). `dev` is not promoted to `main` until it holds something major (at the least, STATUS batch 1 complete); the owner says when. Component work merges into `dev` as usual, and no partial `./react` export is published.
 
 ## 9. Revision notes (adversarial review, 2026-12-07)
 
@@ -848,5 +848,5 @@ Changes from the first draft, in order of impact. Each is applied in the section
 3. Grounds (`DESIGN.md` 2.11) added to 1.3: what the spec fixes, and a proposal for which components follow the ground (open item 14). Storybook gets a ground toolbar.
 4. Fonts follow STATUS 6a (core ships `css/fonts.css`).
 5. Tooling matches the repo: Vitest 5 with the existing `vitest.config.mjs` split into projects; React build and tests folded into `build` and `check`, which CI and the release already run; Storybook 11 and tsdown 0.23.9 are current, and Storybook 11's Vite 8 support is unverified.
-6. Batches 2, 4, 6 and 8 are gated on their missing canvas boards. Batch 12 drops the changelog and the separate publish decision, since releases are automatic. Release timing for `./react` added as open item 15.
+6. Batches 2, 4, 6 and 8 are gated on their missing canvas boards. Batch 12 drops the changelog and the separate publish decision, since releases are automatic. Release timing for `./react` added as open item 15 (owner chose to hold promotions).
 7. The plan's batches 0 to 5 map to STATUS item 5, and 6 to 11 to item 6.
