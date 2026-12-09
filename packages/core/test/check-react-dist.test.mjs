@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
-import { checkBuiltCss, checkReactDist } from "../scripts/check-react-dist.mjs";
+import { checkBuiltCss, checkReactDist, textBannedVars } from "../scripts/check-react-dist.mjs";
 
 let dirs = [];
 afterEach(() => {
@@ -86,6 +86,33 @@ describe("checkBuiltCss", () => {
     [".a { transition-timing-function: cubic-bezier(0.3, 1.4, 0.6, 1); }", /overshoots/],
   ])("bans %s", (css, re) => {
     expect(checkBuiltCss(css)).toEqual([expect.stringMatching(re)]);
+  });
+
+  test.each([
+    [".a { color: #1d2340; }"],
+    [".a { border-color: rgb(0 120 191); }"],
+    [".a { background: hsl(200 100% 40%); }"],
+    [".a { box-shadow: 4px 4px 0 oklch(0.5 0.1 250); }"],
+  ])("bans the colour literal in %s", (css) => {
+    expect(checkBuiltCss(css)).toEqual([expect.stringMatching(/colour literal/)]);
+  });
+
+  test("allows colour keywords and variables", () => {
+    const css = ".a { color: currentColor; background: transparent; border-color: var(--rt-color-border-strong); outline-color: CanvasText; }";
+    expect(checkBuiltCss(css)).toEqual([]);
+  });
+
+  test("bans pink and red variables as text colour, but not as fills or underlines", () => {
+    expect(checkBuiltCss(".a { color: var(--rt-ink-pink); }")).toEqual([expect.stringMatching(/--rt-ink-pink is pink or red/)]);
+    expect(checkBuiltCss(".a { color: var(--rt-color-state-danger); }")).toEqual([expect.stringMatching(/state-danger/)]);
+    const ok = ".a { background: var(--rt-color-state-danger); color: var(--rt-color-state-on-danger); text-decoration-color: var(--rt-color-link-underline-hover); }";
+    expect(checkBuiltCss(ok)).toEqual([]);
+  });
+
+  test("derives the banned text variables from the tokens", () => {
+    const banned = textBannedVars();
+    for (const name of ["--rt-ink-pink", "--rt-ink-red", "--rt-color-state-danger", "--rt-color-state-down"]) expect(banned.has(name), name).toBe(true);
+    for (const name of ["--rt-ink-navy", "--rt-color-text-primary", "--rt-color-state-on-danger"]) expect(banned.has(name), name).toBe(false);
   });
 
   test("a file that animates needs both reduced-motion forms", () => {

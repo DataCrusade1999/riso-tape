@@ -9,7 +9,21 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import postcss from "postcss";
 import { isClientSource, moduleId, sourceFiles } from "./react-build-options.mjs";
+import { leaves, loadTokens, resolveValue, varName } from "./tokens-lib.mjs";
+
+// Every colour variable whose value, in either theme, is a pink or red ink: pink never carries
+// text and red text is banned (DESIGN.md 8), so none of these may be a `color:` value.
+export function textBannedVars(tree = loadTokens()) {
+  const value = (l) => String(resolveValue(tree, l.path.join("."))).toLowerCase();
+  const inks = new Set(leaves(tree).filter((l) => l.path[0] === "ink" && /pink|red/.test(l.path.at(-1))).map(value));
+  return new Set(leaves(tree).filter((l) => l.type === "color" && inks.has(value(l))).map((l) => varName(l.path)));
+}
+
+// Colours come from variables. Literal colours are banned; keywords such as transparent,
+// currentColor and the forced-colours system colours stay allowed.
+const COLOUR_LITERAL = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(/i;
 
 export const CSS_MAX_BYTES = 30 * 1024;
 
@@ -41,8 +55,16 @@ function leadingDirectives(code) {
   return found.length;
 }
 
-export function checkBuiltCss(css) {
+export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   const errors = [];
+  postcss.parse(css).walkDecls((d) => {
+    if (COLOUR_LITERAL.test(d.value)) errors.push(`styles.css: colour literal in ${d.prop}: ${d.value} (use a --rt-* variable)`);
+    if (d.prop === "color") {
+      for (const [, name] of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+        if (bannedTextVars.has(name)) errors.push(`styles.css: ${name} is pink or red and never carries text (color: ${d.value})`);
+      }
+    }
+  });
   const body = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const banned = [
     [/filter\s*:[^;]*blur\(/, "filter: blur()"],
