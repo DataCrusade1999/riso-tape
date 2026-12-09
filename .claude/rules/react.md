@@ -3,6 +3,15 @@ paths:
   - packages/core/src/react/**
   - packages/core/test/react/**
   - packages/core/tsdown.react.config.mjs
+  - packages/core/scripts/build-react-css.mjs
+  - packages/core/scripts/react-build-options.mjs
+  - packages/core/scripts/check-css-vars.mjs
+  - packages/core/scripts/check-react-dist.mjs
+  - packages/core/scripts/browser-floor.mjs
+  - packages/core/test/react-build.test.mjs
+  - packages/core/test/check-css-vars.test.mjs
+  - packages/core/test/check-react-dist.test.mjs
+  - packages/core/tsconfig.react.json
   - apps/storybook/**
   - docs/plans/react-components.md
 ---
