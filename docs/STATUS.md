@@ -15,6 +15,7 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 | Tokens | `tokens/tokens.json` (W3C DTCG, 486 tokens) |
 | React Three Fiber prototype (hero cassette, live reels) | `playground/` (`npm install`, then `npm run dev`) |
 | Core package (token build now, React components next) | `packages/core/` |
+| Roadmap: milestones, epics and the project board (every planned item below is an issue) | `docs/ROADMAP.md`, https://github.com/users/DataCrusade1999/projects/5 |
 | Repo security settings and contribution files | `SECURITY.md`, `.github/` (see "Repository settings" below) |
 
 ## Decisions made
