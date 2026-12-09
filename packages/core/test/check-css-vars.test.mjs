@@ -104,7 +104,7 @@ describe("there is no green", () => {
   });
 
   test("fails checkCssVars when tokens.css has a green token", () => {
-    const errors = checkCssVars({ files: {}, tokenCss: tokenCss.replace("}", "  --rt-ink-ok: #2e9e4f;\n}"), groundsCss });
+    const errors = checkCssVars({ files: {}, tokenCss: `${tokenCss}\n:root { --rt-ink-ok: #2e9e4f; }`, groundsCss });
     expect(errors.some((e) => /is green/.test(e))).toBe(true);
   });
 });
