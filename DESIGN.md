@@ -586,7 +586,7 @@ Reduced motion (`prefers-reduced-motion: reduce`, or a "Pause live updates" sett
 
 ## 7. Accessibility
 
-WCAG 2.2 AA is the floor.
+WCAG 2.2 AA is the floor. The per-component checklist, how each rule is checked and the manual test pass are in [`docs/accessibility.md`](docs/accessibility.md).
 
 - Contrast per section 2.3. Blue on paper (4.21) is for borders, rules and 24px bold text. Pink is never text and never the only cue.
 - Targets 44px desktop, 48px coarse, above the 2.2 minimum of 24px. Focus ring 3px at 3:1 or better; bottom bar and sticky bars never cover a focused element (`scroll-margin`).
