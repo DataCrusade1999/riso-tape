@@ -12,7 +12,7 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 |---|---|
 | Design canvas: directions A to E, B1 to B7, B5L live DNS, and the rejected current site | https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx (source); a versioned copy in `design/canvas/` |
 | Spec | `DESIGN.md` (section 11 has every decision and the defaults for the smaller questions) |
-| Tokens | `tokens/tokens.json` (W3C DTCG, 486 tokens) |
+| Tokens | `tokens/tokens.json` (W3C DTCG; the count is in `README.md` and `DESIGN.md` 9, checked by the build tests) |
 | React Three Fiber prototype (hero cassette, live reels) | `playground/` (`npm install`, then `npm run dev`) |
 | Core package (token build now, React components next) | `packages/core/` |
 | Roadmap: milestones, epics and the project board (every planned item below is an issue) | `docs/ROADMAP.md`, https://github.com/users/DataCrusade1999/projects/5 |
