@@ -35,6 +35,9 @@ jobs:
       # install the release job uses, so every PR proves it still builds (#76).
       - run: npm ci -w packages/core --include-workspace-root --ignore-scripts
       - run: npm run check
+      # Every action pinned by full SHA and from an allowed owner (#149).
+      - run: node --test ".github/scripts/*.test.mjs"
+      - run: node .github/scripts/check-actions.mjs
 
   playground:
     name: playground (typecheck, build, lint)
