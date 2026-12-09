@@ -7,7 +7,7 @@
 import { copyFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
-import { isDark, leaves, loadTokens, PREFIX, TOKENS_PATH, varName } from "./tokens-lib.mjs";
+import { cssValue, isDark, leaves, loadTokens, PREFIX, TOKENS_PATH, varName } from "./tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 const DIST = `${PKG.replace(/\\/g, "/")}dist/`;
@@ -33,7 +33,7 @@ function cssShadow(v) {
 
 /** CSS declaration values for one token: [[suffix, value], ...]. Composites (typography) give one per longhand. */
 function cssValues({ original, $type: type, $extensions }) {
-  const raw = original.$value;
+  const raw = cssValue(original.$value);
   const override = $extensions?.["riso-tape"]?.css;
   if (override !== undefined) return [["", String(override)]];
   switch (type) {
@@ -133,7 +133,7 @@ function themeCss({ dictionary }) {
   section("Easing: --ease-*");
   for (const t of under("motion", "easing")) add(`ease-${t.path[2]}`, ref(t.path));
 
-  const breakpoints = under("breakpoint").map((t) => `  --breakpoint-${t.path[1]}: ${byPath(t.path).$value};`);
+  const breakpoints = under("breakpoint").map((t) => `  --breakpoint-${t.path[1]}: ${cssValue(byPath(t.path).$value)};`);
 
   return [
     `/* ${GENERATED} */`,
@@ -155,7 +155,7 @@ function nest(tokens) {
   for (const t of tokens) {
     let node = root;
     for (const key of t.path.slice(0, -1)) node = node[key] ??= {};
-    node[t.path.at(-1)] = t.$value;
+    node[t.path.at(-1)] = cssValue(t.$value);
   }
   return root;
 }

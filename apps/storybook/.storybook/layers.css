@@ -1,0 +1,3 @@
+/* The layer order a Tailwind v4 consumer declares before any import (react-components.md 1.3).
+   Loaded first, so riso-tape sits after Preflight's base and before utilities. */
+@layer theme, base, riso-tape, components, utilities;

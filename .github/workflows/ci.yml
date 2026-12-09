@@ -31,8 +31,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # Only the core package and the root, with no install scripts: the same
+      # install the release job uses, so every PR proves it still builds (#76).
+      - run: npm ci -w packages/core --include-workspace-root --ignore-scripts
       - run: npm run check
+      # Every action pinned by full SHA and from an allowed owner (#149).
+      - run: node --test ".github/scripts/*.test.mjs"
+      - run: node .github/scripts/check-actions.mjs
 
   playground:
     name: playground (typecheck, build, lint)
@@ -49,10 +54,36 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: playground/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            playground/package-lock.json
+      # The playground imports the core package's self-hosted faces, so build those first.
+      - name: Build the core fonts
+        working-directory: .
+        run: |
+          npm ci -w packages/core --include-workspace-root --ignore-scripts
+          node packages/core/scripts/build-fonts.mjs
       - run: npm ci
       - run: npm run build
       - run: npm run lint
+
+  # The component reference app. Not a required check yet: it proves the shell builds
+  # against the package's built CSS; component stories arrive from batch 1.
+  storybook:
+    name: storybook (build)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build -w apps/storybook
 
   # Fails a PR that adds a dependency with a known high or critical
   # vulnerability. Not moderate: style-dictionary bundles a glob with open

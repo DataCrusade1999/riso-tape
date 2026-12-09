@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B10. Buttons: ghost and danger</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+.lift,.ghost{transition:transform 110ms ease,box-shadow 110ms ease,border-color 110ms ease,background-color 110ms ease}
+.lift:hover{transform:translate(-2px,-2px)}
+.lift.p:hover{box-shadow:6px 6px 0 #0078bf}
+.lift.n:hover{box-shadow:6px 6px 0 #1d2340}
+.lift:active{transform:translate(4px,4px);box-shadow:0 0 0 #1d2340;transition-duration:80ms}
+.lift:focus-visible,.ghost:focus-visible{outline:3px solid #1d2340;outline-offset:4px}
+.ghost:hover{border-color:#0078bf}
+.ghost:active{background-color:#e6e8e2;transition-duration:80ms}
+.work{background-image:radial-gradient(#0078bf 1.4px,transparent 1.8px);background-size:6px 6px;animation:dr 600ms linear infinite}
+.work.d{background-image:radial-gradient(#1d2340 1.4px,transparent 1.8px)}
+@keyframes dr{to{background-position:6px 0}}
+@media (prefers-reduced-motion:reduce){.lift,.ghost{transition:none}.work{animation:none}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2440px; box-sizing: border-box; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 56px">
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid #0078bf; padding-bottom: 20px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.9">Buttons: ghost and danger</h1>
+    <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.5">The two proposed variants (DESIGN.md 3.2) next to the three that shipped on B4 and B5L, in every state. Ghost is for toolbar and inline actions; danger is red under navy text and only ever sits inside a confirm.</p>
+  </header>
+
+  <section aria-labelledby="h-matrix">
+    <h2 id="h-matrix" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Every variant, every state</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">Static drawings of each state. Hover lifts 2px into a 6px shadow, except ghost, which only shows a dotted blue border. Active presses flat. Focus is the one 3px navy ring at a 4px offset.</p>
+    <div style="display: grid; grid-template-columns: 160px repeat(6, 1fr); gap: 28px 20px; align-items: center">
+      <span style="font-weight: 800; font-size: 16px"></span>
+      <sc-for list="{{states}}" as="s" hint-placeholder-count="6">
+        <span style="font-weight: 800; font-size: 16px">{{s}}</span>
+      </sc-for>
+      <sc-for list="{{matrix}}" as="row" hint-placeholder-count="5">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 20px">{{row.name}}</span><span style="font-size: 14px; color: #00558a">{{row.tag}}</span></span>
+        <sc-for list="{{row.cells}}" as="c" hint-placeholder-count="6">
+          <span><button type="button" tabindex="-1" aria-busy="{{c.busy}}" class="{{c.cls}}" style="{{c.style}}">{{c.label}}</button></span>
+        </sc-for>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-live">
+    <h2 id="h-live" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Try them</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">Live buttons: hover, press, and tab to each.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px 28px; align-items: center">
+      <button type="button" class="lift p" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #1d2340; color: #f1f2ee; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #0078bf; cursor: pointer">Save</button>
+      <button type="button" class="lift n" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340; cursor: pointer">Cancel</button>
+      <button type="button" class="lift n" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #00558a; color: #f1f2ee; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340; cursor: pointer">Pause</button>
+      <button type="button" class="ghost" style="min-height: 44px; padding: 0 24px; border: 2px dotted transparent; border-radius: 6px; background: transparent; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; cursor: pointer">Copy</button>
+      <button type="button" class="lift n" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #f56a76; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340; cursor: pointer">Delete</button>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start">
+    <section aria-labelledby="h-tool">
+      <h2 id="h-tool" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Ghost in a toolbar</h2>
+      <p style="margin: 0 0 20px; font-size: 16px; color: #00558a">Inline actions stay quiet so the one primary action leads.</p>
+      <div style="border: 2px solid #1d2340; border-radius: 6px; overflow: hidden">
+        <div role="toolbar" aria-label="Log actions" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px; border-bottom: 3px solid #0078bf">
+          <button type="button" class="ghost" style="min-height: 44px; padding: 0 16px; border: 2px dotted transparent; border-radius: 6px; background: transparent; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1d2340" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M3 13V4a1 1 0 0 1 1-1h9"/></svg>Copy</button>
+          <button type="button" class="ghost" style="min-height: 44px; padding: 0 16px; border: 2px dotted transparent; border-radius: 6px; background: transparent; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M3 17h14"/></svg>Download</button>
+          <button type="button" class="ghost" style="min-height: 44px; padding: 0 16px; border: 2px dotted #0078bf; border-radius: 6px; background: transparent; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; cursor: pointer">Clear filters</button>
+          <button type="button" class="lift p" style="margin-left: auto; min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #1d2340; color: #f1f2ee; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #0078bf; cursor: pointer">Export</button>
+        </div>
+        <ul style="margin: 0; padding: 8px 16px; list-style: none; font-size: 16px; font-variant-numeric: tabular-nums">
+          <li style="padding: 10px 0; border-bottom: 2px dotted #0078bf"><span style="display: inline-block; width: 96px; font-weight: 700">12:04:31</span>Request answered</li>
+          <li style="padding: 10px 0; border-bottom: 2px dotted #0078bf"><span style="display: inline-block; width: 96px; font-weight: 700">12:04:30</span>Request answered</li>
+          <li style="padding: 10px 0"><span style="display: inline-block; width: 96px; font-weight: 700">12:04:28</span>Request blocked</li>
+        </ul>
+      </div>
+      <p style="margin: 12px 0 0; font-size: 16px; color: #00558a">"Clear filters" is drawn in its hover state.</p>
+    </section>
+
+    <section aria-labelledby="h-confirm">
+      <h2 id="h-confirm" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Danger inside a confirm</h2>
+      <p style="margin: 0 0 20px; font-size: 16px; color: #00558a">Desktop: Cancel first, the action last. Typed confirmation keeps the action disabled until the name matches.</p>
+      <div style="padding: 32px; border-radius: 6px; background-color: rgba(29,35,64,0.6); background-image: radial-gradient(rgba(241,242,238,0.25) 1.2px, transparent 1.6px); background-size: 6px 6px">
+        <div role="dialog" aria-labelledby="dlg-t" aria-describedby="dlg-d" style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 8px 8px 0 #1d2340">
+          <h3 id="dlg-t" style="margin: 0; font-weight: 800; font-size: 26px; line-height: 1.15">Delete the dev environment?</h3>
+          <p id="dlg-d" style="margin: 0; font-size: 18px; line-height: 1.5">Its stack and every deploy record go. This can't be undone.</p>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="tc" style="font-weight: 700; font-size: 18px">Type dev to confirm</label><input id="tc" type="text" value="dev" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px"></div>
+          <div style="display: flex; justify-content: flex-end; gap: 16px">
+            <button type="button" class="lift n" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340; cursor: pointer">Cancel</button>
+            <button type="button" class="lift n" style="min-height: 44px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #f56a76; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340; cursor: pointer">Delete environment</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-phone">
+    <h2 id="h-phone" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">On a phone, 390 px</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">The confirm becomes a bottom sheet. Action first, Cancel last and nearest the thumb (DESIGN.md 11, question 12). Both full width, 48 px high.</p>
+    <div style="display: flex; gap: 48px; align-items: flex-end">
+      <div style="width: 390px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 6px; overflow: hidden; background-color: rgba(29,35,64,0.6)">
+        <div style="height: 120px"></div>
+        <div role="dialog" aria-labelledby="sh-t" style="display: flex; flex-direction: column; gap: 14px; padding: 20px 16px 24px; border-top: 3px solid #0078bf; background: #f1f2ee">
+          <h3 id="sh-t" style="margin: 0; font-weight: 800; font-size: 24px; line-height: 1.15">Delete the dev environment?</h3>
+          <p style="margin: 0; font-size: 18px; line-height: 1.5">This can't be undone.</p>
+          <button type="button" style="width: 100%; min-height: 48px; border: 2px solid #1d2340; border-radius: 6px; background: #f56a76; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340">Delete environment</button>
+          <button type="button" style="width: 100%; min-height: 48px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; box-shadow: 4px 4px 0 #1d2340">Cancel</button>
+        </div>
+      </div>
+      <div style="width: 390px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 2px solid #1d2340; border-radius: 6px">
+        <span style="padding: 4px 8px; font-weight: 800; font-size: 16px">Ghost on a phone: 48 px rows</span>
+        <button type="button" style="min-height: 48px; padding: 0 16px; border: 2px dotted transparent; border-radius: 6px; background: transparent; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; text-align: left">Copy</button>
+        <button type="button" style="min-height: 48px; padding: 0 16px; border: 2px dotted transparent; border-radius: 6px; background: transparent; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; text-align: left">Download</button>
+        <button type="button" style="min-height: 48px; padding: 0 16px; border: 2px solid transparent; border-radius: 6px; background: #e6e8e2; color: #1d2340; font: 700 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; text-align: left">Clear filters (pressed)</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-opt">
+    <h2 id="h-opt" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Options to choose from, or ship all</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">The spec's look is option 1 in each row. The others pass the same rules and could ship as opt-in variants.</p>
+    <div style="display: grid; grid-template-columns: 160px repeat(3, 1fr); gap: 24px 20px; align-items: center">
+      <span style="font-weight: 800; font-size: 20px">Ghost hover</span>
+      <sc-for list="{{ghostOpts}}" as="o" hint-placeholder-count="3">
+        <span style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><button type="button" tabindex="-1" style="{{o.style}}">Copy</button><span style="font-size: 16px; color: #00558a; line-height: 1.4">{{o.note}}</span></span>
+      </sc-for>
+      <span style="font-weight: 800; font-size: 20px">Danger</span>
+      <sc-for list="{{dangerOpts}}" as="o" hint-placeholder-count="3">
+        <span style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start"><button type="button" tabindex="-1" style="{{o.style}}"><sc-if value="{{o.square}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="margin-right: 8px"><rect x="1" y="1" width="10" height="10" fill="#f56a76" stroke="#1d2340" stroke-width="2"/></svg></sc-if>{{o.label}}</button><span style="font-size: 16px; color: #00558a; line-height: 1.4">{{o.note}}</span></span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ctr">
+    <h2 id="h-ctr" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Contrast</h2>
+    <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px 48px; font-size: 18px">
+      <li><strong>5.27</strong> navy text on red, danger (passes 4.5, already gated)</li>
+      <li><strong>13.66</strong> navy text on paper, ghost</li>
+      <li><strong>4.21</strong> blue dotted border on paper, ghost hover (needs 3)</li>
+      <li><strong>12.44</strong> navy on sunk paper, ghost pressed</li>
+    </ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2440}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const font = "font:700 18px 'Bricolage Grotesque','Trebuchet MS',sans-serif;min-height:44px;padding:0 24px;border-radius:6px;cursor:default";
+    const ring = ';outline:3px solid #1d2340;outline-offset:4px';
+    const off = font + ';border:2px dashed #5a6075;background:#f1f2ee;color:#5a6075';
+    const lifted = (fill, text, sh) => [
+      { label: 'x', style: font + ';border:2px solid #1d2340;background:' + fill + ';color:' + text + ';box-shadow:4px 4px 0 ' + sh },
+      { label: 'x', style: font + ';border:2px solid #1d2340;background:' + fill + ';color:' + text + ';transform:translate(-2px,-2px);box-shadow:6px 6px 0 ' + sh },
+      { label: 'x', style: font + ';border:2px solid #1d2340;background:' + fill + ';color:' + text + ';transform:translate(4px,4px);box-shadow:0 0 0 ' + sh },
+      { label: 'x', style: font + ';border:2px solid #1d2340;background:' + fill + ';color:' + text + ';box-shadow:4px 4px 0 ' + sh + ring },
+      { label: 'x', style: off },
+      { label: 'x', style: font + ';border:2px solid #1d2340;background-color:' + fill + ';color:' + text + ';box-shadow:4px 4px 0 ' + sh, cls: fill === '#f56a76' ? 'work d' : 'work', busy: 'true' }
+    ];
+    const ghost = [
+      { style: font + ';border:2px dotted transparent;background:transparent;color:#1d2340' },
+      { style: font + ';border:2px dotted #0078bf;background:transparent;color:#1d2340' },
+      { style: font + ';border:2px dotted #0078bf;background:#e6e8e2;color:#1d2340' },
+      { style: font + ';border:2px dotted transparent;background:transparent;color:#1d2340' + ring },
+      { style: font + ';border:2px dashed #5a6075;background:transparent;color:#5a6075' },
+      { style: font + ';border:2px dotted #0078bf;background-color:transparent;color:#1d2340', cls: 'work', busy: 'true' }
+    ];
+    const name = (cells, rest, busy) => cells.map((c, i) => Object.assign({ cls: '', busy: 'false' }, c, { label: i === 5 ? busy : rest }));
+    const matrix = [
+      { name: 'Primary', tag: 'shipped', cells: name(lifted('#1d2340', '#f1f2ee', '#0078bf'), 'Save', 'Saving') },
+      { name: 'Secondary', tag: 'shipped', cells: name(lifted('#f1f2ee', '#1d2340', '#1d2340'), 'Cancel', 'Cancelling') },
+      { name: 'Deep', tag: 'B5L only', cells: name(lifted('#00558a', '#f1f2ee', '#1d2340'), 'Pause', 'Pausing') },
+      { name: 'Ghost', tag: 'proposed', cells: name(ghost, 'Copy', 'Copying') },
+      { name: 'Danger', tag: 'proposed', cells: name(lifted('#f56a76', '#1d2340', '#1d2340'), 'Delete', 'Deleting') }
+    ];
+    const ghostOpts = [
+      { style: font + ';border:2px dotted #0078bf;background:transparent;color:#1d2340', note: '1. Dotted blue border, no movement (spec)' },
+      { style: font + ';border:2px solid transparent;background:#e6e8e2;color:#1d2340', note: '2. Sunk-paper fill, no border' },
+      { style: font + ';border:2px solid transparent;background:transparent;color:#1d2340;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#0078bf;text-underline-offset:6px', note: '3. Blue 3px underline (blue, not pink, so it reads as a button, not a link)' }
+    ];
+    const dangerOpts = [
+      { label: 'Delete', square: false, style: font + ';border:2px solid #1d2340;background:#f56a76;color:#1d2340;box-shadow:4px 4px 0 #1d2340', note: '1. Red fill, navy text, navy shadow (spec)' },
+      { label: 'Delete', square: false, style: font + ';border:2px solid #1d2340;background:#f56a76;color:#1d2340;box-shadow:4px 4px 0 #0078bf', note: '2. Same, with the blue shadow of primary' },
+      { label: 'Remove', square: true, style: font + ';display:inline-flex;align-items:center;border:2px solid #1d2340;background:#f1f2ee;color:#1d2340;box-shadow:4px 4px 0 #1d2340', note: '3. Quiet danger: secondary look plus a red square, for list rows; still confirms' }
+    ];
+    return { states: ['Rest', 'Hover', 'Active', 'Focus-visible', 'Disabled', 'Loading'], matrix, ghostOpts, dangerOpts };
+  }
+}
+</script>
+</body>
+</html>

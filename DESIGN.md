@@ -6,9 +6,9 @@ Source of truth for the look is the canvas boards: B6 cassette, B4 components, B
 
 Provenance. A value is one of three kinds:
 
-- Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes).
+- Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes, and from 2026-12-09 the ghost, danger and quiet danger buttons, the button loading looks, the Stale and Cached badges and the red Down status on B10 to B12).
 - Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
-- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), the ghost and danger buttons, switch, select list, error toast, typed confirm, tooltip, the Stale badge, the Paused, Down and Stale heartbeat forms, the red Down status (the board draws Down in pink), the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
+- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), switch, select list, error toast, typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
 
 Treat proposed values as drafts to confirm on a board before the component ships.
 
@@ -66,7 +66,7 @@ Semantic roles (light / dark):
 | `focus.ring` | navy | paper |
 | `selected.row` | pink-tint, navy text, 6px left bar in navy (paper in dark) | same |
 
-There is no green. OK is a solid chip with the word ("On", "Up", "Live"). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dotted border, Stale a dotted outline.
+There is no green. OK is a solid chip with the word ("On", "Up", "Live"). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dashed border, Stale a dotted outline.
 
 ### 2.2 Dark theme (Night stock)
 
@@ -357,10 +357,11 @@ Label 18px at 700, optional 20px glyph, padding 0 24px, 2px border, 6px radius, 
 | Primary | navy | paper | 4px blue | The one main action on a screen |
 | Secondary | paper | navy | 4px navy | Everything else |
 | Deep (B5L) | deep | paper | 4px navy | Pause, Resume and Copy hostname on the live DNS board. Use only where the board does |
-| Ghost (proposed) | transparent | navy | none | Toolbar and inline actions |
-| Danger (proposed) | red | navy | 4px navy | Destructive action, always inside a confirm |
+| Ghost | transparent | navy | none | Toolbar and inline actions |
+| Danger | red | navy | 4px navy | Destructive action, always inside a confirm |
+| Quiet danger | paper, 12px red square with navy border | navy | 4px navy | Destructive action in a list row; still opens a confirm |
 
-D as above. H lifts 2px and grows the shadow to 6px (ghost: dotted blue border, no movement). F ring, offset 4px. A translates 4px with no shadow. X is paper fill, dashed dim border, dim text, no shadow; use `aria-disabled` and keep it focusable with a helper line when the user needs the reason. L sets `aria-busy`, locks the width, changes the label to the in-progress verb ("Saving") and drifts a 6px blue dot grid over 600ms; never a spinner. E is not a button state: the failure shows as a toast or inline message. On phones a lone action is full width and sits at the bottom of the screen above the bar.
+D as above. H lifts 2px and grows the shadow to 6px (ghost: dotted blue border, no movement; two opt-in ghost hovers also ship: a sunk-paper fill, or a 3px blue underline at 6px offset). Ghost A fills sunk paper. F ring, offset 4px. A translates 4px with no shadow. X is paper fill, dashed dim border, dim text, no shadow; use `aria-disabled` and keep it focusable with a helper line when the user needs the reason. L sets `aria-busy`, locks the width, changes the label to the in-progress verb ("Saving") and slides a 4px ink bar along the bottom edge (35% wide, 1100ms; pink on primary, blue on secondary, navy on danger). Two opt-in looks also ship (board B12, 2026-12-09): stepping squares (three 6px squares after the label fill in over 900ms) and reels (a 14px turning hub before the label, the reel motif from 6; the one rotating loader allowed). Under reduced motion each shows one still frame. E is not a button state: the failure shows as a toast or inline message. On phones a lone action is full width and sits at the bottom of the screen above the bar.
 
 ### 3.3 Link
 
@@ -380,7 +381,7 @@ Checkbox 24px square (4px radius), radio 24px circle with a 12px dot, both navy 
 
 Static tag: 14px 700, 6px radius, padding 3px 10px. Public is solid navy; Sign in is a 2px deep outline; Down is red fill (`#F56A76`), navy text, navy square. Not focusable. Filter chip is a Radix `Toggle`: outlined when off, navy fill with a 12px check when on.
 
-Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live, Paused and Down follow the On, Up and outline chips on the board. Stale and the glyphs are proposed:
+Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live, Paused and Down follow the On, Up and outline chips on the board; Stale and Cached are drawn on board B11 (agreed 2026-12-09). Each status differs by word, glyph and border style, so none relies on colour:
 
 | Status | Look | Glyph | Meaning |
 |---|---|---|---|
@@ -388,6 +389,7 @@ Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live,
 | Paused | 2px deep outline | Two 4px bars | User paused |
 | Down | Red fill, navy text (5.27:1) | Navy square | Source reported failure |
 | Stale | 2px dotted navy outline, sunk fill, "Stale, 3 min" | Hollow circle with one hand | No report for more than 2 intervals |
+| Cached | 2px dashed deep outline, paper fill, deep text (7.00:1) | Stacked discs (a stored copy) | Showing a stored copy on purpose |
 
 A badge that changes live sits in `role="status"` and never changes faster than the report interval.
 
@@ -586,7 +588,7 @@ Reduced motion (`prefers-reduced-motion: reduce`, or a "Pause live updates" sett
 
 ## 7. Accessibility
 
-WCAG 2.2 AA is the floor.
+WCAG 2.2 AA is the floor. The per-component checklist, how each rule is checked and the manual test pass are in [`docs/accessibility.md`](docs/accessibility.md).
 
 - Contrast per section 2.3. Blue on paper (4.21) is for borders, rules and 24px bold text. Pink is never text and never the only cue.
 - Targets 44px desktop, 48px coarse, above the 2.2 minimum of 24px. Focus ring 3px at 3:1 or better; bottom bar and sticky bars never cover a focused element (`scroll-margin`).
@@ -636,7 +638,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 486 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme.
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 553 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -676,7 +678,7 @@ Still open. Each question states the spec's default, which is the current decisi
 6. Is a 20px Sixtyfour floor too strict for DNS counter tiles on a phone? Default unless changed: 20px static, 40px animated.
 7. Mobile body size. Default unless changed: 18px.
 8. Dark hard shadows are pink and sky. Default unless changed: kept as specced (dark is not shipped yet).
-9. Ghost button, Danger button, Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
+9. Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
 10. Inked table header is 20px 800 paper on blue (4.21:1, passes as large text). Default unless changed: accept.
 11. Phone command sheet. Default unless changed: input pinned at the bottom, results growing upward.
 12. Phone dialog button order. Default unless changed: action first, Cancel last, nearest the thumb.
@@ -690,7 +692,7 @@ Still open. Each question states the spec's default, which is the current decisi
 20. Hero pointer follow. Default unless changed: pointer parallax up to 6 degrees, plus idle tilt.
 21. Pull to refresh. Default unless changed: not used.
 22. Misregistration in the 3D pass. Default unless changed: 2px in screen space; the CSS cassette label keeps 4px 3px at 520px wide.
-23. DTCG string forms (Style Dictionary v4). Default unless changed: keep them and move to the 2025.10 object forms later.
+23. DTCG value forms. **Settled (#117, 2026-12-09):** colours, dimensions and durations use the 2025.10 object forms (`{ "colorSpace": "srgb", "components": [...], "hex": "#..." }`, `{ "value": 16, "unit": "px" }`); the build reads them through `cssValue` in `tokens-lib.mjs` and emits the same CSS, Tailwind theme and JS as before.
 24. Pause, Resume and Copy hostname buttons. Default unless changed: keep the Deep variant until B5L is redrawn.
 25. Proposed display minimums (Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56). Default unless changed: as listed, until confirmed against a board per face.
 

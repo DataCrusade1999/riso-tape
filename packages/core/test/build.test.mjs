@@ -6,7 +6,9 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import postcss from "postcss";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
-import { isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
+import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
+import { FACES } from "../scripts/build-fonts.mjs";
+import { cssValue, isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 const dist = (p) => join(PKG, "dist", p);
@@ -39,7 +41,8 @@ describe("build output", () => {
     }
     const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
     for (const target of Object.values(pkg.exports).flatMap((e) => (typeof e === "string" ? [e] : Object.values(e)))) {
-      if (target.startsWith("./dist/")) expect(existsSync(join(PKG, target)), target).toBe(true);
+      // A subpath pattern ("./dist/css/fonts/*") must point at a folder that exists.
+      if (target.startsWith("./dist/")) expect(existsSync(join(PKG, target.replace(/\*$/, ""))), target).toBe(true);
     }
   });
 
@@ -47,8 +50,54 @@ describe("build output", () => {
     expect(readFileSync(dist("tokens.json"))).toEqual(readFileSync(TOKENS_PATH));
   });
 
-  it("sees all 553 tokens in the source", () => {
-    expect(all).toHaveLength(553);
+  it("prints the source's token count wherever the docs state it", () => {
+    const doc = (f) => readFileSync(join(PKG, "..", "..", f), "utf8");
+    const printed = {
+      "README.md": doc("README.md").match(/\*\*(\d+) of them\*\*/)?.[1],
+      "DESIGN.md": doc("DESIGN.md").match(/W3C Design Tokens format, (\d+) tokens/)?.[1],
+    };
+    for (const [file, n] of Object.entries(printed)) expect(Number(n), file).toBe(all.length);
+  });
+
+  it("assigns every top-level group exactly one tier in docs/tokens.md", () => {
+    const guide = readFileSync(join(PKG, "..", "..", "docs", "tokens.md"), "utf8");
+    const rows = guide.match(/^\| (Primitive|Semantic|Component) \|[^|]*\|/gm) ?? [];
+    const listed = rows.flatMap((row) => [...row.split("|")[2].matchAll(/`([^`]+)`/g)].map((m) => m[1]));
+    const groups = Object.keys(tree).filter((k) => !k.startsWith("$"));
+    expect(rows).toHaveLength(3);
+    expect([...listed].sort()).toEqual([...groups].sort());
+  });
+
+  it("uses no CSS feature above the README's browser floor", () => {
+    for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss })) {
+      expect(css.match(ABOVE_FLOOR)?.[0], file).toBeUndefined();
+    }
+  });
+});
+
+describe("css/fonts", () => {
+  it("ships one self-hosted face for every web font the tokens name", () => {
+    const named = new Set(
+      all.filter((t) => t.path[0] === "font" && t.path[1] === "family").map((t) => t.token.$value[0]).filter((f) => !/^ui-|monospace|sans-serif/.test(f)),
+    );
+    expect(new Set(Object.values(FACES).map(([, , family]) => family))).toEqual(named);
+  });
+
+  it("points every @font-face at a woff2 file that exists, with font-display: swap", () => {
+    for (const slug of Object.keys(FACES)) {
+      const css = read(`css/fonts/${slug}.css`);
+      const faces = postcss.parse(css).nodes.filter((n) => n.type === "atrule" && n.name === "font-face");
+      expect(faces.length, slug).toBeGreaterThan(0);
+      for (const face of faces) {
+        const decl = (prop) => face.nodes.find((d) => d.prop === prop)?.value;
+        expect(decl("font-family"), slug).toBe(`"${FACES[slug][2]}"`);
+        expect(decl("font-display"), slug).toBe("swap");
+        const url = decl("src").match(/url\(([^)]+)\)/)[1];
+        expect(url, slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
+        expect(existsSync(join(PKG, "dist", "css", "fonts", url)), url).toBe(true);
+      }
+      expect(existsSync(dist(`fonts/${slug}.LICENSE.txt`)), slug).toBe(true);
+    }
   });
 });
 
@@ -225,7 +274,7 @@ describe("css/theme.css", () => {
     const steps = all.filter((t) => t.path[0] === "space");
     expect(steps.length).toBeGreaterThan(10);
     for (const t of steps) {
-      const px = parseFloat(t.token.$value);
+      const px = parseFloat(cssValue(t.token.$value));
       expect(px % 2, t.path.join(".")).toBe(0);
     }
   });
@@ -241,11 +290,23 @@ describe("tokens module", () => {
     expect(tokens.shadow.rest.color).toBe("#0078bf");
     expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", "Trebuchet MS", "sans-serif"]);
     for (const t of all) {
-      if (typeof t.token.$value !== "string" || t.type === "typography") continue;
+      if (t.type === "typography" || t.type === "shadow") continue; // composites hold aliases resolveValue does not follow
       let node = tokens;
       for (const k of t.path) node = node[k];
-      expect(node, t.path.join(".")).toBe(resolveValue(tree, t.path.join(".")));
+      expect(node, t.path.join(".")).toEqual(resolveValue(tree, t.path.join(".")));
     }
+  });
+
+  it("writes DTCG 2025.10 object forms for colours, dimensions and durations", () => {
+    const forms = { color: "colorSpace", dimension: "unit", duration: "unit" };
+    for (const t of all) {
+      const v = t.token.$value;
+      if (!(t.type in forms) || (typeof v === "string" && v.startsWith("{"))) continue;
+      expect(v, t.path.join(".")).toHaveProperty(forms[t.type]);
+    }
+    expect(cssValue({ value: 16, unit: "px" })).toBe("16px");
+    expect(cssValue({ colorSpace: "srgb", components: [0, 0.4706, 0.749], hex: "#0078bf" })).toBe("#0078bf");
+    expect(() => cssValue({ colorSpace: "srgb", components: [0, 0, 0] })).toThrow(/hex/);
   });
 
   it("types the same values", () => {

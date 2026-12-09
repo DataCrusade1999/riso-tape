@@ -72,7 +72,7 @@ Two bots review PRs here, and both must be settled before a merge: the owner add
 node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 ```
 
-- `running`: wait, as for Codex below. A large PR can take 10 minutes.
+- `running`: wait, as for Codex below. A large PR can take 10 minutes, and its first review shows no check until it finishes; the script reads the "Currently processing" walkthrough comment instead. Don't comment `@coderabbitai review` while it runs: the request queues and later reviews whatever was pushed meanwhile.
 - `earlier`: CodeRabbit reviewed an earlier commit of this PR and no thread is open. Before treating it as settled, look at what it hasn't seen: `git diff <last reviewed>..<head> --stat`, using the SHA the script prints. If those commits only fix findings, it is settled; don't ask again. If they add new logic, comment `@coderabbitai review` once and wait for that review.
 - `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
 - `stale`: the head moved while the script ran. Run it again.

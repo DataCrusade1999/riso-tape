@@ -18,13 +18,17 @@ Most design systems look like software. **riso-tape looks like print**: two inks
 
 ## Use it today
 
-The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module.
+The tokens ship now: **553 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
 ```
 
 ```css
+/* The faces, self-hosted: Bricolage Grotesque plus the page's one display face */
+@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+@import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
+
 /* CSS variables: light in :root, dark under [data-theme="dark"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
@@ -41,6 +45,18 @@ import { tokens } from "@datacrusade1999/riso-tape/tokens"; // typed, resolved v
 ```
 
 Every export is listed in the [package README](packages/core/README.md).
+
+### Browser support
+
+riso-tape supports the last two major versions of Chrome, Edge, Firefox and Safari (macOS and iOS). Whatever those are, the CSS never goes below this floor:
+
+| Browser | Floor | Set by |
+|---|---|---|
+| Chrome, Edge | 111 | `color-mix()` in `grounds.css`; the Tailwind v4 theme |
+| Safari, iOS Safari | 16.4 | the Tailwind v4 theme (`@property`, `color-mix()`) |
+| Firefox | 128 | the Tailwind v4 theme |
+
+Features the built CSS relies on, all within the floor: custom properties, cascade layers (`@layer`, the React styles), `color-mix()`, `clamp()`, logical properties, `:focus-visible`, and the `prefers-reduced-motion`, `prefers-color-scheme` and `forced-colors` media queries. Newer features (`@starting-style`, anchor positioning, `@scope`, `light-dark()`, `text-wrap: balance` and the like) are not used until the floor covers them; the build fails if one appears in the token CSS or the React stylesheet (`scripts/browser-floor.mjs`). Older browsers are not tested and may render without colour mixing or layering. The playground's WebGL layer needs WebGL 2 and falls back to static SVG without it. Automated browser tests, when they land, run on Chromium only.
 
 ## What makes it different
 

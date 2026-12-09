@@ -1,0 +1,10 @@
+/* Storybook's own page: the default paper ground and text face, from the tokens. */
+html {
+  background: var(--rt-color-surface-page);
+  color: var(--rt-color-text-primary);
+  font-family: var(--rt-font-family-text);
+}
+.sb-ground {
+  min-block-size: 100vh;
+  padding: var(--rt-space-24);
+}

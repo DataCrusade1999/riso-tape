@@ -23,3 +23,4 @@ Closes #<!-- issue number -->
 
 - [ ] No unrelated changes bundled in
 - [ ] `DESIGN.md` updated if this changes documented behaviour
+- [ ] Token change follows [docs/tokens.md](https://github.com/DataCrusade1999/riso-tape/blob/dev/docs/tokens.md): no near-duplicate, tier chosen, contrast pair added, breaking changes marked with `!` (if tokens changed)

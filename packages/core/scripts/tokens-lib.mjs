@@ -35,14 +35,30 @@ export function getToken(tree, dotted) {
   return node && typeof node === "object" && "$value" in node ? node : undefined;
 }
 
-/** Follow {alias} chains until a concrete value. Throws on a missing target or a cycle. */
+/**
+ * DTCG 2025.10 object values as CSS text: a colour gives its hex, a dimension or duration
+ * gives value plus unit ({ value: 16, unit: "px" } is "16px"). Composites (shadow,
+ * typography) and arrays are walked; strings, numbers and aliases are returned as they are.
+ */
+export function cssValue(v) {
+  if (v === null || typeof v !== "object") return v;
+  if (Array.isArray(v)) return v.map(cssValue);
+  if ("colorSpace" in v) {
+    if (typeof v.hex !== "string") throw new Error(`Colour without a hex fallback: ${JSON.stringify(v)}`);
+    return v.hex;
+  }
+  if (typeof v.value === "number" && typeof v.unit === "string" && Object.keys(v).length === 2) return `${v.value}${v.unit}`;
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, cssValue(x)]));
+}
+
+/** Follow {alias} chains until a concrete value, as CSS text (cssValue). Throws on a missing target or a cycle. */
 export function resolveValue(tree, dotted, seen = []) {
   if (seen.includes(dotted)) throw new Error(`Alias cycle: ${[...seen, dotted].join(" -> ")}`);
   const token = getToken(tree, dotted);
   if (!token) throw new Error(`Unknown token path: ${dotted}`);
   const value = token.$value;
   const m = typeof value === "string" ? value.match(/^\{([^}]+)\}$/) : null;
-  return m ? resolveValue(tree, m[1], [...seen, dotted]) : value;
+  return m ? resolveValue(tree, m[1], [...seen, dotted]) : cssValue(value);
 }
 
 /**
