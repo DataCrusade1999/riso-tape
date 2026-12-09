@@ -357,10 +357,11 @@ Label 18px at 700, optional 20px glyph, padding 0 24px, 2px border, 6px radius, 
 | Primary | navy | paper | 4px blue | The one main action on a screen |
 | Secondary | paper | navy | 4px navy | Everything else |
 | Deep (B5L) | deep | paper | 4px navy | Pause, Resume and Copy hostname on the live DNS board. Use only where the board does |
-| Ghost (proposed) | transparent | navy | none | Toolbar and inline actions |
-| Danger (proposed) | red | navy | 4px navy | Destructive action, always inside a confirm |
+| Ghost | transparent | navy | none | Toolbar and inline actions |
+| Danger | red | navy | 4px navy | Destructive action, always inside a confirm |
+| Quiet danger | paper, 12px red square with navy border | navy | 4px navy | Destructive action in a list row; still opens a confirm |
 
-D as above. H lifts 2px and grows the shadow to 6px (ghost: dotted blue border, no movement). F ring, offset 4px. A translates 4px with no shadow. X is paper fill, dashed dim border, dim text, no shadow; use `aria-disabled` and keep it focusable with a helper line when the user needs the reason. L sets `aria-busy`, locks the width, changes the label to the in-progress verb ("Saving") and drifts a 6px blue dot grid over 600ms; never a spinner. E is not a button state: the failure shows as a toast or inline message. On phones a lone action is full width and sits at the bottom of the screen above the bar.
+D as above. H lifts 2px and grows the shadow to 6px (ghost: dotted blue border, no movement; two opt-in ghost hovers also ship: a sunk-paper fill, or a 3px blue underline at 6px offset). Ghost A fills sunk paper. F ring, offset 4px. A translates 4px with no shadow. X is paper fill, dashed dim border, dim text, no shadow; use `aria-disabled` and keep it focusable with a helper line when the user needs the reason. L sets `aria-busy`, locks the width, changes the label to the in-progress verb ("Saving") and drifts a 6px blue dot grid over 600ms; never a spinner. E is not a button state: the failure shows as a toast or inline message. On phones a lone action is full width and sits at the bottom of the screen above the bar.
 
 ### 3.3 Link
 
@@ -380,7 +381,7 @@ Checkbox 24px square (4px radius), radio 24px circle with a 12px dot, both navy 
 
 Static tag: 14px 700, 6px radius, padding 3px 10px. Public is solid navy; Sign in is a 2px deep outline; Down is red fill (`#F56A76`), navy text, navy square. Not focusable. Filter chip is a Radix `Toggle`: outlined when off, navy fill with a 12px check when on.
 
-Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live, Paused and Down follow the On, Up and outline chips on the board. Stale and the glyphs are proposed:
+Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live, Paused and Down follow the On, Up and outline chips on the board; Stale and Cached are drawn on board B11 (agreed 2026-12-09). Each status differs by word, glyph and border style, so none relies on colour:
 
 | Status | Look | Glyph | Meaning |
 |---|---|---|---|
@@ -388,6 +389,7 @@ Status badges, 18px 800 with padding 3px 12px (B5L), always with the word. Live,
 | Paused | 2px deep outline | Two 4px bars | User paused |
 | Down | Red fill, navy text (5.27:1) | Navy square | Source reported failure |
 | Stale | 2px dotted navy outline, sunk fill, "Stale, 3 min" | Hollow circle with one hand | No report for more than 2 intervals |
+| Cached | 2px dashed deep outline, paper fill, deep text (7.00:1) | Stacked discs (a stored copy) | Showing a stored copy on purpose |
 
 A badge that changes live sits in `role="status"` and never changes faster than the report interval.
 
@@ -676,7 +678,7 @@ Still open. Each question states the spec's default, which is the current decisi
 6. Is a 20px Sixtyfour floor too strict for DNS counter tiles on a phone? Default unless changed: 20px static, 40px animated.
 7. Mobile body size. Default unless changed: 18px.
 8. Dark hard shadows are pink and sky. Default unless changed: kept as specced (dark is not shipped yet).
-9. Ghost button, Danger button, Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
+9. Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
 10. Inked table header is 20px 800 paper on blue (4.21:1, passes as large text). Default unless changed: accept.
 11. Phone command sheet. Default unless changed: input pinned at the bottom, results growing upward.
 12. Phone dialog button order. Default unless changed: action first, Cancel last, nearest the thumb.
