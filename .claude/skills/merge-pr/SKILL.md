@@ -66,6 +66,8 @@ Two bots review PRs here, and both must be settled before a merge: the owner add
 
 ### CodeRabbit
 
+**Promotions skip CodeRabbit.** It auto-reviews only PRs into the default branch (`dev`); on a PR into `main` it posts "Review skipped" and never runs. Every commit a promotion carries was already reviewed in its own PR into `dev`, so don't wait for CodeRabbit, don't ask it with `@coderabbitai review`, and say in the report that the promotion had no CodeRabbit review by design. Codex still reviews the promotion.
+
 `coderabbitai[bot]` runs on `.coderabbit.yaml`, which is its whole configuration (the web app's settings are ignored). It reviews a PR once, when it opens, and shows a `CodeRabbit` check while it works; like Codex, it doesn't re-review later pushes on its own. With the `quiet` profile, only Critical and Major findings get inline threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. Minor and Trivial findings are folded into collapsed sections of the review body; the script lists them as `folded`. Skim them and act on one only if it blocks by the rule below; they need no reply each. Before the merge, file **one combined `review-followup` issue per PR** for the folded findings that hold up: list each with its first sentence and file. Skip the ones that don't hold up, and don't file an issue if none do. The script also lists `earlier-review` findings: rows of the latest review when the head has moved past it. Check that each was triaged. Check its state:
 
 ```
