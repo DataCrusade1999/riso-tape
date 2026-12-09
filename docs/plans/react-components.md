@@ -784,11 +784,11 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
   | StatusBadge Paused | border, text | `border-outline`, `text-primary` |
   | StatusBadge Down | fill, text, glyph | `state-down`, `state-on-down` |
   | StatusBadge Stale | border, fill | `border-strong` (dotted), `surface-sunk` |
-  | StatusBadge Cached | border | `border-outline` (dotted), pending its board (open item 5) |
+  | StatusBadge Cached | border | `border-outline` (dashed, board B11) |
   | Chip public, sign in, down | fill or border, text | `fill-primary`/`fill-on-primary`; `border-outline`/`text-secondary`; `state-down`/`state-on-down` |
   | Filter chip on | fill, text | `fill-primary`, `fill-on-primary` |
   | Heartbeat | dot, edge, text | `--rt-ink-pink`, `border-strong`, `text-primary` |
-  | LiveLog | frame, Allowed, Cached, Blocked | `border-strong`; `border-strong`; `border-outline` (dotted); `--rt-ink-blue` square with `--rt-ink-pink` overprint |
+  | LiveLog | frame, Allowed, Cached, Blocked | `border-strong`; `border-strong`; `border-outline` (dashed, as the Cached badge); `--rt-ink-blue` square with `--rt-ink-pink` overprint |
 
   One naming trap: `--rt-color-state-live` is blue, but the Live badge is a navy fill (`DESIGN.md` 3.6), so the badge uses `fill-primary`, and `state-live` stays for live accents such as chart bars. No token changes.
 - Create `tsdown.react.config.ts`, `tsconfig.react.json`, the `react` project in `vitest.config.ts`, the scripts in 1.4, `src/react/index.ts` (empty), `styles/layers.css`, `styles/base.css`, `internal/` hooks, `test/setup.ts`, `test/axe.ts`, the root `workspaces` change, and the `apps/storybook` shell with the preview file from section 6.
