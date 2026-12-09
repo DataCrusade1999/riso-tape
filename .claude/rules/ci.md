@@ -1,0 +1,17 @@
+---
+paths:
+  - .github/**
+  - .coderabbit.yaml
+---
+
+# `.github/`: workflows, templates, Dependabot
+
+The branch model, merge and release rules live in the root `CLAUDE.md`. This file is the per-workflow detail.
+
+- **Actions are pinned by full 40-character SHA** (with the version in a trailing comment), and only GitHub-owned actions (`actions/*`, `github/*`) and `ossf/*` are allowed. Add any other owner to the repo's allowed-actions list first, as a decision. *(Not checked yet: #149. The allowed list blocks other owners at run time; nothing catches a tag ref.)*
+- **Required checks on `main`** (`main-promotion` ruleset): `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review`, `promotion guard`. Renaming one of these jobs means updating the ruleset in the same change, or every promotion blocks. `storybook (build)` runs in CI but is not required.
+- **Rulesets:** `permanent-branches` (`main`, `dev`): no deletion, no force push, signed commits required. `release-tags` (`v*`): no deletion, update or force push, so a tag is permanent. `main-promotion`: PR required, merge commit only, required checks, CodeQL gate (the `promotion guard` check is what refuses a head other than `dev`).
+- **`release.yml`** runs on every push to `main`: it derives the bump from Conventional Commit subjects touching `packages/core` or `tokens` since the last `v*` tag, stamps the version on the runner (never in `package.json`), packs, attests and creates an immutable release. It skips a tag that already exists, so a re-run is safe.
+- **`ci.yml`** also holds the `pr title` (Conventional Commit format) and `promotion guard` jobs. **`pr-gate.yml`** closes PRs not opened by the owner or Dependabot, and issues from non-collaborators. **`pages.yml`** builds core, then the docs site and the playground under `/playground`. **`scorecard.yml`** is OpenSSF Scorecard.
+- **Dependabot** (`dependabot.yml`): monthly, grouped, for npm (root and `playground/`) and GitHub Actions, targeting `dev`. Its PRs go through `/merge-pr` like any other; a major bump needs its changelog read against how the repo uses the package.
+- **CodeRabbit** is configured only by `.coderabbit.yaml` (no inheritance from the web app's settings).
