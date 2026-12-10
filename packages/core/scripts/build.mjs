@@ -11,6 +11,11 @@ import { checkDeprecations, cssValue, isDark, leaves, loadTokens, PREFIX, TOKENS
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 // RISO_TOKENS and RISO_DIST point the build at another source and output folder (the deprecation tests use them).
+// Only together: another source written into the package's dist, or the package's source written elsewhere,
+// would let the published files skip the contrast gate or go stale.
+if (Boolean(process.env.RISO_TOKENS) !== Boolean(process.env.RISO_DIST)) {
+  throw new Error("Set RISO_TOKENS and RISO_DIST together, or neither.");
+}
 const SOURCE = process.env.RISO_TOKENS ?? TOKENS_PATH;
 const DIST = process.env.RISO_DIST ? `${process.env.RISO_DIST.replace(/\\/g, "/").replace(/\/?$/, "/")}` : `${PKG.replace(/\\/g, "/")}dist/`;
 const TREE = loadTokens(SOURCE);
