@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./button.stories";
+
+<Meta of={Stories} />
+
+# Button
+
+An action on the page: submit a form, open a confirm, pause a stream. It is a `<button>`, or, with `asChild`, a link that looks like one.
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- `primary` for the one main action on a screen; `secondary` (the default) for everything else.
+- `ghost` in toolbars and inline. Its hover is a dotted blue border; `ghostHover="fill"` (sunk paper) and `ghostHover="underline"` (3px blue underline) are the opt-in looks from board B10.
+- `danger` for a destructive action, always inside a confirm; `quiet-danger` for a destructive action in a list row, which still opens a confirm.
+- `deep` only where the live board uses it (Pause, Resume, Copy hostname).
+- `loading` with `loadingLabel` (the in-progress verb, "Saving") while the action runs. The loader is the ink bar; `loader="steps"` and `loader="reels"` are the opt-in looks from board B12.
+
+## When not to use
+
+- Navigation to another page: use `Link`. Use `Button asChild` around an `<a>` only when a link must look like an action ("Continue").
+- Showing a failure: an error is not a button state. Show a toast or an inline message.
+
+## Common mistakes
+
+- Using the `disabled` attribute. It removes the button from the tab order and can't say why. Use `aria-disabled` and `disabledReason`.
+- Two primary buttons on one screen.
+- A disabled `asChild` link still has its `href`: clicks and Enter are stopped, but "open in new tab" from the context menu still works. When the destination must be unreachable, drop the `href` while disabled, and let the destination enforce its own rules.
+- Loading without `loadingLabel`: the label doesn't change and development builds warn.
+
+## Props
+
+<Controls of={Stories.Playground} />
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | yes | Fill, 2px border, 4px offset shadow (none on ghost) |
+| Hover | inside `(hover: hover)` | Lifts 2px, shadow grows to 6px; ghost: dotted blue border, or the opt-in fill or underline |
+| Active | yes | Moves 4px into the shadow, no shadow; ghost fills sunk paper |
+| Focus | yes | 3px ring in `--rt-color-focus-ring`, offset 4px |
+| Disabled | `aria-disabled` | Paper fill, dashed dim border, dim text, no shadow; still focusable, with an optional helper line |
+| Loading | `loading` | `aria-busy`, label swaps to `loadingLabel` at the same width, ink bar (or steps or reels) |
+| Error | not a state | A toast or inline message |
+| Empty | not a state | |
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| Tab | Moves focus to the button, also when it is disabled |
+| Enter, Space | Activates it; nothing happens while disabled or loading |
+
+## Accessibility
+
+- Role and name: native `<button type="button">` (or the `asChild` element); the name is the label.
+- Loading announces once through a polite status region next to the button ("Saving"), because a button's own text change is not reliably spoken.
+- `disabledReason` is linked by `aria-describedby`.
+- Reduced motion: transitions are instant, offsets stay, and each loader shows one still frame.
+- Forced colours: the border uses `ButtonText`, disabled `GrayText`, and the loader `CanvasText`.
+- Targets: 44px, 48px on a coarse pointer or at 600px and below. `fullWidthOnPhone` makes a lone action full width at 600px and below.
+
+## Server or client
+
+Client: `"use client"` (Radix `Slot` and click handling). Import it from a Server Component as usual; it renders as a client island.

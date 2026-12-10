@@ -107,5 +107,8 @@
     "three": {
       "optional": true
     }
+  },
+  "dependencies": {
+    "radix-ui": "^1.8.4"
   }
 }

@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./link.stories";
+
+<Meta of={Stories} />
+
+# Link
+
+Navigation: deep blue text with a 3px underline at a 4px offset. On hover the ink turns navy and the underline pink.
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- Any navigation to another page or site. `external` adds the 16px glyph and `rel="noopener noreferrer"`; with `target="_blank"` it also tells assistive tech it opens a new tab.
+- `nav` in navigation bars (6px underline offset); mark the current page with `aria-current="page"` (800 weight, 5px pink underline).
+- `inline` inside prose, so it keeps the line height instead of the 44px standalone target.
+- `asChild` around a router link (Next `Link`) to keep client navigation.
+
+## When not to use
+
+- An action that doesn't navigate: use `Button`.
+- A link that goes nowhere: there is no disabled link. Remove it.
+
+## Common mistakes
+
+- An arrow character for external links. `external` draws the glyph.
+- Colouring visited links. There is no visited colour.
+
+## Props
+
+<Controls of={Stories.States} />
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | yes | Deep blue, 3px underline in the text colour |
+| Hover | inside `(hover: hover)` | Navy ink, pink underline |
+| Active | yes | As hover |
+| Focus | yes | 3px ring in `--rt-color-focus-ring`, offset 3px |
+| Disabled | no | Remove the link |
+| Loading | no | |
+| Error | no | |
+| Empty | no | |
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| Tab | Moves focus to the link |
+| Enter | Follows it |
+
+## Accessibility
+
+- Role and name: native `<a href>`; the name is its text. The external glyph is hidden from assistive tech.
+- Reduced motion: no motion to reduce.
+- Forced colours: `LinkText` for the ink and the underline.
+- Targets: standalone links are 44px high (48px on a coarse pointer); inline links use the WCAG inline exception.
+
+## Server or client
+
+Client: `"use client"` (Radix `Slot` for `asChild`).
