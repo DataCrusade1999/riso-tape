@@ -170,6 +170,9 @@ jobs:
       - name: Next 16 smoke
         if: steps.need.outputs.run == 'true'
         run: node scripts/smoke/run.mjs next "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz
+      - name: Vite smoke (no Tailwind)
+        if: steps.need.outputs.run == 'true'
+        run: node scripts/smoke/run.mjs vite "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz
 
   # Fails a PR that adds a dependency with a known high or critical
   # vulnerability. Not moderate: style-dictionary bundles a glob with open
