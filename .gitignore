@@ -5,3 +5,5 @@ dist/
 .shots/
 _site/
 storybook-static/
+test-results/
+playwright-report/
