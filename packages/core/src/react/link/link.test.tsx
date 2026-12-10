@@ -83,6 +83,19 @@ describe("Link", () => {
     expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
+  test("asChild: the child's own target and rel count; external tokens are merged into its rel", () => {
+    const RouterLink = (props: ComponentProps<"a">) => <a {...props} />;
+    render(
+      <Link asChild external>
+        <RouterLink href="https://example.com" target="_blank" rel="me">
+          Example
+        </RouterLink>
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: /^Example ?\(opens in a new tab\)$/ });
+    expect(link.getAttribute("rel")).toBe("me noopener noreferrer");
+  });
+
   test("axe clean and hydrates cleanly", async () => {
     const tree = (
       <p>

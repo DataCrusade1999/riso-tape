@@ -71,6 +71,10 @@ function WidthHoldDemo(): JSX.Element {
     <div style={row}>
       <Button variant="primary" loadingLabel="Saving" data-testid="idle">Save changes</Button>
       <Button variant="primary" loading loadingLabel="Saving" data-testid="busy">Save changes</Button>
+      <Button loader="steps" loadingLabel="Saving" data-testid="idle-steps">Save changes</Button>
+      <Button loader="steps" loading loadingLabel="Saving" data-testid="busy-steps">Save changes</Button>
+      <Button loader="reels" loadingLabel="Running" data-testid="idle-reels">Run checks</Button>
+      <Button loader="reels" loading loadingLabel="Running" data-testid="busy-reels">Run checks</Button>
     </div>
   );
 }

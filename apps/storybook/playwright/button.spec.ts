@@ -89,11 +89,12 @@ test(`${STATES}: 44px targets on desktop`, async ({ page }) => {
   for (const h of heights) expect(h, `story "${STATES}" button height`).toBeGreaterThanOrEqual(44);
 });
 
-test(`${WIDTH}: loading keeps the same width`, async ({ page }) => {
+test(`${WIDTH}: loading keeps the same width with each loader`, async ({ page }) => {
   await openStory(page, WIDTH, { width: 1280 });
-  const idle = await page.getByTestId("idle").evaluate((el) => el.getBoundingClientRect().width);
-  const busy = await page.getByTestId("busy").evaluate((el) => el.getBoundingClientRect().width);
-  expect(busy, `story "${WIDTH}" width changed while loading`).toBe(idle);
+  const width = (id: string) => page.getByTestId(id).evaluate((el) => el.getBoundingClientRect().width);
+  for (const [idle, busy] of [["idle", "busy"], ["idle-steps", "busy-steps"], ["idle-reels", "busy-reels"]]) {
+    expect(await width(busy), `story "${WIDTH}" ${busy} width changed while loading`).toBe(await width(idle));
+  }
 });
 
 test.describe(`${STATES}: phone`, () => {

@@ -28,8 +28,10 @@
     text-underline-offset: var(--rt-component-nav-underline-offset);
   }
 
+  /* Current, hover and active take the ground's text ink (navy on paper, paper on overprint),
+     so they stay readable on every section ground. */
   .rt-link[aria-current="page"] {
-    color: var(--rt-color-text-primary);
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
     font-weight: 800;
     text-decoration-color: var(--rt-component-nav-current-underline-color);
     text-decoration-thickness: var(--rt-component-nav-current-underline-width);
@@ -37,18 +39,19 @@
 
   @media (hover: hover) {
     .rt-link:hover {
-      color: var(--rt-color-link-hover);
+      color: var(--rt-ground-text, var(--rt-color-link-hover));
       text-decoration-color: var(--rt-color-link-underline-hover);
     }
   }
 
   .rt-link:active {
-    color: var(--rt-color-link-hover);
+    color: var(--rt-ground-text, var(--rt-color-link-hover));
     text-decoration-color: var(--rt-color-link-underline-hover);
   }
 
+  /* The ring follows the ground's border ink, which contrasts with every ground. */
   .rt-link:focus-visible {
-    outline: var(--_ring);
+    outline: var(--rt-focus-width) var(--rt-border-style-solid) var(--rt-ground-border, var(--rt-color-focus-ring));
     outline-offset: var(--rt-focus-offset-inline);
   }
 

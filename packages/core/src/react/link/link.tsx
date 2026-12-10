@@ -1,6 +1,6 @@
 "use client";
 import { Slot } from "radix-ui";
-import type { ComponentProps, JSX } from "react";
+import { cloneElement, type ComponentProps, isValidElement, type JSX, type ReactElement } from "react";
 import { cx } from "../internal/cx";
 
 export interface LinkProps extends ComponentProps<"a"> {
@@ -32,7 +32,9 @@ export function Link({
   rel,
   ...rest
 }: LinkProps): JSX.Element {
-  const newTab = rest.target === "_blank";
+  // With asChild the child renders the anchor, so its own target and rel count too.
+  const child = asChild && isValidElement(children) ? (children as ReactElement<ComponentProps<"a">>) : null;
+  const newTab = (child?.props.target ?? rest.target) === "_blank";
   const shared = {
     ...rest,
     className: cx("rt-link", className),
@@ -55,7 +57,9 @@ export function Link({
   if (asChild) {
     return (
       <Slot.Root {...shared}>
-        <Slot.Slottable>{children}</Slot.Slottable>
+        <Slot.Slottable>
+          {child && external ? cloneElement(child, { rel: cx(child.props.rel, rel, "noopener", "noreferrer") }) : children}
+        </Slot.Slottable>
         {cues}
       </Slot.Root>
     );

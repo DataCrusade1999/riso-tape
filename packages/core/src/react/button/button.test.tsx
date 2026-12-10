@@ -129,6 +129,33 @@ describe("Button", () => {
     expect(b?.querySelector("svg.rt-button__reel")).not.toBeNull();
   });
 
+  test("a chosen steps or reels loader is present but inactive when idle, so the width holds", () => {
+    render(
+      <>
+        <Button loadingLabel="Saving" loader="steps">a</Button>
+        <Button loadingLabel="Saving" loader="reels">b</Button>
+      </>,
+    );
+    const [a, b] = screen.getAllByRole("button");
+    expect(a?.querySelector(".rt-button__steps")?.getAttribute("data-active")).toBe("false");
+    expect(b?.querySelector(".rt-button__reel")?.getAttribute("data-active")).toBe("false");
+  });
+
+  test("a disabled asChild link stops Enter before the child's onKeyDown", async () => {
+    const user = userEvent.setup();
+    const childKey = vi.fn();
+    render(
+      <Button asChild aria-disabled>
+        <a href="/next" onKeyDown={childKey}>Continue</a>
+      </Button>,
+    );
+    screen.getByRole("link").focus();
+    await user.keyboard("{Enter}");
+    expect(childKey).not.toHaveBeenCalled();
+    await user.keyboard("a");
+    expect(childKey).toHaveBeenCalledTimes(1);
+  });
+
   test("loading without loadingLabel warns in development and announces Loading", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<Button loading>Save</Button>);

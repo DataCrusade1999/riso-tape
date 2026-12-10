@@ -26,6 +26,7 @@ An action on the page: submit a form, open a confirm, pause a stream. It is a `<
 
 - Using the `disabled` attribute. It removes the button from the tab order and can't say why. Use `aria-disabled` and `disabledReason`.
 - Two primary buttons on one screen.
+- A disabled `asChild` link still has its `href`: clicks and Enter are stopped, but "open in new tab" from the context menu still works. When the destination must be unreachable, drop the `href` while disabled, and let the destination enforce its own rules.
 - Loading without `loadingLabel`: the label doesn't change and development builds warn.
 
 ## Props

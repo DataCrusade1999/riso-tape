@@ -119,6 +119,16 @@ export function Button(props: ButtonProps): JSX.Element {
       event.preventDefault();
       event.stopPropagation();
     } : rest.onClickCapture,
+    // Likewise Enter on a disabled or busy asChild link: stopped before the child's onKeyDown.
+    onKeyDownCapture:
+      swallow && asChild
+        ? (event: KeyboardEvent<HTMLButtonElement>) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              event.stopPropagation();
+            }
+          }
+        : rest.onKeyDownCapture,
     onKeyDown: handleKeyDown,
   };
 
@@ -140,7 +150,7 @@ export function Button(props: ButtonProps): JSX.Element {
   return (
     <>
       <button {...shared} type={type ?? "button"}>
-        {loading && loader === "reels" ? <ReelHub /> : null}
+        {loader === "reels" ? <ReelHub active={loading} /> : null}
         {icon ? (
           <span className="rt-button__icon" aria-hidden="true">
             {icon}
@@ -156,8 +166,8 @@ export function Button(props: ButtonProps): JSX.Element {
             </span>
           ) : null}
         </span>
-        {loading && loader === "steps" ? (
-          <span className="rt-button__steps" aria-hidden="true">
+        {loader === "steps" ? (
+          <span className="rt-button__steps" data-active={loading ? "true" : "false"} aria-hidden="true">
             <span />
             <span />
             <span />
@@ -175,9 +185,10 @@ export function Button(props: ButtonProps): JSX.Element {
   );
 }
 
-function ReelHub(): JSX.Element {
+// Rendered whenever the loader is chosen, hidden until loading, so the width never changes.
+function ReelHub({ active }: { active: boolean }): JSX.Element {
   return (
-    <svg className="rt-button__reel" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+    <svg className="rt-button__reel" data-active={active ? "true" : "false"} viewBox="0 0 14 14" aria-hidden="true" focusable="false">
       <circle cx="7" cy="7" r="6" fill="none" stroke="currentColor" strokeWidth="2" />
       <path d="M7 1v12M1.8 4l10.4 6M1.8 10l10.4-6" stroke="currentColor" strokeWidth="1.5" />
     </svg>

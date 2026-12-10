@@ -212,6 +212,16 @@
     animation: rt-button-reel var(--rt-motion-duration-reel-hover) var(--rt-motion-easing-linear) infinite;
   }
 
+  .rt-button__steps[data-active="false"],
+  .rt-button__reel[data-active="false"] {
+    visibility: hidden;
+    animation: none;
+  }
+
+  .rt-button__steps[data-active="false"] > span {
+    animation: none;
+  }
+
   .rt-button__reason {
     display: block;
     margin-block-start: var(--rt-space-8);
