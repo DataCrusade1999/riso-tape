@@ -1,9 +1,10 @@
 import { defineMain } from "@storybook/react-vite/node";
 
 // The reference app for riso-tape's React components (docs/plans/react-components.md, section 6).
-// Stories live in stories/ for now; component stories move next to their components from batch 1.
+// Stories and their MDX docs pages live in stories/ and import the built package, as a
+// consumer would (docs/components.md, section 6). templates/ is not indexed.
 export default defineMain({
   framework: "@storybook/react-vite",
-  stories: ["../stories/**/*.stories.@(ts|tsx)"],
+  stories: ["../stories/**/*.mdx", "../stories/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-a11y", "@storybook/addon-docs"],
 });
