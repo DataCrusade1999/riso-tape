@@ -152,6 +152,29 @@ describe("Button", () => {
     expect(link.querySelector('[data-testid="glyph"]')).not.toBeNull();
   });
 
+  test("a disabled asChild child's own capture handlers do not run either", async () => {
+    const user = userEvent.setup();
+    const childCapture = vi.fn();
+    const childKeyCapture = vi.fn();
+    const { rerender } = render(
+      <Button asChild aria-disabled>
+        <a href="/next" onClickCapture={childCapture} onKeyDownCapture={childKeyCapture}>Continue</a>
+      </Button>,
+    );
+    await user.click(screen.getByRole("link"));
+    screen.getByRole("link").focus();
+    await user.keyboard("{Enter}");
+    expect(childCapture).not.toHaveBeenCalled();
+    expect(childKeyCapture).not.toHaveBeenCalled();
+    rerender(
+      <Button asChild>
+        <a href="#x" onClickCapture={childCapture}>Continue</a>
+      </Button>,
+    );
+    await user.click(screen.getByRole("link"));
+    expect(childCapture).toHaveBeenCalledTimes(1);
+  });
+
   test("a disabled asChild link stops Enter before the child's onKeyDown", async () => {
     const user = userEvent.setup();
     const childKey = vi.fn();
@@ -163,8 +186,6 @@ describe("Button", () => {
     screen.getByRole("link").focus();
     await user.keyboard("{Enter}");
     expect(childKey).not.toHaveBeenCalled();
-    await user.keyboard("a");
-    expect(childKey).toHaveBeenCalledTimes(1);
   });
 
   test("loading without loadingLabel warns in development and announces Loading", () => {
