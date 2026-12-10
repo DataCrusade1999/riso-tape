@@ -57,12 +57,13 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             playground/package-lock.json
-      # The playground imports the core package's self-hosted faces, so build those first.
-      - name: Build the core fonts
+      # The playground imports the core package's self-hosted faces and its ./three build, so build those first.
+      - name: Build the core fonts and ./three
         working-directory: .
         run: |
           npm ci -w packages/core --include-workspace-root --ignore-scripts
           node packages/core/scripts/build-fonts.mjs
+          npm run build:three -w packages/core
       - run: npm ci
       - run: npm run build
       - run: npm run lint

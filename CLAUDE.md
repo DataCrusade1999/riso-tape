@@ -10,13 +10,13 @@ Root (npm workspaces: `packages/*` and `apps/*`):
 
 ```
 npm ci
-npm run build      # tokens, fonts, then the React build -> packages/core/dist
+npm run build      # tokens, fonts, the React build, then ./three -> packages/core/dist
 npm test           # vitest; its global setup rebuilds dist first
 npm run check      # build + contrast + CSS-var lint + publint/attw + tests (what CI and the release run)
 npm run contrast -w @datacrusade1999/riso-tape
 ```
 
-Single test: `cd packages/core && npx vitest run -t "<test name>"`. Vitest has two projects: `node` (`test/**/*.test.mjs`, the build and script tests) and `react` (jsdom; `src/react/**/*.test.tsx` and `test/react/`); run one with `--project react`. React tests use the helpers in `test/react/` (`axe.ts`, `ssr.tsx` for hydration, `timers.ts`, `media.ts`).
+Single test: `cd packages/core && npx vitest run -t "<test name>"`. Vitest has three projects: `node` (`test/**/*.test.mjs`, the build and script tests), `react` (jsdom; `src/react/**/*.test.tsx` and `test/react/`) and `three` (jsdom; `src/three/**/*.test.ts`); run one with `--project react`. React tests use the helpers in `test/react/` (`axe.ts`, `ssr.tsx` for hydration, `timers.ts`, `media.ts`).
 
 Storybook (`apps/storybook`, private workspace; CI builds it in the `storybook (build)` job): `npm run build` first, then `npm run storybook -w apps/storybook` (http://localhost:6006) or `npm run build -w apps/storybook`.
 
@@ -38,7 +38,8 @@ Per-area rules live in `.claude/rules/` and load when you touch that area's file
 - **Tokens:** `tokens/tokens.json` (W3C DTCG, 2025.10 object forms) is the single source. `packages/core/scripts/build.mjs` (Style Dictionary 5) emits `dist/css/tokens.css` (`--rt-*` vars, light and `[data-theme="dark"]`), `dist/css/theme.css` (Tailwind v4 `@theme`), `dist/tokens.js` + `.d.ts` and `tokens.json`. A contrast gate ties the colours to the table in `DESIGN.md` 2.3.
 - **Fonts:** `scripts/build-fonts.mjs` self-hosts each face from Fontsource as `dist/css/fonts/<face>.css`.
 - **React** (`./react` export, `packages/core/src/react`, plan in `docs/plans/react-components.md`): tsdown build; components import no CSS, and all component CSS is concatenated into `dist/react/styles.css`, plain CSS on `--rt-*` variables only, checked by `check-css-vars.mjs` and `check-react-dist.mjs` (which also holds the browser floor).
-- **Playground** (`playground/`, the R3F prototype, not a workspace): lazy 3D on desktop with WebGL only, SVG fallbacks elsewhere. Planned to become `packages/3d` (`@datacrusade1999/riso-tape-3d`).
+- **Three** (`./three` and `./three/support` exports, `packages/core/src/three`): optional three.js building blocks (`RisoMaterial`, the `canRender3D` gate), three as an optional peer dependency; tsdown build, and `check-three-dist.mjs` fails if anything outside `dist/three` imports three or `support.js` imports anything. Finished 3D objects belong to the consuming app (`DESIGN.md` 4.1, 10.1).
+- **Playground** (`playground/`, the R3F prototype, not a workspace): lazy 3D on desktop with WebGL only, SVG fallbacks elsewhere. It consumes `RisoMaterial` from the built `./three` export; its Cassette, Reels and scene are example code.
 - **`.claude/`:** the `merge-pr` skill (merging and releases, see below), the rules files, and a SessionStart hook, `hooks/sync-dev.mjs`, that brings the local `dev` up to `origin/dev` after a promotion and recovers if a previous run died mid-move.
 
 ## Workflow rules
