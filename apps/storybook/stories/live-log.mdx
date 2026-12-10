@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./live-log.stories";
+
+<Meta of={Stories} />
+
+# LiveLog
+
+A fixed-height list of the newest events in a stream (DNS queries, requests, jobs), updated once per tick however fast the data arrives.
+
+<Canvas of={Stories.Streaming} />
+
+## When to use
+
+- A stream where the latest few events matter more than the history: pass `entries` newest first, with a stable `id` each.
+- Beside a chart or counters on a dashboard. Below its 440px track minimum each row takes the two-line form.
+
+## When not to use
+
+- A history the user searches or sorts: use a table.
+- Events that need action: a log is read, not worked in.
+
+## Common mistakes
+
+- Unstable ids. Rows are matched by `id` between ticks; a new id for the same event re-animates it.
+- Throttling the data yourself. Pass every event; the log updates once per tick and keeps the newest rows.
+- Expecting it to announce every event. It says "N new queries" at most every 10 seconds, and nothing while paused.
+
+## Props
+
+<Controls of={Stories.ErrorState} />
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | live | New rows slide in from 16px above over 420ms; older rows move without animating |
+| Hover | yes | Freezes the list; "Paused while you read. 3 new." and Catch up |
+| Active | no | |
+| Focus | yes | Focus inside freezes the list like hover |
+| Disabled | Pause | The Pause toggle freezes the list; it reads Resume and the bar says "Paused. 3 new." |
+| Loading | `status="loading"` | A dither field, `aria-busy` |
+| Error | `status="error"` | The error block and Retry inside the frame |
+| Empty | no entries | "Waiting for the first query" on a dot field |
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| Tab | Moves to Pause, Catch up and (in the two-line form) each row's subject |
+| Space, Enter | Toggle Pause; Catch up; expand a row's subject |
+
+## Accessibility
+
+- Role and name: a `div role="log"` with `aria-live="off"`, named by `label`, around a `ul` (a `ul` cannot take the log role).
+- A separate visually hidden polite region says "N new queries" at most every 10 seconds, and nothing while paused.
+- Reduced motion: no slide-in, and the tick is 5 seconds, so rows arrive in batches; the list still updates. Data saver makes it 30 seconds.
+- Forced colours: the frame and chips use `CanvasText`; Blocked keeps its square mark and word.
+- Targets: Pause and Catch up are 44px (48px on a coarse pointer or at 600px and below). Phone rows are 56px, 8 of them.
+
+## Server or client
+
+Client: `"use client"` (timers, Radix `Toggle`).
