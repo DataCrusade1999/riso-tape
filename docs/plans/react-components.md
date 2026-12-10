@@ -812,6 +812,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 - Accept: label, helper and error ids wired; error block only when `error` is passed; focus to first invalid; the validate-on-blur recipe story works; phone attributes pass through; 3px error border; placeholder never replaces label; axe clean in each state; scroll-margin rule present in CSS.
 
 **Batch 4: StatusBadge, Chip and Heartbeat**
+- Shipped (2026-12-10, #93). `LiveStatusBadge` takes `reportKey` for its beating dot. Radix `ToggleGroup` with `type="multiple"` renders `role="toolbar"`, not `group`. The Heartbeat's absolute time is a `<time dateTime>`; the Tooltip comes with batch 7. Checks in `apps/storybook/playwright/status.spec.ts`.
 - The Cached badge and the red Down status are agreed on board B11 (2026-12-09).
 - Accept: five statuses each with word and glyph; `StatusBadge` has no directive and `LiveStatusBadge` does; Down is red with navy text (assert token usage, not colour literals); `LiveStatusBadge` announcements debounce; heartbeat alternating keyframes and 500ms rate limit proven by fake timers; reduced-motion path; `deriveStatus` helper tested. (Chip and Heartbeat sit here because LiveLog and the dashboard need them.)
 
