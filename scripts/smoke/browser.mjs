@@ -35,6 +35,9 @@ export async function withPage({ dir, command, args, url, width = 1440 }, fn) {
     await browser?.close();
     if (windows) server.kill();
     else process.kill(-server.pid, "SIGTERM");
+    // Return only once the port is free, so a following withPage on it cannot meet this server.
+    const end = Date.now() + 15_000;
+    while (Date.now() < end && (await fetch(url).then(() => true, () => false))) await new Promise((r) => setTimeout(r, 200));
   }
 }
 
