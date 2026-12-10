@@ -64,6 +64,7 @@ describe("sizeReport", () => {
     expect(sizeReport(dist, 1000).overBudget).toBe(false);
     const over = sizeReport(dist, 100);
     expect(over.overBudget).toBe(true);
-    expect(over.markdown).toContain("| react/styles.css (budget 100) | 300 |");
+    expect(over.markdown).toContain("| react/styles.css (budget 100 raw, 6144 gzip) | 300 |");
+    expect(sizeReport(dist, 1000, 5).overBudget).toBe(true);
   });
 });

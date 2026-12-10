@@ -6,6 +6,7 @@
 // 4. styles.css exists and is under the size cap;
 // 5. the built CSS has none of the banned patterns (DESIGN.md bans), and every file that animates
 //    also has a prefers-reduced-motion block and a [data-reduce-motion="true"] rule.
+import { gzipSync } from "node:zlib";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,7 +60,10 @@ function colourLiteral(value) {
   return (text.match(/[a-z]+/gi) || []).some((word) => NAMED_COLOURS.has(word.toLowerCase()));
 }
 
-export const CSS_MAX_BYTES = 30 * 1024;
+// Size budget for dist/react/styles.css (owner's decision, 2026-12-10): gzip is the gate, as
+// that is what users download; the raw cap is a loose backstop. Comments are stripped at build.
+export const CSS_MAX_GZIP_BYTES = 6 * 1024;
+export const CSS_MAX_BYTES = 48 * 1024;
 
 const DIRECTIVE_LINE = /^\s*["']use client["'];?\s*$/;
 const HOOK_IMPORT = /import\s*\{[^}]*\buse[A-Z]\w*[^}]*\}\s*from\s*["']react["']|\bReact\.use[A-Z]\w*\s*\(/;
@@ -131,7 +135,7 @@ export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   return errors;
 }
 
-export function checkReactDist({ srcDir, distDir, cssMaxBytes = CSS_MAX_BYTES }) {
+export function checkReactDist({ srcDir, distDir, cssMaxBytes = CSS_MAX_BYTES, cssMaxGzipBytes = CSS_MAX_GZIP_BYTES }) {
   const errors = [];
   const sources = new Map(sourceFiles(srcDir).map((f) => [moduleId(srcDir, f), readFileSync(f, "utf8")]));
 
@@ -158,7 +162,10 @@ export function checkReactDist({ srcDir, distDir, cssMaxBytes = CSS_MAX_BYTES })
   else {
     const size = statSync(cssFile).size;
     if (size > cssMaxBytes) errors.push(`dist styles.css is ${size} bytes, over the ${cssMaxBytes} byte cap`);
-    errors.push(...checkBuiltCss(readFileSync(cssFile, "utf8")));
+    const css = readFileSync(cssFile, "utf8");
+    const gzip = gzipSync(css).length;
+    if (gzip > cssMaxGzipBytes) errors.push(`dist styles.css is ${gzip} bytes gzipped, over the ${cssMaxGzipBytes} byte gzip cap`);
+    errors.push(...checkBuiltCss(css));
   }
   return errors;
 }
