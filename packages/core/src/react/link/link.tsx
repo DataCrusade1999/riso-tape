@@ -40,16 +40,30 @@ export function Link({
     "data-inline": inline ? "" : undefined,
     rel: external ? cx(rel, "noopener", "noreferrer") : rel,
   };
-  if (asChild) return <Slot.Root {...shared}>{children}</Slot.Root>;
-  return (
-    <a {...shared}>
-      {children}
+  const cues = (
+    <>
       {external ? (
         <svg className="rt-link__external" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
           <path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" strokeWidth="2" />
         </svg>
       ) : null}
       {external && newTab ? <span className="rt-visually-hidden"> {newTabLabel}</span> : null}
+    </>
+  );
+  // With asChild, Slottable puts the cues inside the child after its own content, so a router
+  // link keeps the external glyph and the new-tab text.
+  if (asChild) {
+    return (
+      <Slot.Root {...shared}>
+        <Slot.Slottable>{children}</Slot.Slottable>
+        {cues}
+      </Slot.Root>
+    );
+  }
+  return (
+    <a {...shared}>
+      {children}
+      {cues}
     </a>
   );
 }

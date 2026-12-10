@@ -113,6 +113,12 @@ export function Button(props: ButtonProps): JSX.Element {
     "aria-busy": loading || undefined,
     "aria-describedby": cx(describedBy, showReason && reasonId),
     onClick: handleClick,
+    // Capture phase: with asChild, Slot calls the child's own onClick before ours, so a
+    // disabled or busy button stops the click here, before any bubble handler runs.
+    onClickCapture: swallow ? (event: MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      event.stopPropagation();
+    } : rest.onClickCapture,
     onKeyDown: handleKeyDown,
   };
 

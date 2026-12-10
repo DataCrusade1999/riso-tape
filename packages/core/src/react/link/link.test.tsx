@@ -70,6 +70,19 @@ describe("Link", () => {
     expect(link.hasAttribute("data-router")).toBe(true);
   });
 
+  test("asChild keeps the external glyph and the new-tab text inside the child", () => {
+    const RouterLink = (props: ComponentProps<"a">) => <a data-router="" {...props} />;
+    render(
+      <Link asChild external target="_blank">
+        <RouterLink href="https://example.com">Example</RouterLink>
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: /^Example ?\(opens in a new tab\)$/ });
+    expect(link.hasAttribute("data-router")).toBe(true);
+    expect(link.querySelector("svg.rt-link__external")).not.toBeNull();
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+  });
+
   test("axe clean and hydrates cleanly", async () => {
     const tree = (
       <p>

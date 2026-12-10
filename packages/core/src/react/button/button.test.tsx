@@ -151,9 +151,10 @@ describe("Button", () => {
   test("asChild renders the link with the button's look and no status region", async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
+    const childClick = vi.fn();
     render(
       <Button asChild variant="primary" aria-disabled onClick={onClick}>
-        <a href="/next">Continue</a>
+        <a href="/next" onClick={childClick}>Continue</a>
       </Button>,
     );
     const link = screen.getByRole("link", { name: "Continue" });
@@ -163,6 +164,7 @@ describe("Button", () => {
     expect(screen.queryByRole("status")).toBeNull();
     await user.click(link);
     expect(onClick).not.toHaveBeenCalled();
+    expect(childClick).not.toHaveBeenCalled();
   });
 
   test("every variant and state has no axe violations", async () => {
