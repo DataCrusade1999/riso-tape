@@ -1,0 +1,43 @@
+// Shared browser step for the consumer smokes: start a server, open the page in Chromium
+// (Playwright from the repo root install), hand the page to a callback, stop the server.
+import { spawn } from "node:child_process";
+import { chromium } from "@playwright/test";
+
+async function waitFor(url, timeoutMs = 60_000) {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    try {
+      const res = await fetch(url);
+      if (res.ok) return;
+    } catch {
+      // not up yet
+    }
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`${url} did not answer within ${timeoutMs / 1000}s`);
+}
+
+export async function withPage({ dir, command, args, url, width = 1440 }, fn) {
+  // Its own process group, so stopping it also stops the server npm started.
+  const windows = process.platform === "win32";
+  const server = spawn(command, args, { cwd: dir, stdio: "inherit", shell: windows, detached: !windows });
+  const browser = await chromium.launch();
+  try {
+    await waitFor(url);
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    await page.goto(url);
+    return await fn(page);
+  } finally {
+    await browser.close();
+    if (windows) server.kill();
+    else process.kill(-server.pid, "SIGTERM");
+  }
+}
+
+/** Computed style of the element with data-testid=<id>. */
+export const styleOf = (page, id, prop) =>
+  page.getByTestId(id).evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), prop);
+
+export function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}

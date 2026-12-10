@@ -1,0 +1,40 @@
+// Consumer smoke (#86, #87): install the packed package into a throwaway app, build it,
+// type-check it, and check the result the way a consumer would get it.
+//
+//   node scripts/smoke/run.mjs <app> <tarball>
+//
+// <app> is a folder under scripts/smoke (next, vite). It is copied to a temp directory, so
+// the repo is never touched and the package resolves from the tarball, not the workspace.
+// Each app has a check.mjs exporting check({ dir, tarball, log }) that throws on failure.
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const [app, tarballArg] = process.argv.slice(2);
+if (!app || !tarballArg) {
+  console.error("usage: node scripts/smoke/run.mjs <app> <tarball>");
+  process.exit(2);
+}
+const tarball = resolve(tarballArg);
+const template = join(HERE, app);
+const dir = mkdtempSync(join(tmpdir(), `riso-smoke-${app}-`));
+const log = (msg) => console.log(`[smoke ${app}] ${msg}`);
+
+cpSync(template, dir, { recursive: true, filter: (src) => !/[\\/](node_modules|\.next|dist)([\\/]|$)/.test(src) });
+log(`app copied to ${dir}`);
+
+const run = (cmd, args) => {
+  log(`$ ${cmd} ${args.join(" ")}`);
+  execFileSync(cmd, args, { cwd: dir, stdio: "inherit", shell: process.platform === "win32" });
+};
+
+run("npm", ["install", "--no-audit", "--no-fund", tarball]);
+run("npm", ["run", "build"]);
+run("npx", ["tsc", "--noEmit"]);
+
+const { check } = await import(pathToFileURL(join(template, "check.mjs")).href);
+await check({ dir, tarball, log });
+log("all checks passed");
