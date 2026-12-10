@@ -1,0 +1,150 @@
+/* TextField and TextArea (DESIGN.md 3.4, plan 3.4): label above, field, helper line, error block. */
+@layer riso-tape.components {
+  .rt-field {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--rt-space-8);
+    margin: 0;
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-field__label {
+    color: var(--rt-color-text-primary);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .rt-field__required {
+    font-weight: 400;
+  }
+
+  .rt-field__control {
+    position: relative;
+    display: grid;
+  }
+
+  .rt-field__input {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--_target);
+    margin: 0;
+    padding: 0 var(--rt-component-field-padding-x);
+    border: var(--rt-component-field-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-field-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: inherit;
+    font-size: var(--rt-component-field-font-size);
+    line-height: 1.4;
+    scroll-margin-block-end: calc(var(--rt-layout-bottom-bar) + var(--rt-space-16));
+    transition: box-shadow var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
+  }
+
+  textarea.rt-field__input {
+    min-block-size: calc(var(--_target) * 3);
+    padding-block: var(--rt-space-8);
+    resize: vertical;
+  }
+
+  textarea.rt-field__input[data-auto-grow] {
+    overflow: hidden;
+    resize: none;
+  }
+
+  .rt-field__input::placeholder {
+    color: var(--rt-component-field-placeholder);
+    opacity: 1;
+  }
+
+  .rt-field__input:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-field);
+    box-shadow: var(--rt-component-field-focus-shadow);
+  }
+
+  .rt-field__input:disabled {
+    border-style: var(--rt-border-style-dashed);
+    border-color: var(--rt-color-border-disabled);
+    color: var(--rt-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .rt-field__input[aria-invalid="true"] {
+    border-width: var(--rt-component-field-border-width-error);
+  }
+
+  .rt-field__control[data-loading] > .rt-field__input {
+    padding-inline-end: calc(var(--rt-component-field-padding-x) * 2 + var(--rt-space-16));
+  }
+
+  /* Loading: a 16px dither square at the right edge. Static, so reduced motion changes nothing. */
+  .rt-field__busy {
+    position: absolute;
+    inset-block-start: calc(var(--_target) / 2 - var(--rt-space-8));
+    inset-inline-end: var(--rt-component-field-padding-x);
+    inline-size: var(--rt-space-16);
+    block-size: var(--rt-space-16);
+    background-image: radial-gradient(var(--rt-ink-blue) 1px, transparent 1.5px);
+    background-size: var(--rt-dither-pitch-micro) var(--rt-dither-pitch-micro);
+  }
+
+  .rt-field__helper {
+    margin: 0;
+    color: var(--rt-color-text-secondary);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* Error block: 6px pink left bar, sunk fill, 18px glyph, 16px navy text. */
+  .rt-error {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--rt-space-8);
+    margin: 0;
+    padding: var(--rt-space-8) var(--rt-space-12);
+    border-inline-start: var(--rt-component-field-error-bar-width) var(--rt-border-style-solid) var(--rt-component-field-error-bar-color);
+    background-color: var(--rt-component-field-error-bg);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .rt-error__glyph {
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    margin-block-start: 2px;
+  }
+
+  @media (forced-colors: active) {
+    .rt-field__input {
+      border-color: CanvasText;
+    }
+
+    .rt-field__input:disabled {
+      border-color: GrayText;
+    }
+
+    .rt-error {
+      border-inline-start-color: CanvasText;
+    }
+
+    .rt-field__busy {
+      background-image: none;
+      background-color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-field__input {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-field__input {
+    transition: none;
+  }
+}
