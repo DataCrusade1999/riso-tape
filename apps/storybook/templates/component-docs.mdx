@@ -1,0 +1,63 @@
+{/*
+  Docs page template for a riso-tape component (docs/components.md, section 6).
+  Copy it next to the component as <name>.mdx, point the import at the stories file,
+  and replace every bracketed line. This copy sits outside the stories glob, so
+  Storybook does not index it.
+*/}
+import { Meta, Canvas, Controls, Story } from "@storybook/addon-docs/blocks";
+import * as Stories from "./[name].stories";
+
+<Meta of={Stories} />
+
+# [Component]
+
+[One sentence: what it is for.]
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- [The situations it is made for.]
+
+## When not to use
+
+- [Situations where another component or plain HTML is the right choice, and which one.]
+
+## Common mistakes
+
+- [Misuse seen or expected, and the fix.]
+
+## Props
+
+<Controls of={Stories.States} />
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | [yes] | [ ] |
+| Hover | [yes, inside `(hover: hover)` / not a state] | [ ] |
+| Active | [ ] | [ ] |
+| Focus | [ ] | [3px ring in `--rt-color-focus-ring`, offset ...] |
+| Disabled | [ ] | [ ] |
+| Loading | [ ] | [ ] |
+| Error | [ ] | [ ] |
+| Empty | [ ] | [ ] |
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| [Tab] | [ ] |
+
+## Accessibility
+
+- Role and name: [native element or Radix primitive, and where the name comes from].
+- [Live regions, if any, and how often they announce.]
+- Reduced motion: [what changes].
+- Forced colours: [what keeps the state visible].
+- Targets: 44px, 48px on a coarse pointer or at 600px and below.
+
+## Server or client
+
+[Server-safe: no directive, usable from a Server Component.] or [Client: `"use client"`; use it from a client component or a thin client wrapper because ...]
