@@ -1,5 +1,5 @@
 "use client";
-import { type ComponentProps, type JSX, useCallback, useLayoutEffect, useRef } from "react";
+import { type ComponentProps, type JSX, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { cx } from "../internal/cx";
 import { type FieldCommon, FieldShell } from "./field-shell";
 
@@ -40,6 +40,19 @@ export function TextArea({
     el.style.blockSize = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
   }, [autoGrow]);
   useIsoLayoutEffect(grow, [grow, rest.value]);
+  // A narrower field wraps more lines: re-measure when the width changes (height changes are ours).
+  useEffect(() => {
+    const el = inner.current;
+    if (!autoGrow || !el || typeof ResizeObserver === "undefined") return;
+    let width = el.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (el.clientWidth === width) return;
+      width = el.clientWidth;
+      grow();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [autoGrow, grow]);
 
   const setRef = (el: HTMLTextAreaElement | null) => {
     inner.current = el;

@@ -85,6 +85,31 @@ describe("TextArea", () => {
     await user.type(area, "a");
     expect(area.style.blockSize).toBe("124px");
   });
+
+  test("autoGrow re-measures when the width changes", () => {
+    let fire: () => void = () => {};
+    const original = globalThis.ResizeObserver;
+    globalThis.ResizeObserver = class {
+      constructor(cb: () => void) { fire = cb; }
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+    } as unknown as typeof ResizeObserver;
+    try {
+      render(<TextArea label="Notes" autoGrow />);
+      const area = screen.getByRole("textbox", { name: "Notes" }) as HTMLTextAreaElement;
+      let width = 300;
+      Object.defineProperty(area, "clientWidth", { configurable: true, get: () => width });
+      Object.defineProperty(area, "scrollHeight", { configurable: true, get: () => (width < 300 ? 200 : 120) });
+      fire();
+      expect(area.style.blockSize).not.toBe("200px");
+      width = 150;
+      fire();
+      expect(area.style.blockSize).toBe("200px");
+    } finally {
+      globalThis.ResizeObserver = original;
+    }
+  });
 });
 
 /** The validate-on-blur recipe from the docs: the error shows after blur or submit, never while typing. */
