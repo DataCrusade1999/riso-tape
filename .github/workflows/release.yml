@@ -25,7 +25,8 @@
 # Three jobs (#113): `pack` builds, checks (check-pack.mjs, size-report.mjs)
 # and packs with no install scripts; `smoke` runs the Next and Vite consumer
 # smokes against that tarball; `release` checks its SHA-256, then attests,
-# releases and publishes it, so what ships is what the smokes tested.
+# releases and publishes it, so what ships is what the smokes tested. A PR
+# touching the pipeline runs pack and smoke as a dry run (see `on:`).
 # The same tarball is then staged on npm with trusted publishing: OIDC, no
 # stored token, and npm adds provenance on its own. The trusted publisher
 # (repo DataCrusade1999/riso-tape, workflow release.yml, environment npm)
@@ -40,10 +41,20 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Dry run: a PR that changes the release pipeline runs `pack` (with a
+  # throwaway pre-release version) and `smoke` on the real tarball, so the
+  # pipeline is exercised before a promotion depends on it. `release` (attest,
+  # tag, publish) never runs on a PR.
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - packages/core/scripts/check-pack.mjs
+      - packages/core/scripts/size-report.mjs
+      - scripts/smoke/**
 
 concurrency:
-  group: release
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('release-dry-run-{0}', github.ref) || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -58,7 +69,7 @@ jobs:
   # jobs as an artifact with its SHA-256, so the release attests and publishes
   # the very file the smokes tested (#113).
   pack:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -80,7 +91,19 @@ jobs:
         id: version
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RUN: ${{ github.run_number }}
         run: |
+          if [ "$EVENT" = pull_request ]; then
+            echo "Dry run: packing 0.0.0-dry.$RUN; nothing is tagged or published."
+            {
+              echo "release=true"
+              echo "version=0.0.0-dry.$RUN"
+              echo "tag=v0.0.0-dry.$RUN"
+              echo "last_tag="
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           set -euo pipefail
           # A run that died between creating the draft release and publishing
           # it may leave the tag at HEAD with a draft, or with no release at
@@ -249,7 +272,7 @@ jobs:
     needs: [pack, smoke]
     # Also runs when nothing was cut (smoke skipped): the npm step retries a
     # publish that failed on an earlier run of a released commit.
-    if: always() && needs.pack.result == 'success' && (needs.smoke.result == 'success' || needs.smoke.result == 'skipped')
+    if: always() && github.event_name != 'pull_request' && needs.pack.result == 'success' && (needs.smoke.result == 'success' || needs.smoke.result == 'skipped')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     # npm's trusted publisher is bound to this environment, which only
