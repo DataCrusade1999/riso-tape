@@ -44,6 +44,36 @@ npm install @datacrusade1999/riso-tape
 import { tokens } from "@datacrusade1999/riso-tape/tokens"; // typed, resolved values
 ```
 
+### React components
+
+The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviour only) import no CSS. Load the one stylesheet once, after the tokens:
+
+```css
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+```tsx
+import { Button, Grid, GridItem, Link, Page, Section } from "@datacrusade1999/riso-tape/react";
+
+export default function Home() {
+  return (
+    <Page>
+      <Section>
+        <Grid>
+          <GridItem span={{ md: "full", lg: "wide" }}>
+            <Button variant="primary">Save changes</Button>
+            <Link href="https://example.com" external target="_blank">Docs</Link>
+          </GridItem>
+        </Grid>
+      </Section>
+    </Page>
+  );
+}
+```
+
+Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component's props, states and common mistakes are on its Storybook docs page.
+
 Every export is listed in the [package README](packages/core/README.md).
 
 ### Browser support
