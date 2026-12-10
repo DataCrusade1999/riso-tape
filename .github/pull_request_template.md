@@ -4,6 +4,10 @@
 
 Closes #<!-- issue number -->
 
+## Migration (breaking changes only)
+
+<!-- Delete unless the title has `!`. What consumers search for and what they write instead (docs/versioning.md). /merge-pr puts this into the squash commit as its BREAKING CHANGE footer. -->
+
 ## Type of change
 
 - [ ] Feature

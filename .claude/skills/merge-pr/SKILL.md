@@ -127,6 +127,7 @@ First gate once more, on everything step 3 let through, now that the bots are do
 - Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
 
 - **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch --match-head-commit <sha>`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
+  - A breaking PR (title with `!`) carries its migration note in the PR body under `## Migration` (`docs/versioning.md`). Squash commits keep no body, so pass it: add `--body "BREAKING CHANGE: <the note>"`. The release notes print it under "Migration notes". If the section is missing, ask for the note before merging.
 - **Promotion:** `gh pr merge <n> --merge --match-head-commit <sha>`, with the head SHA noted above.
   - Merge commit only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them; a rebase would re-create `dev`'s commits unsigned, so the release tag would not be Verified.
   - Never pass `--delete-branch`, because `dev` is a permanent branch.

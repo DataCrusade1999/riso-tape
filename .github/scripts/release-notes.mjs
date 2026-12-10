@@ -1,0 +1,96 @@
+// Release notes from Conventional Commits (release.yml, #114).
+//
+//   node .github/scripts/release-notes.mjs <last-tag or ""> <tag> [paths...]
+//
+// Reads the commits since <last-tag> that touch [paths] (what the package is built
+// from) and prints Markdown: breaking subjects first, then every BREAKING CHANGE
+// footer under "Migration notes", then features, fixes and other changes. The policy
+// these headings follow is docs/versioning.md.
+import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
+
+const TYPE = /^([a-z]+)(\([^)]*\))?(!)?: /;
+const FOOTER = /^BREAKING[ -]CHANGE: ?/;
+// A footer runs until the next footer token ("Token: value" or "Token #value") or the end.
+const NEXT_TOKEN = /^(?:[A-Za-z][\w-]*|BREAKING[ -]CHANGE)(?:: | #)/;
+
+/** The BREAKING CHANGE footers in a commit body, each as one string. */
+export function breakingFooters(body) {
+  const out = [];
+  let current = null;
+  for (const line of body.split("\n")) {
+    if (FOOTER.test(line)) {
+      if (current !== null) out.push(current);
+      current = line.replace(FOOTER, "");
+    } else if (current !== null && NEXT_TOKEN.test(line)) {
+      out.push(current);
+      current = null;
+    } else if (current !== null) {
+      current += `\n${line}`;
+    }
+  }
+  if (current !== null) out.push(current);
+  return out.map((f) => f.trim()).filter(Boolean);
+}
+
+/** commits: [{ hash, subject, body }], newest first. Returns the notes as Markdown. */
+export function releaseNotes(commits, { repo, lastTag, tag } = {}) {
+  const parsed = commits.map((c) => {
+    const m = c.subject.match(TYPE);
+    return {
+      ...c,
+      type: m?.[1],
+      bang: Boolean(m?.[3]),
+      text: m ? c.subject.slice(m[0].length) : c.subject,
+      footers: breakingFooters(c.body ?? ""),
+    };
+  });
+  const line = (c) => `- ${c.text} (${c.hash})`;
+  const out = [];
+  const section = (title, rows) => {
+    if (rows.length) out.push(`## ${title}`, "", ...rows, "");
+  };
+  const breaking = parsed.filter((c) => c.bang || c.footers.length);
+  section("Breaking changes", breaking.map(line));
+  section(
+    "Migration notes",
+    breaking.flatMap((c) =>
+      c.footers.map((f) => {
+        const [first, ...rest] = f.split("\n");
+        return [`- **${c.text}** (${c.hash}): ${first}`, ...rest.map((r) => (r.trim() ? `  ${r}` : ""))].join("\n");
+      }),
+    ),
+  );
+  const rest = parsed.filter((c) => !breaking.includes(c));
+  section("Features", rest.filter((c) => c.type === "feat").map(line));
+  section("Fixes", rest.filter((c) => ["fix", "perf", "revert"].includes(c.type)).map(line));
+  section(
+    "Other changes",
+    rest.filter((c) => ["build", "chore", "ci", "docs", "refactor", "style", "test"].includes(c.type)).map(line),
+  );
+  if (lastTag && repo) out.push(`**Full diff:** https://github.com/${repo}/compare/${lastTag}...${tag}`);
+  return `${out.join("\n").trimEnd()}\n`;
+}
+
+/** Commits since lastTag touching paths, newest first, as [{ hash, subject, body }]. */
+export function readCommits(lastTag, paths) {
+  const range = lastTag ? `${lastTag}..HEAD` : "HEAD";
+  const log = execFileSync(
+    "git",
+    ["log", range, "--no-merges", "--full-history", "--pretty=format:%h%x1f%s%x1f%b%x1e", "--", ...paths],
+    { encoding: "utf8" },
+  );
+  return log
+    .split("\x1e")
+    .map((r) => r.replace(/^\n/, ""))
+    .filter(Boolean)
+    .map((r) => {
+      const [hash, subject, body = ""] = r.split("\x1f");
+      return { hash, subject, body };
+    });
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [lastTag, tag, ...paths] = process.argv.slice(2);
+  process.stdout.write(releaseNotes(readCommits(lastTag, paths), { repo: process.env.GITHUB_REPOSITORY, lastTag, tag }));
+}
