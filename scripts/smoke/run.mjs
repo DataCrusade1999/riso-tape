@@ -7,7 +7,7 @@
 // the repo is never touched and the package resolves from the tarball, not the workspace.
 // Each app has a check.mjs exporting check({ dir, tarball, log }) that throws on failure.
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdtempSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -34,6 +34,8 @@ const run = (cmd, args) => {
 run("npm", ["install", "--no-audit", "--no-fund", tarball]);
 run("npm", ["run", "build"]);
 run("npx", ["tsc", "--noEmit"]);
+// The package's own declarations with skipLibCheck off, when the app has that config.
+if (existsSync(join(dir, "tsconfig.pkg.json"))) run("npx", ["tsc", "-p", "tsconfig.pkg.json"]);
 
 const { check } = await import(pathToFileURL(join(template, "check.mjs")).href);
 await check({ dir, tarball, log });
