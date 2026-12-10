@@ -1,6 +1,6 @@
 "use client";
 import { Toggle } from "radix-ui";
-import { type ComponentProps, type JSX, memo, useEffect, useRef, useState } from "react";
+import { type ComponentProps, type JSX, memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../button/button";
 import { cx } from "../internal/cx";
 import { useMedia } from "../internal/use-media";
@@ -45,6 +45,14 @@ const clock = (at: Date | number) => {
   const d = typeof at === "number" ? new Date(at) : at;
   return `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
 };
+
+// False while the server renders and while the client hydrates, true afterwards: local clock
+// times differ between server and browser time zones, so they appear only after hydration.
+const noop = () => () => {};
+const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
+
+/** Whether the next window holds exactly the rows (and entry objects) already shown. */
+const sameRows = (next: LogEntry[], shown: LogEntry[]) => next.length === shown.length && next.every((e, i) => e === shown[i]);
 
 /** How many entries are newer than the newest one shown. */
 function countNewer(entries: LogEntry[], shown: LogEntry[]): number {
@@ -95,18 +103,55 @@ export function LiveLog({
   latest.current = entries;
   const unspoken = useRef(0);
   const lastSpoke = useRef(Number.NEGATIVE_INFINITY);
+  const trailing = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const restore = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const everyMs = useRef(announceEveryMs);
+  everyMs.current = announceEveryMs;
+  useEffect(
+    () => () => {
+      clearTimeout(trailing.current);
+      clearTimeout(restore.current);
+    },
+    [],
+  );
 
-  const apply = () => {
-    const next = latest.current.slice(0, rows);
-    const before = new Set(shown.map((e) => e.id));
-    const added = next.filter((e) => !before.has(e.id));
-    setShown(next);
-    setFresh(new Set(shown.length === 0 ? [] : added.map((e) => e.id)));
-    setPending(0);
-    return added.length;
+  // Speaks the pending count at most once per announceEveryMs; a count held back by the throttle
+  // is flushed by a trailing timer. The region is cleared first and refilled in a later task, so
+  // the same words ("1 new query") twice in a row still reach the screen reader.
+  const announce = () => {
+    if (unspoken.current === 0 || trailing.current !== undefined) return;
+    const wait = lastSpoke.current + everyMs.current - Date.now();
+    if (wait > 0) {
+      trailing.current = setTimeout(() => {
+        trailing.current = undefined;
+        announce();
+      }, wait);
+      return;
+    }
+    const n = unspoken.current;
+    unspoken.current = 0;
+    lastSpoke.current = Date.now();
+    setSpoken("");
+    clearTimeout(restore.current);
+    restore.current = setTimeout(() => setSpoken(`${n} new ${n === 1 ? "query" : "queries"}`), 50);
   };
 
-  // One update per tick: apply the newest rows, or count what waits while frozen.
+  // Shows the newest window. Counts every entry newer than the newest row shown, not only the
+  // ones that fit in the window, and feeds that count to the announcement.
+  const apply = () => {
+    const all = latest.current;
+    const next = all.slice(0, rows);
+    const newer = countNewer(all, shown);
+    const before = new Set(shown.map((e) => e.id));
+    setShown(next);
+    setFresh(new Set(shown.length === 0 ? [] : next.filter((e) => !before.has(e.id)).map((e) => e.id)));
+    setPending(0);
+    if (shown.length > 0) unspoken.current += newer;
+    announce();
+  };
+
+  // One update per tick: apply the newest rows, or count what waits while frozen. Any change in
+  // the visible window (new, removed or replaced entries) is applied, not only new ones.
   useEffect(() => {
     if (tick === 0) return;
     const newer = countNewer(latest.current, shown);
@@ -114,14 +159,8 @@ export function LiveLog({
       if (newer !== pending) setPending(newer);
       return;
     }
-    if (newer === 0 && shown.length === Math.min(rows, latest.current.length)) return;
-    unspoken.current += apply();
-    const now = Date.now();
-    if (unspoken.current > 0 && now - lastSpoke.current >= announceEveryMs) {
-      setSpoken(`${unspoken.current} new ${unspoken.current === 1 ? "query" : "queries"}`);
-      unspoken.current = 0;
-      lastSpoke.current = now;
-    }
+    if (sameRows(latest.current.slice(0, rows), shown)) return;
+    apply();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per tick by design
   }, [tick]);
 
@@ -129,7 +168,20 @@ export function LiveLog({
   const pauseWords = paused ? "Paused" : "Paused while you read";
 
   return (
-    <div {...rest} className={cx("rt-log", className)} data-status={status} data-paused={paused ? "" : undefined}>
+    // Hover and focus freeze the whole log, bar included, so the pointer or focus can reach
+    // Catch up without the freeze (and the button) going away.
+    <div
+      {...rest}
+      className={cx("rt-log", className)}
+      data-status={status}
+      data-paused={paused ? "" : undefined}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+      }}
+    >
       <div className="rt-log__bar">
         <Toggle.Root className="rt-log__pause" pressed={paused} onPressedChange={setPaused}>
           {paused ? "Resume" : "Pause"}
@@ -151,12 +203,6 @@ export function LiveLog({
         aria-label={label}
         className="rt-log__frame"
         style={{ "--_rows": rows } as ComponentProps<"div">["style"]}
-        onPointerEnter={() => setHovered(true)}
-        onPointerLeave={() => setHovered(false)}
-        onFocus={() => setFocused(true)}
-        onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-        }}
       >
         {status === "error" ? (
           <div className="rt-error rt-log__error">
@@ -197,9 +243,12 @@ const Rows = memo(function Rows({ entries, fresh }: { entries: LogEntry[]; fresh
 
 function Row({ entry, fresh }: { entry: LogEntry; fresh: boolean }): JSX.Element {
   const [open, setOpen] = useState(false);
+  const hydrated = useHydrated();
   return (
     <li className="rt-log__row" data-new={fresh ? "" : undefined} data-open={open ? "" : undefined}>
-      <span className="rt-log__time">{clock(entry.at)}</span>
+      <time className="rt-log__time" dateTime={new Date(entry.at).toISOString()}>
+        {hydrated ? clock(entry.at) : ""}
+      </time>
       <span className="rt-log__source">{entry.source}</span>
       <span className="rt-log__domain">{entry.domain}</span>
       <button type="button" className="rt-log__domain-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

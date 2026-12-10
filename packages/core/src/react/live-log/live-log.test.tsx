@@ -111,15 +111,54 @@ describe("LiveLog", () => {
       n += k;
       rerender(<LiveLog label="Queries" entries={make(n)} />);
       await advance(500);
+      await advance(100); // the region is refilled 50ms after it is cleared
     };
     await push(2);
     expect(region.textContent).toBe("2 new queries");
     await push(1);
     await push(1);
     expect(region.textContent).toBe("2 new queries");
-    await advance(10_000);
-    await push(1);
-    expect(region.textContent).toBe("3 new queries");
+    // The two held back by the throttle are flushed by a trailing timer, not lost; the region
+    // is cleared first, so the same words are announced again.
+    // The last announcement was 1.3s ago: the trailing timer fires at 10s, clears the region,
+    // and refills it 50ms later, so the same words still change it.
+    await advance(8_720);
+    expect(region.textContent).toBe("");
+    await advance(100);
+    expect(region.textContent).toBe("2 new queries");
+  });
+
+  test("the announcement counts every new entry, not only the ones that fit", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveLog label="Queries" entries={make(1)} maxRows={5} />);
+    rerender(<LiveLog label="Queries" entries={make(101)} maxRows={5} />);
+    await advance(500);
+    await advance(100);
+    expect(screen.getByRole("status").textContent).toBe("100 new queries");
+  });
+
+  test("a changed window is applied even when the newest entry and the count are the same", async () => {
+    const { advance } = useFakeTimers();
+    const [a, b] = make(2);
+    const c: LogEntry = { ...b!, id: "c", domain: "c.example.com" };
+    const { rerender } = render(<LiveLog label="Queries" entries={[a!, b!]} />);
+    rerender(<LiveLog label="Queries" entries={[a!, c]} />);
+    await advance(500);
+    expect(rows()[1]?.querySelector(".rt-log__domain")?.textContent).toBe("c.example.com");
+  });
+
+  test("moving from the list to Catch up keeps the freeze and the button; Catch up is announced", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveLog label="Queries" entries={make(5)} />);
+    fireEvent.pointerEnter(screen.getByRole("log"));
+    rerender(<LiveLog label="Queries" entries={make(8)} />);
+    await advance(500);
+    fireEvent.pointerLeave(screen.getByRole("log"), { relatedTarget: screen.getByRole("button", { name: "Catch up" }) });
+    await advance(500);
+    fireEvent.click(screen.getByRole("button", { name: "Catch up" }));
+    await advance(100);
+    expect(firstDomain()).toBe("d7.example.com");
+    expect(screen.getByRole("status").textContent).toBe("3 new queries");
   });
 
   test("reduced motion: the tick is 5 seconds", async () => {

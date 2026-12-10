@@ -62,7 +62,9 @@
     --_row: var(--rt-component-log-row-min-height);
     box-sizing: border-box;
     block-size: calc(var(--_rows) * var(--_row) + 2 * var(--rt-border-width-thin));
-    overflow: hidden;
+    /* Expanded rows can grow past the window: the frame scrolls rather than clipping them. */
+    overflow-x: hidden;
+    overflow-y: auto;
     border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
     background-color: var(--rt-color-surface-raised);
     container-type: inline-size;
@@ -225,6 +227,18 @@
 
     .rt-log__row[data-open] .rt-log__domain-toggle {
       white-space: normal;
+    }
+
+    /* The whole row (56px) is the toggle's hit area, over the 48px phone target. The row holds
+       no other control, so nothing is covered. */
+    .rt-log__row {
+      position: relative;
+    }
+
+    .rt-log__domain-toggle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
     }
   }
 
