@@ -10,8 +10,9 @@ The board is the live view: <https://github.com/users/DataCrusade1999/projects/5
 | Batch 1 | [#126](https://github.com/DataCrusade1999/riso-tape/issues/126) | STATUS item 5: layout primitives, Button and Link, TextField and TextArea, StatusBadge, LiveLog, the Next and Vite consumer smokes, #76 |
 | Components, the rest | [#127](https://github.com/DataCrusade1999/riso-tape/issues/127) | STATUS item 6: plan batches 6 to 11 and the boards they wait for |
 | Docs and adoption | [#128](https://github.com/DataCrusade1999/riso-tape/issues/128) | STATUS items 6a and 10a: self-hosted fonts, Storybook as the public docs, foundations pages, README guide, examples rebuilt from components, contribution guide |
-| 1.0 | [#129](https://github.com/DataCrusade1999/riso-tape/issues/129) | Release hardening, versioning policy, dark theme, DTCG object forms, the site integration |
+| 1.0 | [#129](https://github.com/DataCrusade1999/riso-tape/issues/129) | Release hardening, versioning policy, DTCG `$deprecated` (scope set 2026-12-10, STATUS "Decisions made") |
 | 3D building blocks | [#130](https://github.com/DataCrusade1999/riso-tape/issues/130) | STATUS item 7: the core package's optional `./three` export (#160; the separate `riso-tape-3d` package was dropped 2026-12-10), the playground's untested 3D paths, runtime cost |
+| After 1.0 | none | The dark theme (#115, #116) and the site integration (#118), moved out of 1.0 on 2026-12-10 |
 
 Order inside a milestone comes from the "blocked by" links on each issue and from Priority. Issues labelled `needs board` wait for their `design board` issue; issues labelled `needs decision` wait for the owner.
 
