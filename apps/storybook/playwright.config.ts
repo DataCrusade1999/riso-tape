@@ -18,6 +18,7 @@ export default defineConfig({
   webServer: {
     command: `node playwright/serve.mjs storybook-static ${PORT}`,
     url: `http://127.0.0.1:${PORT}/iframe.html`,
-    reuseExistingServer: !process.env.CI,
+    // Never reuse: a server left running could serve another checkout or an older build.
+    reuseExistingServer: false,
   },
 });
