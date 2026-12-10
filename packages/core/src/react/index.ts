@@ -26,6 +26,9 @@ export {
 } from "./chip/filter-chip";
 export { Heartbeat, type HeartbeatProps, type HeartbeatStatus } from "./heartbeat/heartbeat";
 
+// LiveLog (batch 5), client.
+export { type LiveLogProps, LiveLog, type LogEntry, type LogResult } from "./live-log/live-log";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
