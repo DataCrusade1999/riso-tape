@@ -86,7 +86,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Specified in [DESIGN.md](DESIGN.md), not built yet |
-| 3D layer (`@datacrusade1999/riso-tape-3d`): React Three Fiber, lazy-loaded behind a capability check | Planned |
+| Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Built on `dev`; ships in the next release |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing

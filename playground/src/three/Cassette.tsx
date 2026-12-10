@@ -75,7 +75,7 @@ export default function Cassette({ reduced }: CassetteProps) {
   const [label, setLabel] = useState<CanvasTexture | null>(null)
 
   const hull = useRiso({ ink: INK.navy, side: BackSide })
-  const shell = useRiso({ ink: INK.pink, shade: INK.navy, density: 1.9, offsetPx: [2.5, -2.5] })
+  const shell = useRiso({ ink: INK.pink, shade: INK.navy, density: 1.9, offset: [2.5, -2.5] })
   const navy = useRiso({ ink: INK.navy })
   const paperDots = useRiso({ ink: INK.paper, halftone: true, tone: 0.22 })
   const navyDots = useRiso({ ink: INK.navy, halftone: true, tone: 0.32 })

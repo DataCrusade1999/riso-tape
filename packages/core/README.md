@@ -1,6 +1,6 @@
 # @datacrusade1999/riso-tape
 
-The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module. Built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
+The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module, plus optional three.js building blocks. Tokens are built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
 
 Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
@@ -13,6 +13,8 @@ Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug
 | `@datacrusade1999/riso-tape/css/fonts/<face>.css` | Self-hosted `@font-face` rules for one face (woff2, Latin and Latin Extended, `font-display: swap`), named as the tokens name it. Faces: `bricolage-grotesque` (opsz, wdth, wght), `sixtyfour` (BLED, SCAN), `grenze-gotisch` (wght), `climate-crisis` (YEAR), `tilt-warp` (XROT, YROT), and the static `tilt-prism`, `danfo`, `kablammo`, `jacquard-24`, `rubik-wet-paint`, `rubik-distressed`, `shrikhand`, `bungee-shade`. Files from Fontsource, each under the SIL Open Font License 1.1 (`dist/fonts/*.LICENSE.txt`). |
 | `@datacrusade1999/riso-tape/tokens` | ESM module with `tokens`, a nested object of resolved values, and its `.d.ts`. |
 | `@datacrusade1999/riso-tape/tokens.json` | The source file, copied unchanged. |
+| `@datacrusade1999/riso-tape/three` | Optional three.js building blocks: `RisoMaterial` (the riso print look as a material for any geometry) and `canRender3D`. Needs `three` (optional peer dependency, tested against 0.187). |
+| `@datacrusade1999/riso-tape/three/support` | `canRender3D` alone. It imports nothing from three, so it can run in your main bundle before you decide to load three. |
 
 `css/theme.css` has no values of its own, so load `css/tokens.css` with it.
 
@@ -35,6 +37,48 @@ import { tokens } from "@datacrusade1999/riso-tape/tokens";
 tokens.ink.blue;                    // "#0078bf"
 tokens.color.light.text.primary;    // "#1d2340"
 ```
+
+### Optional 3D
+
+Nothing 3D loads unless you import it. Gate first, then lazy-load your own scene:
+
+```ts
+import { canRender3D } from "@datacrusade1999/riso-tape/three/support";
+
+if (canRender3D()) {
+  const { mountScene } = await import("./scene"); // your code; it imports three and riso-tape/three
+  mountScene();
+}
+```
+
+`canRender3D({ minWidth })` passes on a viewport of at least `minWidth` (default 900px) with a fine pointer that can hover, no reduced motion, no Save-Data, 4 GB of memory and 4 cores where reported, and WebGL2. Keep your 2D build when it fails.
+
+`RisoMaterial` is a plain three.js `ShaderMaterial`: one printing plate, where lighting only decides how many ordered-dither dots print. Use it on any geometry, with any colours:
+
+```ts
+import { RisoMaterial } from "@datacrusade1999/riso-tape/three";
+
+const shell = new RisoMaterial({ ink: "#ff48b0", shade: "#1d2340", density: 1.9, offset: [2.5, -2.5] });
+const overprint = new RisoMaterial({ ink: "#0078bf", multiply: true, tone: 0.35 });
+```
+
+Options: `ink` (default token blue), `shade` (dot colour in solid mode), `multiply` (overprint onto what is already drawn), `halftone` (print only the dots), `tone` (fixed shade 0 to 1 instead of lighting), `density`, `offset` (misregistration in CSS px), `dot` (dither cell in CSS px, default 6, scaled by the pixel ratio), `lightDirection`, `side`. Each is also a property you can change later; colours and vectors change in place (`material.ink.set(...)`). The dark-theme palette is `tokens.dither.shader["palette-dark"]` in `./tokens`.
+
+In React Three Fiber, register it once and use it as JSX:
+
+```tsx
+import { extend, type ThreeElement } from "@react-three/fiber";
+import { RisoMaterial } from "@datacrusade1999/riso-tape/three";
+
+extend({ RisoMaterial });
+declare module "@react-three/fiber" {
+  interface ThreeElements { risoMaterial: ThreeElement<typeof RisoMaterial> }
+}
+
+<mesh><torusGeometry /><risoMaterial ink="#ff48b0" multiply offset={[3, -2]} /></mesh>
+```
+
+three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests and the playground build before a release.
 
 Notes on the Tailwind mapping:
 
