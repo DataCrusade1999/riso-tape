@@ -24,7 +24,8 @@ test.describe(STATES, () => {
     await page.getByTestId("default").focus();
     expect(await css(page, "default", "outline-width"), `story "${STATES}" focus`).toBe("3px");
     expect(await css(page, "default", "outline-offset")).toBe("2px");
-    expect(await css(page, "default", "box-shadow")).toMatch(/ 4px 4px 0px 0px$/);
+    // The shadow transitions in: poll until it settles instead of reading it mid-transition.
+    await expect.poll(() => css(page, "default", "box-shadow")).toMatch(/ 4px 4px 0px 0px$/);
   });
 
   test("44px fields, 18px text, and the scroll margin for the bottom bar", async ({ page }) => {
