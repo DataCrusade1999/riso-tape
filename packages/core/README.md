@@ -78,7 +78,7 @@ declare module "@react-three/fiber" {
 <mesh><torusGeometry /><risoMaterial ink="#ff48b0" multiply offset={[3, -2]} /></mesh>
 ```
 
-three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests and the playground build before a release.
+three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests and the playground build before a release. That catches API and type breaks, not shader breaks: the tests run without WebGL, so nothing compiles the GLSL yet.
 
 Notes on the Tailwind mapping:
 
