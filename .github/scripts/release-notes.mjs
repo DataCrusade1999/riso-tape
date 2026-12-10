@@ -3,18 +3,22 @@
 //   node .github/scripts/release-notes.mjs <last-tag or ""> <tag> [paths...]
 //
 // Reads the commits since <last-tag> that touch [paths] (what the package is built
-// from) and prints Markdown: breaking subjects first, then every BREAKING CHANGE
-// footer under "Migration notes", then features, fixes and other changes. The policy
-// these headings follow is docs/versioning.md.
+// from) and prints Markdown: breaking subjects first, then every BREAKING CHANGE or
+// Migration footer under "Migration notes", then features, fixes and other changes. The
+// policy these headings follow is docs/versioning.md. A Migration footer carries a 0.x
+// breaking change's note without the major bump a BREAKING CHANGE footer causes.
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const TYPE = /^([a-z]+)(\([^)]*\))?(!)?: /;
-const FOOTER = /^BREAKING[ -]CHANGE: ?/;
-// A footer runs until the next footer token ("Token: value" or "Token #value") or the end.
-const NEXT_TOKEN = /^(?:[A-Za-z][\w-]*|BREAKING[ -]CHANGE)(?:: | #)/;
+const FOOTER = /^(?:BREAKING[ -]CHANGE|Migration): ?/;
+const BREAKING = /^BREAKING[ -]CHANGE:/m;
+// A footer runs until the next known trailer or the end, so prose lines such as
+// "Replacement: ..." stay part of the note.
+const NEXT_TOKEN =
+  /^(?:BREAKING[ -]CHANGE|Migration|Signed-off-by|Co-authored-by|Reviewed-by|Acked-by|Tested-by|Refs|Closes|Fixes)(?:: | #)/i;
 
-/** The BREAKING CHANGE footers in a commit body, each as one string. */
+/** The BREAKING CHANGE and Migration footers in a commit body, each as one string. */
 export function breakingFooters(body) {
   const out = [];
   let current = null;
@@ -40,7 +44,7 @@ export function releaseNotes(commits, { repo, lastTag, tag } = {}) {
     return {
       ...c,
       type: m?.[1],
-      bang: Boolean(m?.[3]),
+      bang: Boolean(m?.[3]) || BREAKING.test(c.body ?? ""),
       text: m ? c.subject.slice(m[0].length) : c.subject,
       footers: breakingFooters(c.body ?? ""),
     };
@@ -50,11 +54,13 @@ export function releaseNotes(commits, { repo, lastTag, tag } = {}) {
   const section = (title, rows) => {
     if (rows.length) out.push(`## ${title}`, "", ...rows, "");
   };
-  const breaking = parsed.filter((c) => c.bang || c.footers.length);
+  // Breaking: a `!` subject or a BREAKING CHANGE footer. A Migration footer alone (0.x) keeps
+  // its commit under its own type and only adds the note.
+  const breaking = parsed.filter((c) => c.bang);
   section("Breaking changes", breaking.map(line));
   section(
     "Migration notes",
-    breaking.flatMap((c) =>
+    parsed.flatMap((c) =>
       c.footers.map((f) => {
         const [first, ...rest] = f.split("\n");
         return [`- **${c.text}** (${c.hash}): ${first}`, ...rest.map((r) => (r.trim() ? `  ${r}` : ""))].join("\n");
@@ -78,7 +84,7 @@ export function readCommits(lastTag, paths) {
   const log = execFileSync(
     "git",
     ["log", range, "--no-merges", "--full-history", "--pretty=format:%h%x1f%s%x1f%b%x1e", "--", ...paths],
-    { encoding: "utf8" },
+    { encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
   );
   return log
     .split("\x1e")

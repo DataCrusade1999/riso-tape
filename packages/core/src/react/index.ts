@@ -1,3 +1,18 @@
 // The ./react export. Named exports only, no directive here: each component file carries its own.
-// Components arrive from batch 1 (docs/plans/react-components.md).
-export {};
+// Plan and batch order: docs/plans/react-components.md.
+
+// Layout primitives (batch 1), server-safe.
+export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
+export { Measure, type MeasureProps } from "./layout/measure";
+export { Page, type PageProps } from "./layout/page";
+export { Section, type SectionProps } from "./layout/section";
+export {
+  GRID_BREAKPOINTS,
+  type GridBreakpoint,
+  NAMED_SPANS,
+  type NamedSpan,
+  type Span,
+  TRACK_MIN,
+  type TrackMin,
+} from "./layout/spans";
+export { WrapList, WrapListItem, type WrapListItemProps, type WrapListProps } from "./layout/wrap-list";

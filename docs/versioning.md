@@ -17,7 +17,7 @@ The highest bump wins. The arithmetic is plain: a major bump from `0.3.0` gives 
 
 ## Before 1.0 and after
 
-- **Until 1.0** the API is still settling. A `!` commit would jump straight to `1.0.0`, so 0.x carries no `!` commits except the one that cuts 1.0. A change that would be breaking ships as a `feat` whose subject says what changed, and the deprecation rules below still apply wherever they can.
+- **Until 1.0** the API is still settling. A `!` subject or a `BREAKING CHANGE:` footer would jump straight to `1.0.0`, so 0.x carries neither, except in the PR that cuts 1.0. A change that would be breaking ships as a `feat` whose subject says what changed, with its migration note in a `Migration:` footer (below), and the deprecation rules still apply wherever they can.
 - **1.0** is cut on purpose by one PR titled with `!` (for example `feat(react)!: 1.0, a stable API`) whose migration note states the stability promise. The 1.0 scope is recorded in `docs/STATUS.md`.
 - **From 1.0** every breaking change is marked, and only a major release removes or renames anything. Deprecate first, remove in the next major.
 
@@ -52,6 +52,6 @@ Components and props: mark the prop or export with an `@deprecated` JSDoc tag na
 Every breaking change carries a note telling consumers what to search for and what to write instead.
 
 - Write it in the PR body under a `## Migration` heading (the PR template has the section).
-- Squash merges into `dev` keep only the PR title, so the merge (`/merge-pr`) puts the note into the squash commit as its body: `BREAKING CHANGE: <note>`.
-- The release notes list breaking subjects under "Breaking changes" and every `BREAKING CHANGE:` footer under "Migration notes", ahead of features and fixes (`.github/scripts/release-notes.mjs`).
+- Squash merges into `dev` keep only the PR title, so the merge (`/merge-pr`) puts the note into the squash commit as its body: `BREAKING CHANGE: <note>` from 1.0 on (and in the PR that cuts 1.0), `Migration: <note>` before 1.0, which carries the note without triggering the major bump.
+- The release notes list breaking subjects under "Breaking changes" and every `BREAKING CHANGE:` or `Migration:` footer under "Migration notes", ahead of features and fixes (`.github/scripts/release-notes.mjs`). A footer runs until the next trailer git knows (`Signed-off-by:`, `Refs:` and the like), so a note may span lines.
 - There is no CHANGELOG file: the GitHub release notes are the changelog.

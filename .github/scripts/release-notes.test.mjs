@@ -54,7 +54,15 @@ test("no full-diff link on the first release, and unknown types are left out", (
   assert.equal(notes, "## Features\n\n- first (f6)\n");
 });
 
+test("a Migration footer (0.x) adds the note but keeps the commit under its type", () => {
+  const notes = releaseNotes([c("h8", "feat(react): rename tone", "Migration: Chip `tone` is now `variant`.\nReplacement: use variant.")]);
+  assert.doesNotMatch(notes, /## Breaking changes/);
+  assert.match(notes, /## Migration notes\n\n- \*\*rename tone\*\* \(h8\): Chip `tone` is now `variant`\.\n  Replacement: use variant\.\n/);
+  assert.match(notes, /## Features\n\n- rename tone \(h8\)\n/);
+});
+
 test("breakingFooters reads both spellings, several footers and stops at the next token", () => {
   assert.deepEqual(breakingFooters("BREAKING-CHANGE: one\nRefs #3\nBREAKING CHANGE: two\nmore"), ["one", "two\nmore"]);
+  assert.deepEqual(breakingFooters("BREAKING CHANGE: a\nReplacement: b\nSigned-off-by: X <x@y.z>"), ["a\nReplacement: b"]);
   assert.deepEqual(breakingFooters("No footer here.\nbreaking change: lower case is not one"), []);
 });
