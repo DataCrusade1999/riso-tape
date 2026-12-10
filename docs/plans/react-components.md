@@ -838,6 +838,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 - Accept: whole-card link name; locked still links to sign-in; horizontal form when spanning two tracks (container query); tracklist name does not wrap as the cell narrows (40px floor); cassette has the same 520 by 330 ratio at each scale and reels stop in reduced motion.
 
 **Batch 12: Release hardening**
+- Done (2026-12-10, #113) for the release side: the size budget and per-component JS sizes (`scripts/size-report.mjs`), the packed-content check (`scripts/check-pack.mjs`), and the smokes run against the release tarball itself. The README usage guide is still to do.
 - Re-run the Next 16 smoke app against the real package (batch 0 ran it against stubs), size budget check (CSS under 30 KB raw, JS per component reported), README usage guide with the import order (tokens.css, optional grounds.css, then react styles.css, and the layer order block for Tailwind), and `npm pack --dry-run`. There is no CHANGELOG: `release.yml` writes the release notes from Conventional Commit subjects, and publishing is automatic on promotion to `main` (staged on npm until the owner approves it). See open item 15 for when `./react` first ships.
 
 ## 8. Open items and risks
