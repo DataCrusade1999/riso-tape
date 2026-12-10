@@ -20,17 +20,14 @@ export async function check({ dir, log }) {
   log("tokens.css and react/styles.css are in the built CSS");
 
   // 2. Only one copy of React: the package must not bring its own.
-  const tree = JSON.parse(execFileSync("npm", ["ls", "react", "--all", "--json"], { cwd: dir, encoding: "utf8", shell: process.platform === "win32" }));
-  const versions = new Set();
-  (function walk(node) {
-    for (const [name, dep] of Object.entries(node.dependencies ?? {})) {
-      if (name === "react") versions.add(`${dep.version}${dep.deduped ? "" : " (installed)"}`);
-      walk(dep);
-    }
-  })(tree);
-  const installed = [...versions].filter((v) => v.endsWith("(installed)"));
-  assert(installed.length === 1, `expected one installed react, found: ${[...versions].join(", ")}`);
-  log(`one React: ${installed[0]}`);
+  // Count installation paths, not versions: two copies of the same version are still two Reacts.
+  const paths = new Set(
+    execFileSync("npm", ["ls", "react", "--all", "--parseable"], { cwd: dir, encoding: "utf8", shell: process.platform === "win32" })
+      .split(/\r?\n/)
+      .filter((p) => /[\\/]node_modules[\\/]react$/.test(p)),
+  );
+  assert(paths.size === 1, `expected one installed react, found ${paths.size}: ${[...paths].join(", ")}`);
+  log(`one React: ${[...paths][0]}`);
 
   // 3. In a browser: the components are laid out, and a plain button is untouched.
   const reference = await withPage({ dir, command: "npm", args: ["run", "start"], url: "http://127.0.0.1:3200/bare.html" }, (page) =>
