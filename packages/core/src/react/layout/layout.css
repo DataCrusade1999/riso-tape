@@ -1,0 +1,149 @@
+/* Layout primitives (DESIGN.md 2.7 and 2.10, plan 3.1). Pure CSS: responsive behaviour is in
+   media queries, so the components stay server-safe. Query widths are literal breakpoints
+   (var() is not allowed in a query condition); check-css-vars ties them to tokens.json. */
+@layer riso-tape.components {
+  /* Page: fluid margin, 72px bottom padding, centred 2200px content box. */
+  .rt-page {
+    box-sizing: border-box;
+    margin: 0;
+    padding-block: 0 var(--rt-layout-page-bottom);
+    padding-inline: clamp(var(--rt-layout-page-margin-mobile), 3.5vw, var(--rt-layout-page-margin-desktop));
+  }
+
+  .rt-page__box {
+    box-sizing: border-box;
+    max-inline-size: var(--rt-layout-ceiling);
+    margin-inline: auto;
+  }
+
+  .rt-page[data-ceiling="false"] > .rt-page__box {
+    max-inline-size: none;
+  }
+
+  @media (max-width: 600px) {
+    .rt-page {
+      padding-inline: var(--rt-layout-page-margin-mobile);
+    }
+  }
+
+  @media (max-width: 899px) {
+    .rt-page[data-bottom-bar] {
+      padding-block-end: calc(var(--rt-layout-page-bottom) + var(--rt-layout-bottom-bar) + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* Section: the section gap above. */
+  .rt-section {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .rt-section[data-gap] {
+    margin-block-start: var(--_section-gap);
+  }
+
+  /* Grid: one column, 12 from 900px. Each item's span per breakpoint is a custom property;
+     a breakpoint without one inherits the span below it through this chain, and inline
+     style (from the span prop) overrides any link of it. */
+  .rt-grid {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--_gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-grid__item {
+    --_start: auto;
+    --_span-md: 12;
+    --_span-lg: var(--_span-md);
+    --_span-xl: var(--_span-lg);
+    --_span-2xl: var(--_span-xl);
+    --_span-3xl: var(--_span-2xl);
+    --_span-4xl: var(--_span-3xl);
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  @media (min-width: 900px) {
+    .rt-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .rt-grid__item {
+      grid-column: var(--_start) / span var(--_span-md);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .rt-grid__item {
+      grid-column: var(--_start) / span var(--_span-lg);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .rt-grid__item {
+      grid-column: var(--_start) / span var(--_span-xl);
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .rt-grid__item {
+      grid-column: var(--_start) / span var(--_span-2xl);
+    }
+  }
+
+  @media (min-width: 1680px) {
+    .rt-grid__item {
+      grid-column: var(--_start) / span var(--_span-3xl);
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .rt-grid__item {
+      grid-column: var(--_start) / span var(--_span-4xl);
+    }
+  }
+
+  /* Measure: the reading column. */
+  .rt-measure {
+    box-sizing: border-box;
+    max-inline-size: 68ch;
+  }
+
+  .rt-measure[data-max="60"] {
+    max-inline-size: 60ch;
+  }
+
+  .rt-measure[data-max="64"] {
+    max-inline-size: 64ch;
+  }
+
+  /* WrapList: equal items grow from their track minimum; the last row stretches. */
+  .rt-wrap-list {
+    --_track: var(--rt-layout-track-min-card);
+    --_list-gap: var(--_gap);
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--_list-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-wrap-list > * {
+    box-sizing: border-box;
+    flex: 1 1 var(--_track);
+    min-inline-size: min(100%, var(--_track));
+    margin: 0;
+  }
+
+  .rt-wrap-list__item {
+    container-type: inline-size;
+  }
+}

@@ -8,3 +8,8 @@ html {
   min-block-size: 100vh;
   padding: var(--rt-space-24);
 }
+
+/* A layout story brings its own page frame (Page): no extra padding, so the page margin measured is the real one. */
+.sb-ground:has(> .rt-page) {
+  padding: 0;
+}

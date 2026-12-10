@@ -1,0 +1,51 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./layout.stories";
+
+<Meta of={Stories} />
+
+# Layout primitives
+
+`Page`, `Section`, `Grid`, `GridItem`, `Measure`, `WrapList` and `WrapListItem` lay out a page the way `DESIGN.md` 2.10 asks: use the width, leave no hole, keep the margins.
+
+<Canvas of={Stories.Home} />
+
+## When to use
+
+- `Page` once per page, as the frame: fluid margin `clamp(16px, 3.5vw, 64px)`, a flat 16px at 600px and below, 72px bottom padding, and a 2200px content box on ultra-wide screens. Use `as="main"` for the page's main landmark; set `bottomBar` when the page has a bottom bar.
+- `Section` for each group of the page, so the section gap (40, 56, 64, 72px) scales with the width. Name it with `aria-labelledby`.
+- `Grid` and `GridItem` for side-by-side compositions: 12 columns from 900px, one below. Give each item a span per breakpoint (`span={{ md: 12, lg: 6, xl: "main" }}`); a breakpoint left out keeps the one below it.
+- `WrapList` for lists of equal items (tools, cards, panels, counters): items grow from their track minimum and the last row stretches.
+- `Measure` for prose: 68ch, or 60 or 64.
+
+## When not to use
+
+- Don't use `Grid` for a list of equal items: a fixed span leaves a hole in the last row. Use `WrapList`.
+- Don't let prose fill a row on its own from 1120px: pair `Measure` with a side column.
+- Don't nest a second `Page`.
+
+## Common mistakes
+
+- A cell narrower than its track minimum. The spans in 2.10 already keep every panel above it; if a composition can't, give the cell the full row at that breakpoint rather than shrinking it.
+- Putting non-`li` children in `WrapList`. It renders a `ul`; use `WrapListItem`.
+
+## Props
+
+<Controls of={Stories.Home} />
+
+## States
+
+Layout has no interactive states. Hover, focus, disabled, loading, error and empty are not states of these components.
+
+## Keyboard
+
+Nothing to operate: tab order follows the source order, which these components never reorder.
+
+## Accessibility
+
+- `Page as="main"` is the one `main` landmark. `Section` is a `section`, a region only when named.
+- `WrapList` keeps list semantics (`ul` and `li`); `Grid as="ul"` with `GridItem as="li"` does too.
+- Reduced motion and forced colours: nothing moves and nothing is drawn.
+
+## Server or client
+
+Server-safe: no directive, no hooks. Spans are custom properties set inline and read by the CSS, so no JavaScript runs.
