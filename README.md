@@ -46,9 +46,19 @@ import { tokens } from "@datacrusade1999/riso-tape/tokens"; // typed, resolved v
 
 ### React components
 
-The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviour only) import no CSS. Load the one stylesheet once, after the tokens:
+The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviour only) import no CSS. Load the one stylesheet once, after the tokens (and after `grounds.css` if you use section grounds):
 
 ```css
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+Every component rule sits in a `riso-tape` cascade layer, so your own unlayered CSS always wins. With Tailwind v4, declare the layer order once, before any import, so the components override Preflight but your utility classes still override the components:
+
+```css
+@layer theme, base, riso-tape, components, utilities;
+@import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
