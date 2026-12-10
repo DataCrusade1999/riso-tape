@@ -808,6 +808,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 - Accept: all six variants, the three ghost hovers and the three loaders, and every state in Storybook; hover lift 2px, shadow 6px, press 4px verified by computed style; `aria-disabled` focusable; loading keeps the same width and fills the status element; 44px/48px target assertions; reduced motion computed `transition-duration: 0s`; axe clean; Link underline 3px and offset 4px.
 
 **Batch 3: TextField and TextArea** (with `FieldShell` and `focusFirstInvalid`)
+- Shipped (2026-12-10, #91). `FieldShell` stays internal. `className` goes on the wrapper; `inputClassName` and `textAreaClassName` reach the control. The Playwright checks are in `apps/storybook/playwright/field.spec.ts`.
 - Accept: label, helper and error ids wired; error block only when `error` is passed; focus to first invalid; the validate-on-blur recipe story works; phone attributes pass through; 3px error border; placeholder never replaces label; axe clean in each state; scroll-margin rule present in CSS.
 
 **Batch 4: StatusBadge, Chip and Heartbeat**
