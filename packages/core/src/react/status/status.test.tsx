@@ -1,6 +1,7 @@
 // StatusBadge, LiveStatusBadge, deriveStatus, Chip, FilterChip and Heartbeat (plan 3.7, 3.8,
 // 3.17; batch 4).
 import { render, screen } from "@testing-library/react";
+import { StrictMode } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
@@ -90,6 +91,17 @@ describe("LiveStatusBadge", () => {
     expect(region.textContent).toBe("Live");
   });
 
+  test("announce stays silent on mount under StrictMode's replayed effects", async () => {
+    const { advance } = useFakeTimers();
+    render(
+      <StrictMode>
+        <LiveStatusBadge status="live" announce />
+      </StrictMode>,
+    );
+    await advance(0);
+    expect(screen.getByRole("status").textContent).toBe("");
+  });
+
   test("without announce there is no live region", () => {
     render(<LiveStatusBadge status="live" />);
     expect(screen.queryByRole("status")).toBeNull();
@@ -145,6 +157,19 @@ describe("FilterChip", () => {
     expect(chip.getAttribute("data-state")).toBe("on");
   });
 
+  test("asChild puts the check inside the child, before its label", () => {
+    render(
+      <FilterChip asChild>
+        <button type="button" data-own="">
+          Blocked
+        </button>
+      </FilterChip>,
+    );
+    const chip = screen.getByRole("button", { name: "Blocked" });
+    expect(chip.hasAttribute("data-own")).toBe(true);
+    expect(chip.querySelector("svg.rt-chip__check")).not.toBeNull();
+  });
+
   test("a group is labelled and toggles several", async () => {
     const user = userEvent.setup();
     const onValueChange = vi.fn();
@@ -198,6 +223,12 @@ describe("Heartbeat", () => {
     rerender(<Heartbeat status="paused" lastReportAt={Date.now()} reportKey={4} />);
     expect(dot().hasAttribute("data-beat")).toBe(false);
     expect(dot().getAttribute("data-status")).toBe("paused");
+    // Back to live with no new report: no replayed beat; the next report beats.
+    rerender(<Heartbeat status="live" lastReportAt={Date.now()} reportKey={4} />);
+    expect(dot().hasAttribute("data-beat")).toBe(false);
+    await advance(600);
+    rerender(<Heartbeat status="live" lastReportAt={Date.now()} reportKey={5} />);
+    expect(dot().hasAttribute("data-beat")).toBe(true);
   });
 
   test("no report yet", () => {

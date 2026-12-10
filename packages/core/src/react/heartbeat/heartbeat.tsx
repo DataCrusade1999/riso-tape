@@ -26,7 +26,7 @@ export interface HeartbeatProps extends Omit<ComponentProps<"div">, "children"> 
  * dot, Down a navy square, Stale a dotted outline. Client component (timers).
  */
 export function Heartbeat({ status, lastReportAt, reportKey, label, emptyLabel = "No reports yet", className, ...rest }: HeartbeatProps): JSX.Element {
-  const beat = useBeat(reportKey);
+  const beat = useBeat(reportKey, status === "live");
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     setNow(Date.now());

@@ -1,5 +1,5 @@
 "use client";
-import { Toggle, ToggleGroup } from "radix-ui";
+import { Slot, Toggle, ToggleGroup } from "radix-ui";
 import type { ComponentProps, JSX, ReactNode } from "react";
 import { cx } from "../internal/cx";
 
@@ -14,12 +14,13 @@ const Check = (): JSX.Element => (
   </svg>
 );
 
+// Slottable marks the label as the asChild target, so the check stays a sibling inside it.
 /** Filter chip (DESIGN.md 3.6, plan 3.7): a Radix Toggle, outlined when off, navy with a check when on. Client. */
 export function FilterChip({ className, children, ...rest }: FilterChipProps): JSX.Element {
   return (
     <Toggle.Root {...rest} className={cx("rt-chip rt-chip--filter", className)}>
       <Check />
-      {children}
+      <Slot.Slottable>{children}</Slot.Slottable>
     </Toggle.Root>
   );
 }
@@ -40,7 +41,7 @@ export function FilterChipGroupItem({ className, children, ...rest }: FilterChip
   return (
     <ToggleGroup.Item {...rest} className={cx("rt-chip rt-chip--filter", className)}>
       <Check />
-      {children}
+      <Slot.Slottable>{children}</Slot.Slottable>
     </ToggleGroup.Item>
   );
 }

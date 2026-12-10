@@ -7,17 +7,23 @@ export const BEAT_MIN_GAP_MS = 500;
 /**
  * Alternates "a" and "b" each time `reportKey` changes, so CSS can retrigger the beat by
  * switching between two identical keyframe names without remounting. Nothing on mount; a
- * change within BEAT_MIN_GAP_MS of the last beat is ignored.
+ * change within BEAT_MIN_GAP_MS of the last beat is ignored, and so is one while `active` is false.
  */
-export function useBeat(reportKey: unknown): "a" | "b" | undefined {
+export function useBeat(reportKey: unknown, active = true): "a" | "b" | undefined {
   const [beat, setBeat] = useState<"a" | "b" | undefined>(undefined);
   const first = useRef(true);
   const last = useRef(Number.NEGATIVE_INFINITY);
+  // Leaving the active state clears the beat, so coming back does not replay the last one:
+  // only a new report beats again.
+  useEffect(() => {
+    if (!active) setBeat(undefined);
+  }, [active]);
   useEffect(() => {
     if (first.current) {
       first.current = false;
       return;
     }
+    if (!active) return;
     const now = Date.now();
     if (now - last.current < BEAT_MIN_GAP_MS) return;
     last.current = now;

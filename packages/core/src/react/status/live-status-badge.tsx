@@ -21,16 +21,15 @@ export interface LiveStatusBadgeProps extends Omit<StatusBadgeProps, "glyph"> {
  */
 export function LiveStatusBadge({ announce = false, announceEveryMs = 10_000, heartbeat = false, reportKey, ...badge }: LiveStatusBadgeProps): JSX.Element {
   const word = badge.label ?? STATUS_WORDS[badge.status];
-  const beat = useBeat(reportKey);
+  const beat = useBeat(reportKey, heartbeat && badge.status === "live");
   const [spoken, setSpoken] = useState("");
   const lastAt = useRef(Number.NEGATIVE_INFINITY);
-  const mounted = useRef(false);
+  // Compare with the last word rather than counting effect runs, so StrictMode's replayed
+  // mount effect stays silent too.
+  const lastWord = useRef(word);
   useEffect(() => {
-    if (!announce) return;
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (!announce || word === lastWord.current) return;
+    lastWord.current = word;
     const wait = lastAt.current + announceEveryMs - Date.now();
     const speak = () => {
       lastAt.current = Date.now();

@@ -106,10 +106,12 @@
     cursor: not-allowed;
   }
 
+  /* Rows sit a full target apart (the 28px chip plus the rest of its 44px or 48px hit area),
+     so wrapped hit areas never overlap. */
   .rt-chip-group {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--rt-space-8);
+    gap: max(var(--rt-space-8), calc(var(--_target) - 28px)) var(--rt-space-8);
   }
 
   @media (forced-colors: active) {

@@ -35,6 +35,11 @@
     --_edge: var(--rt-component-badge-live-bg);
   }
 
+  /* A beating dot on a navy badge flashes the badge's text colour, not navy, under reduced motion. */
+  .rt-status .rt-beat-dot {
+    --_beat-fill: var(--_fg);
+  }
+
   .rt-status[data-status="paused"] {
     --_edge: var(--rt-color-border-outline);
   }

@@ -8,7 +8,7 @@
     align-items: center;
     gap: var(--rt-space-8) var(--rt-space-12);
     margin: 0;
-    color: var(--rt-color-text-primary);
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
     font-family: var(--rt-font-family-text);
     font-size: 18px;
   }
@@ -54,6 +54,8 @@
     border: var(--rt-component-heartbeat-dot-border) var(--rt-border-style-solid) var(--rt-color-border-strong);
     border-radius: 50%;
     background-color: var(--rt-ink-pink);
+    /* The reduced-motion flash colour; a badge sets its own text colour (status.css). */
+    --_beat-fill: var(--rt-ink-navy);
   }
 
   .rt-heartbeat__dot {
@@ -185,7 +187,7 @@
 
 @keyframes rt-beat-fill-a {
   0% {
-    background-color: var(--rt-ink-navy);
+    background-color: var(--_beat-fill);
   }
 
   100% {
@@ -195,7 +197,7 @@
 
 @keyframes rt-beat-fill-b {
   0% {
-    background-color: var(--rt-ink-navy);
+    background-color: var(--_beat-fill);
   }
 
   100% {
