@@ -141,7 +141,14 @@ export function Button(props: ButtonProps): JSX.Element {
   if (asChild) {
     return (
       <>
-        <Slot.Root {...shared}>{children}</Slot.Root>
+        <Slot.Root {...shared}>
+          {icon ? (
+            <span className="rt-button__icon" aria-hidden="true">
+              {icon}
+            </span>
+          ) : null}
+          <Slot.Slottable>{children}</Slot.Slottable>
+        </Slot.Root>
         {reason}
       </>
     );

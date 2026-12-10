@@ -141,6 +141,17 @@ describe("Button", () => {
     expect(b?.querySelector(".rt-button__reel")?.getAttribute("data-active")).toBe("false");
   });
 
+  test("asChild keeps the icon, inside the child before its text", () => {
+    render(
+      <Button asChild icon={<svg data-testid="glyph" />}>
+        <a href="/copy">Copy</a>
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Copy" });
+    expect(link.firstElementChild?.className).toBe("rt-button__icon");
+    expect(link.querySelector('[data-testid="glyph"]')).not.toBeNull();
+  });
+
   test("a disabled asChild link stops Enter before the child's onKeyDown", async () => {
     const user = userEvent.setup();
     const childKey = vi.fn();
