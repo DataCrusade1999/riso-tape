@@ -1,0 +1,27 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+
+/** Minimum time between two beats: at most two a second, under the 3 flashes a second limit (DESIGN.md 3.16). */
+export const BEAT_MIN_GAP_MS = 500;
+
+/**
+ * Alternates "a" and "b" each time `reportKey` changes, so CSS can retrigger the beat by
+ * switching between two identical keyframe names without remounting. Nothing on mount; a
+ * change within BEAT_MIN_GAP_MS of the last beat is ignored.
+ */
+export function useBeat(reportKey: unknown): "a" | "b" | undefined {
+  const [beat, setBeat] = useState<"a" | "b" | undefined>(undefined);
+  const first = useRef(true);
+  const last = useRef(Number.NEGATIVE_INFINITY);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const now = Date.now();
+    if (now - last.current < BEAT_MIN_GAP_MS) return;
+    last.current = now;
+    setBeat((b) => (b === "a" ? "b" : "a"));
+  }, [reportKey]);
+  return beat;
+}
