@@ -1,6 +1,10 @@
 // The ./react export. Named exports only, no directive here: each component file carries its own.
 // Plan and batch order: docs/plans/react-components.md.
 
+// Button and Link (batch 2), client.
+export { Button, type ButtonProps, type ButtonVariant } from "./button/button";
+export { Link, type LinkProps } from "./link/link";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";

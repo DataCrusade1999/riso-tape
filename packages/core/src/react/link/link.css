@@ -1,0 +1,67 @@
+/* Link (DESIGN.md 3.3 and 2.7, plan 3.3). Follows the section ground's link ink when there is one. */
+@layer riso-tape.components {
+  .rt-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rt-space-4);
+    min-block-size: var(--_target);
+    color: var(--rt-ground-link, var(--rt-color-link-default));
+    font-family: inherit;
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--rt-border-width-link-underline);
+    text-underline-offset: var(--rt-space-4);
+    cursor: pointer;
+  }
+
+  .rt-link:visited {
+    color: var(--rt-ground-link, var(--rt-color-link-default));
+  }
+
+  .rt-link[data-inline] {
+    display: inline;
+    min-block-size: 0;
+  }
+
+  .rt-link[data-nav] {
+    text-underline-offset: var(--rt-component-nav-underline-offset);
+  }
+
+  .rt-link[aria-current="page"] {
+    color: var(--rt-color-text-primary);
+    font-weight: 800;
+    text-decoration-color: var(--rt-component-nav-current-underline-color);
+    text-decoration-thickness: var(--rt-component-nav-current-underline-width);
+  }
+
+  @media (hover: hover) {
+    .rt-link:hover {
+      color: var(--rt-color-link-hover);
+      text-decoration-color: var(--rt-color-link-underline-hover);
+    }
+  }
+
+  .rt-link:active {
+    color: var(--rt-color-link-hover);
+    text-decoration-color: var(--rt-color-link-underline-hover);
+  }
+
+  .rt-link:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  .rt-link__external {
+    inline-size: var(--rt-space-16);
+    block-size: var(--rt-space-16);
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .rt-link {
+      color: LinkText;
+      text-decoration-color: LinkText;
+    }
+  }
+}

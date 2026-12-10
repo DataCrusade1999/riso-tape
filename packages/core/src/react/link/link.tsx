@@ -1,0 +1,55 @@
+"use client";
+import { Slot } from "radix-ui";
+import type { ComponentProps, JSX } from "react";
+import { cx } from "../internal/cx";
+
+export interface LinkProps extends ComponentProps<"a"> {
+  /** Leaves the site: adds the 16px external glyph and rel="noopener noreferrer". With target="_blank" it also says "(opens in a new tab)" to assistive tech. */
+  external?: boolean;
+  /** Navigation link: 6px underline offset. Mark the current page with aria-current="page". */
+  nav?: boolean;
+  /** Inside prose: drops the 44px standalone target height (the WCAG inline exception). */
+  inline?: boolean;
+  /** Render the child (a router link such as Next's Link) with this look, via Radix Slot. */
+  asChild?: boolean;
+  /** Text for "(opens in a new tab)". Default "(opens in a new tab)". */
+  newTabLabel?: string;
+}
+
+/**
+ * Link (DESIGN.md 3.3, plan 3.3): deep blue with a 3px underline at 4px offset; hover turns
+ * the ink navy and the underline pink. No visited colour and no disabled state (remove a
+ * link that goes nowhere). Client component (Radix Slot for asChild).
+ */
+export function Link({
+  external = false,
+  nav = false,
+  inline = false,
+  asChild = false,
+  newTabLabel = "(opens in a new tab)",
+  className,
+  children,
+  rel,
+  ...rest
+}: LinkProps): JSX.Element {
+  const newTab = rest.target === "_blank";
+  const shared = {
+    ...rest,
+    className: cx("rt-link", className),
+    "data-nav": nav ? "" : undefined,
+    "data-inline": inline ? "" : undefined,
+    rel: external ? cx(rel, "noopener", "noreferrer") : rel,
+  };
+  if (asChild) return <Slot.Root {...shared}>{children}</Slot.Root>;
+  return (
+    <a {...shared}>
+      {children}
+      {external ? (
+        <svg className="rt-link__external" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+      ) : null}
+      {external && newTab ? <span className="rt-visually-hidden"> {newTabLabel}</span> : null}
+    </a>
+  );
+}
