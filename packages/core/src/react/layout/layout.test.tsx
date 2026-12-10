@@ -1,8 +1,6 @@
 // Layout primitives (plan 3.1): class, attribute and custom-property output. The real layout
 // (columns, margins, ceiling) is checked by Playwright on the built Storybook.
 import { render } from "@testing-library/react";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
 import { describe, expect, test } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
 import { expectCleanHydration } from "../../../test/react/ssr";
@@ -12,8 +10,8 @@ import { Page } from "./page";
 import { Section } from "./section";
 import { NAMED_SPANS, spanVars, TRACK_MIN, trackValue } from "./spans";
 import { WrapList, WrapListItem } from "./wrap-list";
+import tokens from "../../../../../tokens/tokens.json";
 
-const tokens = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../../tokens/tokens.json", import.meta.url)), "utf8"));
 
 describe("Page", () => {
   test("renders the frame and the content box, with the ceiling on by default", () => {
