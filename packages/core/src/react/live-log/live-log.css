@@ -1,0 +1,269 @@
+/* LiveLog (DESIGN.md 3.15, plan 3.16). The frame is a fixed height of --_rows rows; below its
+   440px track minimum a row takes the two-line form. */
+@layer riso-tape.components {
+  .rt-log {
+    box-sizing: border-box;
+    display: grid;
+    gap: var(--rt-space-8);
+    margin: 0;
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-log__bar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-8) var(--rt-space-16);
+    background-color: var(--rt-color-surface-page);
+  }
+
+  .rt-log__pause {
+    box-sizing: border-box;
+    min-block-size: var(--_target);
+    margin: 0;
+    padding: 0 var(--rt-space-16);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .rt-log__pause[data-state="on"] {
+    background-color: var(--rt-color-fill-primary);
+    color: var(--rt-color-fill-on-primary);
+  }
+
+  .rt-log__pause:focus-visible,
+  .rt-log__domain-toggle:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  .rt-log__waiting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-8);
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .rt-log__frame {
+    --_rows: var(--rt-component-log-rows-desktop);
+    --_row: var(--rt-component-log-row-min-height);
+    box-sizing: border-box;
+    block-size: calc(var(--_rows) * var(--_row) + 2 * var(--rt-border-width-thin));
+    overflow: hidden;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-surface-raised);
+    container-type: inline-size;
+  }
+
+  .rt-log__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-log__row {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: var(--rt-component-log-time-width) var(--rt-component-log-source-width) minmax(0, 1fr) var(--rt-component-log-chip-width);
+    align-items: center;
+    gap: var(--rt-space-12);
+    min-block-size: var(--_row);
+    padding: var(--rt-space-4) var(--rt-space-12);
+    border-block-end: 1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-color-border-strong) calc(var(--rt-component-log-row-rule-opacity) * 100%), transparent);
+  }
+
+  .rt-log__row[data-new] {
+    animation: rt-log-row-in var(--rt-motion-duration-row-in) var(--rt-motion-easing-out);
+  }
+
+  .rt-log__time {
+    font-family: var(--rt-font-family-mono);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rt-log__source {
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rt-log__domain,
+  .rt-log__domain-toggle {
+    font-family: var(--rt-font-family-mono);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .rt-log__domain-toggle {
+    display: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .rt-log__result {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rt-space-8);
+    padding: var(--rt-space-2) var(--rt-space-8);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) transparent;
+    border-radius: var(--rt-component-chip-radius);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .rt-log__result[data-result="allowed"] {
+    border-color: var(--rt-color-border-strong);
+  }
+
+  .rt-log__result[data-result="cached"] {
+    border-color: var(--rt-color-border-outline);
+    border-style: var(--rt-border-style-dotted);
+  }
+
+  /* Blocked: a 24px blue square with a 12px pink square overprinted. */
+  .rt-log__mark {
+    position: relative;
+    inline-size: var(--rt-component-log-mark-size);
+    block-size: var(--rt-component-log-mark-size);
+    flex: none;
+    background-color: var(--rt-ink-blue);
+  }
+
+  .rt-log__mark::after {
+    content: "";
+    position: absolute;
+    inset: calc((var(--rt-component-log-mark-size) - var(--rt-component-log-mark-ink-size)) / 2);
+    background-color: var(--rt-ink-pink);
+    mix-blend-mode: multiply;
+  }
+
+  .rt-log__empty,
+  .rt-log__skeleton {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    block-size: 100%;
+    margin: 0;
+    background-image: radial-gradient(var(--rt-ink-blue) 1px, transparent 1.5px);
+    background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .rt-log__empty {
+    padding: var(--rt-space-16);
+    text-align: center;
+  }
+
+  .rt-log__error {
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 600px) {
+    .rt-log__frame {
+      --_rows: var(--rt-component-log-rows-mobile);
+      --_row: var(--rt-component-log-row-min-height-mobile);
+    }
+  }
+
+  /* Narrower than the 440px track minimum: two lines, time and chip, then the subject. */
+  @container (max-width: 439px) {
+    .rt-log__row {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "time source result" "subject subject subject";
+      row-gap: var(--rt-space-4);
+    }
+
+    .rt-log__time {
+      grid-area: time;
+    }
+
+    .rt-log__source {
+      grid-area: source;
+    }
+
+    .rt-log__result {
+      grid-area: result;
+    }
+
+    .rt-log__domain {
+      display: none;
+    }
+
+    .rt-log__domain-toggle {
+      display: block;
+      grid-area: subject;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .rt-log__row[data-open] .rt-log__domain-toggle {
+      white-space: normal;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rt-log__frame,
+    .rt-log__result {
+      border-color: CanvasText;
+    }
+
+    .rt-log__mark,
+    .rt-log__mark::after {
+      background-color: CanvasText;
+    }
+
+    .rt-log__mark::after {
+      background-color: Canvas;
+    }
+  }
+
+  /* Reduced motion: no slide-in; the tick is 5 seconds, so rows arrive in batches. */
+  @media (prefers-reduced-motion: reduce) {
+    .rt-log__row[data-new] {
+      animation: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-log__row[data-new] {
+    animation: none;
+  }
+}
+
+@keyframes rt-log-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--rt-motion-distance-row-enter)));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
