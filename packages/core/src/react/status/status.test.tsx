@@ -102,6 +102,15 @@ describe("LiveStatusBadge", () => {
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
+  test("heartbeat stays still on mount under StrictMode", () => {
+    const { container } = render(
+      <StrictMode>
+        <LiveStatusBadge status="live" heartbeat reportKey={1} />
+      </StrictMode>,
+    );
+    expect(container.querySelector(".rt-beat-dot")?.hasAttribute("data-beat")).toBe(false);
+  });
+
   test("without announce there is no live region", () => {
     render(<LiveStatusBadge status="live" />);
     expect(screen.queryByRole("status")).toBeNull();

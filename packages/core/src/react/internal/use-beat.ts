@@ -11,7 +11,8 @@ export const BEAT_MIN_GAP_MS = 500;
  */
 export function useBeat(reportKey: unknown, active = true): "a" | "b" | undefined {
   const [beat, setBeat] = useState<"a" | "b" | undefined>(undefined);
-  const first = useRef(true);
+  // The key seen at mount: compared, not counted, so StrictMode's replayed effect stays silent.
+  const lastKey = useRef(reportKey);
   const last = useRef(Number.NEGATIVE_INFINITY);
   // Leaving the active state clears the beat, so coming back does not replay the last one:
   // only a new report beats again.
@@ -19,10 +20,8 @@ export function useBeat(reportKey: unknown, active = true): "a" | "b" | undefine
     if (!active) setBeat(undefined);
   }, [active]);
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
+    if (Object.is(reportKey, lastKey.current)) return;
+    lastKey.current = reportKey;
     if (!active) return;
     const now = Date.now();
     if (now - last.current < BEAT_MIN_GAP_MS) return;

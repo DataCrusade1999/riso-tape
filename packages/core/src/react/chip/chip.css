@@ -119,6 +119,12 @@
       border-color: CanvasText;
     }
 
+    /* Backgrounds are remapped to Canvas: keep the Down square's shape with a system colour. */
+    .rt-chip__square {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
     .rt-chip--filter[data-state="on"] {
       border-width: var(--rt-border-width-strong);
     }
