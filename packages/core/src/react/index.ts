@@ -5,6 +5,11 @@
 export { Button, type ButtonProps, type ButtonVariant } from "./button/button";
 export { Link, type LinkProps } from "./link/link";
 
+// TextField and TextArea (batch 3), client; focusFirstInvalid is server-safe.
+export { type FieldCommon, TextField, type TextFieldProps } from "./field/text-field";
+export { TextArea, type TextAreaProps } from "./field/text-area";
+export { focusFirstInvalid } from "./field/focus-first-invalid";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
