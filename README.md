@@ -91,6 +91,6 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 
 ## Contributing
 
-Questions, ideas and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only. Changes go through a PR into `dev` and must pass CI. New functionality must come with tests in `packages/core/test`; `npm run check` runs the build, the contrast gate and the tests. For security reports, see [SECURITY.md](SECURITY.md).
+Questions, ideas and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only. Changes go through a PR into `dev` and must pass CI. New functionality must come with tests in `packages/core/test`; `npm run check` runs the build, the contrast gate and the tests. What counts as a breaking change, and how releases are versioned: [docs/versioning.md](docs/versioning.md). For security reports, see [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE) © Ashutosh Pandey

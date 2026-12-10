@@ -4,6 +4,10 @@
 
 Closes #<!-- issue number -->
 
+## Migration (breaking changes only)
+
+<!-- Delete unless the change is breaking (docs/versioning.md): before 1.0 that is a `feat` with no `!`, from 1.0 a title with `!`. What consumers search for and what they write instead. /merge-pr puts this into the squash commit as its footer: `Migration:` before 1.0, `BREAKING CHANGE:` from 1.0. -->
+
 ## Type of change
 
 - [ ] Feature
