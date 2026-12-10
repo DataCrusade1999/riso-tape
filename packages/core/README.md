@@ -62,7 +62,7 @@ const shell = new RisoMaterial({ ink: "#ff48b0", shade: "#1d2340", density: 1.9,
 const overprint = new RisoMaterial({ ink: "#0078bf", multiply: true, tone: 0.35 });
 ```
 
-Options: `ink` (default token blue), `shade` (dot colour in solid mode), `multiply` (overprint onto what is already drawn), `halftone` (print only the dots), `tone` (fixed shade 0 to 1 instead of lighting), `density`, `offset` (misregistration in CSS px), `dot` (dither cell in CSS px, default 6, scaled by the pixel ratio), `lightDirection`, `side`. Each is also a property you can change later; colours and vectors change in place (`material.ink.set(...)`). The dark-theme palette is `tokens.dither.shader["palette-dark"]` in `./tokens`.
+Options: `ink` (default token blue), `shade` (dot colour in solid mode; by default the dots follow the ink), `multiply` (overprint onto what is already drawn), `halftone` (print only the dots), `tone` (fixed shade 0 to 1 instead of lighting), `density`, `offset` (misregistration in CSS px), `dot` (dither cell in CSS px, default 6, scaled by the pixel ratio), `lightDirection`, `side`. Each is also a property you can change later; `ink`, `offset` and `lightDirection` change in place (`material.ink.set(...)`), and `shade` is assigned (`material.shade = "#1d2340"`, or `null` to follow the ink). The dark-theme palette is `tokens.dither.shader["palette-dark"]` in `./tokens`.
 
 In React Three Fiber, register it once and use it as JSX:
 
@@ -78,7 +78,7 @@ declare module "@react-three/fiber" {
 <mesh><torusGeometry /><risoMaterial ink="#ff48b0" multiply offset={[3, -2]} /></mesh>
 ```
 
-three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests and the playground build before a release. That catches API and type breaks, not shader breaks: the tests run without WebGL, so nothing compiles the GLSL yet.
+three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests before a release. That catches API and type breaks, not shader breaks: the tests run without WebGL, so nothing compiles the GLSL yet. The playground builds with its own lockfile's three, which can differ from the version the tests used.
 
 Notes on the Tailwind mapping:
 

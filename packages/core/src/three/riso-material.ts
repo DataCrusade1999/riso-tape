@@ -19,8 +19,8 @@ export const RISO_DEFAULT_DOT = 6;
 export interface RisoMaterialParameters {
   /** Main ink. Default: the token blue. */
   ink?: ColorRepresentation;
-  /** Ink of the dither dots in shaded areas (solid mode). Default: the initial ink, so no visible dots. */
-  shade?: ColorRepresentation;
+  /** Ink of the dither dots in shaded areas (solid mode). Default: none, the dots follow the ink, so none show. */
+  shade?: ColorRepresentation | null;
   /** Overprint: multiply onto whatever is already drawn (paper or another ink). */
   multiply?: boolean;
   /** Print only the dots and leave the rest unprinted. Otherwise a solid fill with shade dots. */
@@ -54,6 +54,7 @@ const vertexShader = /* glsl */ `
 const fragmentShader = /* glsl */ `
   uniform vec3 uInk;
   uniform vec3 uShade;
+  uniform float uShadeOwn;
   uniform vec3 uLightDir;
   uniform float uDensity;
   uniform float uHalftone;
@@ -75,7 +76,7 @@ const fragmentShader = /* glsl */ `
     if (uHalftone > 0.5) {
       if (dark <= t) discard;
     } else if (dark > t) {
-      col = uShade;
+      col = uShadeOwn > 0.5 ? uShade : uInk;
     }
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
@@ -98,6 +99,7 @@ export class RisoMaterial extends ShaderMaterial {
       uniforms: {
         uInk: { value: ink },
         uShade: { value: new Color(parameters.shade ?? ink) },
+        uShadeOwn: { value: parameters.shade == null ? 0 : 1 },
         uLightDir: { value: new Vector3(...(parameters.lightDirection ?? [-0.35, 0.55, 0.8])).normalize() },
         uDensity: { value: parameters.density ?? 1 },
         uHalftone: { value: parameters.halftone ? 1 : 0 },
@@ -118,9 +120,17 @@ export class RisoMaterial extends ShaderMaterial {
   get ink(): Color {
     return this.uniforms.uInk!.value;
   }
-  /** Ink of the shade dots in solid mode. */
-  get shade(): Color {
-    return this.uniforms.uShade!.value;
+  /**
+   * Ink of the shade dots in solid mode, or null while they follow the ink. Assign to change it
+   * (`material.shade = "#1d2340"`, or `null` to follow the ink again), so R3F's `shade` prop works
+   * whether or not the ink changes later.
+   */
+  get shade(): Color | null {
+    return this.uniforms.uShadeOwn!.value > 0.5 ? this.uniforms.uShade!.value : null;
+  }
+  set shade(color: ColorRepresentation | null) {
+    if (color != null) this.uniforms.uShade!.value.set(color);
+    this.uniforms.uShadeOwn!.value = color == null ? 0 : 1;
   }
   /** Misregistration in CSS px. */
   get offset(): Vector2 {

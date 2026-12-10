@@ -13,8 +13,8 @@ describe("defaults", () => {
   test("a bare material prints solid token blue, lit by the scene, 6px cells", () => {
     const m = new RisoMaterial();
     expect(m.ink.getHexString()).toBe(RISO_DEFAULT_INK.slice(1));
-    expect(m.shade.equals(m.ink)).toBe(true);
-    expect(m.shade).not.toBe(m.ink);
+    expect(m.shade).toBeNull();
+    expect(m.uniforms.uShadeOwn!.value).toBe(0);
     expect(m.dot).toBe(6);
     expect(m.tone).toBeNull();
     expect(m.density).toBe(1);
@@ -43,6 +43,8 @@ describe("parameters", () => {
     });
     expect(m.uniforms.uInk!.value.getHexString()).toBe("ff48b0");
     expect(m.uniforms.uShade!.value.getHexString()).toBe("1d2340");
+    expect(m.uniforms.uShadeOwn!.value).toBe(1);
+    expect(m.shade?.getHexString()).toBe("1d2340");
     expect(m.uniforms.uHalftone!.value).toBe(1);
     expect(m.uniforms.uTone!.value).toBe(0.3);
     expect(m.uniforms.uDensity!.value).toBe(1.9);
@@ -71,6 +73,25 @@ describe("properties, as R3F sets them", () => {
     expect(m.uniforms.uOffsetPx!.value.toArray()).toEqual([4, -3]);
   });
 
+  test("an ink-only update keeps the shade dots on the ink, as with the constructor (R3F builds with no args)", () => {
+    const m = new RisoMaterial();
+    m.ink.set("#ff48b0");
+    expect(m.shade).toBeNull();
+    expect(m.uniforms.uShadeOwn!.value).toBe(0);
+  });
+
+  test("shade is assigned, and null makes it follow the ink again", () => {
+    const m = new RisoMaterial({ ink: "#ff48b0" });
+    m.shade = "#1d2340";
+    expect(m.shade?.getHexString()).toBe("1d2340");
+    expect(m.uniforms.uShadeOwn!.value).toBe(1);
+    m.shade?.set("#0078bf");
+    expect(m.uniforms.uShade!.value.getHexString()).toBe("0078bf");
+    m.shade = null;
+    expect(m.shade).toBeNull();
+    expect(m.uniforms.uShadeOwn!.value).toBe(0);
+  });
+
   test("scalar and boolean setters write the uniforms and blending", () => {
     const m = new RisoMaterial();
     const version = m.version;
@@ -93,8 +114,9 @@ describe("properties, as R3F sets them", () => {
   });
 
   test("clone keeps the values and owns its own uniforms", () => {
-    const m = new RisoMaterial({ ink: "#ff48b0", multiply: true, dot: 3 });
+    const m = new RisoMaterial({ ink: "#ff48b0", shade: "#1d2340", multiply: true, dot: 3 });
     const c = m.clone();
+    expect(c.shade?.getHexString()).toBe("1d2340");
     expect(c).toBeInstanceOf(RisoMaterial);
     expect(c.ink.getHexString()).toBe("ff48b0");
     expect(c.multiply).toBe(true);
