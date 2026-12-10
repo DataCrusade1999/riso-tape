@@ -11,50 +11,6 @@
     }
   }
 
-  /* Layout rhythm (DESIGN.md 2.7, 2.10): the grid gap and the section gap grow with the width. */
-  :root {
-    --_gap: var(--rt-layout-grid-gap-md);
-    --_section-gap: var(--rt-layout-section-gap-mobile);
-  }
-
-  @media (min-width: 900px) {
-    :root {
-      --_section-gap: var(--rt-layout-section-gap-desktop);
-    }
-  }
-
-  @media (min-width: 1120px) {
-    :root {
-      --_gap: var(--rt-layout-grid-gap-lg);
-    }
-  }
-
-  @media (min-width: 1280px) {
-    :root {
-      --_gap: var(--rt-layout-grid-gap-xl);
-    }
-  }
-
-  @media (min-width: 1440px) {
-    :root {
-      --_gap: var(--rt-layout-grid-gap-2xl);
-      --_section-gap: var(--rt-layout-section-gap-wide);
-    }
-  }
-
-  @media (min-width: 1680px) {
-    :root {
-      --_gap: var(--rt-layout-grid-gap-3xl);
-      --_section-gap: var(--rt-layout-section-gap-ultra);
-    }
-  }
-
-  @media (min-width: 1920px) {
-    :root {
-      --_gap: var(--rt-layout-grid-gap-4xl);
-    }
-  }
-
   .rt-visually-hidden {
     position: absolute;
     inline-size: 1px;
