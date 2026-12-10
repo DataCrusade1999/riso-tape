@@ -10,7 +10,7 @@ Every component in the `./react` export meets this contract before its PR merges
 ## 2. API
 
 - Props are typed and every public prop has a JSDoc comment saying what it does and its default.
-- The API is small. Props extend the native element's props (`ComponentPropsWithoutRef<"button">`), so `className`, `style`, `data-*`, `aria-*` and `ref` pass through. Add a prop only for something the native element cannot express.
+- The API is small. Props extend the native element's props with `ComponentProps<"button">` (React 19: `ref` is a plain prop, and `ComponentPropsWithoutRef` would drop it), so `className`, `style`, `data-*`, `aria-*` and `ref` pass through. Add a prop only for something the native element cannot express.
 - Exports are flat and named (`DialogContent`, not `Dialog.Content`); no default exports. The component is exported from `src/react/index.ts`.
 - English default strings sit on optional props (`pauseLabel`, `retryLabel`). There is no labels context.
 - It is either **server-safe** (no directive, no hooks, no Radix, no required function props) or **client** (`"use client"` as its first line). Its docs page says which. Helpers a Server Component might call live in files with no directive. `check-react-dist` enforces the split.
@@ -26,7 +26,7 @@ Every component in the `./react` export meets this contract before its PR merges
 - Plain CSS in the component's folder, classes prefixed `rt-`, every rule inside the `riso-tape` cascade layer.
 - Colour comes from the semantic `--rt-color-*` roles; raw `--rt-ink-*` only for ink decoration (dither, ghosts, overprint, loader bars). No colour literals and no `var()` that is not a token, a grounds variable or a private `--_x`. `check-css-vars` and `check-react-dist` enforce both.
 - The design bans hold (`.claude/rules/design.md`): pink never carries text, no green, red only for failures, a word and a shape on every status, display faces only at 40px and up, no letter-spacing, no uppercase, no blur shadows.
-- A new text-on-fill pair is added to `DESIGN.md` 2.3 and `contrast-pairs.json` in the same PR.
+- A new text-on-fill pair is added in the same PR, following "Adding a token" in `docs/tokens.md`: `DESIGN.md` 2.3, `contrast-pairs.json` and the pair count in `test/build.test.mjs`.
 - Semantic roles only: native elements first, ARIA only to add what HTML lacks, Radix attributes never stripped. The full checklist is `docs/accessibility.md`.
 
 ## 5. Tests
@@ -42,9 +42,9 @@ Beside the source as `<name>.test.tsx`, using the helpers in `packages/core/test
 
 ## 6. Storybook
 
-- A stories file next to the component (`button/button.stories.tsx`), using `preview.meta` and `meta.story`.
+- A stories file in `apps/storybook/stories/` (`button.stories.tsx`), importing the component from `@datacrusade1999/riso-tape/react` (the built package, as a consumer would) and using `preview.meta` and `meta.story`. Stories stay out of `packages/core`, so the package has no Storybook imports.
 - A `States` story that renders the whole state matrix on one canvas, plus one story per variant or composition the acceptance list names.
-- A docs page (`<name>.mdx`) copied from `apps/storybook/templates/component-docs.mdx`, filled in: purpose, when to use, when not to use, common mistakes, props, states, keyboard map, accessibility notes, server-safe or client.
+- A docs page (`apps/storybook/stories/<name>.mdx`) copied from `apps/storybook/templates/component-docs.mdx`, filled in: purpose, when to use, when not to use, common mistakes, props, states, keyboard map, accessibility notes, server-safe or client.
 
 ## 7. Review
 
