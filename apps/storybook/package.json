@@ -4,10 +4,13 @@
   "type": "module",
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build": "storybook build -o storybook-static"
+    "build": "storybook build -o storybook-static",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@datacrusade1999/riso-tape": "*",
+    "@playwright/test": "^1.65.2",
     "@storybook/addon-a11y": "^11.0.3",
     "@storybook/addon-docs": "^11.0.3",
     "@storybook/react-vite": "^11.0.3",
