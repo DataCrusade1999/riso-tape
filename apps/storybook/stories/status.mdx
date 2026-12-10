@@ -1,0 +1,69 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./status.stories";
+
+<Meta of={Stories} />
+
+# StatusBadge, Chip and Heartbeat
+
+`StatusBadge` shows the state of a live source; `Chip` tags an item; `FilterChip` toggles a filter; `Heartbeat` shows that reports are arriving. Every status has a word and its own glyph and border, so none relies on colour.
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- `StatusBadge` for a source's state: Live (data arrived within the interval), Paused (the user paused), Down (the source reported a failure), Stale (no report for more than two intervals; add the age, "Stale, 3 min"), Cached (a stored copy on purpose). `deriveStatus` picks one from the last report time and the interval.
+- `LiveStatusBadge` when the badge changes while the page is open: `announce` speaks changes politely, at most once every 10 seconds; `heartbeat` makes the Live dot beat on each report.
+- `Chip` for a tag: Public (solid), Sign in (outline), Down (red with a square).
+- `FilterChipGroup` and `FilterChipGroupItem` for a row of filters; `FilterChip` for one.
+- `Heartbeat` beside a stream's counters: the dot, the word and "Last report 12s ago".
+
+<Canvas of={Stories.Live} />
+
+## When not to use
+
+- Don't use `LiveStatusBadge` with `announce` for a badge that never changes: a static `StatusBadge` has no role.
+- Don't make a chip a link or a button: static chips are not focusable. Use `FilterChip` for a toggle.
+
+## Common mistakes
+
+- A status shown by colour alone. Keep the word; the glyph and border come with it.
+- Pink for Down. Down is red with navy text.
+- Announcing every report. The badge changes at most once per report interval, and announcements at most every 10 seconds.
+
+## Props
+
+<Controls of={Stories.Playground} />
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | yes | Each status: its fill or border, word and glyph |
+| Hover | filter chips only | Sunk fill when off |
+| Active | filter chips only | Presses 1px |
+| Focus | filter chips only | 3px ring in `--rt-color-focus-ring`, offset 3px |
+| Disabled | filter chips only | Dashed dim border, dim text |
+| Loading | no | The parent shows a skeleton |
+| Error | Down | Red fill, navy text, navy square |
+| Empty | Heartbeat | "No reports yet" |
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| Tab | Moves to a filter chip group (badges and static chips are not focusable) |
+| Arrow keys | Move between chips in a group |
+| Space, Enter | Toggle the focused filter chip |
+
+## Accessibility
+
+- Role and name: `StatusBadge` and `Chip` are plain text with no role; the word is in the text. Filter chips are buttons with `aria-pressed` (Radix Toggle); a multiple group has `role="toolbar"`; give it an `aria-label`.
+- `LiveStatusBadge announce` adds a visually hidden polite `role="status"` region. Nothing is spoken on mount. `Heartbeat` is not a live region.
+- Reduced motion: no scale and no ring; the dot fills navy for 900ms on each report.
+- Forced colours: borders and glyphs use `CanvasText`, so each status keeps its shape.
+- Safety: a dot beats at most twice a second, under the three-flashes limit.
+- Targets: filter chips get a 44px hit area (48px on a coarse pointer or at 600px and below).
+
+## Server or client
+
+`StatusBadge`, `Chip` and `deriveStatus` are server-safe. `LiveStatusBadge`, `FilterChip`, `FilterChipGroup` and `Heartbeat` are client components (`"use client"`).

@@ -10,6 +10,22 @@ export { type FieldCommon, TextField, type TextFieldProps } from "./field/text-f
 export { TextArea, type TextAreaProps } from "./field/text-area";
 export { focusFirstInvalid } from "./field/focus-first-invalid";
 
+// Status, chips and heartbeat (batch 4). StatusBadge, Chip and deriveStatus are server-safe;
+// LiveStatusBadge, FilterChip and Heartbeat are client.
+export { STATUS_WORDS, type Status, StatusBadge, type StatusBadgeProps } from "./status/status-badge";
+export { LiveStatusBadge, type LiveStatusBadgeProps } from "./status/live-status-badge";
+export { type DeriveStatusInput, deriveStatus } from "./status/derive-status";
+export { Chip, type ChipProps } from "./chip/chip";
+export {
+  FilterChip,
+  FilterChipGroup,
+  FilterChipGroupItem,
+  type FilterChipGroupItemProps,
+  type FilterChipGroupProps,
+  type FilterChipProps,
+} from "./chip/filter-chip";
+export { Heartbeat, type HeartbeatProps, type HeartbeatStatus } from "./heartbeat/heartbeat";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
