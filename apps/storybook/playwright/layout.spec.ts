@@ -6,13 +6,14 @@ import { expectNoAxeViolations, expectNoHorizontalScroll, openStory } from "./he
 const HOME = "layout-compositions--home";
 const DASHBOARD = "layout-compositions--tool-dashboard";
 const BLOG_INDEX = "layout-compositions--blog-index";
+const FORMS = "layout-compositions--forms";
 const ALL = [
   HOME,
   DASHBOARD,
   BLOG_INDEX,
   "layout-compositions--blog-post",
   "layout-compositions--resume",
-  "layout-compositions--forms",
+  FORMS,
   "layout-compositions--named-spans",
 ];
 
@@ -46,13 +47,17 @@ for (const [width, columns] of CARD_COLUMNS) {
   });
 }
 
-test(`${HOME}: the last row stretches to the end of the list`, async ({ page }) => {
-  await openStory(page, HOME, { width: 1440 });
-  const { listRight, lastRight } = await page.getByTestId("tools").evaluate((list) => ({
+test(`${HOME}: the incomplete last row stretches to the end of the list`, async ({ page }) => {
+  // 12 tools in 5 columns at 2328px: the last row holds 2, which must grow to fill it.
+  await openStory(page, HOME, { width: 2328 });
+  const { listRight, lastRight, firstWidth, lastWidth } = await page.getByTestId("tools").evaluate((list) => ({
     listRight: Math.round(list.getBoundingClientRect().right),
     lastRight: Math.round(list.lastElementChild!.getBoundingClientRect().right),
+    firstWidth: list.firstElementChild!.getBoundingClientRect().width,
+    lastWidth: list.lastElementChild!.getBoundingClientRect().width,
   }));
   expect(lastRight, `story "${HOME}" last tool row ends short of the list`).toBe(listRight);
+  expect(lastWidth, `story "${HOME}" last row did not stretch`).toBeGreaterThan(firstWidth * 2);
 });
 
 for (const width of [390, 600]) {
@@ -134,3 +139,9 @@ for (const story of ALL) {
     await expectNoAxeViolations(page, story);
   });
 }
+
+test(`${FORMS}: the form stays at most 560px wide at 1920px`, async ({ page }) => {
+  await openStory(page, FORMS, { width: 1920 });
+  const width = await page.getByTestId("form-box").evaluate((el) => el.getBoundingClientRect().width);
+  expect(width, `story "${FORMS}" form width`).toBeLessThanOrEqual(560);
+});

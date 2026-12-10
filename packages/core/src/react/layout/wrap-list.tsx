@@ -22,7 +22,8 @@ export function WrapList({ trackMin, gap = "grid", className, style, ...rest }: 
     "--_track": trackValue(trackMin),
     ...(gap === "grid" ? {} : { "--_list-gap": `${gap}px` }),
   } as CSSProperties;
-  return <ul {...rest} className={cx("rt-wrap-list", className)} style={{ ...vars, ...style }} />;
+  // role="list": WebKit drops list semantics from a ul with list-style: none.
+  return <ul role="list" {...rest} className={cx("rt-wrap-list", className)} style={{ ...vars, ...style }} />;
 }
 
 export type WrapListItemProps = ComponentProps<"li">;

@@ -112,10 +112,10 @@ function BlogPostLayout(): JSX.Element {
   return (
     <Page as="main">
       <Grid data-testid="post">
-        <GridItem span={{ md: 12, lg: "wide", xl: 3 }} as="aside" aria-label="Contents">
+        <GridItem span={{ md: 12, lg: "rail", xl: 3 }} as="aside" aria-label="Contents">
           <Block label="Contents" height={240} />
         </GridItem>
-        <GridItem span={{ md: 12, lg: "rail", xl: 6 }} as="article">
+        <GridItem span={{ md: 12, lg: "wide", xl: 6 }} as="article">
           <Measure>
             <p>{PROSE.repeat(6)}</p>
           </Measure>
@@ -150,7 +150,9 @@ function FormLayout(): JSX.Element {
     <Page as="main">
       <Grid data-testid="form">
         <GridItem span={{ md: 12, lg: 5 }}>
-          <Block label="Form (at most 560px)" height={420} />
+          <div style={{ maxInlineSize: "560px" }} data-testid="form-box">
+            <Block label="Form (at most 560px)" height={420} />
+          </div>
         </GridItem>
         <GridItem span={{ md: 12, lg: 7 }}>
           <Block label="Status column" height={420} />

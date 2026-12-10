@@ -13,7 +13,8 @@ export interface GridProps extends ComponentProps<"div"> {
  */
 export function Grid({ as: Tag = "div", className, ...rest }: GridProps): JSX.Element {
   const El = Tag as "div";
-  return <El {...rest} className={cx("rt-grid", className)} />;
+  // A list grid keeps its list role in WebKit, which drops it when list-style is none.
+  return <El role={Tag === "div" ? undefined : "list"} {...rest} className={cx("rt-grid", className)} />;
 }
 
 export interface GridItemProps extends ComponentProps<"div"> {

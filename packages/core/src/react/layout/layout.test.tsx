@@ -88,6 +88,21 @@ describe("Grid and GridItem", () => {
   });
 });
 
+describe("list roles", () => {
+  test("WrapList and a list Grid keep role=list (WebKit drops it with list-style none); a div Grid has none", () => {
+    const { container } = render(
+      <>
+        <WrapList trackMin="card"><WrapListItem>a</WrapListItem></WrapList>
+        <Grid as="ul"><GridItem as="li">b</GridItem></Grid>
+        <Grid>c</Grid>
+      </>,
+    );
+    expect(container.querySelector("ul.rt-wrap-list")?.getAttribute("role")).toBe("list");
+    expect(container.querySelector("ul.rt-grid")?.getAttribute("role")).toBe("list");
+    expect(container.querySelector("div.rt-grid")?.hasAttribute("role")).toBe(false);
+  });
+});
+
 describe("Measure", () => {
   test("68ch by default, 60 and 64 by attribute", () => {
     const { container } = render(
