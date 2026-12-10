@@ -1,0 +1,134 @@
+/* Chip and FilterChip (DESIGN.md 3.6, plan 3.7). */
+@layer riso-tape.components {
+  .rt-chip {
+    --_bg: var(--rt-color-fill-primary);
+    --_fg: var(--rt-color-fill-on-primary);
+    --_edge: var(--rt-color-fill-primary);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rt-space-4);
+    margin: 0;
+    padding: var(--rt-component-chip-padding-y) var(--rt-component-chip-padding-x);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--_edge);
+    border-radius: var(--rt-component-chip-radius);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--rt-font-family-text);
+    font-size: var(--rt-component-chip-font-size);
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .rt-chip[data-tone="outline"] {
+    --_bg: transparent;
+    --_fg: var(--rt-color-text-secondary);
+    --_edge: var(--rt-color-border-outline);
+  }
+
+  .rt-chip[data-tone="down"] {
+    --_bg: var(--rt-color-state-down);
+    --_fg: var(--rt-color-state-on-down);
+    --_edge: var(--rt-color-state-down);
+  }
+
+  .rt-chip__square {
+    inline-size: 8px;
+    block-size: 8px;
+    flex: none;
+    background-color: var(--rt-color-state-on-down);
+  }
+
+  .rt-chip__icon {
+    display: inline-flex;
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
+  /* Filter chip: outlined when off, navy fill and a 12px check when on. The 28px chip gets a
+     44px (48px coarse) target from an invisible hit area. */
+  .rt-chip--filter {
+    --_bg: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-primary);
+    --_edge: var(--rt-color-border-strong);
+    position: relative;
+    cursor: pointer;
+    transition: background-color var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
+  }
+
+  .rt-chip--filter::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    min-block-size: var(--_target);
+    transform: translateY(-50%);
+  }
+
+  .rt-chip--filter[data-state="on"] {
+    --_bg: var(--rt-color-fill-primary);
+    --_fg: var(--rt-color-fill-on-primary);
+    --_edge: var(--rt-color-fill-primary);
+  }
+
+  .rt-chip__check {
+    display: none;
+    inline-size: 12px;
+    block-size: 12px;
+    flex: none;
+  }
+
+  .rt-chip--filter[data-state="on"] .rt-chip__check {
+    display: block;
+  }
+
+  .rt-chip--filter:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  @media (hover: hover) {
+    .rt-chip--filter[data-state="off"]:not([data-disabled]):hover {
+      --_bg: var(--rt-color-surface-sunk);
+    }
+  }
+
+  .rt-chip--filter:not([data-disabled]):active {
+    transform: translate(1px, 1px);
+  }
+
+  .rt-chip--filter[data-disabled] {
+    --_bg: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-disabled);
+    --_edge: var(--rt-color-border-disabled);
+    border-style: var(--rt-border-style-dashed);
+    cursor: not-allowed;
+  }
+
+  .rt-chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rt-space-8);
+  }
+
+  @media (forced-colors: active) {
+    .rt-chip {
+      border-color: CanvasText;
+    }
+
+    .rt-chip--filter[data-state="on"] {
+      border-width: var(--rt-border-width-strong);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-chip--filter {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-chip--filter {
+    transition: none;
+  }
+}

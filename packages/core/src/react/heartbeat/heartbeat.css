@@ -1,0 +1,204 @@
+/* Heartbeat and the beating dot (DESIGN.md 3.16, plan 3.17). Each report alternates
+   data-beat between "a" and "b", two identical keyframes, so the beat restarts without a remount. */
+@layer riso-tape.components {
+  .rt-heartbeat {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-8) var(--rt-space-12);
+    margin: 0;
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 18px;
+  }
+
+  .rt-heartbeat__word {
+    font-weight: 800;
+  }
+
+  .rt-heartbeat__since {
+    min-inline-size: var(--rt-component-heartbeat-since-min-width);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rt-heartbeat__short {
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .rt-heartbeat {
+      min-block-size: 56px;
+    }
+
+    .rt-heartbeat__since {
+      min-inline-size: 0;
+    }
+
+    .rt-heartbeat__long {
+      display: none;
+    }
+
+    .rt-heartbeat__short {
+      display: inline;
+    }
+  }
+
+  .rt-beat-dot {
+    box-sizing: border-box;
+    position: relative;
+    display: inline-block;
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    flex: none;
+    border: var(--rt-component-heartbeat-dot-border) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: 50%;
+    background-color: var(--rt-ink-pink);
+  }
+
+  .rt-heartbeat__dot {
+    inline-size: var(--rt-component-heartbeat-dot-size);
+    block-size: var(--rt-component-heartbeat-dot-size);
+  }
+
+  .rt-beat-dot[data-status="paused"] {
+    background-color: transparent;
+  }
+
+  .rt-beat-dot[data-status="down"] {
+    border-radius: 0;
+    background-color: var(--rt-color-border-strong);
+  }
+
+  .rt-beat-dot[data-status="stale"] {
+    border-style: var(--rt-border-style-dotted);
+    background-color: transparent;
+  }
+
+  .rt-beat-dot::after {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--rt-component-heartbeat-dot-border));
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .rt-beat-dot[data-beat="a"] {
+    animation: rt-beat-a var(--rt-motion-duration-beat) var(--rt-motion-easing-out);
+  }
+
+  .rt-beat-dot[data-beat="b"] {
+    animation: rt-beat-b var(--rt-motion-duration-beat) var(--rt-motion-easing-out);
+  }
+
+  .rt-beat-dot[data-beat="a"]::after {
+    animation: rt-beat-ring-a var(--rt-motion-duration-beat) var(--rt-motion-easing-out);
+  }
+
+  .rt-beat-dot[data-beat="b"]::after {
+    animation: rt-beat-ring-b var(--rt-motion-duration-beat) var(--rt-motion-easing-out);
+  }
+
+  @media (forced-colors: active) {
+    .rt-beat-dot {
+      border-color: CanvasText;
+      background-color: CanvasText;
+    }
+
+    .rt-beat-dot[data-status="paused"],
+    .rt-beat-dot[data-status="stale"] {
+      background-color: Canvas;
+    }
+  }
+
+  /* Reduced motion: no scale and no ring; the dot fills navy for 900ms instead. */
+  @media (prefers-reduced-motion: reduce) {
+    .rt-beat-dot[data-beat="a"] {
+      animation: rt-beat-fill-a var(--rt-motion-reduced-beat-fill) steps(1, end);
+    }
+
+    .rt-beat-dot[data-beat="b"] {
+      animation: rt-beat-fill-b var(--rt-motion-reduced-beat-fill) steps(1, end);
+    }
+
+    .rt-beat-dot[data-beat]::after {
+      animation: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-beat-dot[data-beat="a"] {
+    animation: rt-beat-fill-a var(--rt-motion-reduced-beat-fill) steps(1, end);
+  }
+
+  [data-reduce-motion="true"] .rt-beat-dot[data-beat="b"] {
+    animation: rt-beat-fill-b var(--rt-motion-reduced-beat-fill) steps(1, end);
+  }
+
+  [data-reduce-motion="true"] .rt-beat-dot[data-beat]::after {
+    animation: none;
+  }
+}
+
+@keyframes rt-beat-a {
+  from {
+    transform: scale(var(--rt-component-heartbeat-scale-from));
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rt-beat-b {
+  from {
+    transform: scale(var(--rt-component-heartbeat-scale-from));
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes rt-beat-ring-a {
+  from {
+    box-shadow: 0 0 0 0 var(--rt-component-heartbeat-ring-color);
+    opacity: 1;
+  }
+
+  to {
+    box-shadow: 0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);
+    opacity: 0;
+  }
+}
+
+@keyframes rt-beat-ring-b {
+  from {
+    box-shadow: 0 0 0 0 var(--rt-component-heartbeat-ring-color);
+    opacity: 1;
+  }
+
+  to {
+    box-shadow: 0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);
+    opacity: 0;
+  }
+}
+
+@keyframes rt-beat-fill-a {
+  0% {
+    background-color: var(--rt-ink-navy);
+  }
+
+  100% {
+    background-color: var(--rt-ink-pink);
+  }
+}
+
+@keyframes rt-beat-fill-b {
+  0% {
+    background-color: var(--rt-ink-navy);
+  }
+
+  100% {
+    background-color: var(--rt-ink-pink);
+  }
+}

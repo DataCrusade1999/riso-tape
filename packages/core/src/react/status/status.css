@@ -1,0 +1,82 @@
+/* StatusBadge and LiveStatusBadge (DESIGN.md 3.6, board B11, plan 3.8): a word, a glyph and a
+   border style per status, so none relies on colour. */
+@layer riso-tape.components {
+  .rt-status {
+    --_bg: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-primary);
+    --_edge: transparent;
+    --_edge-style: var(--rt-border-style-solid);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    margin: 0;
+    padding: var(--rt-component-badge-padding-y) var(--rt-component-badge-padding-x);
+    border: var(--rt-border-width-thin) var(--_edge-style) var(--_edge);
+    border-radius: var(--rt-component-chip-radius);
+    background-color: var(--_bg);
+    color: var(--_fg);
+    font-family: var(--rt-font-family-text);
+    font-size: var(--rt-component-badge-font-size);
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .rt-status[data-size="chip"] {
+    padding: var(--rt-component-chip-padding-y) var(--rt-component-chip-padding-x);
+    font-size: var(--rt-component-chip-font-size);
+    font-weight: 700;
+  }
+
+  .rt-status[data-status="live"] {
+    --_bg: var(--rt-component-badge-live-bg);
+    --_fg: var(--rt-component-badge-live-fg);
+    --_edge: var(--rt-component-badge-live-bg);
+  }
+
+  .rt-status[data-status="paused"] {
+    --_edge: var(--rt-color-border-outline);
+  }
+
+  .rt-status[data-status="down"] {
+    --_bg: var(--rt-component-badge-down-bg);
+    --_fg: var(--rt-component-badge-down-fg);
+    --_edge: var(--rt-component-badge-down-bg);
+  }
+
+  .rt-status[data-status="stale"] {
+    --_bg: var(--rt-color-surface-sunk);
+    --_edge: var(--rt-color-border-strong);
+    --_edge-style: var(--rt-border-style-dotted);
+  }
+
+  .rt-status[data-status="cached"] {
+    --_fg: var(--rt-color-text-secondary);
+    --_edge: var(--rt-color-border-outline);
+    --_edge-style: var(--rt-border-style-dashed);
+  }
+
+  .rt-status__glyph {
+    inline-size: 0.8em;
+    block-size: 0.8em;
+    flex: none;
+  }
+
+  /* Live: a pink dot with a navy edge. */
+  .rt-glyph-dot {
+    fill: var(--rt-ink-pink);
+    stroke: var(--rt-ink-navy);
+  }
+
+  @media (forced-colors: active) {
+    .rt-status {
+      border-color: CanvasText;
+    }
+
+    .rt-glyph-dot {
+      fill: CanvasText;
+      stroke: CanvasText;
+    }
+  }
+}

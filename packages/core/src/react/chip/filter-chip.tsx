@@ -26,7 +26,7 @@ export function FilterChip({ className, children, ...rest }: FilterChipProps): J
 
 export type FilterChipGroupProps = ComponentProps<typeof ToggleGroup.Root>;
 
-/** A row of filter chips (Radix ToggleGroup). Give it an aria-label. Children are FilterChipGroupItem. */
+/** A row of filter chips (Radix ToggleGroup: role="toolbar" with type="multiple", arrow keys move between chips). Give it an aria-label. Children are FilterChipGroupItem. */
 export function FilterChipGroup({ className, ...rest }: FilterChipGroupProps): JSX.Element {
   return <ToggleGroup.Root {...rest} className={cx("rt-chip-group", className)} />;
 }
