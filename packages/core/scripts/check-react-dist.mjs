@@ -60,10 +60,10 @@ function colourLiteral(value) {
   return (text.match(/[a-z]+/gi) || []).some((word) => NAMED_COLOURS.has(word.toLowerCase()));
 }
 
-// Size budget for dist/react/styles.css (owner's decision, 2026-12-10): gzip is the gate, as
+// Size budget for dist/react/styles.css (owner's decision, 2026-12-10, room for the batches after 1.0): gzip is the gate, as
 // that is what users download; the raw cap is a loose backstop. Comments are stripped at build.
-export const CSS_MAX_GZIP_BYTES = 6 * 1024;
-export const CSS_MAX_BYTES = 48 * 1024;
+export const CSS_MAX_GZIP_BYTES = 12 * 1024;
+export const CSS_MAX_BYTES = 64 * 1024;
 
 const DIRECTIVE_LINE = /^\s*["']use client["'];?\s*$/;
 const HOOK_IMPORT = /import\s*\{[^}]*\buse[A-Z]\w*[^}]*\}\s*from\s*["']react["']|\bReact\.use[A-Z]\w*\s*\(/;

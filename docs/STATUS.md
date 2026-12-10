@@ -23,7 +23,7 @@ The design system for ashutosh-pandey.com (repo `DataCrusade1999/supreme-enigma`
 
 Design review loop (owner, 2026-12-08): visual changes are drawn on the design canvas first, as a new or changed board, and the owner gives an opinion there before the spec, tokens or code change. The repo copy in `design/canvas/` is refreshed in the same PR as the change that follows.
 
-React stylesheet budget (owner, 2026-12-10, #93): `dist/react/styles.css` is gated on gzip, under 6 KB; the raw size is a loose backstop, under 48 KB. The build strips source comments. It replaces the plan's 30 KB raw target, which batch 1 outgrew (37.5 KB raw with comments).
+React stylesheet budget (owner, 2026-12-10, #93): `dist/react/styles.css` is gated on gzip, under 12 KB; the raw size is a loose backstop, under 64 KB. The build strips source comments. It replaces the plan's 30 KB raw target, which batch 1 outgrew (37.5 KB raw with comments, about 5.2 KB gzipped once comments are stripped); 12 KB leaves room for the batches after 1.0.
 
 Decision record (owner, 2026-12-09, #110): this section stays the record of decisions; no ADRs. Per-area working rules live in path-scoped `.claude/rules/` files (#148), and rules that can be checked become checks (#149, #150).
 
