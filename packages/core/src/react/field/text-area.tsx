@@ -36,7 +36,8 @@ export function TextArea({
     const el = inner.current;
     if (!autoGrow || !el) return;
     el.style.blockSize = "auto";
-    el.style.blockSize = `${el.scrollHeight}px`;
+    // border-box: scrollHeight leaves out the borders, so add them back (offset minus client).
+    el.style.blockSize = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
   }, [autoGrow]);
   useIsoLayoutEffect(grow, [grow, rest.value]);
 

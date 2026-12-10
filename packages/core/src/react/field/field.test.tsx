@@ -79,8 +79,11 @@ describe("TextArea", () => {
     const area = screen.getByRole("textbox", { name: "Notes" }) as HTMLTextAreaElement;
     expect(ref).toBe(area);
     Object.defineProperty(area, "scrollHeight", { configurable: true, get: () => 120 });
+    // 2px borders top and bottom: offsetHeight is 4px more than clientHeight.
+    Object.defineProperty(area, "offsetHeight", { configurable: true, get: () => 104 });
+    Object.defineProperty(area, "clientHeight", { configurable: true, get: () => 100 });
     await user.type(area, "a");
-    expect(area.style.blockSize).toBe("120px");
+    expect(area.style.blockSize).toBe("124px");
   });
 });
 
