@@ -158,6 +158,8 @@ jobs:
         run: |
           npm run build
           npm pack -w packages/core --pack-destination "$RUNNER_TEMP"
+          node packages/core/scripts/check-pack.mjs "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz
+          node packages/core/scripts/size-report.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Cache Playwright browsers
         if: steps.need.outputs.run == 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

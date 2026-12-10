@@ -22,6 +22,10 @@
 # (`gh attestation verify <tgz> -R DataCrusade1999/riso-tape`). Releases are
 # immutable, so GitHub also signs a release attestation over the tag and
 # assets (`gh release verify <tag>`, `gh release verify-asset <tag> <tgz>`).
+# Three jobs (#113): `pack` builds, checks (check-pack.mjs, size-report.mjs)
+# and packs with no install scripts; `smoke` runs the Next and Vite consumer
+# smokes against that tarball; `release` checks its SHA-256, then attests,
+# releases and publishes it, so what ships is what the smokes tested.
 # The same tarball is then staged on npm with trusted publishing: OIDC, no
 # stored token, and npm adds provenance on its own. The trusted publisher
 # (repo DataCrusade1999/riso-tape, workflow release.yml, environment npm)
@@ -49,19 +53,23 @@ env:
   PKG_PATHS: packages/core tokens
 
 jobs:
-  release:
+  # Builds, checks and packs exactly the commit being released, with no install
+  # scripts and no write permission. The tarball goes to the smoke and release
+  # jobs as an artifact with its SHA-256, so the release attests and publishes
+  # the very file the smokes tested (#113).
+  pack:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    # npm's trusted publisher is bound to this environment, which only
-    # deploys from main.
-    environment: npm
     permissions:
-      # Create the tag and the release.
-      contents: write
-      # Sigstore signing of the attestation.
-      id-token: write
-      attestations: write
+      contents: read
+    outputs:
+      release: ${{ steps.version.outputs.release }}
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      last_tag: ${{ steps.version.outputs.last_tag }}
+      file: ${{ steps.pack.outputs.file }}
+      sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -138,7 +146,6 @@ jobs:
             echo "last_tag=$LAST_TAG"
           } >> "$GITHUB_OUTPUT"
 
-      # Always set up: the npm step also runs on a re-run of a released commit.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           # npm stage (trusted publishing) needs npm 11.16+; Node 24 ships it.
@@ -169,19 +176,140 @@ jobs:
           FILE="datacrusade1999-riso-tape-$VERSION.tgz"
           test -f "$FILE"
           echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$FILE" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+
+      # Only dist/, README, LICENSE and package.json; every export present; the
+      # stylesheet under its budget, with per-component JS sizes in the summary.
+      - name: Check the tarball
+        if: steps.version.outputs.release == 'true'
+        env:
+          FILE: ${{ steps.pack.outputs.file }}
+        run: |
+          set -euo pipefail
+          node packages/core/scripts/check-pack.mjs "$FILE"
+          node packages/core/scripts/size-report.mjs >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the tarball
+        if: steps.version.outputs.release == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: ${{ steps.pack.outputs.file }}
+          if-no-files-found: error
+          retention-days: 7
+
+  # The Next 16 and Vite consumer smokes (scripts/smoke/) against the packed
+  # tarball. A full install runs here, install scripts included, in a job with
+  # no write permission that hands nothing on: the release job checks the
+  # tarball's SHA-256 itself.
+  smoke:
+    needs: pack
+    if: needs.pack.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download the tarball
+        if: needs.pack.outputs.release == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: ${{ runner.temp }}/package
+
+      - name: Verify it is the tarball that was checked
+        if: needs.pack.outputs.release == 'true'
+        env:
+          FILE: ${{ needs.pack.outputs.file }}
+          SHA256: ${{ needs.pack.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          echo "$SHA256  $RUNNER_TEMP/package/$FILE" | sha256sum -c -
+      - name: Install Chromium
+        run: npx -w apps/storybook playwright install --with-deps chromium
+      - name: Next 16 smoke
+        env:
+          FILE: ${{ needs.pack.outputs.file }}
+        run: node scripts/smoke/run.mjs next "$RUNNER_TEMP/package/$FILE"
+      - name: Vite smoke (no Tailwind)
+        env:
+          FILE: ${{ needs.pack.outputs.file }}
+        run: node scripts/smoke/run.mjs vite "$RUNNER_TEMP/package/$FILE"
+
+  release:
+    needs: [pack, smoke]
+    # Also runs when nothing was cut (smoke skipped): the npm step retries a
+    # publish that failed on an earlier run of a released commit.
+    if: always() && needs.pack.result == 'success' && (needs.smoke.result == 'success' || needs.smoke.result == 'skipped')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # npm's trusted publisher is bound to this environment, which only
+    # deploys from main.
+    environment: npm
+    permissions:
+      # Create the tag and the release.
+      contents: write
+      # Sigstore signing of the attestation.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Always set up: the npm step also runs on a re-run of a released commit.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # npm stage (trusted publishing) needs npm 11.16+; Node 24 ships it.
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+
+      - name: Download the tarball
+        if: needs.pack.outputs.release == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: ${{ runner.temp }}/package
+
+      - name: Verify it is the tarball that was checked
+        if: needs.pack.outputs.release == 'true'
+        env:
+          FILE: ${{ needs.pack.outputs.file }}
+          SHA256: ${{ needs.pack.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          echo "$SHA256  $RUNNER_TEMP/package/$FILE" | sha256sum -c -
+
+      # Attest, release and publish from the downloaded tarball.
+      - name: Stage the tarball
+        if: needs.pack.outputs.release == 'true'
+        env:
+          FILE: ${{ needs.pack.outputs.file }}
+        run: cp "$RUNNER_TEMP/package/$FILE" .
 
       - name: Attest
         id: attest
-        if: steps.version.outputs.release == 'true'
+        if: needs.pack.outputs.release == 'true'
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ steps.pack.outputs.file }}
+          subject-path: ${{ needs.pack.outputs.file }}
 
       - name: Release notes
-        if: steps.version.outputs.release == 'true'
+        if: needs.pack.outputs.release == 'true'
         env:
-          LAST_TAG: ${{ steps.version.outputs.last_tag }}
-          TAG: ${{ steps.version.outputs.tag }}
+          LAST_TAG: ${{ needs.pack.outputs.last_tag }}
+          TAG: ${{ needs.pack.outputs.tag }}
         # Breaking subjects, then BREAKING CHANGE footers under "Migration
         # notes", then features, fixes and the rest (docs/versioning.md). The
         # script is tested in CI (.github/scripts/release-notes.test.mjs).
@@ -199,11 +327,11 @@ jobs:
       # died part-way is deleted and rebuilt; a draft has no tag yet, so
       # nothing published is touched.
       - name: Create the release
-        if: steps.version.outputs.release == 'true'
+        if: needs.pack.outputs.release == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.version.outputs.tag }}
-          FILE: ${{ steps.pack.outputs.file }}
+          TAG: ${{ needs.pack.outputs.tag }}
+          FILE: ${{ needs.pack.outputs.file }}
           BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
           set -euo pipefail
@@ -242,7 +370,7 @@ jobs:
       - name: Publish to npm
         env:
           GH_TOKEN: ${{ github.token }}
-          NEW_TAG: ${{ steps.version.outputs.tag }}
+          NEW_TAG: ${{ needs.pack.outputs.tag }}
         run: |
           set -euo pipefail
           TAG=${NEW_TAG:-$(git describe --exact-match --match 'v[0-9]*' HEAD 2>/dev/null || true)}
