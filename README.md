@@ -44,6 +44,46 @@ npm install @datacrusade1999/riso-tape
 import { tokens } from "@datacrusade1999/riso-tape/tokens"; // typed, resolved values
 ```
 
+### React components
+
+The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviour only) import no CSS. Load the one stylesheet once, after the tokens (and after `grounds.css` if you use section grounds):
+
+```css
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+Every component rule sits in a `riso-tape` cascade layer, so your own unlayered CSS always wins. With Tailwind v4, declare the layer order once, before any import, so the components override Preflight but your utility classes still override the components:
+
+```css
+@layer theme, base, riso-tape, components, utilities;
+@import "tailwindcss";
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+```tsx
+import { Button, Grid, GridItem, Link, Page, Section } from "@datacrusade1999/riso-tape/react";
+
+export default function Home() {
+  return (
+    <Page>
+      <Section>
+        <Grid>
+          <GridItem span={{ md: "full", lg: "wide" }}>
+            <Button variant="primary">Save changes</Button>
+            <Link href="https://example.com" external target="_blank">Docs</Link>
+          </GridItem>
+        </Grid>
+      </Section>
+    </Page>
+  );
+}
+```
+
+Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component's props, states and common mistakes are on its Storybook docs page.
+
 Every export is listed in the [package README](packages/core/README.md).
 
 ### Browser support
@@ -56,7 +96,7 @@ riso-tape supports the last two major versions of Chrome, Edge, Firefox and Safa
 | Safari, iOS Safari | 16.4 | the Tailwind v4 theme (`@property`, `color-mix()`) |
 | Firefox | 128 | the Tailwind v4 theme |
 
-Features the built CSS relies on, all within the floor: custom properties, cascade layers (`@layer`, the React styles), `color-mix()`, `clamp()`, logical properties, `:focus-visible`, and the `prefers-reduced-motion`, `prefers-color-scheme` and `forced-colors` media queries. Newer features (`@starting-style`, anchor positioning, `@scope`, `light-dark()`, `text-wrap: balance` and the like) are not used until the floor covers them; the build fails if one appears in the token CSS or the React stylesheet (`scripts/browser-floor.mjs`). Older browsers are not tested and may render without colour mixing or layering. The playground's WebGL layer needs WebGL 2 and falls back to static SVG without it. Automated browser tests, when they land, run on Chromium only.
+Features the built CSS relies on, all within the floor: custom properties, cascade layers (`@layer`, the React styles), `color-mix()`, `clamp()`, logical properties, `:focus-visible`, and the `prefers-reduced-motion`, `prefers-color-scheme` and `forced-colors` media queries. Newer features (`@starting-style`, anchor positioning, `@scope`, `light-dark()`, `text-wrap: balance` and the like) are not used until the floor covers them; the build fails if one appears in the token CSS or the React stylesheet (`scripts/browser-floor.mjs`). Older browsers are not tested and may render without colour mixing or layering. The playground's WebGL layer needs WebGL 2 and falls back to static SVG without it. Automated browser tests (Playwright on the built Storybook, in CI) run on Chromium only.
 
 ## What makes it different
 
@@ -85,12 +125,12 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://ashutosh-pandey.is-a.dev/playground/) |
-| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Specified in [DESIGN.md](DESIGN.md), not built yet |
-| 3D layer (`@datacrusade1999/riso-tape-3d`): React Three Fiber, lazy-loaded behind a capability check | Planned |
+| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Built: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog, each with a Storybook docs page; the rest after 1.0 |
+| Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Built on `dev`; ships in the next release |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing
 
-Questions, ideas and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only. Changes go through a PR into `dev` and must pass CI. New functionality must come with tests in `packages/core/test`; `npm run check` runs the build, the contrast gate and the tests. For security reports, see [SECURITY.md](SECURITY.md).
+Questions, ideas and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions); issues and pull requests are maintainer-only. Changes go through a PR into `dev` and must pass CI. New functionality must come with tests in `packages/core/test`; `npm run check` runs the build, the contrast gate and the tests. What counts as a breaking change, and how releases are versioned: [docs/versioning.md](docs/versioning.md). For security reports, see [SECURITY.md](SECURITY.md).
 
 [MIT](LICENSE) © Ashutosh Pandey

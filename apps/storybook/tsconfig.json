@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": [".storybook", "stories"]
+  "include": [".storybook", "stories", "playwright", "playwright.config.ts"]
 }

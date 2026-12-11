@@ -57,12 +57,13 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             playground/package-lock.json
-      # The playground imports the core package's self-hosted faces, so build those first.
-      - name: Build the core fonts
+      # The playground imports the core package's self-hosted faces and its ./three build, so build those first.
+      - name: Build the core fonts and ./three
         working-directory: .
         run: |
           npm ci -w packages/core --include-workspace-root --ignore-scripts
           node packages/core/scripts/build-fonts.mjs
+          npm run build:three -w packages/core
       - run: npm ci
       - run: npm run build
       - run: npm run lint
@@ -84,6 +85,96 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run build -w apps/storybook
+      # Playwright on the bare stories of that build (#85): layout, computed
+      # style, real contrast and media features. Chromium only, no pixel
+      # comparison. On PRs it runs only when the components, Storybook, the
+      # token sources or this workflow changed; pushes always run it.
+      - name: Story checks needed?
+        id: e2e
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch --no-tags --depth=1 origin "$BASE"
+          # Diff first, so a failed diff fails the step instead of reading as "no match".
+          CHANGED=$(git diff --name-only "$BASE" HEAD)
+          if printf '%s\n' "$CHANGED" | grep -qE '^(packages/core/src/react/|packages/core/scripts/|apps/storybook/|tokens/|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No component, Storybook or token change: story checks skipped."
+          fi
+      - name: Cache Playwright browsers
+        if: steps.e2e.outputs.run == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium
+        if: steps.e2e.outputs.run == 'true'
+        run: npx -w apps/storybook playwright install --with-deps chromium
+      - name: Story checks
+        if: steps.e2e.outputs.run == 'true'
+        run: npm run test:e2e -w apps/storybook
+
+  # Consumer smokes (#86, #87): the packed package installed into throwaway
+  # apps (scripts/smoke), built, type-checked and checked in Chromium. They
+  # prove the server/client boundary, the sideEffects fix and the layer order
+  # in a real consumer. On PRs they run only when the package, the token
+  # sources, the smoke apps, the lockfile or this workflow changed.
+  smoke:
+    name: consumer smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Smoke needed?
+        id: need
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch --no-tags --depth=1 origin "$BASE"
+          CHANGED=$(git diff --name-only "$BASE" HEAD)
+          if printf '%s\n' "$CHANGED" | grep -qE '^(packages/core/|tokens/|scripts/smoke/|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No package or smoke change: consumer smoke skipped."
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.need.outputs.run == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.need.outputs.run == 'true'
+        run: npm ci
+      - name: Build and pack
+        if: steps.need.outputs.run == 'true'
+        run: |
+          npm run build
+          npm pack -w packages/core --pack-destination "$RUNNER_TEMP"
+          node packages/core/scripts/check-pack.mjs "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz
+          node packages/core/scripts/size-report.mjs >> "$GITHUB_STEP_SUMMARY"
+      - name: Cache Playwright browsers
+        if: steps.need.outputs.run == 'true'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium
+        if: steps.need.outputs.run == 'true'
+        run: npx -w apps/storybook playwright install --with-deps chromium
+      - name: Next 16 smoke
+        if: steps.need.outputs.run == 'true'
+        run: node scripts/smoke/run.mjs next "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz
+      - name: Vite smoke (no Tailwind)
+        if: steps.need.outputs.run == 'true'
+        run: node scripts/smoke/run.mjs vite "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz
 
   # Fails a PR that adds a dependency with a known high or critical
   # vulnerability. Not moderate: style-dictionary bundles a glob with open

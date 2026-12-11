@@ -1,0 +1,79 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./field.stories";
+
+<Meta of={Stories} />
+
+# TextField and TextArea
+
+A labelled text input (`TextField`) or multi-line field (`TextArea`), with a helper line and an error block.
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- Any free text the user types: names, addresses, hosts, notes. `TextArea` for more than one line; `autoGrow` lets it grow with the text.
+- `helper` for a hint that stays; `error` for a problem the user must fix, written as what to do ("Enter a full address, like name@example.com.").
+- `loading` while a value is checked on the server.
+
+## When not to use
+
+- A choice from a fixed list: use a select, radio group or checkboxes.
+- A hidden or floating label: neither is offered. The label is always visible, above the field.
+
+## Common mistakes
+
+- Showing the error on the first keystroke. Show it after blur or submit; on submit, call `focusFirstInvalid(form)`.
+- Using the placeholder as the label, or for anything the user needs once they start typing.
+- Marking a required field with an asterisk only. `required` adds the word to the label.
+
+## Validate on blur
+
+The fields don't validate; they show the `error` you pass. Keep a `touched` flag, compute the error in render, and focus the first invalid field on submit:
+
+```tsx
+const [email, setEmail] = useState("");
+const [touched, setTouched] = useState(false);
+const error = touched && !email.includes("@") ? "Enter a full address, like name@example.com." : undefined;
+
+<form noValidate onSubmit={(e) => { e.preventDefault(); setTouched(true); const f = e.currentTarget; queueMicrotask(() => focusFirstInvalid(f)); }}>
+  <TextField label="Email" value={email} onChange={(e) => setEmail(e.target.value)} onBlur={() => setTouched(true)} error={error} />
+</form>
+```
+
+<Canvas of={Stories.ValidateOnBlur} />
+
+## Props
+
+<Controls of={Stories.Playground} />
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | yes | 2px navy border, paper fill, 18px text |
+| Hover | no change | |
+| Active | no | |
+| Focus | yes | 3px ring in `--rt-color-focus-ring` at a 2px offset, plus a 4px blue offset shadow |
+| Disabled | `disabled` | Dashed dim border, dim text; `readOnly` keeps the solid border |
+| Loading | `loading` | `aria-busy` and a 16px dither square at the right edge |
+| Error | `error` | 3px border, `aria-invalid`, and the error block: 6px pink bar, sunk fill, glyph, navy text |
+| Empty | no | |
+
+## Keyboard
+
+| Key | Does |
+|---|---|
+| Tab | Moves focus to the field |
+| Typing | Edits the value |
+
+## Accessibility
+
+- Role and name: native `input` or `textarea`; the name is the label (Radix `Label`).
+- Helper and error are linked by `aria-describedby`, after any ids you pass.
+- Reduced motion: the focus shadow appears at once.
+- Forced colours: borders and the error bar use `CanvasText`, disabled `GrayText`.
+- Targets: 44px, 48px on a coarse pointer or at 600px and below. Text is 18px, so iOS doesn't zoom. Pass `inputMode`, `autoComplete` and `enterKeyHint` on phones; the field keeps clear of the bottom bar when scrolled into view.
+
+## Server or client
+
+Client: `"use client"` (Radix `Label` and ids from `useId`). `focusFirstInvalid` has no directive and can be imported anywhere.

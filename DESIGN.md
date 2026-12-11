@@ -506,6 +506,8 @@ Breakpoints: `xs` 400, `sm` 600, `md` 900 (bottom bar hides, top nav shows, 12-c
 
 Three.js is used liberally on desktop, with a riso dither and halftone look. Every 3D object is decorative or restates data that is already in HTML.
 
+riso-tape ships the building blocks, not the objects (decided 2026-12-10): the `./three` export of the core package gives `RisoMaterial` (the dither, overprint and misregistration plate below, for any geometry) and the gate below as `canRender3D` (also alone in `./three/support`, which imports no three). The objects in this table, their scenes, the shared canvas and the 2D fallbacks are built by the consuming app; the playground keeps its versions as examples.
+
 | Place | Object | Behaviour | Fallback, and on phones |
 |---|---|---|---|
 | Home hero | Cassette | Idle tilt (10s, 5 degrees X, 9 degrees Y, board B6), reels at 7s, pointer parallax up to 6 degrees (proposed), three camera presets (three-quarter, front, edge, board B6) | 2D CSS cassette at the same size, no tilt |
@@ -520,7 +522,7 @@ Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Ove
 
 Budget (targets; only the chunk size is measured): 200 KB gzip for three, R3F and drei in one lazy chunk (the playground measures 199 KB; most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
 
-Loading: the server renders the 2D CSS build at the same size. If the gate passes, the client lazy-imports the 3D package and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The 3D code ships as a separate optional package, `@datacrusade1999/riso-tape-3d`, which peer-depends on the core package and on three, React Three Fiber and drei.
+Loading: the server renders the 2D CSS build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
 
 Accessibility: the canvas is `aria-hidden`, not focusable, `pointer-events: none` (the hero reads pointer position from `window`). Any meaning (names, counts, status) is in HTML next to it. Nothing is only possible in 3D; keyboard users get the same hover speed-up through focus on the cassette's link. Reduced motion renders one still frame or the static build. Hidden tab pauses the loop.
 
@@ -644,14 +646,14 @@ The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and b
 
 ## 10. Delivery shape
 
-Tokens compile to CSS variables (light and dark under `[data-theme]` and `prefers-color-scheme`) and a Tailwind v4 `@theme` file. Components are React 19 built on Radix, copied-in shadcn style or imported. 3D is the separate optional package `@datacrusade1999/riso-tape-3d` (peer dependencies: the core package, three, R3F, drei). See README.md.
+Tokens compile to CSS variables (light and dark under `[data-theme]` and `prefers-color-scheme`) and a Tailwind v4 `@theme` file. Components are React 19 built on Radix, copied-in shadcn style or imported. 3D building blocks are the core package's `./three` export (optional peer dependency: three); apps bring their own scenes, with or without R3F. See README.md.
 
 ### 10.1 What belongs in riso-tape
 
 riso-tape is a public design system: anyone may use it, and ashutosh-pandey.com is only its first consumer. A component belongs here only if a second project could use it unchanged, passing in its own data.
 
 - Components take everything through props. They never fetch data, never call an API, never name a product, a person or a site, and hold no copy beyond generic state labels (Live, Paused, Down, Stale, Cached, and the like).
-- Generic, so they belong here: Button, fields, Chip, StatusBadge, Table, Toast, Dialog, CommandBar, LiveChart, LiveLog, Counter, Heartbeat, Skeleton, and the 2D and 3D cassette (the system's visual identity). ToolCard, Tracklist, SiteHeader, BottomBar and Footer belong too, as long as their titles, links and items arrive as props.
+- Generic, so they belong here: Button, fields, Chip, StatusBadge, Table, Toast, Dialog, CommandBar, LiveChart, LiveLog, Counter, Heartbeat, Skeleton, and the 2D cassette (the system's visual identity). The 3D cassette and other three.js objects belong to the app: riso-tape provides the material and the gate they are built from (4.1). ToolCard, Tracklist, SiteHeader, BottomBar and Footer belong too, as long as their titles, links and items arrive as props.
 - Site-specific, so they belong in the consuming app: a page that assembles these parts (the DNS dashboard: which counters, which chart, what "blocked" means), lists of real tools or links, hero copy, and anything that knows an app's API or data shapes. For ashutosh-pandey.com that app is `supreme-enigma`.
 - When unsure, build it in the app first and move it here once a second place needs it. Making a component generic later is cheaper than untangling one that was made generic too early.
 - Site-shaped work may live here as **examples**, to show people what the system can build: the playground's DNS, live panel, the cassette hero, the tools grid, and other screens drawn from ashutosh-pandey.com and its tools. Examples run on fake, seeded data and are never part of an npm package. They are assembled only from the public components and tokens, the way any consumer would, so each one doubles as proof that the components are enough. When an example needs something the components lack, the gap is fixed in a component, not patched in the example. The production versions of these pages are still built in `supreme-enigma`.
@@ -661,7 +663,7 @@ riso-tape is a public design system: anyone may use it, and ashutosh-pandey.com 
 Decided 2026-12-07:
 
 1. Touch tablets get the static cassette. There is no 3D tier.
-2. The 3D layer ships as the optional package `@datacrusade1999/riso-tape-3d`, which peer-depends on the core package, three, R3F and drei.
+2. ~~The 3D layer ships as the optional package `@datacrusade1999/riso-tape-3d`.~~ Replaced 2026-12-10: 3D building blocks ship in the core package as the optional `./three` export (three is an optional peer dependency), and finished 3D objects such as the cassette belong to the consuming app (#160).
 3. A Down service is red (`#F56A76` fill, navy text, navy square). Pink is no longer used for Down. Red is for failures (Down, Stale banner, errors) and destructive actions.
 4. List numbering is off everywhere, including the home tracklist. The index column exists only for lists with a real order.
 5. The dark theme (Night stock) stays in the spec and tokens, and is not shipped until it is drawn on a canvas board and reviewed. Sites use light only until then.
@@ -714,7 +716,7 @@ Still open. Each question states the spec's default, which is the current decisi
 | Target gap | 8px and 12px | 8px floor, 12px coarse |
 | Red usage | "only for destructive confirms" and errors, stale banner | Failures (Down, Stale banner, errors) and destructive actions, as a fill with navy text |
 | Live rows cap | 50 and 12 | 12 (8 on phones) |
-| 3D package | same package or separate | Separate, `@datacrusade1999/riso-tape-3d`, peer-depends on the core package, three, R3F and drei |
+| 3D package | same package or separate | Same package since 2026-12-10: the `./three` and `./three/support` exports, three as an optional peer dependency (was separate, `@datacrusade1999/riso-tape-3d`) |
 | Section gap | 56, 40, 64 | 56 desktop up to 1439px, 64 from 1440, 72 from 1680 (proposed), 40 mobile |
 | Sixtyfour minimum | 18 on the board | 20 static, 40 animated |
 | Display face floor | B7 rule 1 says 40px; B6 previews draw Climate Crisis and Sixtyfour at 24 to 36px | 40px, except the Sixtyfour readout at 20px |

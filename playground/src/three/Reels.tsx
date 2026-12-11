@@ -23,7 +23,7 @@ export function Reel({ hub, pack, position, spinRef, packRef }: ReelProps) {
   const navy = useRiso({ ink: INK.navy })
   const paper = useRiso({ ink: INK.paper })
   const blue = useRiso({ ink: INK.blue, shade: INK.navy, tone: 0.2, multiply: true })
-  const pink = useRiso({ ink: INK.pink, multiply: true, offsetPx: [4, -3] })
+  const pink = useRiso({ ink: INK.pink, multiply: true, offset: [4, -3] })
 
   const blades = useMemo(() => {
     const out: RingGeometry[] = []
@@ -84,7 +84,7 @@ export default function Reels({ sim, reduced }: ReelsProps) {
 
   const navy = useRiso({ ink: INK.navy })
   const paper = useRiso({ ink: INK.paper })
-  const pink = useRiso({ ink: INK.pink, multiply: true, offsetPx: [5, -5] })
+  const pink = useRiso({ ink: INK.pink, multiply: true, offset: [5, -5] })
   const plate = useMemo(() => roundedRect(6.2, 2.9, 0.5), [])
   const outline = useMemo(() => roundedRect(6.28, 2.98, 0.54), [])
   const shadow = useMemo(() => roundedRect(6.28, 2.98, 0.54), [])

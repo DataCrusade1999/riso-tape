@@ -1,0 +1,6 @@
+/* The consumer block from docs/plans/react-components.md 1.3: declare the layer order once,
+   before any import, so riso-tape sits after Preflight and before the utilities. */
+@layer theme, base, riso-tape, components, utilities;
+@import "tailwindcss";
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/react/styles.css";

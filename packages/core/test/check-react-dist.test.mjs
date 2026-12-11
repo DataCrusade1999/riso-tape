@@ -68,6 +68,7 @@ describe("checkReactDist", () => {
     const { "dist/styles.css": _, ...noCss } = good;
     expect(checkReactDist(tree(noCss))).toEqual(["dist styles.css is missing"]);
     expect(checkReactDist({ ...tree(good), cssMaxBytes: 10 })).toEqual([expect.stringMatching(/over the 10 byte cap/)]);
+    expect(checkReactDist({ ...tree(good), cssMaxGzipBytes: 5 })).toEqual([expect.stringMatching(/gzipped, over the 5 byte gzip cap/)]);
   });
 });
 

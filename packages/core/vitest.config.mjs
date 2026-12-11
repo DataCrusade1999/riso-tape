@@ -21,6 +21,13 @@ export default defineConfig({
           setupFiles: ["test/react/setup.ts"],
         },
       },
+      {
+        test: {
+          name: "three",
+          environment: "jsdom",
+          include: ["src/three/**/*.test.ts"],
+        },
+      },
     ],
   },
 });

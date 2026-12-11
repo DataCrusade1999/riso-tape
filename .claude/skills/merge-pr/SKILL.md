@@ -66,6 +66,8 @@ Two bots review PRs here, and both must be settled before a merge: the owner add
 
 ### CodeRabbit
 
+**Promotions skip CodeRabbit.** It auto-reviews only PRs into the default branch (`dev`); on a PR into `main` it posts "Review skipped" and never runs. Every commit a promotion carries was already reviewed in its own PR into `dev`, so don't wait for CodeRabbit, don't ask it with `@coderabbitai review`, and say in the report that the promotion had no CodeRabbit review by design. Codex still reviews the promotion.
+
 `coderabbitai[bot]` runs on `.coderabbit.yaml`, which is its whole configuration (the web app's settings are ignored). It reviews a PR once, when it opens, and shows a `CodeRabbit` check while it works; like Codex, it doesn't re-review later pushes on its own. With the `quiet` profile, only Critical and Major findings get inline threads, and one thread can hold several findings. Some (architecture findings) appear only in the review body, with no thread. Minor and Trivial findings are folded into collapsed sections of the review body; the script lists them as `folded`. Skim them and act on one only if it blocks by the rule below; they need no reply each. Before the merge, file **one combined `review-followup` issue per PR** for the folded findings that hold up: list each with its first sentence and file. Skip the ones that don't hold up, and don't file an issue if none do. The script also lists `earlier-review` findings: rows of the latest review when the head has moved past it. Check that each was triaged. Check its state:
 
 ```
@@ -125,6 +127,7 @@ First gate once more, on everything step 3 let through, now that the bots are do
 - Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
 
 - **Issue branch and dependency update:** `gh pr merge <n> --squash --delete-branch --match-head-commit <sha>`. The commit subject is the PR title plus ` (#<n>)`, with no body. The linked issue closes on merge because `dev` is the default branch.
+  - A breaking PR carries its migration note in the PR body under `## Migration` (`docs/versioning.md`). Squash commits keep no body, so pass it as the footer: write `BREAKING CHANGE: <the note>` (from 1.0, or in the PR that cuts 1.0) or `Migration: <the note>` (before 1.0, so the release does not jump to 1.0.0) to a file in the session scratchpad and add `--body-file <file>`; a file keeps backticks and quotes intact, where a quoted `--body` would let the shell run them. The release notes print it under "Migration notes". If a breaking PR has no `## Migration` section, write the note from the diff before merging.
 - **Promotion:** `gh pr merge <n> --merge --match-head-commit <sha>`, with the head SHA noted above.
   - Merge commit only: the `main-promotion` ruleset allows no other method. A squash would fold every `feat`/`fix` subject into one commit, and the release would see none of them; a rebase would re-create `dev`'s commits unsigned, so the release tag would not be Verified.
   - Never pass `--delete-branch`, because `dev` is a permanent branch.

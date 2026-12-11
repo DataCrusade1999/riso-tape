@@ -1,0 +1,311 @@
+/* Button (DESIGN.md 3.2 and 2.8, boards B10 and B12, plan 3.2). Colours from the semantic
+   roles; the offset shadow, lift and press from the shadow and motion tokens. */
+@layer riso-tape.components {
+  .rt-button {
+    --_bg: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-primary);
+    --_border: var(--rt-color-border-strong);
+    --_shadow-rest: var(--rt-shadow-rest-secondary);
+    --_shadow-hover: var(--rt-shadow-hover-secondary);
+    --_loader: var(--rt-ink-blue);
+    box-sizing: border-box;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rt-space-8);
+    min-block-size: var(--_target);
+    margin: 0;
+    padding: 0 var(--rt-component-button-padding-x);
+    overflow: hidden;
+    border: var(--rt-component-button-border-width) var(--rt-border-style-solid) var(--_border);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--_bg);
+    box-shadow: var(--_shadow-rest);
+    color: var(--_fg);
+    font-family: var(--rt-font-family-text);
+    font-size: var(--rt-component-button-font-size);
+    font-weight: var(--rt-component-button-font-weight);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  .rt-button[data-variant="primary"] {
+    --_bg: var(--rt-color-fill-primary);
+    --_fg: var(--rt-color-fill-on-primary);
+    --_border: var(--rt-color-fill-primary);
+    --_shadow-rest: var(--rt-shadow-rest);
+    --_shadow-hover: var(--rt-shadow-hover);
+    --_loader: var(--rt-ink-pink);
+  }
+
+  .rt-button[data-variant="deep"] {
+    --_bg: var(--rt-color-fill-secondary);
+    --_fg: var(--rt-color-fill-on-secondary);
+    --_border: var(--rt-color-fill-secondary);
+    --_loader: var(--rt-ink-pink);
+  }
+
+  .rt-button[data-variant="danger"] {
+    --_bg: var(--rt-color-state-danger);
+    --_fg: var(--rt-color-state-on-danger);
+    --_loader: var(--rt-ink-navy);
+  }
+
+  .rt-button[data-variant="quiet-danger"] {
+    --_loader: var(--rt-ink-navy);
+  }
+
+  /* Quiet danger: the secondary look with a 12px red square, navy-bordered, before the label (B10). */
+  .rt-button[data-variant="quiet-danger"]::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: var(--rt-space-12);
+    block-size: var(--rt-space-12);
+    flex: none;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-state-danger);
+  }
+
+  .rt-button[data-variant="ghost"] {
+    --_bg: transparent;
+    --_border: transparent;
+    --_shadow-rest: none;
+    --_shadow-hover: none;
+  }
+
+  .rt-button:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  @media (hover: hover) {
+    .rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):hover {
+      transform: translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));
+      box-shadow: var(--_shadow-hover);
+    }
+
+    .rt-button[data-variant="ghost"]:not([aria-disabled="true"]):hover {
+      border-color: var(--rt-color-border-rule);
+      border-style: var(--rt-border-style-dotted);
+    }
+
+    .rt-button[data-variant="ghost"][data-ghost-hover="fill"]:not([aria-disabled="true"]):hover {
+      border-color: transparent;
+      border-style: var(--rt-border-style-solid);
+      background-color: var(--rt-color-surface-sunk);
+    }
+
+    .rt-button[data-variant="ghost"][data-ghost-hover="underline"]:not([aria-disabled="true"]):hover {
+      border-color: transparent;
+      border-style: var(--rt-border-style-solid);
+      text-decoration: underline;
+      text-decoration-color: var(--rt-color-border-rule);
+      text-decoration-thickness: var(--rt-border-width-rule);
+      text-underline-offset: var(--rt-component-nav-underline-offset);
+    }
+  }
+
+  .rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):active {
+    transform: translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));
+    box-shadow: none;
+    transition-duration: var(--rt-motion-duration-press);
+  }
+
+  .rt-button[data-variant="ghost"]:not([aria-disabled="true"]):active {
+    background-color: var(--rt-color-surface-sunk);
+  }
+
+  /* Disabled: paper fill, dashed dim border, dim text, no shadow, still focusable. */
+  .rt-button[aria-disabled="true"] {
+    --_bg: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-disabled);
+    --_border: var(--rt-color-border-disabled);
+    --_shadow-rest: none;
+    border-style: var(--rt-border-style-dashed);
+    cursor: not-allowed;
+  }
+
+  .rt-button[aria-disabled="true"][data-variant="ghost"] {
+    --_bg: transparent;
+  }
+
+  .rt-button[aria-disabled="true"][data-variant="quiet-danger"]::before {
+    border-color: var(--rt-color-border-disabled);
+    background-color: transparent;
+  }
+
+  .rt-button[aria-busy="true"] {
+    cursor: progress;
+  }
+
+  .rt-button__icon {
+    display: inline-flex;
+    inline-size: var(--rt-space-20);
+    block-size: var(--rt-space-20);
+    flex: none;
+  }
+
+  .rt-button__icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Both labels share one grid cell, so the button is as wide as the longer one at rest and
+     while loading: nothing shifts. The inactive one is hidden from sight and from assistive tech. */
+  .rt-button__labels {
+    display: inline-grid;
+  }
+
+  .rt-button__label {
+    grid-area: 1 / 1;
+  }
+
+  .rt-button__label[data-active="false"] {
+    visibility: hidden;
+  }
+
+  /* Loader: the ink bar, 4px, 35% wide, along the bottom edge. */
+  .rt-button__bar {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    inline-size: 35%;
+    block-size: var(--rt-space-4);
+    background-color: var(--_loader);
+    animation: rt-button-bar 1100ms var(--rt-motion-easing-linear) infinite;
+  }
+
+  /* Loader: three 6px squares after the label, filling in over 900ms. */
+  .rt-button__steps {
+    display: inline-flex;
+    gap: var(--rt-space-4);
+  }
+
+  .rt-button__steps > span {
+    inline-size: 6px;
+    block-size: 6px;
+    background-color: currentColor;
+    opacity: 0.25;
+    animation: rt-button-step 900ms steps(1, end) infinite;
+  }
+
+  .rt-button__steps > span:nth-child(2) {
+    animation-delay: 300ms;
+  }
+
+  .rt-button__steps > span:nth-child(3) {
+    animation-delay: 600ms;
+  }
+
+  /* Loader: a 14px turning hub before the label, the one rotating loader allowed. */
+  .rt-button__reel {
+    inline-size: 14px;
+    block-size: 14px;
+    flex: none;
+    animation: rt-button-reel var(--rt-motion-duration-reel-hover) var(--rt-motion-easing-linear) infinite;
+  }
+
+  .rt-button__steps[data-active="false"],
+  .rt-button__reel[data-active="false"] {
+    visibility: hidden;
+    animation: none;
+  }
+
+  .rt-button__steps[data-active="false"] > span {
+    animation: none;
+  }
+
+  .rt-button__reason {
+    display: block;
+    margin-block-start: var(--rt-space-8);
+    color: var(--rt-color-text-secondary);
+    font-family: var(--rt-font-family-text);
+    font-size: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .rt-button[data-full-phone] {
+      inline-size: 100%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rt-button {
+      border-color: ButtonText;
+    }
+
+    .rt-button[aria-disabled="true"] {
+      border-color: GrayText;
+      color: GrayText;
+    }
+
+    .rt-button__bar,
+    .rt-button__steps > span {
+      background-color: CanvasText;
+    }
+  }
+
+  /* Reduced motion: state changes are instant, offsets stay, and each loader shows one still frame. */
+  @media (prefers-reduced-motion: reduce) {
+    .rt-button {
+      transition: none;
+    }
+
+    .rt-button__bar,
+    .rt-button__steps > span,
+    .rt-button__reel {
+      animation: none;
+    }
+
+    .rt-button__steps > span {
+      opacity: 1;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-button {
+    transition: none;
+  }
+
+  [data-reduce-motion="true"] .rt-button__bar,
+  [data-reduce-motion="true"] .rt-button__steps > span,
+  [data-reduce-motion="true"] .rt-button__reel {
+    animation: none;
+  }
+
+  [data-reduce-motion="true"] .rt-button__steps > span {
+    opacity: 1;
+  }
+}
+
+@keyframes rt-button-bar {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(286%);
+  }
+}
+
+@keyframes rt-button-step {
+  0% {
+    opacity: 0.25;
+  }
+
+  33% {
+    opacity: 1;
+  }
+}
+
+@keyframes rt-button-reel {
+  to {
+    transform: rotate(360deg);
+  }
+}

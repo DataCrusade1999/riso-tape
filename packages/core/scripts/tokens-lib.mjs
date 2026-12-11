@@ -71,3 +71,50 @@ export function varName(path) {
 }
 
 export const isDark = (path) => path[0] === "color" && path[1] === "dark";
+
+/**
+ * Deprecated tokens (DTCG $deprecated) as a Map of dotted path to message. A group's
+ * $deprecated applies to every token under it; a token's own $deprecated (false included)
+ * overrides the group's. `true` gives the message "Deprecated."; a string is the message.
+ */
+export function deprecations(tree) {
+  const out = new Map();
+  (function walk(node, path, inherited) {
+    if (node === null || typeof node !== "object" || Array.isArray(node)) return;
+    const own = "$deprecated" in node ? node.$deprecated : inherited;
+    if ("$value" in node) {
+      if (own === true) out.set(path.join("."), "Deprecated.");
+      else if (typeof own === "string" && own !== "") out.set(path.join("."), own);
+      return;
+    }
+    for (const [key, child] of Object.entries(node)) {
+      if (!key.startsWith("$")) walk(child, [...path, key], own);
+    }
+  })(tree, [], undefined);
+  return out;
+}
+
+/** Every {alias} target named anywhere in a token value (composites and arrays included). */
+export function aliasTargets(v) {
+  if (typeof v === "string") return [...v.matchAll(/\{([^}]+)\}/g)].map((m) => m[1]);
+  if (v === null || typeof v !== "object") return [];
+  return Object.values(v).flatMap(aliasTargets);
+}
+
+/**
+ * Check deprecations: a live (not deprecated) token that aliases a deprecated one is an
+ * error, since removing the deprecated token would break it. Returns the deprecation map.
+ */
+export function checkDeprecations(tree) {
+  const deprecated = deprecations(tree);
+  const errors = [];
+  for (const { path, token } of leaves(tree)) {
+    const dotted = path.join(".");
+    if (deprecated.has(dotted)) continue;
+    for (const target of aliasTargets(token.$value)) {
+      if (deprecated.has(target)) errors.push(`${dotted} aliases the deprecated token ${target} (${deprecated.get(target)})`);
+    }
+  }
+  if (errors.length) throw new Error(`Live tokens alias deprecated ones:\n  ${errors.join("\n  ")}`);
+  return deprecated;
+}
