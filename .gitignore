@@ -7,3 +7,6 @@ _site/
 storybook-static/
 test-results/
 playwright-report/
+
+.vercel
+.env*
