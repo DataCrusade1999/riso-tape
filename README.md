@@ -46,9 +46,19 @@ import { tokens } from "@datacrusade1999/riso-tape/tokens"; // typed, resolved v
 
 ### React components
 
-The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviour only) import no CSS. Load the one stylesheet once, after the tokens:
+The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviour only) import no CSS. Load the one stylesheet once, after the tokens (and after `grounds.css` if you use section grounds):
 
 ```css
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+Every component rule sits in a `riso-tape` cascade layer, so your own unlayered CSS always wins. With Tailwind v4, declare the layer order once, before any import, so the components override Preflight but your utility classes still override the components:
+
+```css
+@layer theme, base, riso-tape, components, utilities;
+@import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
@@ -115,7 +125,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://ashutosh-pandey.is-a.dev/playground/) |
-| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | In progress for 1.0: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog (STATUS item 5); the rest after 1.0 |
+| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Built: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog, each with a Storybook docs page; the rest after 1.0 |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Built on `dev`; ships in the next release |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 

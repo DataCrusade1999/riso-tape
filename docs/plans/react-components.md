@@ -817,6 +817,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 - Accept: five statuses each with word and glyph; `StatusBadge` has no directive and `LiveStatusBadge` does; Down is red with navy text (assert token usage, not colour literals); `LiveStatusBadge` announcements debounce; heartbeat alternating keyframes and 500ms rate limit proven by fake timers; reduced-motion path; `deriveStatus` helper tested. (Chip and Heartbeat sit here because LiveLog and the dashboard need them.)
 
 **Batch 5: LiveLog** (with `useTick`, `use-live-announce`, `Toggle`)
+- Shipped (2026-12-10, #94). `use-live-announce` was folded into LiveLog and LiveStatusBadge (one throttled polite region each) rather than shared. `status` takes "live", "loading" or "error"; empty comes from no entries. The one-update-per-tick check counts DOM mutations of the list. Checks in `apps/storybook/playwright/live-log.spec.ts`.
 - Accept: 100 events in one tick give one commit; hover and focus freeze with the "Paused while you read. N new." bar and Catch up; pause toggle; 12 rows desktop and 8 phone; announcements at most every 10s; two-line form under 440px container width; reduced-motion 5s batching with no slide; axe clean; keyboard reachable.
 
 **Batch 6: Form controls** (Checkbox, RadioGroup, Switch, Select)
