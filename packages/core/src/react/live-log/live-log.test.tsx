@@ -95,9 +95,9 @@ describe("LiveLog", () => {
     fireEvent.pointerEnter(screen.getByRole("log"));
     rerender(<LiveLog label="Queries" entries={make(4)} />);
     await advance(1000);
-    fireEvent.pointerLeave(screen.getByRole("log"));
     const catchUp = screen.getByRole("button", { name: "Catch up" });
     act(() => catchUp.focus());
+    fireEvent.pointerLeave(screen.getByRole("log"));
     fireEvent.click(catchUp);
     const pause = screen.getByRole("button", { name: "Pause" });
     expect(document.activeElement).toBe(pause);
