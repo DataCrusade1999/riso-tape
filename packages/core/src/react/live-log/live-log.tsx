@@ -79,6 +79,10 @@ export function LiveLog({
   onPausedChange,
   announceEveryMs = 10_000,
   className,
+  onPointerEnter,
+  onPointerLeave,
+  onFocus,
+  onBlur,
   ...rest
 }: LiveLogProps): JSX.Element {
   const phone = useMedia("(max-width: 600px)");
@@ -99,6 +103,13 @@ export function LiveLog({
   const [fresh, setFresh] = useState<ReadonlySet<string>>(() => new Set());
   const [pending, setPending] = useState(0);
   const [spoken, setSpoken] = useState("");
+  const pauseRef = useRef<HTMLButtonElement>(null);
+  // A smaller cap (the phone query after hydration, or a new maxRows) trims the rows at once
+  // instead of on the next tick; a larger one fills on the next tick.
+  useEffect(() => {
+    if (shown.length > rows) setShown((s) => s.slice(0, rows));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reacts to the cap only
+  }, [rows]);
   const latest = useRef(entries);
   latest.current = entries;
   const unspoken = useRef(0);
@@ -175,15 +186,25 @@ export function LiveLog({
       className={cx("rt-log", className)}
       data-status={status}
       data-paused={paused ? "" : undefined}
-      onPointerEnter={() => setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      onPointerEnter={(e) => {
+        setHovered(true);
+        onPointerEnter?.(e);
+      }}
+      onPointerLeave={(e) => {
+        setHovered(false);
+        onPointerLeave?.(e);
+      }}
+      onFocus={(e) => {
+        setFocused(true);
+        onFocus?.(e);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+        onBlur?.(e);
       }}
     >
       <div className="rt-log__bar">
-        <Toggle.Root className="rt-log__pause" pressed={paused} onPressedChange={setPaused}>
+        <Toggle.Root ref={pauseRef} className="rt-log__pause" pressed={paused} onPressedChange={setPaused}>
           {paused ? "Resume" : "Pause"}
         </Toggle.Root>
         {frozen && pending > 0 ? (
@@ -191,7 +212,16 @@ export function LiveLog({
             <span>
               {pauseWords}. {pending} new.
             </span>
-            <Button variant="ghost" className="rt-log__catch-up" onClick={() => apply()}>
+            <Button
+              variant="ghost"
+              className="rt-log__catch-up"
+              onClick={(e) => {
+                // Catch up unmounts itself, and a removed element fires no blur, so focus on it
+                // would leave the log frozen. Move that focus to Pause, which stays mounted.
+                if (document.activeElement === e.currentTarget) pauseRef.current?.focus();
+                apply();
+              }}
+            >
               Catch up
             </Button>
           </p>

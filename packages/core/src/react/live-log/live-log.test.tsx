@@ -89,6 +89,54 @@ describe("LiveLog", () => {
     expect(firstDomain()).toBe("d3.example.com");
   });
 
+  test("Catch up from the keyboard moves focus to Pause, and leaving the log resumes", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveLog label="Queries" entries={make(2)} />);
+    fireEvent.pointerEnter(screen.getByRole("log"));
+    rerender(<LiveLog label="Queries" entries={make(4)} />);
+    await advance(1000);
+    fireEvent.pointerLeave(screen.getByRole("log"));
+    const catchUp = screen.getByRole("button", { name: "Catch up" });
+    act(() => catchUp.focus());
+    fireEvent.click(catchUp);
+    const pause = screen.getByRole("button", { name: "Pause" });
+    expect(document.activeElement).toBe(pause);
+    expect(firstDomain()).toBe("d3.example.com");
+    act(() => pause.blur());
+    rerender(<LiveLog label="Queries" entries={make(6)} />);
+    await advance(1000);
+    expect(firstDomain()).toBe("d5.example.com");
+  });
+
+  test("a smaller maxRows trims the rows at once", () => {
+    const { rerender } = render(<LiveLog label="Queries" entries={make(20)} />);
+    expect(rows()).toHaveLength(12);
+    rerender(<LiveLog label="Queries" entries={make(20)} maxRows={5} />);
+    expect(rows()).toHaveLength(5);
+  });
+
+  test("consumer pointer and focus handlers still run", () => {
+    const calls: string[] = [];
+    setMedia("(max-width: 600px)", true);
+    render(
+      <LiveLog
+        label="Queries"
+        entries={make(2)}
+        onPointerEnter={() => calls.push("enter")}
+        onPointerLeave={() => calls.push("leave")}
+        onFocus={() => calls.push("focus")}
+        onBlur={() => calls.push("blur")}
+      />,
+    );
+    const root = screen.getByRole("log").parentElement!;
+    fireEvent.pointerEnter(root);
+    fireEvent.pointerLeave(root);
+    const toggle = rows()[0]!.querySelector("button")!;
+    act(() => toggle.focus());
+    act(() => toggle.blur());
+    expect(calls).toEqual(["enter", "leave", "focus", "blur"]);
+  });
+
   test("the Pause toggle freezes the list and says Resume", async () => {
     const { advance } = useFakeTimers();
     const { rerender } = render(<LiveLog label="Queries" entries={make(2)} />);
