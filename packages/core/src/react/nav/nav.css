@@ -1,0 +1,236 @@
+/* SkipLink, SiteHeader, BottomBar and Footer (plan 3.21). The header carries the primary nav
+   from 900px, the bottom bar below it; CSS hides the other with display: none, so exactly one
+   "Primary" navigation is in the accessibility tree at any width. */
+@layer riso-tape.components {
+  .rt-skip-link {
+    position: absolute;
+    inset-block-start: var(--rt-space-8);
+    inset-inline-start: var(--rt-space-8);
+    z-index: var(--rt-z-skip-link);
+    padding: var(--rt-space-8) var(--rt-space-16);
+    border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-weight: 800;
+    transform: translateY(-200%);
+  }
+
+  .rt-skip-link:focus,
+  .rt-skip-link:focus-visible {
+    transform: none;
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  /* Header: the rule runs the full width; the content lines up with the Page content box. */
+  .rt-site-header,
+  .rt-footer {
+    box-sizing: border-box;
+    padding-inline: clamp(var(--rt-layout-page-margin-mobile), 3.5vw, var(--rt-layout-page-margin-desktop));
+    font-family: var(--rt-font-family-text);
+    color: var(--rt-color-text-primary);
+  }
+
+  .rt-site-header {
+    border-block-end: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
+  }
+
+  .rt-site-header__box,
+  .rt-footer__box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-8) var(--rt-component-nav-header-link-gap);
+    max-inline-size: var(--rt-layout-ceiling);
+    margin-inline: auto;
+  }
+
+  .rt-site-header__box {
+    min-block-size: 72px;
+  }
+
+  .rt-site-header__wordmark {
+    margin-inline-end: auto;
+    color: var(--rt-color-text-primary);
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .rt-site-header__wordmark:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  .rt-site-header__list,
+  .rt-footer__links,
+  .rt-bottom-bar__list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-site-header__list {
+    gap: var(--rt-space-8) var(--rt-component-nav-header-link-gap);
+    font-size: 18px;
+  }
+
+  .rt-site-header__list .rt-link[aria-current="page"] {
+    font-weight: 800;
+  }
+
+  /* Footer: a rule above, the wordmark left, links right. */
+  .rt-footer {
+    padding-block: var(--rt-space-24);
+    border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
+  }
+
+  .rt-footer__wordmark {
+    margin-inline-end: auto;
+    font-size: var(--rt-component-footer-wordmark-size);
+    font-weight: 800;
+  }
+
+  .rt-footer__links {
+    gap: var(--rt-space-8) var(--rt-space-24);
+    font-size: 18px;
+  }
+
+  .rt-footer__note {
+    flex-basis: 100%;
+    color: var(--rt-color-text-secondary);
+  }
+
+  /* BottomBar: hidden from 900px. */
+  .rt-bottom-bar {
+    display: none;
+  }
+
+  @media (max-width: 899px) {
+    .rt-site-header__nav,
+    .rt-site-header__search {
+      display: none;
+    }
+
+    .rt-footer__links {
+      flex-direction: column;
+      flex-basis: 100%;
+      gap: 0;
+    }
+
+    .rt-footer__links .rt-link {
+      min-block-size: 48px;
+    }
+
+    .rt-bottom-bar {
+      position: fixed;
+      inset-inline: 0;
+      inset-block-end: 0;
+      z-index: var(--rt-z-bottom-bar);
+      display: block;
+      box-sizing: border-box;
+      padding-block-end: env(safe-area-inset-bottom);
+      border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
+      background-color: var(--rt-color-surface-page);
+      font-family: var(--rt-font-family-text);
+    }
+
+    .rt-bottom-bar[hidden] {
+      display: none;
+    }
+  }
+
+  .rt-bottom-bar__list {
+    flex-wrap: nowrap;
+  }
+
+  .rt-bottom-bar__list > li {
+    flex: 1 1 0;
+    min-inline-size: 64px;
+  }
+
+  .rt-bottom-bar__slot {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rt-space-2);
+    inline-size: 100%;
+    min-block-size: var(--rt-layout-bottom-bar);
+    margin: 0;
+    padding: var(--rt-space-4);
+    border: 0;
+    background: none;
+    color: var(--rt-color-text-primary);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .rt-bottom-bar__glyph {
+    display: inline-flex;
+    inline-size: var(--rt-component-nav-bar-glyph-size);
+    block-size: var(--rt-component-nav-bar-glyph-size);
+    transition: transform var(--rt-motion-duration-press) var(--rt-motion-easing-standard);
+  }
+
+  .rt-bottom-bar__glyph > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .rt-bottom-bar__label {
+    font-size: var(--rt-component-nav-bar-label-size);
+    font-weight: 700;
+  }
+
+  /* Current: 800 label and a 5px bar across the top of the slot. */
+  .rt-bottom-bar__slot[aria-current="page"] .rt-bottom-bar__label {
+    font-weight: 800;
+  }
+
+  .rt-bottom-bar__slot[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: var(--rt-component-nav-bar-current-marker);
+    background-color: var(--rt-component-nav-current-underline-color);
+  }
+
+  /* Active: the glyph drops 2px on sunk paper. Focus: a 3px inset ring. */
+  .rt-bottom-bar__slot:active {
+    background-color: var(--rt-color-surface-sunk);
+  }
+
+  .rt-bottom-bar__slot:active .rt-bottom-bar__glyph {
+    transform: translateY(2px);
+  }
+
+  .rt-bottom-bar__slot:focus-visible {
+    outline: var(--_ring);
+    outline-offset: calc(-1 * var(--rt-focus-width));
+  }
+
+  @media (forced-colors: active) {
+    .rt-bottom-bar__slot[aria-current="page"]::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-bottom-bar__glyph {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-bottom-bar__glyph {
+    transition: none;
+  }
+}
