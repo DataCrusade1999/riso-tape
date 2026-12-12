@@ -38,12 +38,12 @@ function ButtonStates(): JSX.Element {
           </Button>
         ))}
       </div>
+      {/* Straight in a flex row: the reason must still sit under the button (#177). */}
       <div style={row}>
-        <div>
-          <Button aria-disabled disabledReason="Fill in the address first" data-testid="disabled-reason">
-            Send
-          </Button>
-        </div>
+        <Button aria-disabled disabledReason="Fill in the address first" data-testid="disabled-reason">
+          Send
+        </Button>
+        <Button>Cancel</Button>
       </div>
       <h2 style={heading}>Loading</h2>
       <div style={row}>

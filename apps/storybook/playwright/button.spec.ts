@@ -65,6 +65,13 @@ test.describe(`${STATES}: hover, press and focus`, () => {
     expect(await css(page, "disabled-reason", "transform")).toBe("none");
   });
 
+  test("disabledReason sits under its button inside a flex row", async ({ page }) => {
+    const button = await page.getByTestId("disabled-reason").boundingBox();
+    const reason = await page.getByText("Fill in the address first").boundingBox();
+    expect(reason!.y, `story "${STATES}" reason beside the button`).toBeGreaterThanOrEqual(button!.y + button!.height);
+    expect(Math.abs(reason!.x - button!.x)).toBeLessThan(1);
+  });
+
   test("reduced motion: transitions are 0s and loaders are still", async ({ page }) => {
     expect(await css(page, "variant-primary", "transition-duration"), `story "${STATES}"`).toMatch(/^0s(, 0s)*$/);
     for (const id of ["loading-bar", "loading-steps", "loading-reels"]) {

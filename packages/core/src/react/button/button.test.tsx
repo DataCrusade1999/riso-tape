@@ -105,6 +105,28 @@ describe("Button", () => {
     expect(screen.queryByText("Fill in the address first")).toBeNull();
   });
 
+  test("disabledReason: the button and reason share a column wrapper, and enabling keeps focus", () => {
+    const { container, rerender } = render(
+      <Button aria-disabled disabledReason="Fill in the address first">
+        Send
+      </Button>,
+    );
+    const stack = container.querySelector(".rt-button-stack")!;
+    expect(stack.querySelector("button")).not.toBeNull();
+    expect(stack.querySelector(".rt-button__reason")).not.toBeNull();
+    const button = screen.getByRole("button");
+    button.focus();
+    rerender(<Button disabledReason="Fill in the address first">Send</Button>);
+    expect(screen.getByRole("button")).toBe(button);
+    expect(document.activeElement).toBe(button);
+  });
+
+  test("without disabledReason there is no wrapper", () => {
+    const { container } = render(<Button>Send</Button>);
+    expect(container.querySelector(".rt-button-stack")).toBeNull();
+    expect(container.firstElementChild!.tagName).toBe("BUTTON");
+  });
+
   test("loading: aria-busy, the label swaps, the status region fills, and clicks are ignored", async () => {
     const user = userEvent.setup();
     const onClick = vi.fn();
