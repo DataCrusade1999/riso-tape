@@ -42,7 +42,9 @@ function reachesPink(value, maps, seen = new Set()) {
 }
 
 function hsl(hex) {
-  const n = hex.length === 4 ? [...hex.slice(1)].map((c) => parseInt(c + c, 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  // #rgb and #rgba use one digit per channel, #rrggbb and #rrggbbaa two; alpha is ignored.
+  const short = hex.length === 4 || hex.length === 5;
+  const n = short ? [...hex.slice(1, 4)].map((c) => parseInt(c + c, 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const [r, g, b] = n.map((v) => v / 255);
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
@@ -60,7 +62,7 @@ const isBandsToken = (name) => name.startsWith("--rt-band-");
 /** Overprint colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
 export function greenTokens(tokenCss) {
   const out = [];
-  for (const [, name, hex] of stripComments(tokenCss).replace(BANDS_BLOCK, "").matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b)/g)) {
+  for (const [, name, hex] of stripComments(tokenCss).replace(BANDS_BLOCK, "").matchAll(/(--[\w-]+)\s*:\s*(#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b)/g)) {
     if (isBandsToken(name)) continue;
     const { h, s, l } = hsl(hex);
     if (h >= 90 && h <= 160 && s >= 0.15 && l < 0.95) out.push(`${name}: ${hex} is green (hue ${Math.round(h)}°); DESIGN.md 2.1 has no green`);
