@@ -1,0 +1,21 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./cassette.stories";
+
+<Meta of={Stories} />
+
+# Cassette (2D)
+
+Plan 3.22. An SVG on a 520 by 330 viewBox: pink shell, navy border, a label window with the name in the page's display face (`--rt-display-font`) and its misregistered pink ghost, a blue band, a tape window with two reels, a blue multiply trapezoid and four screws. It fills its column from 260 to 760px wide and keeps its ratio, so swapping it for the app's 3D build causes no shift.
+
+<Canvas of={Stories.Idle} />
+
+## Use
+
+- `reels`: `idle` (7s a turn), `live` (2.4s) or `off`. Inside an element marked `data-cassette-link`, hovering or focusing that element speeds them to 1.2s.
+- `state="empty"` shows "No tape" and no reels.
+- Decorative by default (hidden from assistive tech): say the name in the page text. `decorative={false}` makes it an image named by the name.
+- Reduced motion stops the reels. On phones the misregistration ghost is dropped (the name is under 40px there).
+- The 3D cassette is the consuming app's, built with `./three`.
+
+<Canvas of={Stories.Linked} />
+<Canvas of={Stories.Scales} />

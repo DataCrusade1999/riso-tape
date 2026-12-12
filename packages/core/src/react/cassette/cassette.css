@@ -1,0 +1,126 @@
+/* The 2D cassette (plan 3.22). Fluid: 260px to 760px with its column, same 520:330 ratio. */
+@layer riso-tape.components {
+  .rt-cassette {
+    --_reel: var(--rt-motion-duration-reel-idle);
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 260px;
+    max-inline-size: var(--rt-layout-cassette-max);
+    block-size: auto;
+    aspect-ratio: 520 / 330;
+    overflow: visible;
+  }
+
+  .rt-cassette__shell {
+    fill: var(--rt-ink-pink);
+    stroke: var(--rt-ink-navy);
+    stroke-width: 2;
+  }
+
+  .rt-cassette__screw circle {
+    fill: var(--rt-paper-base);
+    stroke: var(--rt-ink-navy);
+    stroke-width: 2;
+  }
+
+  .rt-cassette__screw line,
+  .rt-cassette__spoke {
+    stroke: var(--rt-ink-navy);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .rt-cassette__label {
+    fill: var(--rt-paper-base);
+    stroke: var(--rt-ink-navy);
+    stroke-width: 2;
+  }
+
+  .rt-cassette__band {
+    fill: var(--rt-ink-blue);
+  }
+
+  .rt-cassette__name {
+    fill: var(--rt-ink-navy);
+    font-family: var(--rt-display-font, var(--rt-font-family-text));
+    font-size: 40px;
+    font-weight: 800;
+  }
+
+  /* The misregistration ghost: pink, offset by the md misreg, multiplied. */
+  .rt-cassette__ghost {
+    fill: var(--rt-ink-pink);
+    mix-blend-mode: multiply;
+    transform: translate(var(--rt-misreg-md-x), var(--rt-misreg-md-y));
+  }
+
+  .rt-cassette__window {
+    fill: var(--rt-paper-base);
+    stroke: var(--rt-ink-navy);
+    stroke-width: 3;
+  }
+
+  .rt-cassette__hub,
+  .rt-cassette__axle {
+    fill: var(--rt-paper-base);
+    stroke: var(--rt-ink-navy);
+    stroke-width: 2;
+  }
+
+  .rt-cassette__empty {
+    fill: var(--rt-ink-navy);
+    font-family: var(--rt-font-family-text);
+    font-size: 28px;
+    font-weight: 800;
+  }
+
+  .rt-cassette__trapezoid {
+    fill: var(--rt-ink-blue);
+    stroke: var(--rt-ink-navy);
+    stroke-width: 2;
+    mix-blend-mode: multiply;
+  }
+
+  .rt-cassette__reel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rt-reel-turn var(--_reel) linear infinite;
+  }
+
+  .rt-cassette[data-reels="live"] {
+    --_reel: var(--rt-motion-duration-reel-live);
+  }
+
+  .rt-cassette[data-reels="off"] .rt-cassette__reel {
+    animation: none;
+  }
+
+  /* A linked ancestor's hover or keyboard focus speeds the reels (spec 4.1). */
+  [data-cassette-link]:hover .rt-cassette,
+  [data-cassette-link]:focus-visible .rt-cassette {
+    --_reel: var(--rt-motion-duration-reel-hover);
+  }
+
+  /* On phones the name renders under 40px, where no misregistration ghost is allowed. */
+  @media (max-width: 600px) {
+    .rt-cassette__ghost {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-cassette__reel {
+      animation: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-cassette__reel {
+    animation: none;
+  }
+}
+
+@keyframes rt-reel-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
