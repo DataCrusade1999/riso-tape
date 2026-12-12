@@ -1,7 +1,15 @@
 /* Panel (DESIGN.md 13.4, board B21): paper, a strong navy border and a hard shadow. Overprint
    uses its single panel shadow; Bands stacks two layers (never more) and rounds the corners. */
 @layer riso-tape.components {
+  /* A panel is paper wherever it sits: reset the ground inks to the paper set, so links, text
+     and borders inside it read on paper even on a dark ground such as ultraviolet. (Not via
+     data-rt-ground-label, whose background rule would replace the raised surface.) */
   .rt-panel {
+    --rt-ground-surface: var(--rt-ground-paper-surface);
+    --rt-ground-text: var(--rt-ground-paper-text);
+    --rt-ground-link: var(--rt-ground-paper-link);
+    --rt-ground-border: var(--rt-ground-paper-border);
+    --rt-ground-shadow: var(--rt-ground-paper-shadow);
     box-sizing: border-box;
     padding: var(--rt-space-24);
     border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);

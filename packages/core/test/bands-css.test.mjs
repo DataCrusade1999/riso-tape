@@ -12,6 +12,13 @@ describe("Bands component CSS", () => {
     expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-panel \{[^}]*box-shadow: var\(--rt-shadow-stacked\)/);
   });
 
+  it("Panel resets the ground inks to paper, so links read inside it on any ground", () => {
+    const css = src("panel/panel.css");
+    for (const k of ["surface", "text", "link", "border", "shadow"]) {
+      expect(css).toContain(`--rt-ground-${k}: var(--rt-ground-paper-${k});`);
+    }
+  });
+
   it("StatusBadge: Bands Live swaps the dot for the tick; the sticker never animates", () => {
     const css = src("status/status.css");
     expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-status\[data-status="live"\] \.rt-glyph-dot \{\s*display: none;/);
