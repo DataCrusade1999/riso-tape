@@ -123,6 +123,10 @@
   [data-reduce-motion="true"] .rt-tooltip {
     animation: none;
   }
+
+  [data-reduce-motion="true"] .rt-progress__fill {
+    transition: none;
+  }
 }
 
 @keyframes rt-skeleton-drift {

@@ -23,7 +23,8 @@ describe("SkeletonRegion", () => {
         <p>Loaded</p>
       </SkeletonRegion>,
     );
-    const region = container.firstElementChild as HTMLElement;
+    const region = container.querySelector(".rt-skeleton-region__body") as HTMLElement;
+    expect(screen.getByRole("status").closest("[aria-busy]")).toBeNull();
     expect(region.getAttribute("aria-busy")).toBe("true");
     expect(screen.getByRole("status").textContent).toBe("Loading");
     expect(screen.queryByText("Loaded")).toBeNull();

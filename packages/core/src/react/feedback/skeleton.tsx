@@ -49,7 +49,7 @@ export interface SkeletonRegionProps extends Omit<ComponentProps<"div">, "childr
 }
 
 /**
- * Wraps content that loads (plan 3.18): while `loading` it shows `fallback` with aria-busy and
+ * Wraps content that loads (plan 3.18): while `loading` it shows `fallback` in an aria-busy box, with
  * a hidden "Loading" status, then after 3s "Still loading.", after 8s "Your connection looks
  * slow.", and after 15s calls onTimeout. The content fades in over 140ms. Client component.
  */
@@ -85,17 +85,20 @@ export function SkeletonRegion({
   }, [loading, slowAfterMs, verySlowAfterMs, errorAfterMs]);
 
   return (
-    <div {...rest} className={cx("rt-skeleton-region", className)} aria-busy={loading || undefined}>
+    <div {...rest} className={cx("rt-skeleton-region", className)}>
+      {/* Outside the busy subtree, so the 3s and 8s messages are announced while loading. */}
       <span role="status" className={stage > 0 && loading ? "rt-skeleton-region__hint" : "rt-visually-hidden"}>
         {loading ? (stage === 0 ? loadingLabel : stage === 1 ? slowLabel : `${slowLabel} ${verySlowLabel}`) : ""}
       </span>
-      {loading ? (
-        <div className="rt-skeleton-region__fallback" aria-hidden="true">
-          {fallback}
-        </div>
-      ) : (
-        <div className="rt-skeleton-region__content">{children}</div>
-      )}
+      <div className="rt-skeleton-region__body" aria-busy={loading || undefined}>
+        {loading ? (
+          <div className="rt-skeleton-region__fallback" aria-hidden="true">
+            {fallback}
+          </div>
+        ) : (
+          <div className="rt-skeleton-region__content">{children}</div>
+        )}
+      </div>
     </div>
   );
 }
