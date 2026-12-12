@@ -193,6 +193,29 @@ describe("Button", () => {
     expect(childCapture).toHaveBeenCalledTimes(1);
   });
 
+  test("a disabled asChild link stops a middle-click (auxclick) from opening it", () => {
+    const childAux = vi.fn();
+    const { rerender } = render(
+      <Button asChild aria-disabled>
+        <a href="/next" onAuxClick={childAux}>Continue</a>
+      </Button>,
+    );
+    const middle = () => {
+      const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+      screen.getByRole("link").dispatchEvent(event);
+      return event;
+    };
+    expect(middle().defaultPrevented).toBe(true);
+    expect(childAux).not.toHaveBeenCalled();
+    rerender(
+      <Button asChild>
+        <a href="/next" onAuxClick={childAux}>Continue</a>
+      </Button>,
+    );
+    expect(middle().defaultPrevented).toBe(false);
+    expect(childAux).toHaveBeenCalledTimes(1);
+  });
+
   test("a disabled asChild link stops Enter before the child's onKeyDown", async () => {
     const user = userEvent.setup();
     const childKey = vi.fn();

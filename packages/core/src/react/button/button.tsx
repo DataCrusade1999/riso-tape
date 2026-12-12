@@ -125,6 +125,11 @@ export function Button(props: ButtonProps): JSX.Element {
       event.preventDefault();
       event.stopPropagation();
     } : rest.onClickCapture,
+    // A middle-click fires auxclick, not click: a disabled or busy asChild link must not open in a new tab either.
+    onAuxClickCapture: swallow ? (event: MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      event.stopPropagation();
+    } : rest.onAuxClickCapture,
     // Likewise Enter on a disabled or busy asChild link: stopped before the child's onKeyDown.
     onKeyDownCapture:
       swallow && asChild
@@ -198,7 +203,7 @@ export function Button(props: ButtonProps): JSX.Element {
   );
 }
 
-const ACTIVATION = ["onClick", "onClickCapture", "onKeyDown", "onKeyDownCapture", "onPointerDown", "onPointerDownCapture", "onPointerUp", "onPointerUpCapture", "onMouseDown", "onMouseDownCapture", "onMouseUp", "onMouseUpCapture"];
+const ACTIVATION = ["onClick", "onClickCapture", "onAuxClick", "onAuxClickCapture", "onKeyDown", "onKeyDownCapture", "onPointerDown", "onPointerDownCapture", "onPointerUp", "onPointerUpCapture", "onMouseDown", "onMouseDownCapture", "onMouseUp", "onMouseUpCapture"];
 
 // While disabled or busy, an asChild child loses its own activation handlers: Slot would
 // otherwise run them (capture and bubble) before Button's guards on the same element.
