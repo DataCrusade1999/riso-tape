@@ -1,0 +1,31 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./command-bar.stories";
+
+<Meta of={Stories} />
+
+# CommandBar
+
+Plan 3.13. A 640px palette 15vh from the top, with a 56px input row over a 3px blue rule and an Esc chip; groups (Tools, Pages, Actions) with bold labels; the selected option has a pink-tint fill, navy text and a 6px navy bar. On phones it is a bottom sheet: the input sits at the bottom above the keyboard and the best match nearest the thumb.
+
+<Canvas of={Stories.Default} />
+
+## When to use
+
+- Jumping to a tool, a page or an action by name. Open it with `CommandBarButton` (always visible) and `useCommandHotkey` (Ctrl K, Cmd K, or / when not typing in a field).
+- Filter gated tools out of `items` before passing them: a gated tool is never shown disabled.
+
+## When not to use
+
+- Not as the only navigation: keep the site header.
+- Not for a form or free text input.
+
+<Canvas of={Stories.Open} />
+<Canvas of={Stories.Failed} />
+
+## Accessibility
+
+- A Radix dialog holding a cmdk combobox and listbox; arrow keys move, Enter selects and closes, Esc closes and focus returns to the opener.
+- On phones the back button closes it too, and the arrow keys follow what you see (the list runs bottom-up).
+- The error is a red fill with a navy word and a triangle, announced as an alert; Enter retries.
+- Reduced motion: an opacity cut.
+- Screen reader pass: not yet recorded.

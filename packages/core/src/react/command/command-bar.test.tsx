@@ -1,0 +1,107 @@
+import { act, render, renderHook, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, test, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/react/axe";
+import { setMedia } from "../../../test/react/media";
+import { CommandBar, CommandBarButton, type CommandItem, useBackToClose } from "./command-bar";
+import { useCommandHotkey } from "./use-command-hotkey";
+
+const items = (onSelect = vi.fn()): CommandItem[] => [
+  { id: "dns", label: "DNS lookup", group: "Tools", keywords: ["dig"], onSelect },
+  { id: "headers", label: "HTTP headers", group: "Tools", onSelect },
+  { id: "about", label: "About", group: "Pages", onSelect },
+  { id: "theme", label: "Switch theme", group: "Actions", onSelect },
+];
+
+describe("CommandBar", () => {
+  test("a dialog with a combobox, grouped options, and no axe violations", async () => {
+    render(<CommandBar open onOpenChange={() => {}} items={items()} />);
+    const dialog = screen.getByRole("dialog", { name: "Search" });
+    expect(screen.getByRole("combobox")).toBeTruthy();
+    expect(screen.getAllByRole("option")).toHaveLength(4);
+    expect(screen.getByText("Tools")).toBeTruthy();
+    await expectNoA11yViolations(dialog);
+  });
+
+  test("typing filters by label and keyword; Enter selects and closes", async () => {
+    const onSelect = vi.fn();
+    const onOpenChange = vi.fn();
+    render(<CommandBar open onOpenChange={onOpenChange} items={items(onSelect)} />);
+    await userEvent.type(screen.getByRole("combobox"), "dig");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    await userEvent.keyboard("{Enter}");
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  test("no match shows the empty state", async () => {
+    render(<CommandBar open onOpenChange={() => {}} items={items()} />);
+    await userEvent.type(screen.getByRole("combobox"), "zzzz");
+    expect(screen.getByText("No matching command")).toBeTruthy();
+  });
+
+  test("the error state shows a word and Enter retries", async () => {
+    const onRetry = vi.fn();
+    render(<CommandBar open onOpenChange={() => {}} items={items()} state="error" onRetry={onRetry} />);
+    expect(screen.getByRole("alert").textContent).toContain("Search failed. Press Enter to retry.");
+    await userEvent.type(screen.getByRole("combobox"), "{Enter}");
+    expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  test("Esc closes", async () => {
+    const onOpenChange = vi.fn();
+    render(<CommandBar open onOpenChange={onOpenChange} items={items()} />);
+    await userEvent.keyboard("{Escape}");
+    expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  test("on a phone an empty query shows the suggestions", () => {
+    setMedia("(max-width: 600px)", true);
+    const all = items();
+    render(<CommandBar open onOpenChange={() => {}} items={all} suggestions={all.slice(0, 2)} />);
+    expect(screen.getByText("Suggested")).toBeTruthy();
+    expect(screen.getAllByRole("option")).toHaveLength(2);
+  });
+
+  test("CommandBarButton shows the key hint", () => {
+    render(<CommandBarButton />);
+    expect(screen.getByRole("button", { name: /Search/ }).textContent).toContain("Ctrl K");
+  });
+});
+
+describe("useCommandHotkey", () => {
+  test("Ctrl K and / open; / inside a field does not", async () => {
+    const onOpen = vi.fn();
+    renderHook(() => useCommandHotkey(onOpen));
+    await userEvent.keyboard("{Control>}k{/Control}");
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    await userEvent.keyboard("/");
+    expect(onOpen).toHaveBeenCalledTimes(2);
+    const input = document.createElement("input");
+    document.body.append(input);
+    input.focus();
+    await userEvent.keyboard("/");
+    expect(onOpen).toHaveBeenCalledTimes(2);
+    input.remove();
+  });
+});
+
+describe("useBackToClose", () => {
+  test("pushes an entry; back closes; closing otherwise takes the entry off", () => {
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const close = vi.fn();
+    const { rerender } = renderHook(({ on }) => useBackToClose(on, close), { initialProps: { on: true } });
+    expect(window.history.state).toEqual({ rtCommand: true });
+    act(() => {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(close).toHaveBeenCalledOnce();
+    rerender({ on: false });
+    expect(back).not.toHaveBeenCalled();
+
+    rerender({ on: true });
+    rerender({ on: false });
+    expect(back).toHaveBeenCalledOnce();
+    back.mockRestore();
+  });
+});
