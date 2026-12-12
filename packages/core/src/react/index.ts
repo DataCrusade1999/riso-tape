@@ -56,6 +56,9 @@ export { OfflineBar, type OfflineBarProps } from "./states/offline-bar";
 export { ToolCard, type ToolCardProps } from "./tool-card/tool-card";
 export { Tracklist, type TracklistProps, TracklistRow, type TracklistRowProps } from "./tracklist/tracklist";
 
+// The 2D SVG cassette (batch 11, plan 3.22), server-safe.
+export { Cassette, type CassetteProps } from "./cassette/cassette";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
