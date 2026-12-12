@@ -64,6 +64,13 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
 
 Two bots review PRs here, and both must be settled before a merge: the owner added CodeRabbit on 2026-12-08 alongside Codex. Wait for them in parallel, then triage every finding from either with the same rules (below).
 
+**The review gate: no PR merges without a bot review (owner, 2026-12-12, #247).** A PR merges only when both of these hold:
+
+1. Each bot that applies has reviewed the PR at some commit. CodeRabbit does not apply when it skips the PR by design: a promotion, or a "Review skipped" notice from its own configuration (path filters, bot authors). Codex always applies.
+2. The current head was reviewed by at least one bot: Codex `done-clean`, `done-found` (triaged) or `approved` at the head, or a CodeRabbit review of the head. Commits pushed after the last review, fixes included, need a new review; ask for one as the states below say.
+
+If a bot is out of quota, never answers a request within 15 minutes, or is still running after 15 minutes, the gate is not met: **hold the PR**. Don't merge it. Leave it open with a PR comment naming what it waits for ("Held: no bot review of <sha>, Codex quota"), go on to the next PR, and list it as held in the report. A later `/merge-pr` run picks it up again. Nothing else overrides the gate, including the standing approval to merge, CI being green, a small diff, a Dependabot patch bump or your own review of the diff. Only the owner can waive it, and only for a PR they name ("merge #n without the bot reviews").
+
 ### CodeRabbit
 
 **Promotions skip CodeRabbit.** It auto-reviews only PRs into the default branch (`dev`); on a PR into `main` it posts "Review skipped" and never runs. Every commit a promotion carries was already reviewed in its own PR into `dev`, so don't wait for CodeRabbit, don't ask it with `@coderabbitai review`, and say in the report that the promotion had no CodeRabbit review by design. Codex still reviews the promotion.
@@ -76,9 +83,9 @@ node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 
 - `running`: wait, as for Codex below. A large PR can take 10 minutes, and its first review shows no check until it finishes; the script reads the "Currently processing" walkthrough comment instead. Don't comment `@coderabbitai review` while it runs: the request queues and later reviews whatever was pushed meanwhile.
 - `earlier`: CodeRabbit reviewed an earlier commit of this PR and no thread is open. Before treating it as settled, look at what it hasn't seen: `git diff <last reviewed>..<head> --stat`, using the SHA the script prints. If those commits only fix findings, it is settled; don't ask again. If they add new logic, comment `@coderabbitai review` once and wait for that review.
-- `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, carry on and say so.
+- `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, the review gate is not met unless Codex reviewed the head: otherwise hold the PR.
 - `stale`: the head moved while the script ran. Run it again.
-- `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then carry on and say the head had no CodeRabbit review.
+- `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then the review gate decides: if Codex reviewed the head, go on and say the head had no CodeRabbit review; otherwise hold the PR.
 - `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
 - `done-found`: triage every finding the script lists: each finding in an open thread (from any review of the PR), and each body-only finding of the head's review. CodeRabbit's severity (Critical, Major, Minor, Trivial) is only an input: the triage below decides what blocks.
 
@@ -92,11 +99,11 @@ The `chatgpt-codex-connector[bot]` reviews PRs here, but only when a PR is **ope
 node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
 ```
 
-- `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand.
-- `approved`: Codex already passed this PR, with a clean review ("Didn't find any major issues") or a 👍 reaction on the PR, at an earlier commit. **Don't ask it to review again**; CodeRabbit covers later pushes. Treat this like `done-clean`.
+- `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand. Never merge while a review is running; still running after 15 minutes means hold the PR unless CodeRabbit reviewed the head.
+- `approved`: Codex already passed this PR, with a clean review ("Didn't find any major issues") or a 👍 reaction on the PR, at an earlier commit. **Don't ask it to review again**; CodeRabbit covers later pushes, so if commits came after the approval, CodeRabbit must review the head (comment `@coderabbitai review` once) or the PR is held.
 - `stale`: the head moved since the last review, and Codex hasn't passed the PR yet. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
-- `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, carry on and say there was no bot review.
-- `quota`: Codex posted a usage-limit notice instead of reviewing. Carry on, and say in the report that the PR had no bot review.
+- `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, hold the PR unless CodeRabbit reviewed the head.
+- `quota`: Codex posted a usage-limit notice instead of reviewing. If CodeRabbit reviewed the head and Codex reviewed an earlier commit, go on and say so in the report. Otherwise hold the PR; a quota is never a reason to merge without a review.
 - `done-clean`: nothing to triage.
 - `done-found`: triage every finding the script lists, as below. Its inline comments can lag the summary by a minute; if the script says `done-found` but lists nothing, run it again.
 
@@ -114,7 +121,7 @@ A body-only CodeRabbit finding has no thread to reply in or resolve. Record its 
 
 Blocking rule: **our triage decides what blocks, not the bot's label.** A bot's P1 or Critical/Major badge only says how urgent it thinks the finding is. Judge each finding on its own merit. It blocks only if you confirmed, in triage, that this PR introduces a bug or security problem with real impact: data loss, a wrong or broken release, a security hole, or a workflow that silently does the wrong thing in normal use. A blocking finding is fixed on this PR, even if the fix is bigger than a "fix on the branch" normally is. Everything else that is real goes to a `review-followup` issue, and the PR merges: narrow races, unlikely edge cases, hardening, and anything outside this PR's change. Don't keep pushing fixes just because a bot keeps raising findings. List the follow-ups in the report.
 
-Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit is re-asked only as described above), wait, and triage again. Stop once Codex is `done-clean` or `approved` and CodeRabbit is `done-clean` or `earlier`, or once no remaining finding blocks by the rule above, and every one is declined or filed as a follow-up. Then merge.
+Each fix pushed means a new head, so go back to the top of this step: run both scripts, comment `@codex review` only if Codex reports `stale` (never once it is `approved`; CodeRabbit is re-asked only as described above), wait, and triage again. Stop once no remaining finding blocks by the rule above and every one is fixed, declined or filed as a follow-up, and the review gate is met. Then merge. If the gate is not met, hold the PR (see the review gate above).
 
 To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body=...`. To resolve one, use the GraphQL `resolveReviewThread` mutation with the thread ID from `gh api graphql` (`pullRequest.reviewThreads`).
 
@@ -123,6 +130,7 @@ To reply in a thread: `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-i
 First gate once more, on everything step 3 let through, now that the bots are done:
 
 - Note the head SHA: `gh pr view <n> --json headRefOid --jq .headRefOid`, the full 40-character SHA (`--match-head-commit` rejects a short one). Its first 12 characters must match the head both review scripts last reported.
+- The review gate in step 5 is met for this head, and CodeRabbit's folded findings have been read and filed (one combined `review-followup` issue) or found not to hold up. A green CI is not a substitute for either; a script that merges once checks pass must not run before the bots have settled.
 - `gh pr checks <n>` must show every check, `CodeRabbit` included, as `pass` or `skipping`. If CodeRabbit's check failed, treat it like any failed check in step 3.
 - Pass `--match-head-commit <sha>` to `gh pr merge` below, so a push after these gates makes the merge fail instead of merging an unreviewed head. Then go back to step 3.
 
@@ -162,6 +170,7 @@ Watch the CI run on `dev` that the merge started: `gh run list -w CI -b dev -L 1
 Keep the report to a few lines:
 
 - what was merged (PR number, kind, resulting commit), and that `dev` was fast-forwarded to `main` after a promotion;
-- the Codex and CodeRabbit reviews: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), or "no review" from a bot (quota or none);
+- the Codex and CodeRabbit reviews: clean, or each finding with its outcome (fixed in `<sha>`, follow-up `#<issue>`, or declined and why), and which commit each bot last reviewed;
+- every PR held by the review gate, with what it waits for;
 - the release (version and URL, with the attestation verified) or "no release" and why;
 - anything left for the user, such as a failed run.
