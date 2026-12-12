@@ -10,6 +10,11 @@ export { type FieldCommon, TextField, type TextFieldProps } from "./field/text-f
 export { TextArea, type TextAreaProps } from "./field/text-area";
 export { focusFirstInvalid } from "./field/focus-first-invalid";
 
+// Form controls (batch 6, plan 3.5, board B23), client.
+export { Checkbox, type CheckboxProps } from "./control/checkbox";
+export { type RadioGroupProps, RadioGroup, type RadioOption } from "./control/radio-group";
+export { Switch, type SwitchLook, type SwitchProps } from "./control/switch";
+
 // Status, chips and heartbeat (batch 4). StatusBadge, Chip and deriveStatus are server-safe;
 // LiveStatusBadge, FilterChip and Heartbeat are client.
 export { STATUS_WORDS, type Status, StatusBadge, type StatusBadgeProps } from "./status/status-badge";

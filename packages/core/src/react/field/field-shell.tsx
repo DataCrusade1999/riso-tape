@@ -43,7 +43,7 @@ export function FieldShell({
   const id = idProp ?? `${base}-control`;
   const helperId = `${base}-helper`;
   const errorId = `${base}-error`;
-  const hasError = error !== undefined && error !== null && error !== false && error !== "";
+  const hasError = hasFieldError(error);
   return (
     <div className={cx("rt-field", className)} data-kind={kind} data-invalid={hasError ? "" : undefined}>
       <Label.Root className="rt-field__label" htmlFor={id}>
@@ -59,15 +59,24 @@ export function FieldShell({
           {helper}
         </p>
       ) : null}
-      {hasError ? (
-        <div id={errorId} className="rt-error">
-          <svg className="rt-error__glyph" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
-            <path d="M9 1.5 17 16H1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-            <path d="M9 7v4M9 12.5v1.5" stroke="currentColor" strokeWidth="2" />
-          </svg>
-          <span>{error}</span>
-        </div>
-      ) : null}
+      {hasError ? <FieldError id={errorId}>{error}</FieldError> : null}
+    </div>
+  );
+}
+
+/** True when an `error` prop should show: not undefined, null, false or empty. */
+export const hasFieldError = (error: ReactNode): boolean =>
+  error !== undefined && error !== null && error !== false && error !== "";
+
+/** The shared error block: 6px bar, sunk fill, triangle glyph, the message. Shared with the form controls. */
+export function FieldError({ id, children }: { id: string; children: ReactNode }): JSX.Element {
+  return (
+    <div id={id} className="rt-error">
+      <svg className="rt-error__glyph" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+        <path d="M9 1.5 17 16H1z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        <path d="M9 7v4M9 12.5v1.5" stroke="currentColor" strokeWidth="2" />
+      </svg>
+      <span>{children}</span>
     </div>
   );
 }
