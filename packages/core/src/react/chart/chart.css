@@ -1,0 +1,217 @@
+/* LiveChart (plan 3.15): plain elements, no canvas or SVG. A 2px navy frame, a 3px navy
+   baseline, one 25% gridline; blue bars with the share overprinted pink (multiply). */
+@layer riso-tape.components {
+  .rt-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-8);
+    margin: 0;
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-chart__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rt-space-8) var(--rt-space-16);
+  }
+
+  .rt-chart__title {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .rt-chart__key {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    font-weight: 700;
+  }
+
+  .rt-chart__swatch {
+    inline-size: 14px;
+    block-size: 14px;
+    background-color: var(--rt-ink-blue);
+  }
+
+  .rt-chart__frame {
+    padding: var(--rt-space-8) var(--rt-space-8) var(--rt-space-4);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-surface-raised);
+  }
+
+  .rt-chart__plot {
+    position: relative;
+    block-size: var(--rt-component-chart-height);
+    border-block-end: var(--rt-component-chart-baseline) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-chart[data-height="fill"] .rt-chart__plot {
+    block-size: clamp(240px, 100%, 520px);
+  }
+
+  .rt-chart__grid {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 25%;
+    border-block-start: 1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-ink-navy) 25%, transparent);
+  }
+
+  .rt-chart__bars {
+    position: absolute;
+    inset: 0;
+  }
+
+  .rt-chart__bars:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  .rt-chart__bars-inner,
+  .rt-chart__plot[aria-busy] > .rt-chart__bars {
+    display: flex;
+    align-items: flex-end;
+    block-size: 100%;
+  }
+
+  .rt-chart__slot {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    flex: 1 1 0;
+    block-size: 100%;
+    padding-inline: var(--rt-component-chart-bar-gutter);
+  }
+
+  .rt-chart__bar {
+    --_h: 0%;
+    position: relative;
+    inline-size: 100%;
+    block-size: var(--_h);
+    overflow: hidden;
+    border-radius: var(--rt-component-chart-bar-radius) var(--rt-component-chart-bar-radius) 0 0;
+    background-color: var(--rt-ink-blue);
+  }
+
+  .rt-chart__share {
+    --_s: 0%;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--_s);
+    background-color: var(--rt-ink-pink);
+    mix-blend-mode: multiply;
+  }
+
+  .rt-chart__slot[data-zero] .rt-chart__bar {
+    block-size: var(--rt-component-chart-zero-bar-height);
+  }
+
+  /* A gap: a full-height ghost, dotted deep outline and 30% blue dither. Never zero. */
+  .rt-chart__slot[data-gap] .rt-chart__bar {
+    box-sizing: border-box;
+    border: var(--rt-border-width-thin) dotted var(--rt-ink-deep);
+    background-color: transparent;
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 30%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+  }
+
+  .rt-chart__slot[data-active] .rt-chart__bar {
+    outline: 3px solid var(--rt-ink-navy);
+    outline-offset: 1px;
+  }
+
+  .rt-chart__skeleton {
+    inline-size: 100%;
+  }
+
+  .rt-chart__plot[data-dimmed] .rt-chart__bars {
+    opacity: 0.35;
+  }
+
+  .rt-chart__error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rt-space-12);
+  }
+
+  .rt-chart__error-message {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    margin: 0;
+    padding: var(--rt-space-8) var(--rt-space-12);
+    background-color: var(--rt-color-state-danger);
+    color: var(--rt-color-state-on-danger);
+    font-weight: 700;
+  }
+
+  .rt-chart__error-message > svg {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+
+  .rt-chart__plot--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+  }
+
+  .rt-chart__plot--empty > p {
+    margin: 0;
+  }
+
+  .rt-chart__empty-title {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .rt-chart__axis {
+    display: flex;
+    justify-content: space-between;
+    padding-block-start: var(--rt-space-4);
+    color: var(--rt-color-text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .rt-chart__readout {
+    min-block-size: 1.5em;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  @media (max-width: 600px) {
+    .rt-chart__plot {
+      block-size: var(--rt-component-chart-height-mobile);
+    }
+
+    .rt-chart__slot {
+      min-inline-size: var(--rt-component-chart-bar-min-width-mobile);
+      padding-inline: calc(var(--rt-component-chart-bar-gutter-mobile) / 2);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rt-chart__bar {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
+    .rt-chart__slot[data-gap] .rt-chart__bar {
+      background: none;
+      border-color: CanvasText;
+    }
+  }
+}

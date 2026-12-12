@@ -69,6 +69,10 @@ export { useCommandHotkey } from "./command/use-command-hotkey";
 export { type Column, DataTable, type DataTableProps, type TableSort } from "./table/data-table";
 export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table/table";
 
+// LiveChart (batch 9, plan 3.15), client; deriveChartStatus is pure.
+export { deriveChartStatus } from "./chart/derive-chart-status";
+export { type ChartPoint, LiveChart, type LiveChartProps } from "./chart/live-chart";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";

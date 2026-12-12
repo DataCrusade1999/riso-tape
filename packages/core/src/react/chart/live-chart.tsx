@@ -1,0 +1,269 @@
+"use client";
+import { Collapsible, Tooltip as RadixTooltip } from "radix-ui";
+import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Button } from "../button/button";
+import { Skeleton } from "../feedback/skeleton";
+import { cx } from "../internal/cx";
+import { useMedia } from "../internal/use-media";
+import { useTick, useTickPeriod } from "../internal/use-tick";
+import { DataTable } from "../table/data-table";
+import { ChartBar } from "./chart-bar";
+
+export interface ChartPoint {
+  at: number | Date;
+  /** null is a missing report: a gap, never zero, never interpolated. */
+  value: number | null;
+  /** 0 to 1: the part of the value drawn in the second ink. */
+  share?: number;
+}
+
+export interface LiveChartProps {
+  /** Newest last; the chart shows the last 40 (24 on phones). */
+  points: readonly ChartPoint[];
+  /** Fixed top of the Y scale. */
+  yMax: number;
+  /** "queries", used in text. */
+  unit: string;
+  /** The chart's name: "Queries per second". */
+  title: string;
+  status: "live" | "paused" | "stale" | "error" | "loading" | "empty";
+  /** "14:32", shown when paused. */
+  pausedSince?: string;
+  /** The expected report interval, shown in the empty state. */
+  intervalSeconds: number;
+  onRetry?: () => void;
+  /** Default "Show as table". */
+  tableLabel?: string;
+  /** fill: grows with its row (240 to 520px). */
+  height?: "fixed" | "fill";
+  /** Time text for tooltips, the readout and the table. Default HH:MM:SS. */
+  formatTime?: (at: Date) => string;
+  /** Number text. Default Intl.NumberFormat. */
+  formatValue?: (n: number) => string;
+  /** Labels. */
+  olderLabel?: string;
+  newestLabel?: string;
+  noReportLabel?: string;
+  errorLabel?: string;
+  retryLabel?: string;
+  emptyTitle?: string;
+  className?: string;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const defaultTime = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+const defaultValue = new Intl.NumberFormat().format;
+const SUMMARY_EVERY_MS = 30_000;
+
+/**
+ * LiveChart (plan 3.15): bars drawn with plain elements in a 2px navy frame, a 3px baseline and
+ * a 25% gridline. It snapshots `points` once per tick, so React renders at the tick rate however
+ * fast reports arrive. The plot is one tab stop: arrows move the active bar, Home and End jump,
+ * Esc clears, and the readout line below says its value. "Show as table" opens a DataTable.
+ * The caller renders the Live badge; the chart only draws. Client component.
+ */
+export function LiveChart({
+  points,
+  yMax,
+  unit,
+  title,
+  status,
+  pausedSince,
+  intervalSeconds,
+  onRetry,
+  tableLabel = "Show as table",
+  height = "fixed",
+  formatTime = defaultTime,
+  formatValue = defaultValue,
+  olderLabel = "Older",
+  newestLabel = "Newest",
+  noReportLabel = "No report",
+  errorLabel = "The chart couldn't update.",
+  retryLabel = "Try again",
+  emptyTitle = "No reports yet",
+  className,
+}: LiveChartProps): JSX.Element {
+  const phone = useMedia("(max-width: 600px)");
+  const coarse = useMedia("(pointer: coarse)");
+  const count = phone ? 24 : 40;
+  const readoutId = useId();
+
+  // Snapshot on the tick; paused freezes the bars.
+  const tick = useTick(useTickPeriod());
+  const latest = useRef(points);
+  latest.current = points;
+  const [snap, setSnap] = useState(points);
+  useEffect(() => {
+    if (status !== "paused") setSnap(latest.current);
+  }, [tick, status]);
+
+  const shown = useMemo(
+    () => snap.slice(-count).map((p) => ({ at: +p.at, value: p.value, share: p.share })),
+    [snap, count],
+  );
+
+  const [active, setActive] = useState<number | null>(null);
+  const [hovered, setHovered] = useState<number | null>(null);
+  const onHover = useCallback((at: number | null) => setHovered(at), []);
+  const activeIndex = active === null ? null : Math.min(active, shown.length - 1);
+  const activeAt = activeIndex === null ? null : shown[activeIndex]?.at;
+
+  const describe = (p: { at: number; value: number | null; share?: number }) =>
+    p.value === null
+      ? `${noReportLabel} at ${formatTime(new Date(p.at))}`
+      : `${formatValue(p.value)} ${unit} at ${formatTime(new Date(p.at))}${p.share !== undefined ? `, ${Math.round(p.share * 100)}% overprint` : ""}`;
+
+  // The accessible summary changes at most every 30 seconds, never per tick.
+  const summaryNow = useMemo(() => {
+    const real = shown.filter((p) => p.value !== null) as { value: number }[];
+    if (!real.length) return `${title}: ${emptyTitle.toLowerCase()}`;
+    const last = real[real.length - 1]?.value ?? 0;
+    const max = Math.max(...real.map((p) => p.value));
+    return `${title}: newest ${formatValue(last)} ${unit}, highest ${formatValue(max)} in the last ${shown.length} reports`;
+  }, [shown, title, unit, emptyTitle, formatValue]);
+  const [summary, setSummary] = useState(summaryNow);
+  const lastSummary = useRef(0);
+  useEffect(() => {
+    const now = Date.now();
+    if (now - lastSummary.current >= SUMMARY_EVERY_MS) {
+      lastSummary.current = now;
+      setSummary(summaryNow);
+    }
+  }, [summaryNow]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (!shown.length) return;
+    const last = shown.length - 1;
+    const cur = activeIndex ?? last;
+    let next: number | null | undefined;
+    if (e.key === "ArrowLeft") next = activeIndex === null ? last : Math.max(0, cur - 1);
+    else if (e.key === "ArrowRight") next = activeIndex === null ? last : Math.min(last, cur + 1);
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = last;
+    else if (e.key === "Escape") next = null;
+    if (next === undefined) return;
+    e.preventDefault();
+    setActive(next);
+  };
+
+  const newest = shown[shown.length - 1];
+  const focus = activeIndex !== null ? shown[activeIndex] : hovered !== null ? shown.find((p) => p.at === hovered) : undefined;
+  const readout =
+    status === "paused"
+      ? `Paused since ${pausedSince ?? formatTime(new Date(newest?.at ?? Date.now()))}`
+      : focus
+        ? describe(focus)
+        : newest
+          ? `${newestLabel}: ${describe(newest)}`
+          : "";
+
+  let plot: JSX.Element;
+  if (status === "loading") {
+    plot = (
+      <div className="rt-chart__plot" aria-busy="true">
+        <div className="rt-chart__bars" aria-hidden="true">
+          {Array.from({ length: count }, (_, i) => (
+            <span key={i} className="rt-chart__slot">
+              <Skeleton className="rt-chart__skeleton" style={{ blockSize: `${30 + ((i * 37) % 60)}%` }} />
+            </span>
+          ))}
+        </div>
+      </div>
+    );
+  } else if (status === "empty") {
+    plot = (
+      <div className="rt-chart__plot rt-chart__plot--empty">
+        <p className="rt-chart__empty-title">{emptyTitle}</p>
+        <p>Reports arrive every {intervalSeconds} seconds.</p>
+      </div>
+    );
+  } else {
+    plot = (
+      <div className="rt-chart__plot" data-dimmed={status === "error" ? "" : undefined}>
+        <span className="rt-chart__grid" aria-hidden="true" />
+        <div
+          className="rt-chart__bars"
+          role="group"
+          tabIndex={status === "error" ? -1 : 0}
+          aria-label={summary}
+          aria-describedby={readoutId}
+          onKeyDown={onKeyDown}
+          onBlur={() => setActive(null)}
+        >
+          <span aria-hidden="true" className="rt-chart__bars-inner">
+            {shown.map((p) => (
+              <ChartBar
+                key={p.at}
+                at={p.at}
+                value={p.value}
+                share={p.share}
+                yMax={yMax}
+                active={activeAt === p.at || (activeAt === null && hovered === p.at)}
+                text={describe(p)}
+                tooltip={!coarse}
+                onHover={onHover}
+              />
+            ))}
+          </span>
+        </div>
+        {status === "error" ? (
+          <div className="rt-chart__error" role="alert">
+            <p className="rt-chart__error-message">
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M8 1 15 14H1z" fill="currentColor" />
+              </svg>
+              {errorLabel}
+            </p>
+            {onRetry ? <Button onClick={onRetry}>{retryLabel}</Button> : null}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  return (
+    <RadixTooltip.Provider delayDuration={0}>
+      <figure className={cx("rt-chart", className)} data-height={height} data-status={status}>
+        <figcaption className="rt-chart__legend">
+          <span className="rt-chart__title">{title}</span>
+          <span className="rt-chart__key">
+            <span className="rt-chart__swatch" aria-hidden="true" />
+            {unit}
+          </span>
+        </figcaption>
+        <div className="rt-chart__frame">
+          {plot}
+          <div className="rt-chart__axis" aria-hidden="true">
+            <span>{olderLabel}</span>
+            <span>{newestLabel}</span>
+          </div>
+        </div>
+        <p id={readoutId} className="rt-chart__readout" aria-live="off">
+          {readout}
+        </p>
+        {status !== "loading" && status !== "empty" ? (
+          <Collapsible.Root className="rt-chart__table">
+            <Collapsible.Trigger asChild>
+              <Button variant="ghost">{tableLabel}</Button>
+            </Collapsible.Trigger>
+            <Collapsible.Content>
+              <DataTable
+                caption={title}
+                captionHidden
+                rows={[...shown].reverse()}
+                getRowId={(p) => String(p.at)}
+                columns={[
+                  { id: "at", header: "Time", cell: (p) => formatTime(new Date(p.at)) },
+                  { id: "value", header: unit, numeric: true, cell: (p) => (p.value === null ? noReportLabel : formatValue(p.value)) },
+                  ...(shown.some((p) => p.share !== undefined)
+                    ? [{ id: "share", header: "Overprint", numeric: true, cell: (p: (typeof shown)[number]) => (p.share === undefined || p.value === null ? "" : `${Math.round(p.share * 100)}%`) }]
+                    : []),
+                ]}
+              />
+            </Collapsible.Content>
+          </Collapsible.Root>
+        ) : null}
+      </figure>
+    </RadixTooltip.Provider>
+  );
+}

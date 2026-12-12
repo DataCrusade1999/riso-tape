@@ -1,0 +1,125 @@
+// LiveChart (plan 3.15, batch 9).
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/react/axe";
+import { expectCleanHydration } from "../../../test/react/ssr";
+import { useFakeTimers } from "../../../test/react/timers";
+import { barRenders } from "./chart-bar";
+import { deriveChartStatus } from "./derive-chart-status";
+import { type ChartPoint, LiveChart } from "./live-chart";
+
+const T0 = Date.UTC(2026, 0, 1, 14, 0, 0);
+const pts = (values: (number | null)[], start = 0): ChartPoint[] => values.map((v, i) => ({ at: T0 + (start + i) * 1000, value: v }));
+const time = (d: Date) => `t${(+d - T0) / 1000}`;
+const base = { yMax: 100, unit: "queries", title: "Queries", status: "live" as const, intervalSeconds: 1, formatTime: time };
+
+describe("deriveChartStatus", () => {
+  test("paused, stale after three gaps, live otherwise", () => {
+    expect(deriveChartStatus(pts([1, 2]), { paused: true })).toBe("paused");
+    expect(deriveChartStatus(pts([1, null, null, null]))).toBe("stale");
+    expect(deriveChartStatus(pts([null, null, 3]))).toBe("live");
+  });
+});
+
+describe("LiveChart", () => {
+  afterEach(() => vi.useRealTimers());
+
+  test("a group named by its summary, described by the readout; gaps and zeros", async () => {
+    const { container } = render(<LiveChart {...base} points={pts([10, null, 0, 40])} />);
+    const group = screen.getByRole("group");
+    expect(group.getAttribute("aria-label")).toBe("Queries: newest 40 queries, highest 40 in the last 4 reports");
+    const readout = document.getElementById(group.getAttribute("aria-describedby") as string);
+    expect(readout?.textContent).toBe("Newest: 40 queries at t3");
+    expect(container.querySelectorAll(".rt-chart__slot[data-gap]")).toHaveLength(1);
+    expect(container.querySelectorAll(".rt-chart__slot[data-zero]")).toHaveLength(1);
+    await expectNoA11yViolations(container);
+  });
+
+  test("keyboard: arrows, Home, End and Esc move the readout and open the bar's tooltip", async () => {
+    render(<LiveChart {...base} points={pts([10, null, 30])} />);
+    const group = screen.getByRole("group");
+    const readout = () => document.getElementById(group.getAttribute("aria-describedby") as string)?.textContent;
+    group.focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(readout()).toBe("30 queries at t2");
+    expect((await screen.findByRole("tooltip")).textContent).toContain("30 queries at t2");
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(readout()).toBe("No report at t1");
+    await userEvent.keyboard("{Home}");
+    expect(readout()).toBe("10 queries at t0");
+    await userEvent.keyboard("{End}");
+    expect(readout()).toBe("30 queries at t2");
+    await userEvent.keyboard("{Escape}");
+    expect(readout()).toBe("Newest: 30 queries at t2");
+  });
+
+  test("snapshots on the tick, and a tick re-renders only the new bar", async () => {
+    const { advance } = useFakeTimers();
+    const first = pts([10, 20, 30]);
+    const { rerender } = render(<LiveChart {...base} points={first} />);
+    barRenders.clear();
+    const next = [...first, ...pts([40], 3)];
+    rerender(<LiveChart {...base} points={next} />);
+    expect(document.querySelectorAll(".rt-chart__slot")).toHaveLength(3);
+    await advance(500);
+    expect(document.querySelectorAll(".rt-chart__slot")).toHaveLength(4);
+    expect([...barRenders.keys()]).toEqual([T0 + 3000]);
+  });
+
+  test("the summary label is throttled to once every 30 seconds", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveChart {...base} points={pts([10])} />);
+    const label = () => screen.getByRole("group").getAttribute("aria-label");
+    const before = label();
+    rerender(<LiveChart {...base} points={pts([10, 50])} />);
+    await advance(500);
+    expect(label()).toBe(before);
+    await advance(30_000);
+    rerender(<LiveChart {...base} points={pts([10, 50, 60])} />);
+    await advance(500);
+    expect(label()).toContain("newest 60");
+  });
+
+  test("paused freezes the bars and the readout says since when", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveChart {...base} status="paused" pausedSince="14:32" points={pts([10])} />);
+    rerender(<LiveChart {...base} status="paused" pausedSince="14:32" points={pts([10, 20])} />);
+    await advance(500);
+    expect(document.querySelectorAll(".rt-chart__slot")).toHaveLength(1);
+    expect(screen.getByText("Paused since 14:32")).toBeTruthy();
+  });
+
+  test("states: loading busy, empty with the interval, error with retry", async () => {
+    const onRetry = vi.fn();
+    const { container, rerender } = render(<LiveChart {...base} status="loading" points={[]} />);
+    expect(container.querySelector("[aria-busy='true']")).not.toBeNull();
+    rerender(<LiveChart {...base} status="empty" intervalSeconds={5} points={[]} />);
+    expect(screen.getByText("No reports yet")).toBeTruthy();
+    expect(screen.getByText("Reports arrive every 5 seconds.")).toBeTruthy();
+    rerender(<LiveChart {...base} status="error" onRetry={onRetry} points={pts([5])} />);
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  test("Show as table opens a table with No report for gaps", async () => {
+    render(<LiveChart {...base} points={pts([10, null])} />);
+    await userEvent.click(screen.getByRole("button", { name: "Show as table" }));
+    const table = screen.getByRole("table", { name: "Queries" });
+    expect(table.textContent).toContain("No report");
+  });
+
+  test("hover opens the tooltip", async () => {
+    const { container } = render(<LiveChart {...base} points={pts([10, 20])} />);
+    const slot = container.querySelectorAll(".rt-chart__slot")[0] as HTMLElement;
+    await act(async () => {
+      fireEvent.pointerEnter(slot);
+    });
+    expect((await screen.findByRole("tooltip")).textContent).toContain("10 queries at t0");
+  });
+
+  test("hydrates cleanly", async () => {
+    const { unmount } = await expectCleanHydration(<LiveChart {...base} points={pts([1, 2])} />);
+    unmount();
+  });
+});
