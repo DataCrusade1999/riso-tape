@@ -212,6 +212,56 @@ const tokensDts = ({ dictionary }) =>
 // section. :root holds the paper set, so the roles also work with no ground at all.
 const GROUND_ROLES = ["surface", "text", "link", "border", "shadow"];
 
+// Bands grounds (DESIGN.md 13.2, board B20): layered backgrounds over the flat surface colour,
+// every colour a band or ink token. Each entry gives background-image layers and, per layer,
+// a size and position ("auto" and "0 0" when omitted).
+const bandVar = (n) => `var(${varName(["band", n])})`;
+const tint = (path, pct) => `color-mix(in srgb, var(${varName(path)}) ${pct}%, transparent)`;
+const burst = (inks, dot) => {
+  const stops = (dir) =>
+    `linear-gradient(${dir}, ${inks.map((ink, i) => `${ink} ${i * 2.5}% ${(i + 1) * 2.5}%`).join(", ")}, transparent 12.5%)`;
+  return [
+    [stops("to bottom left")],
+    [stops("to top right")],
+    [`radial-gradient(${dot} 1.4px, transparent 1.8px)`, "14px 14px"],
+  ];
+};
+const COOL_BURST = [bandVar("ultraviolet"), bandVar("gold"), bandVar("coral"), bandVar("teal"), `var(${varName(["ink", "navy"])})`];
+const WARM_BURST = [bandVar("bubblegum"), bandVar("gold"), bandVar("coral"), bandVar("teal"), bandVar("tangerine")];
+const blob = (size, at, ink) => [`radial-gradient(${size} at ${at}, ${bandVar(ink)} 0, transparent 70%)`];
+const GROUND_PATTERNS = {
+  aurora: () => [
+    blob("55% 45%", "8% 4%", "bubblegum"),
+    blob("45% 45%", "96% 14%", "peach"),
+    blob("60% 55%", "82% 92%", "lilac"),
+    blob("45% 45%", "2% 80%", "tangerine"),
+    blob("40% 35%", "50% 50%", "blush"),
+  ],
+  burst: (name) => burst(COOL_BURST, tint(["ink", "navy"], name === "tangerine" ? 12 : 10)),
+  "burst-warm": () => burst(WARM_BURST, tint(["paper", "base"], 9)),
+  holo: () => [
+    [`radial-gradient(${bandVar("glitter")} 1.2px, transparent 1.8px)`, "22px 22px"],
+    [`radial-gradient(${bandVar("glitter")} 1px, transparent 1.5px)`, "22px 22px", "11px 11px"],
+    [
+      `linear-gradient(120deg, ${bandVar("blush")} 0%, ${bandVar("holo-lilac")} 22%, ${bandVar("holo-sky")} 44%, ${bandVar("holo-cream")} 66%, ${bandVar("blush")} 88%, ${bandVar("holo-lilac")} 100%)`,
+    ],
+  ],
+  stripes: () => [
+    [
+      `repeating-linear-gradient(115deg, ${["teal", "gold", "coral", "magenta", "nile"].map((ink, i) => `${bandVar(ink)} ${i * 140}px ${(i + 1) * 140}px`).join(", ")})`,
+    ],
+  ],
+};
+const patternLines = (name, pattern) => {
+  const make = GROUND_PATTERNS[pattern];
+  if (!make) throw new Error(`ground.${name}: no pattern named ${pattern}`);
+  const layers = make(name);
+  const lines = [`  background-image: ${layers.map((l) => l[0]).join(", ")};`];
+  if (layers.some((l) => l[1])) lines.push(`  background-size: ${layers.map((l) => l[1] ?? "auto").join(", ")};`);
+  if (layers.some((l) => l[2])) lines.push(`  background-position: ${layers.map((l) => l[2] ?? "0 0").join(", ")};`);
+  return lines;
+};
+
 function groundsCss() {
   const { ground, dither } = TREE;
   const names = Object.keys(ground).filter((k) => !k.startsWith("$"));
@@ -263,7 +313,8 @@ function groundsCss() {
   for (const name of names.filter((n) => n !== "paper")) {
     const labelOnly = ground[name].surface.$extensions?.["riso-tape"]?.labelOnly;
     lines.push("", `/* ${ground[name].$description}${labelOnly ? " Put text in a [data-rt-ground-label]." : ""} */`);
-    lines.push(`[data-rt-ground="${name}"] {`, ...roleVars(name), blend(name), ...dots(name), "}");
+    const pattern = ground[name].surface.$extensions?.["riso-tape"]?.pattern;
+    lines.push(`[data-rt-ground="${name}"] {`, ...roleVars(name), blend(name), ...dots(name), ...(pattern ? patternLines(name, pattern) : []), "}");
   }
   lines.push(
     "",

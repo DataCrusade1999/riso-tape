@@ -196,6 +196,22 @@ describe("css/grounds.css", () => {
     for (const d of r.nodes) if (d.prop !== "--rt-ground-blend") expect(d.value).toMatch(/^var\(--rt-ground-paper-/);
   });
 
+  it("draws each Bands ground's pattern from band and ink tokens only, one size and position per layer", () => {
+    const bandsGrounds = grounds.filter((n) => tree.ground[n].surface.$extensions?.["riso-tape"]?.theme === "bands");
+    expect(bandsGrounds).toEqual(["aurora", "lilac-pop", "tangerine", "ultraviolet", "holo", "stripes"]);
+    for (const name of bandsGrounds) {
+      const decls = new Map(rule(`[data-rt-ground="${name}"]`).nodes.filter((n) => n.type === "decl").map((d) => [d.prop, d.value]));
+      const image = decls.get("background-image");
+      expect(image, name).toMatch(/gradient\(/);
+      expect(image, name).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+      for (const [, v] of image.matchAll(/var\((--[\w-]+)\)/g)) expect(v, `${name}: ${v}`).toMatch(/^--rt-(band|ink|paper)-/);
+      const layers = image.split(/,\s*(?=(?:repeating-)?(?:radial|linear)-gradient)/).length;
+      for (const prop of ["background-size", "background-position"]) {
+        if (decls.has(prop)) expect(decls.get(prop).split(/,\s*/), `${name} ${prop}`).toHaveLength(layers);
+      }
+    }
+  });
+
   it("gives every ground in the tokens a selector that sets all its roles", () => {
     for (const name of grounds) {
       const r = rule(`[data-rt-ground="${name}"]`);
