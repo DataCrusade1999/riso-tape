@@ -47,7 +47,7 @@ export const ErrorRow = meta.story({
 });
 export const Empty = meta.story({
   render: () => (
-    <DataTable caption="Loops" columns={COLUMNS} rows={[]} getRowId={(r) => r.id} state="empty" empty={{ title: "No loops yet", body: "Loops you start show here.", action: <Button>Start a loop</Button> }} />
+    <DataTable caption="Loops" columns={COLUMNS} rows={[]} getRowId={(r) => r.id} state="empty" empty={{ title: "No loops yet", body: "Loops you start show here.", action: <Button variant="primary">Start a loop</Button> }} />
   ),
 });
 /** stack={false}: the table scrolls in a focusable region with a sticky first column. */

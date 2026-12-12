@@ -112,7 +112,7 @@ export function DataTable<T>({
         </svg>
         <span>{error.message}</span>
       </p>
-      <Button onClick={error.onRetry}>{error.retryLabel ?? "Try again"}</Button>
+      <Button variant="primary" onClick={error.onRetry}>{error.retryLabel ?? "Try again"}</Button>
     </div>
   ) : null;
 

@@ -214,7 +214,11 @@ export function LiveChart({
               </svg>
               {errorLabel}
             </p>
-            {onRetry ? <Button onClick={onRetry}>{retryLabel}</Button> : null}
+            {onRetry ? (
+              <Button variant="primary" onClick={onRetry}>
+                {retryLabel}
+              </Button>
+            ) : null}
           </div>
         ) : null}
       </div>
