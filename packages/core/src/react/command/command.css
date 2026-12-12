@@ -1,0 +1,218 @@
+/* CommandBar (plan 3.13): a 640px palette 15vh from the top on desktop; a bottom sheet on
+   phones with the input pinned at the bottom and results growing upward. */
+@layer riso-tape.components {
+  .rt-command {
+    /* The visual viewport's height, set inline while open on a phone. */
+    --_vvh: 100dvh;
+    /* How far the visual viewport's bottom sits above the layout viewport's (the keyboard). */
+    --_vvb: 0px;
+    position: fixed;
+    inset-block-start: 15vh;
+    inset-inline-start: 50%;
+    z-index: var(--rt-z-dialog);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(var(--rt-component-command-width), calc(100vw - 2 * var(--rt-space-16)));
+    max-block-size: 70vh;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    box-shadow: var(--rt-shadow-overlay);
+    transform: translateX(-50%);
+    animation: rt-dialog-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
+  }
+
+  .rt-command__root {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 0;
+  }
+
+  .rt-command__handle {
+    display: none;
+  }
+
+  .rt-command__input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-12);
+    min-block-size: var(--rt-component-command-input-row-height);
+    padding-inline: var(--rt-space-16);
+    border-block-end: 3px var(--rt-border-style-solid) var(--rt-color-border-rule);
+  }
+
+  .rt-command__input {
+    flex: 1;
+    min-inline-size: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var(--rt-component-command-input-size);
+  }
+
+  .rt-command__input:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-space-4);
+  }
+
+  .rt-command__esc,
+  .rt-command__hint {
+    padding: 0 var(--rt-space-4);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-xs);
+    background-color: var(--rt-color-surface-sunk);
+    font-family: var(--rt-font-family-mono);
+    font-size: 14px;
+  }
+
+  .rt-command__hint {
+    margin-inline-start: var(--rt-space-8);
+  }
+
+  .rt-command__list {
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: var(--rt-space-8);
+  }
+
+  .rt-command__group [cmdk-group-heading] {
+    padding: var(--rt-space-8) var(--rt-space-8) var(--rt-space-4);
+    color: var(--rt-color-text-secondary);
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .rt-command__item {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-12);
+    min-block-size: var(--rt-component-command-option-height);
+    padding-inline: var(--rt-space-12);
+    border-inline-start: var(--rt-component-command-selected-bar) var(--rt-border-style-solid) transparent;
+    cursor: pointer;
+  }
+
+  /* Selected: a pink-tint fill with navy text, a 6px navy bar, and an outline in forced colours. */
+  .rt-command__item[data-selected="true"] {
+    border-inline-start-color: var(--rt-color-border-strong);
+    background-color: var(--rt-component-command-selected-bg);
+    color: var(--rt-color-text-primary);
+  }
+
+  .rt-command__icon {
+    display: inline-flex;
+    inline-size: 24px;
+    block-size: 24px;
+    flex: none;
+  }
+
+  .rt-command__empty {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-4);
+    padding: var(--rt-space-24) var(--rt-space-16);
+    background-image: radial-gradient(var(--rt-color-border-rule) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+  }
+
+  .rt-command__empty > span {
+    align-self: flex-start;
+    padding: 0 var(--rt-space-4);
+    background-color: var(--rt-color-surface-raised);
+  }
+
+  .rt-command__empty-title {
+    font-weight: 800;
+  }
+
+  /* The error: a red fill with a navy word and a triangle (never red text). */
+  .rt-command__error {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    margin: var(--rt-space-8);
+    padding: var(--rt-space-8) var(--rt-space-12);
+    background-color: var(--rt-color-state-danger);
+    color: var(--rt-color-state-on-danger);
+    font-weight: 700;
+  }
+
+  .rt-command__error > svg {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .rt-command__item[data-selected="true"] {
+      outline: 3px solid CanvasText;
+      outline-offset: -3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-command {
+      animation-timing-function: steps(1, end);
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-command {
+    animation-timing-function: steps(1, end);
+  }
+
+  /* Phone: a bottom sheet at 85dvh (or the visual viewport, above the keyboard), the input at
+     the bottom, results in reverse so the best match sits nearest the thumb. */
+  @media (max-width: 600px) {
+    .rt-command {
+      inset-block: auto var(--_vvb);
+      inset-inline: 0;
+      inline-size: 100%;
+      max-block-size: calc(var(--_vvh) * 0.85);
+      border-inline: 0;
+      border-block-end: 0;
+      border-block-start: 3px var(--rt-border-style-solid) var(--rt-color-border-rule);
+      border-radius: 0;
+      transform: none;
+      padding-block-end: env(safe-area-inset-bottom);
+    }
+
+    .rt-command__root {
+      flex-direction: column-reverse;
+    }
+
+    .rt-command__input-row {
+      border-block-end: 0;
+      border-block-start: 3px var(--rt-border-style-solid) var(--rt-color-border-rule);
+    }
+
+    .rt-command__list,
+    .rt-command__list [cmdk-list-sizer],
+    .rt-command__group [cmdk-group-items] {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .rt-command__item {
+      min-block-size: var(--rt-component-command-option-height-mobile);
+    }
+
+    /* A 24px-tall swipe target; the dots are its middle 48 by 6px. */
+    .rt-command__handle {
+      display: block;
+      order: 99;
+      align-self: stretch;
+      block-size: 24px;
+      touch-action: none;
+      background-image: radial-gradient(var(--rt-color-border-strong) 1px, transparent 1.4px);
+      background-size: 4px 4px;
+      background-repeat: repeat;
+      background-clip: content-box;
+      padding: 9px calc(50% - 24px);
+      box-sizing: border-box;
+    }
+  }
+}

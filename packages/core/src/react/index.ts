@@ -61,6 +61,10 @@ export { Cassette, type CassetteProps } from "./cassette/cassette";
 // CallToAction (Bands, boards B18 and B19), client.
 export { CallToAction, type CallToActionLook, type CallToActionProps, type CallToActionState } from "./cta/call-to-action";
 
+// CommandBar (batch 8, plan 3.13), client components on Radix Dialog and cmdk.
+export { CommandBar, CommandBarButton, type CommandBarButtonProps, type CommandBarProps, type CommandItem } from "./command/command-bar";
+export { useCommandHotkey } from "./command/use-command-hotkey";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
