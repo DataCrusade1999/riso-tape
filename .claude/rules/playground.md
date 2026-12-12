@@ -12,7 +12,7 @@ Commands live in the root `CLAUDE.md`. The playground is **not** an npm workspac
 - **Frame loop:** `always` normally, `never` while the tab is hidden, `demand` under reduced motion (one still frame; Scene redraws on scroll, resize and slot size changes).
 - `three/RisoMaterial.ts` wraps the package's `RisoMaterial` (Bayer dither, multiply overprint, misregistration, no postprocessing) in a `useRiso` hook that keeps the playground's 2px dither cell; the package default is 6px.
 - `sim.ts` is a pure, seeded `step(state, cfg)` simulation. Its state drives `DnsPanel.tsx`, and a mutable `shared` ref feeds the 3D reels every frame.
-- **Budget:** the lazy `Scene` chunk stays under 200 kB gzip (`npm run build` prints chunk sizes). *(Not checked in CI.)*
+- **Budget:** the lazy `Scene` chunk stays under 200 kB gzip (`npm run build` prints chunk sizes). *(Enforced: `scripts/check-scene-budget.mjs` in the playground CI job reads the budget from `three.chunk-gzip-kb`.)*
 - `Scene.tsx` filters one three.js warning (R3F's `THREE.Clock` deprecation) through `setConsoleFunction`; every other three log passes through. Drop the filter once R3F stops creating a Clock.
 - Cassette, Reels, Root, the View setup and the fallbacks are example code and stay here: the package ships building blocks, not objects (STATUS item 7, #160). When the playground needs something generic, fix it in `packages/core/src/three`, not in the example.
 - **Browser checks:** layout at 1120, 1440, 1920 and 390 px, screenshots under `.shots/` (gitignored); delete any `.playwright-mcp/` folder afterwards.
