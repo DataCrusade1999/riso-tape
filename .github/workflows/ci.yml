@@ -68,6 +68,8 @@ jobs:
       - run: node scripts/check-three-version.mjs
       - run: npm ci
       - run: npm run build
+      # The lazy Scene chunk stays under three.chunk-gzip-kb (#163).
+      - run: node scripts/check-scene-budget.mjs
       - run: npm run lint
 
   # The component reference app. Not a required check yet: it proves the shell builds
