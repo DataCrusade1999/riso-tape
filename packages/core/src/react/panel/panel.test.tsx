@@ -18,7 +18,15 @@ describe("Panel", () => {
     expect(panel.id).toBe("p");
     expect(screen.getByText("Queries today")).toBeTruthy();
     expect(panel.hasAttribute("data-shadow")).toBe(false);
+    expect(screen.getByRole("region", { name: "Queries today" })).toBe(panel);
     await expectNoA11yViolations(container);
+  });
+
+  test("an unnamed panel stays a plain div; an explicit role wins", () => {
+    const { container, rerender } = render(<Panel>Body</Panel>);
+    expect(container.firstElementChild!.hasAttribute("role")).toBe(false);
+    rerender(<Panel aria-label="Summary" role="group">Body</Panel>);
+    expect(container.firstElementChild!.getAttribute("role")).toBe("group");
   });
 
   test("shadow single and nested set data-shadow", () => {

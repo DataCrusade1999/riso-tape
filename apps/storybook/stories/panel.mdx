@@ -25,6 +25,6 @@ A framed block of content: paper, a 3px navy border and a hard shadow. Server-sa
 
 ## States
 
-Not interactive: no hover, focus, press, disabled or loading state. Name a panel that holds a heading with `aria-labelledby`.
+Not interactive: no hover, focus, press, disabled or loading state. Name a panel that holds a heading with `aria-labelledby`: a named panel becomes a `region`, so it shows up as a landmark. Leave small tiles unnamed, or pass `role="group"`, so a dashboard does not fill the landmark list.
 
 <Controls />
