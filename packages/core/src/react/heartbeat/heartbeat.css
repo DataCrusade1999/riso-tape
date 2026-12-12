@@ -53,8 +53,10 @@
     flex: none;
     border: var(--rt-component-heartbeat-dot-border) var(--rt-border-style-solid) var(--rt-color-border-strong);
     border-radius: 50%;
-    background-color: var(--rt-ink-pink);
-    /* The reduced-motion flash colour; a badge sets its own text colour (status.css). */
+    background-color: var(--_beat-rest);
+    /* The rest colour (navy on a Bands Live badge, status.css) and the reduced-motion flash
+       colour; a badge sets its own text colour as the flash (status.css). */
+    --_beat-rest: var(--rt-ink-pink);
     --_beat-fill: var(--rt-ink-navy);
   }
 
@@ -191,7 +193,7 @@
   }
 
   100% {
-    background-color: var(--rt-ink-pink);
+    background-color: var(--_beat-rest);
   }
 }
 
@@ -201,6 +203,6 @@
   }
 
   100% {
-    background-color: var(--rt-ink-pink);
+    background-color: var(--_beat-rest);
   }
 }

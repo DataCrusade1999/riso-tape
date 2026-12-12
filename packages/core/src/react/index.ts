@@ -29,6 +29,9 @@ export { Heartbeat, type HeartbeatProps, type HeartbeatStatus } from "./heartbea
 // LiveLog (batch 5), client.
 export { type LiveLogProps, LiveLog, type LogEntry, type LogResult } from "./live-log/live-log";
 
+// Panel (Bands, board B21), server-safe.
+export { Panel, type PanelProps } from "./panel/panel";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";

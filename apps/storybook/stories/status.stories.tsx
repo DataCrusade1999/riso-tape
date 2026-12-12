@@ -88,4 +88,19 @@ const meta = preview.meta({ title: "Components/StatusBadge", component: StatusBa
 
 export const States = meta.story({ render: () => <StatusStates /> });
 export const Live = meta.story({ render: () => <LiveDemo /> });
+/** The same badges under data-theme="bands" on Aurora (board B21): teal Live with a tick, coral Down, Nile outlines. */
+export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <StatusStates /> });
+
+/** The sticker form (B21 option B), opt-in for launch and onboarding pages. */
+export const Sticker = meta.story({
+  globals: { theme: "bands", ground: "aurora" },
+  render: () => (
+    <div style={row}>
+      {STATUSES.map((s) => (
+        <StatusBadge key={s} status={s} sticker label={s === "stale" ? "Stale, 3 min" : undefined} />
+      ))}
+    </div>
+  ),
+});
+
 export const Playground = meta.story({ args: { status: "live", size: "badge" } });
