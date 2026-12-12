@@ -11,16 +11,30 @@ import "@datacrusade1999/riso-tape/css/grounds.css";
 import "@datacrusade1999/riso-tape/react/styles.css";
 import "./preview.css";
 
-// Every riso-tape ground (DESIGN.md 2.11). custom-light and custom-dark need a site colour, so they are left out.
+// Every riso-tape ground (DESIGN.md 2.11, and the Bands grounds in 13.2). custom-light and custom-dark need a
+// site colour, so they are left out.
 const GROUNDS = [
   "paper", "sunk", "wash-blue", "wash-pink", "sky", "pink", "blue", "overprint",
   "screen-blue", "screen-pink", "screen-double", "screen-coarse",
+  "aurora", "lilac-pop", "tangerine", "ultraviolet", "holo", "stripes",
 ];
 const WIDTHS = [390, 900, 1120, 1280, 1440, 1680, 1920];
 
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   globalTypes: {
+    theme: {
+      description: 'Theme (data-theme on <html>): Overprint, the default, or Bands (DESIGN.md 13)',
+      toolbar: {
+        title: "Theme",
+        icon: "mirror",
+        items: [
+          { value: "overprint", title: "Overprint" },
+          { value: "bands", title: "Bands" },
+        ],
+        dynamicTitle: true,
+      },
+    },
     ground: {
       description: "Section ground (data-rt-ground)",
       toolbar: {
@@ -43,7 +57,7 @@ export default definePreview({
       },
     },
   },
-  initialGlobals: { ground: "none", motion: "full" },
+  initialGlobals: { theme: "overprint", ground: "none", motion: "full" },
   parameters: {
     layout: "fullscreen",
     viewport: {
@@ -55,6 +69,8 @@ export default definePreview({
   decorators: [
     (Story, { globals }) => {
       const root = document.documentElement;
+      if (globals.theme === "bands") root.setAttribute("data-theme", "bands");
+      else root.removeAttribute("data-theme");
       if (globals.motion === "reduce") root.setAttribute("data-reduce-motion", "true");
       else root.removeAttribute("data-reduce-motion");
       return globals.ground && globals.ground !== "none" ? (
