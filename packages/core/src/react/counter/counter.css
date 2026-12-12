@@ -15,7 +15,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--rt-space-4);
-    color: var(--rt-color-text-primary);
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
     font-family: var(--rt-font-family-text);
   }
 
@@ -91,7 +91,7 @@
 
   .rt-counter__reason,
   .rt-counter__delta {
-    color: var(--rt-color-text-secondary);
+    color: var(--rt-ground-text, var(--rt-color-text-secondary));
     font-size: 16px;
     font-weight: 700;
   }
