@@ -148,9 +148,18 @@ export function Button(props: ButtonProps): JSX.Element {
       {disabledReason}
     </span>
   ) : null;
+  // The button and its reason share a wrapper, so the reason stays under the button even when
+  // the parent is a flex row (#177). The wrapper is always rendered (display: contents, so
+  // layout-neutral, until a reason shows): adding or removing the reason never remounts the
+  // button, which would drop focus.
+  const stack = (content: JSX.Element): JSX.Element => (
+    <span className="rt-button-stack" data-reason={showReason ? "" : undefined} data-full-phone={fullWidthOnPhone ? "" : undefined}>
+      {content}
+    </span>
+  );
 
   if (asChild) {
-    return (
+    return stack(
       <>
         <Slot.Root {...shared}>
           {icon ? (
@@ -161,11 +170,11 @@ export function Button(props: ButtonProps): JSX.Element {
           <Slot.Slottable>{swallow ? withoutActivation(children) : children}</Slot.Slottable>
         </Slot.Root>
         {reason}
-      </>
+      </>,
     );
   }
 
-  return (
+  return stack(
     <>
       <button {...shared} type={type ?? "button"}>
         {loader === "reels" ? <ReelHub active={loading} /> : null}
@@ -199,7 +208,7 @@ export function Button(props: ButtonProps): JSX.Element {
         {loading ? (loadingLabel ?? "Loading") : ""}
       </span>
       {reason}
-    </>
+    </>,
   );
 }
 

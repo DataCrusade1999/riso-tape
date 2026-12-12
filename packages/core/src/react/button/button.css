@@ -222,6 +222,16 @@
     animation: none;
   }
 
+  .rt-button-stack {
+    display: contents;
+  }
+
+  .rt-button-stack[data-reason] {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .rt-button__reason {
     display: block;
     margin-block-start: var(--rt-space-8);
@@ -231,6 +241,11 @@
   }
 
   @media (max-width: 600px) {
+    .rt-button-stack[data-reason][data-full-phone] {
+      display: flex;
+      align-items: stretch;
+    }
+
     .rt-button[data-full-phone] {
       inline-size: 100%;
     }
