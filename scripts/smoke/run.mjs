@@ -31,6 +31,9 @@ const run = (cmd, args) => {
   execFileSync(cmd, args, { cwd: dir, stdio: "inherit", shell: process.platform === "win32" });
 };
 
+// Each app's own package-lock.json pins its whole graph (#174): npm ci installs exactly that,
+// then the tarball is added on top, so a rerun of a commit resolves the same versions.
+run("npm", ["ci", "--no-audit", "--no-fund"]);
 run("npm", ["install", "--no-audit", "--no-fund", tarball]);
 run("npm", ["run", "build"]);
 run("npx", ["tsc", "--noEmit"]);

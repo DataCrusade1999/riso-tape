@@ -39,6 +39,22 @@ updates:
         applies-to: security-updates
         patterns: ["*"]
 
+  # The consumer smoke apps' lockfiles (#174), so their version changes arrive as PRs.
+  - package-ecosystem: npm
+    directories: ["/scripts/smoke/next", "/scripts/smoke/vite"]
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      smoke:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      smoke-security:
+        applies-to: security-updates
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
