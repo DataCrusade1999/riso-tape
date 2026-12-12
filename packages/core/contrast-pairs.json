@@ -584,6 +584,15 @@
     "use": "Selected row"
   },
   {
+    "id": "bands: navy on holo lilac",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.holo-lilac",
+    "spec": 11.12,
+    "min": 4.5,
+    "use": "Holo sheen ground, its darkest pastel (#E5D4FF)"
+  },
+  {
     "id": "bands: paper on ultraviolet",
     "theme": "bands",
     "fg": "paper.base",

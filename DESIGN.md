@@ -656,7 +656,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 600 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `color.light`, `color.dark` and `color.bands` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 634 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `color.light`, `color.dark` and `color.bands` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -756,7 +756,7 @@ Still open. Each question states the spec's default, which is the current decisi
 
 Bands is riso-tape's second theme: loud, warm and charming where Overprint is quiet and printed. It is built to be clicked: launches, onboarding, celebrations, drops, toasts and friendly errors (Showcase S4 to S6). Overprint stays the better choice for long reading, dense dashboards and print (S1 to S3). A site picks one theme per page, or uses Bands for marketing moments inside a Overprint product.
 
-Bands is in the tokens (#192): the `band` primitives and the `color.bands` roles, which `tokens.css` emits as `[data-theme="bands"]` under the same `--rt-color-*` names as Overprint's light roles. Its grounds (#193) and component styles (#194, #195) are not built yet. The contrast table below is gated (`contrast-pairs.json`, ids prefixed `bands:`).
+Bands is in the tokens (#192): the `band` primitives and the `color.bands` roles, which `tokens.css` emits as `[data-theme="bands"]` under the same `--rt-color-*` names as Overprint's light roles. Its grounds are in `grounds.css` (#193). Its component styles (#194, #195) are not built yet. The contrast table below is gated (`contrast-pairs.json`, ids prefixed `bands:`).
 
 ### 13.1 Palette
 
@@ -788,6 +788,7 @@ Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below h
 | navy on pale lilac | 10.27 | Aurora base |
 | navy on lilac pop | 8.09 | Lilac pop ground |
 | navy on blush | 11.40 | Selected row |
+| navy on holo lilac | 11.12 | Holo sheen ground, its darkest pastel (`#E5D4FF`) |
 | paper on ultraviolet | 7.99 | Hero, primary buttons |
 | paper on nile | 6.21 | Nile fills |
 | nile on paper | 6.21 | Links and secondary text on panels |
@@ -805,6 +806,8 @@ Roles (`color.bands`, the same names as `color.light`): page, raised and sunk su
 - Opt-in grounds (B20): Lilac pop (lilac with a navy dot screen and band bursts in two corners), Tangerine, Ultraviolet (paper text on it), Holo sheen (pastel holographic gradient with glitter dots), Full-band stripes (the five bands as diagonal stripes; header and footer ride on paper strips so no text sits on a stripe).
 - Palette cuts (B16, B17): Full bands, Nile night and Band rule, with their variants (steep, tape stripes, registered, chevron; right stripe, bottom stripe, corner burst, pinstripes; frame, stacked shadow, segmented, heading underline), chosen by context.
 - Rejected for Bands screens (owner, 2026-12-12): a gold-tint ground ("simplistic"), Nile night as the page ground (reads as black), Nile blue, neon teal and magenta as page grounds.
+
+In code (#193) each is a `data-rt-ground` value in `css/grounds.css`, drawn from the band tokens: `aurora`, `lilac-pop`, `tangerine`, `ultraviolet`, `holo` and `stripes` (`stripes` is label-only: words go in a `[data-rt-ground-label]`). A Bands page sets `data-theme="bands"` on the root and `data-rt-ground="aurora"` on the page; Aurora is not applied by the theme on its own. Links on the light grounds are navy (Nile fails on lilac, 2.56); on Ultraviolet text, links and borders are paper. The band bursts in the corners of Lilac pop, Tangerine and Ultraviolet are decoration that fails under any text colour (ultraviolet under navy is 1.7:1), so nothing readable sits in those corners: inset the content or put it on a paper panel. The palette cuts (B16, B17) are not grounds and are not built.
 
 These grounds are the sanctioned gradients in Bands. Text never sits on a band stripe or on a gradient edge it has not been checked against; it sits on navy-safe colour or on a paper panel.
 
@@ -832,4 +835,4 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 
 ### 13.5 Tokens and code
 
-Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Still to build: the grounds (#193), status colours and stacked panel shadows (#194), the call to action and loading (#195), the Storybook theme switch (#196).
+Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Grounds built (#193). Still to build: status colours and stacked panel shadows (#194), the call to action and loading (#195), the Storybook theme switch (#196).
