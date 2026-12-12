@@ -152,10 +152,15 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
 
   if (asChild) {
     return (
-      <Slot.Root {...shared}>
+      <Slot.Root {...shared} data-as-child="">
         {sheen}
         <Slot.Slottable>{blocked ? withoutActivation(children) : children}</Slot.Slottable>
-        {look === "arrow" || look === "split" ? <Arrow /> : null}
+        {look === "arrow" ? <Arrow /> : null}
+        {look === "split" ? (
+          <span className="rt-cta__tip">
+            <Arrow />
+          </span>
+        ) : null}
         {slide}
         {stickerEl}
       </Slot.Root>

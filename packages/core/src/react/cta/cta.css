@@ -206,6 +206,12 @@
     min-block-size: max(60px, var(--_target));
   }
 
+  /* asChild: the child's own text is the label, so the root takes the label's start padding. */
+  .rt-cta[data-look="split"][data-as-child] {
+    gap: var(--rt-space-24);
+    padding-inline-start: var(--rt-space-24);
+  }
+
   .rt-cta[data-look="split"] > .rt-cta__label {
     padding: 0 var(--rt-space-24);
   }

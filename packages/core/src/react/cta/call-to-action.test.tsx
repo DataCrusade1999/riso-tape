@@ -124,6 +124,17 @@ describe("CallToAction", () => {
     expect(parent).not.toHaveBeenCalled();
   });
 
+  test("asChild with the split look keeps the divided tip", () => {
+    render(
+      <CallToAction asChild look="split">
+        <a href="#go">Go</a>
+      </CallToAction>,
+    );
+    const link = screen.getByRole("link", { name: "Go" });
+    expect(link.querySelector(".rt-cta__tip > svg")).not.toBeNull();
+    expect(link.hasAttribute("data-as-child")).toBe(true);
+  });
+
   test("known progress is a progressbar outside the button; unknown has none", () => {
     const { rerender } = render(
       <CallToAction state="loading" progress={40} loadingLabel="Uploading">
