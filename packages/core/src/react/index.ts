@@ -32,6 +32,13 @@ export { type LiveLogProps, LiveLog, type LogEntry, type LogResult } from "./liv
 // Panel (Bands, board B21), server-safe.
 export { Panel, type PanelProps } from "./panel/panel";
 
+// Navigation (batch 10, plan 3.21): SkipLink, SiteHeader and Footer are server-safe; BottomBar is client.
+export { BottomBar, type BottomBarProps } from "./nav/bottom-bar";
+export { Footer, type FooterLink, type FooterProps } from "./nav/footer";
+export type { NavItem } from "./nav/nav-item";
+export { SiteHeader, type SiteHeaderProps } from "./nav/site-header";
+export { SkipLink, type SkipLinkProps } from "./nav/skip-link";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";

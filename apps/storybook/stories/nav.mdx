@@ -1,0 +1,31 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./nav.stories";
+
+<Meta of={Stories} />
+
+# SiteHeader, BottomBar, Footer and SkipLink
+
+The page frame (plan 3.21). Items, titles and links arrive as props; nothing here knows a site.
+
+<Canvas of={Stories.SiteFrame} />
+
+## When to use
+
+- `SkipLink` first in `body`, pointing at the `main` element's id.
+- `SiteHeader` at the top: wordmark left, links right, a search node at the far right (from 900px). Below 900px it shows only the wordmark.
+- `BottomBar` below 900px: up to four destinations plus an optional search slot, a glyph over an always-visible label. Pair it with `SiteHeader`, and give the page `Page bottomBar` so content is never hidden under it. It hides while the on-screen keyboard is up.
+- `Footer` at the bottom: a rule above, the wordmark and the links, a note line.
+- `linkComponent` takes a router link such as `next/link`.
+
+## Accessibility
+
+- Exactly one navigation named "Primary" exists at any width: the header's from 900px, the bottom bar's below (the other is `display: none`, so out of the accessibility tree).
+- The current page carries `aria-current="page"`, weight 800 and the current marker (never the marker alone).
+- `SiteHeader`, `Footer` and `SkipLink` are server-safe; `BottomBar` is a client component.
+
+## When not to use
+
+- Don't put more than four destinations in the bottom bar; the type allows no more.
+- Don't hide the label under the glyph.
+
+<Canvas of={Stories.Bands} />
