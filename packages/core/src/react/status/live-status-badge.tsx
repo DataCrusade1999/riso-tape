@@ -21,7 +21,7 @@ export interface LiveStatusBadgeProps extends Omit<StatusBadgeProps, "glyph"> {
  */
 export function LiveStatusBadge({ announce = false, announceEveryMs = 10_000, heartbeat = false, reportKey, ...badge }: LiveStatusBadgeProps): JSX.Element {
   const word = badge.label ?? STATUS_WORDS[badge.status];
-  const beat = useBeat(reportKey, heartbeat && badge.status === "live");
+  const [beat, beatRef] = useBeat(reportKey, heartbeat && badge.status === "live");
   const [spoken, setSpoken] = useState("");
   const lastAt = useRef(Number.NEGATIVE_INFINITY);
   // Compare with the last word spoken (or shown on mount) rather than counting effect runs, so
@@ -46,7 +46,7 @@ export function LiveStatusBadge({ announce = false, announceEveryMs = 10_000, he
 
   const glyph =
     heartbeat && badge.status === "live" ? (
-      <span className="rt-beat-dot rt-status__glyph" data-status="live" data-beat={beat} aria-hidden="true" />
+      <span className="rt-beat-dot rt-status__glyph" data-status="live" data-beat={beat} ref={beatRef} aria-hidden="true" />
     ) : undefined;
 
   return (

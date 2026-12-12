@@ -1,6 +1,6 @@
 // StatusBadge, LiveStatusBadge, deriveStatus, Chip, FilterChip and Heartbeat (plan 3.7, 3.8,
 // 3.17; batch 4).
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { StrictMode } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -156,6 +156,21 @@ describe("LiveStatusBadge", () => {
     await advance(500);
     rerender(<LiveStatusBadge status="live" heartbeat reportKey={4} />);
     expect(dot().getAttribute("data-beat")).toBe("b");
+  });
+
+  test("heartbeat: the beat clears once its animation ends, so nothing can replay it", async () => {
+    const { advance } = useFakeTimers();
+    const { container, rerender } = render(<LiveStatusBadge status="live" heartbeat reportKey={1} />);
+    const dot = () => container.querySelector(".rt-beat-dot")!;
+    rerender(<LiveStatusBadge status="live" heartbeat reportKey={2} />);
+    expect(dot().getAttribute("data-beat")).toBe("a");
+    act(() => {
+      dot().dispatchEvent(new Event("animationend"));
+    });
+    expect(dot().hasAttribute("data-beat")).toBe(false);
+    await advance(600);
+    rerender(<LiveStatusBadge status="live" heartbeat reportKey={3} />);
+    expect(dot().getAttribute("data-beat")).toBe("a");
   });
 
   test("heartbeat applies to Live only", () => {
