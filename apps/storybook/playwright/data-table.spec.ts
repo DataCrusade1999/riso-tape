@@ -10,7 +10,7 @@ test(`${ID}: sorting changes aria-sort and the row order`, async ({ page }) => {
   await expect(table.getByRole("rowheader").first()).toHaveText("loop-prod");
   await table.getByRole("button", { name: /Runs/ }).click();
   await expect(table.getByRole("columnheader", { name: /Runs/ })).toHaveAttribute("aria-sort", "ascending");
-  await expect(table.getByRole("rowheader").first()).toHaveText("loop-nightly");
+  await expect(table.getByRole("rowheader").first()).toHaveText("Selected loop-nightly");
   await expectNoAxeViolations(page, ID);
 });
 

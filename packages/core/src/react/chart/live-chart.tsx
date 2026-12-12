@@ -245,6 +245,10 @@ export function LiveChart({
         <p id={readoutId} className="rt-chart__readout" aria-live="off">
           {readout}
         </p>
+        {/* The readout stays quiet as reports stream in; only the bar the keys move to is announced. */}
+        <span className="rt-visually-hidden" aria-live="polite">
+          {activeIndex !== null && focus ? describe(focus) : ""}
+        </span>
         {status !== "loading" && status !== "empty" ? (
           <Collapsible.Root className="rt-chart__table">
             <Collapsible.Trigger asChild>

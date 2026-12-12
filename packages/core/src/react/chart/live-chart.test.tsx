@@ -54,6 +54,17 @@ describe("LiveChart", () => {
     expect(readout()).toBe("Newest: 30 queries at t2");
   });
 
+  test("a live region announces only the bar the keys move to", async () => {
+    const { container } = render(<LiveChart {...base} points={pts([10, 20, 30])} />);
+    const live = () => container.querySelector('[aria-live="polite"]')?.textContent;
+    expect(live()).toBe("");
+    screen.getByRole("group").focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(live()).toBe("30 queries at t2");
+    await userEvent.keyboard("{Escape}");
+    expect(live()).toBe("");
+  });
+
   test("snapshots on the tick, and a tick re-renders only the new bar", async () => {
     const { advance } = useFakeTimers();
     const first = pts([10, 20, 30]);
