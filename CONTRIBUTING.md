@@ -27,7 +27,7 @@ A component belongs here only if another project could use it unchanged: props i
 
 - **Tokens.** [`tokens/tokens.json`](tokens/tokens.json) is the single source; never edit `dist/`. Naming, tiers and how to add, change or deprecate a token: [docs/tokens.md](docs/tokens.md).
 - **Colour changes** update `tokens.json`, the contrast table in `DESIGN.md` (2.3, or 13.1 for Bands) and `packages/core/contrast-pairs.json` in the same PR. The contrast gate fails if a pair falls under its minimum or no longer matches the ratio the spec prints. Never lower a threshold to pass.
-- **Component CSS** is plain CSS on `--rt-*` variables in the `riso-tape` cascade layer: no colour literals, no CSS-in-JS, no blur, no gradients, nothing above the browser floor (README, Browser support). Radix supplies behaviour only.
+- **Component CSS** is plain CSS on `--rt-*` variables in the `riso-tape` cascade layer: no colour literals, no CSS-in-JS, no blur, no linear or conic gradients (radial gradients are allowed for dither dots, `DESIGN.md` 2.1), nothing above the browser floor (README, Browser support). Radix supplies behaviour only.
 - **Design bans** (`DESIGN.md` 8 and 13.3): in Overprint pink never carries text and there is no green; in both themes every status has a word and a shape, display faces stay at 40px and up, and every animation has a reduced-motion form.
 - **Tests.** Each component has tests beside it (axe and clean hydration included) and Storybook stories for every variant and state; build and script changes have tests in `packages/core/test`.
 - **Required checks:** `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review` and, on promotions, `promotion guard`. `npm run check` runs the core checks locally.
