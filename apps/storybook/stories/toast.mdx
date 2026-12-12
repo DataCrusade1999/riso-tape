@@ -1,0 +1,40 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./toast.stories";
+
+<Meta of={Stories} />
+
+# Toast
+
+`DESIGN.md` 3.9, board B22 and its Bands twin (Picked 2026-12-12). Wrap the app in `ToastProvider` and raise toasts with `useToast()`: `working`, `done`, `show` and `dismiss`. Desktop: top right, newest on top, at most three. Phones: bottom, full width, above the bottom bar.
+
+<Canvas of={Stories.Default} />
+
+## Kinds
+
+- **Working**: paper, a blue shadow and a 12px bar of drifting dots (Bands: the band fill). It stays until it resolves.
+- **Done**: navy with a paper word and a pink shadow (Bands: teal with a navy word and a tick). It leaves after 5s, paused while hovered or focused. With `undo` it stays 8s; Undo runs the inverse and shows "Undone." for 3s.
+- **Error**: never times out. A triangle and "Failed", the sentence, the reason and Retry. Retry calls `retry(id)` and leaves the toast open, so the handler can turn the same toast into Working, then Done or the error again.
+
+Turn one toast into another with the same `id`: there is never a Working and a Done for the same job.
+
+<Canvas of={Stories.Flowing} />
+
+## Error looks
+
+`errorLook="head"` is the default (look B). Looks A and C are opt-ins.
+
+<Canvas of={Stories.ErrorSlab} />
+<Canvas of={Stories.ErrorBadge} />
+
+## Bands
+
+<Canvas of={Stories.Bands} />
+<Canvas of={Stories.BandsErrorSlab} />
+<Canvas of={Stories.BandsErrorBadge} />
+
+## Accessibility
+
+- Radix renders each toast with `role="status"`; errors are announced assertively and the others politely, without moving focus. F8 jumps to the toasts and Esc closes the focused one. Every toast has a visible Close button, so swiping is never the only way out.
+- Radix announces a toast only when it appears. When a toast changes in place (Working to Done, or Retry to Working), the provider announces the new sentence once from its own live region.
+- Reduced motion: toasts appear without sliding and the Working bar stands still.
+- **Screen reader pass: not yet run.** The Working to Done announcement still needs a manual NVDA or VoiceOver check; the result is recorded here when it is done.
