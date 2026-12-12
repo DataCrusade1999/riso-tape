@@ -2,7 +2,7 @@
 import { Collapsible, Tooltip as RadixTooltip } from "radix-ui";
 import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Button } from "../button/button";
-import { Skeleton } from "../feedback/skeleton";
+import { Skeleton } from "../feedback/skeleton-block";
 import { cx } from "../internal/cx";
 import { useMedia } from "../internal/use-media";
 import { useTick, useTickPeriod } from "../internal/use-tick";

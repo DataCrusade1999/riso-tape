@@ -1,7 +1,7 @@
 "use client";
 import { type JSX, type ReactNode, useId } from "react";
 import { Button } from "../button/button";
-import { Skeleton } from "../feedback/skeleton";
+import { Skeleton } from "../feedback/skeleton-block";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table";
 
 export interface Column<T> {
