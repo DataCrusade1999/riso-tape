@@ -83,7 +83,7 @@ node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <n>
 
 - `running`: wait, as for Codex below. A large PR can take 10 minutes, and its first review shows no check until it finishes; the script reads the "Currently processing" walkthrough comment instead. Don't comment `@coderabbitai review` while it runs: the request queues and later reviews whatever was pushed meanwhile.
 - `earlier`: CodeRabbit reviewed an earlier commit of this PR and no thread is open. Before treating it as settled, look at what it hasn't seen: `git diff <last reviewed>..<head> --stat`, using the SHA the script prints. If those commits only fix findings, it is settled; don't ask again. If they add new logic, comment `@coderabbitai review` once and wait for that review.
-- `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, the review gate is not met unless Codex reviewed the head: otherwise hold the PR.
+- `none`: CodeRabbit hasn't reviewed any commit of this PR (on the free open-source plan, a repo with few stars may need a manual trigger). Ask once with `@coderabbitai review`; if nothing arrives within 15 minutes, hold the PR: gate item 1 needs a CodeRabbit review of some commit, and a Codex review of the head does not stand in for it.
 - `stale`: the head moved while the script ran. Run it again.
 - `quota`: it posted a rate-limit notice. Open threads from earlier reviews are still listed: triage each one by the rules below first, and the blocking rule still applies to them. Then the review gate decides: if Codex reviewed the head, go on and say the head had no CodeRabbit review; otherwise hold the PR.
 - `done-clean`: no open CodeRabbit thread, and the head's review has no body-only finding.
@@ -99,10 +99,10 @@ The `chatgpt-codex-connector[bot]` reviews PRs here, but only when a PR is **ope
 node .claude/skills/merge-pr/scripts/codex-review.mjs <n>
 ```
 
-- `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand. Never merge while a review is running; still running after 15 minutes means hold the PR unless CodeRabbit reviewed the head.
+- `running`: wait. Use Monitor with an until-loop over the script (about every 60 seconds, giving up after 15 minutes) rather than polling by hand. Never merge while a review is running; still running after 15 minutes means hold the PR, unless Codex reviewed an earlier commit of this PR and CodeRabbit reviewed the head.
 - `approved`: Codex already passed this PR, with a clean review ("Didn't find any major issues") or a 👍 reaction on the PR, at an earlier commit. **Don't ask it to review again**; CodeRabbit covers later pushes, so if commits came after the approval, CodeRabbit must review the head (comment `@coderabbitai review` once) or the PR is held.
 - `stale`: the head moved since the last review, and Codex hasn't passed the PR yet. Comment `@codex review` on the PR (`gh pr comment <n> --body "@codex review"`) and wait as above.
-- `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, hold the PR unless CodeRabbit reviewed the head.
+- `none`: if the PR was opened in the last ~10 minutes, wait for the review to appear. Otherwise ask for one with `@codex review`, and if nothing arrives within 15 minutes, hold the PR: gate item 1 needs a Codex review of some commit, and a CodeRabbit review of the head does not stand in for it.
 - `quota`: Codex posted a usage-limit notice instead of reviewing. If CodeRabbit reviewed the head and Codex reviewed an earlier commit, go on and say so in the report. Otherwise hold the PR; a quota is never a reason to merge without a review.
 - `done-clean`: nothing to triage.
 - `done-found`: triage every finding the script lists, as below. Its inline comments can lag the summary by a minute; if the script says `done-found` but lists nothing, run it again.
