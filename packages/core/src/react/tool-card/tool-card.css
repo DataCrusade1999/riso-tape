@@ -1,0 +1,144 @@
+/* ToolCard (plan 3.9): one link; a dither header (pink 2px dots over blue 1.4px on an 8px grid,
+   the second ink offset 4px), a 4px navy shadow, lift and press. */
+@layer riso-tape.components {
+  .rt-tool-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+    overflow: hidden;
+    border: var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-card-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 0 var(--rt-color-border-strong);
+    transition:
+      transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  .rt-tool-card:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  .rt-tool-card__header {
+    display: block;
+    flex: none;
+    block-size: var(--rt-component-card-header-height);
+    border-block-end: var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-surface-raised);
+    background-image:
+      radial-gradient(var(--rt-ink-pink) 2px, transparent 2.4px),
+      radial-gradient(var(--rt-ink-blue) 1.4px, transparent 1.8px);
+    background-position:
+      4px 4px,
+      0 0;
+    background-size:
+      var(--rt-component-card-dither-grid) var(--rt-component-card-dither-grid),
+      var(--rt-component-card-dither-grid) var(--rt-component-card-dither-grid);
+  }
+
+  .rt-tool-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rt-space-8);
+    padding: var(--rt-component-card-body-padding);
+  }
+
+  /* The title and the status tag share a row: the tag at the top right. */
+  .rt-tool-card__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--rt-space-8);
+    inline-size: 100%;
+  }
+
+  .rt-tool-card__tag {
+    flex: none;
+  }
+
+  .rt-tool-card__title {
+    font-size: var(--rt-component-card-title-size);
+    font-weight: 800;
+    line-height: 1.15;
+  }
+
+  .rt-tool-card__description {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  @media (hover: hover) {
+    .rt-tool-card:not([data-loading]):hover {
+      transform: translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));
+      box-shadow: 6px 6px 0 0 var(--rt-color-border-strong);
+    }
+  }
+
+  .rt-tool-card:not([data-loading]):active {
+    transform: translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));
+    box-shadow: none;
+  }
+
+  /* Loading: the same box, dither blocks for the text. */
+  .rt-tool-card[data-loading] .rt-tool-card__header {
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 35%, transparent) 1.3px, transparent 1.7px);
+    background-size: 6px 6px;
+  }
+
+  .rt-tool-card__skeleton {
+    display: block;
+    block-size: 16px;
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 35%, transparent) 1.3px, transparent 1.7px);
+    background-size: 6px 6px;
+  }
+
+  .rt-tool-card__skeleton[data-w="60"] {
+    inline-size: 60%;
+    block-size: 24px;
+  }
+
+  .rt-tool-card__skeleton[data-w="90"] {
+    inline-size: 90%;
+  }
+
+  .rt-tool-card__skeleton[data-w="75"] {
+    inline-size: 75%;
+  }
+
+  /* Spanning two tracks: image beside text. Set container-type on the wrapping item. */
+  @container (min-width: 680px) {
+    .rt-tool-card {
+      flex-direction: row;
+    }
+
+    .rt-tool-card__header {
+      inline-size: 40%;
+      block-size: auto;
+      min-block-size: var(--rt-component-card-header-height);
+      border-block-end: 0;
+      border-inline-end: var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .rt-tool-card__header {
+      block-size: var(--rt-component-card-header-height-mobile);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-tool-card {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-tool-card {
+    transition: none;
+  }
+}
