@@ -72,6 +72,24 @@ describe("Button", () => {
     expect(button.hasAttribute("disabled")).toBe(false);
   });
 
+  test("the native disabled prop maps to aria-disabled, with the reason line", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <Button disabled disabledReason="Fill in the address first" onClick={onClick}>
+        Send
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Send" });
+    expect(button.hasAttribute("disabled")).toBe(false);
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByText("Fill in the address first")).toBeTruthy();
+    await user.tab();
+    expect(document.activeElement).toBe(button);
+    await user.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   test("disabledReason renders a helper line linked by aria-describedby, only when disabled", () => {
     const { rerender } = render(
       <Button aria-disabled disabledReason="Fill in the address first" aria-describedby="other">
