@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B13. Loud grounds: glitter, foil, flood</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+@keyframes twinkle{0%,100%{transform:scale(.35) rotate(0deg);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@keyframes glint{from{opacity:.55}to{opacity:1}}
+@keyframes foil{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion: reduce){[data-move]{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1900px; box-sizing: border-box; padding: 56px 64px 64px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 32px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 900px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Loud grounds: glitter, foil, flood</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">Cool paper reads flat. Nine louder grounds, same kit as B9a. The sparkle is decoration only: specks and stars sit under the words, text keeps navy or paper by contrast, and every twinkle stops under reduced motion. Lemon, lilac, electric sky, violet and foil are new coloured stocks, outside today's two inks.</p>
+  </header>
+  <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <sc-for list="{{grounds}}" as="g" hint-placeholder-count="9">
+      <li data-move="" style="{{g.tile}}">
+        <span aria-hidden="true" data-move="" style="{{g.glitter}}"></span>
+        <sc-for list="{{g.stars}}" as="s" hint-placeholder-count="7">
+          <span aria-hidden="true" data-move="" style="{{s.style}}"></span>
+        </sc-for>
+        <div style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+            <span style="font-weight: 800; font-size: 20px">{{g.name}}</span>
+            <span style="font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; {{g.meta}}">{{g.hex}}</span>
+          </div>
+          <h2 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 40px; line-height: 1.05">Side A, live</h2>
+          <p style="{{g.body}}">Blocked 37% of queries in the last hour.</p>
+          <div style="display: flex; align-items: center; gap: 20px">
+            <a href="#" style="{{g.button}}">Open the log</a>
+            <a href="#" style="{{g.link}}">All tools</a>
+          </div>
+          <div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 6px; height: 56px">
+            <sc-for list="{{g.bars}}" as="b" hint-placeholder-count="12">
+              <span style="position: relative; flex: 1; display: block; height: {{b.h}}; {{b.c}}"><span style="{{g.ink}} height: {{b.p}}"></span></span>
+            </sc-for>
+          </div>
+          <p style="margin: 0; font-weight: 700; {{g.meta}}">{{g.contrast}}</p>
+          <p style="margin: 0; line-height: 1.45; {{g.use_style}}">{{g.use}}</p>
+        </div>
+      </li>
+    </sc-for>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tile = (bg, fg, edge, extra) => 'position:relative;overflow:hidden;isolation:isolate;background:' + bg + ';color:' + fg + ';border:2px solid ' + edge + ';border-radius:6px;box-shadow:5px 5px 0 #1d2340;padding:24px 24px 22px;box-sizing:border-box;min-height:480px;' + (extra || '');
+    const btn = (bg, fg, sh) => 'display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;border:2px solid #1d2340;background:' + bg + ';color:' + fg + ';font-weight:700;font-size:16px;text-decoration:none;box-shadow:4px 4px 0 ' + sh;
+    const body = (fg, big) => 'margin:0;color:' + fg + ';font-size:' + (big ? '19px;font-weight:700' : '17px') + ';line-height:1.45';
+    const link = fg => 'color:' + fg + ';font-weight:700;font-size:16px';
+    const ink = blend => 'position:absolute;left:0;right:0;bottom:0;display:block;background:#ff48b0;mix-blend-mode:' + blend + ';';
+    // Glitter: three dot screens at prime pitches, so the specks never line up.
+    const glitter = (c1, c2, c3, blend) => 'position:absolute;inset:0;z-index:0;pointer-events:none;mix-blend-mode:' + blend + ';' +
+      'background-image:radial-gradient(circle,' + c1 + ' 1.3px,transparent 1.9px),radial-gradient(circle,' + c2 + ' 1px,transparent 1.6px),radial-gradient(circle,' + c3 + ' 1.6px,transparent 2.2px);' +
+      'background-size:23px 29px,37px 31px,53px 47px;background-position:0 0,11px 17px,29px 5px;animation:glint 2.2s ease-in-out infinite alternate';
+    const spots = [[86, 5, 22], [93, 20, 12], [70, 9, 14], [4, 88, 16], [48, 94, 12], [94, 64, 18], [28, 3, 10]];
+    const stars = (c1, c2) => spots.map(([x, y, s], i) => ({
+      style: 'position:absolute;z-index:0;left:' + x + '%;top:' + y + '%;width:' + s + 'px;height:' + s + 'px;background:' + (i % 2 ? c2 : c1) +
+        ';clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle ' + (2.2 + (i % 3) * 0.6) + 's ease-in-out ' + (i * 0.37).toFixed(2) + 's infinite'
+    }));
+    const hs = [38, 52, 46, 70, 60, 84, 72, 95, 64, 78, 58, 88];
+    const ps = [10, 18, 12, 30, 22, 40, 28, 45, 20, 35, 16, 42];
+    const bars = col => hs.map((h, i) => ({ h: h + '%', c: 'background:' + col, p: Math.round(ps[i] / h * 100) + '%' }));
+    const G = (o) => ({
+      name: o.name, hex: o.hex,
+      tile: tile(o.bg || o.hex, o.fg, o.edge || '#1d2340', o.extra),
+      glitter: glitter(o.g[0], o.g[1], o.g[2], o.dark ? 'screen' : 'normal'),
+      stars: stars(o.s[0], o.s[1]),
+      body: body(o.fg, o.big), button: o.button, link: link(o.lk || o.fg),
+      ink: ink(o.dark ? 'screen' : 'multiply'), bars: bars(o.bar || '#0078bf'),
+      contrast: o.contrast, use: o.use,
+      meta: o.big ? 'font-size:19px;font-weight:700' : 'font-size:15px',
+      use_style: o.big ? 'font-size:19px;font-weight:700' : 'font-size:16px'
+    });
+    const navyBtn = sh => btn('#1d2340', '#f1f2ee', sh);
+    const paperBtn = btn('#f1f2ee', '#1d2340', '#ff48b0');
+    const grounds = [
+      G({ name: 'Glitter paper', hex: '#F1F2EE', fg: '#1d2340', lk: '#00558a', g: ['#ff48b0', '#0078bf', '#ff8fcc'], s: ['#ff48b0', '#0078bf'], button: navyBtn('#ff48b0'),
+        contrast: 'Navy 13.66, deep 7.00', use: 'Today’s paper, glitter-flecked. The safe upgrade: every existing pair still holds.' }),
+      G({ name: 'Bubblegum', hex: '#FF8FCC', fg: '#1d2340', g: ['#f1f2ee', '#ff48b0', '#f1f2ee'], s: ['#f1f2ee', '#ff48b0'], button: navyBtn('#0078bf'),
+        contrast: 'Navy 7.36; deep fails at 3.77', use: 'Pink ink at 60%, paper sparkle. A hero or the live strip. Every word navy.' }),
+      G({ name: 'Fluoro pink, glitter', hex: '#FF48B0', fg: '#1d2340', g: ['#f1f2ee', '#ff8fcc', '#f1f2ee'], s: ['#f1f2ee', '#1d2340'], button: navyBtn('#f1f2ee'),
+        contrast: 'Navy 4.98, body passes', use: 'Full fluoro flood with paper specks. Stamp bands, a launch banner.' }),
+      G({ name: 'Lilac stock', hex: '#C9B3FF', fg: '#1d2340', g: ['#ff48b0', '#f1f2ee', '#0078bf'], s: ['#ff48b0', '#f1f2ee'], button: navyBtn('#ff48b0'),
+        contrast: 'Navy 8.32; deep fails at 4.27', use: 'Blue and pink meeting on coloured stock. Sections, about page, tool heroes.' }),
+      G({ name: 'Lemon stock', hex: '#FFF200', fg: '#1d2340', lk: '#00558a', g: ['#ff48b0', '#0078bf', '#ff48b0'], s: ['#ff48b0', '#0078bf'], button: navyBtn('#ff48b0'),
+        contrast: 'Navy 13.14, deep 6.73', use: 'The loudest light ground. A third colour, so one band per page at most.' }),
+      G({ name: 'Holo foil', hex: 'foil', bg: 'linear-gradient(115deg,#ffd1ec,#c9e6ff,#e5d4ff,#fff2c2,#ffd1ec,#c9e6ff)', extra: 'background-size:300% 300%;animation:foil 9s ease-in-out infinite alternate;',
+        fg: '#1d2340', lk: '#00558a', g: ['#f1f2ee', '#ff48b0', '#0078bf'], s: ['#f1f2ee', '#ff48b0'], button: navyBtn('#ff48b0'),
+        contrast: 'Navy 11.12 on its darkest stop', use: 'Iridescent card that drifts. Hero only; never under a table or a form.' }),
+      G({ name: 'Electric sky', hex: '#7FD0FF', fg: '#1d2340', g: ['#f1f2ee', '#ff48b0', '#f1f2ee'], s: ['#f1f2ee', '#ff48b0'], button: navyBtn('#ff48b0'),
+        contrast: 'Navy 9.05; deep 4.64, keep navy', use: 'Brighter than sky stock. Tool pages, the DNS hero, a newsletter band.' }),
+      G({ name: 'Disco overprint', hex: '#002284', fg: '#f1f2ee', lk: '#91c1db', dark: true, edge: '#f1f2ee', bar: '#91c1db', g: ['#ff48b0', '#f1f2ee', '#91c1db'], s: ['#ff48b0', '#f1f2ee'], button: paperBtn,
+        contrast: 'Paper 11.96, sky 6.95', use: 'Blue times pink, with a starfield. Footer, inverse sections, a night hero.' }),
+      G({ name: 'Violet night', hex: '#3A1C8A', fg: '#f1f2ee', lk: '#91c1db', dark: true, edge: '#f1f2ee', bar: '#91c1db', g: ['#ff48b0', '#f1f2ee', '#ff8fcc'], s: ['#ff8fcc', '#f1f2ee'], button: paperBtn,
+        contrast: 'Paper 10.90, sky 6.34', use: 'A purple dark stock, pink glitter. A candidate dark theme ground.' })
+    ];
+    return { grounds };
+  }
+}
+</script>
+</body>
+</html>
