@@ -45,11 +45,21 @@ function cssShadow(v) {
     .join(" ");
 }
 
+const TYPOGRAPHY_SUFFIXES = ["-font-family", "-font-size", "-font-weight", "-letter-spacing", "-line-height"];
+
 /** CSS declaration values for one token: [[suffix, value], ...]. Composites (typography) give one per longhand. */
 function cssValues({ original, $type: type, $extensions }) {
   const raw = cssValue(original.$value);
   const override = $extensions?.["riso-tape"]?.css;
   if (override !== undefined) return [["", String(override)]];
+  // A whole-token alias of a composite ("{typography.desktop.h1}") points at the target's
+  // variables, one per longhand for typography (#143).
+  const whole = typeof original.$value === "string" && /^\{[^}]+\}$/.test(original.$value);
+  if (whole && type === "typography") {
+    const target = varName(original.$value.slice(1, -1).split("."));
+    return TYPOGRAPHY_SUFFIXES.map((suffix) => [suffix, `var(${target}${suffix})`]);
+  }
+  if (whole && type === "shadow") return [["", refToVar(original.$value)]];
   switch (type) {
     case "typography":
       return [
