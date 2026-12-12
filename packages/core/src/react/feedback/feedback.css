@@ -1,0 +1,138 @@
+/* Skeleton, SkeletonRegion, ProgressBar and Tooltip (plan 3.18, 3.19). Dots are radial dither
+   on the 6px grid; nothing sweeps, nothing blurs. */
+@layer riso-tape.components {
+  .rt-skeleton {
+    box-sizing: border-box;
+    min-block-size: 1em;
+    border-radius: var(--rt-radius-sm);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-component-skeleton-dot-color) 35%, transparent) var(--rt-component-skeleton-dot-radius), transparent calc(var(--rt-component-skeleton-dot-radius) + 0.4px));
+    background-size: var(--rt-component-skeleton-dot-grid) var(--rt-component-skeleton-dot-grid);
+    animation: rt-skeleton-drift var(--rt-motion-duration-skeleton) linear infinite;
+  }
+
+  .rt-skeleton[data-large] {
+    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+  }
+
+  .rt-skeleton-region__hint {
+    display: block;
+    margin-block-end: var(--rt-space-8);
+    color: var(--rt-color-text-secondary);
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-skeleton-region__content {
+    animation: rt-feedback-fade var(--rt-motion-duration-state) var(--rt-motion-easing-out);
+  }
+
+  /* ProgressBar */
+  .rt-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-4);
+    font-family: var(--rt-font-family-text);
+    color: var(--rt-color-text-primary);
+  }
+
+  .rt-progress__label {
+    font-weight: 700;
+  }
+
+  .rt-progress__row {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+  }
+
+  .rt-progress__track {
+    position: relative;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+    block-size: var(--rt-component-progress-height);
+    overflow: hidden;
+    border: var(--rt-component-progress-border-width) var(--rt-border-style-solid) var(--rt-ink-blue);
+    border-radius: var(--rt-component-progress-radius);
+    background-color: var(--rt-color-surface-raised);
+  }
+
+  .rt-progress__fill {
+    --_pct: 100%;
+    block-size: 100%;
+    inline-size: var(--_pct);
+    background-color: var(--rt-ink-blue);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-paper-base) 35%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-size: 5px 5px;
+    transition: inline-size var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
+  }
+
+  .rt-progress[data-state="indeterminate"] .rt-progress__fill {
+    background-color: transparent;
+    background-image: radial-gradient(var(--rt-ink-blue) 1.4px, transparent 1.8px);
+    background-size: var(--rt-component-skeleton-dot-grid) var(--rt-component-skeleton-dot-grid);
+    animation: rt-skeleton-drift var(--rt-motion-duration-dither-drift) linear infinite;
+  }
+
+  .rt-progress__pct {
+    min-inline-size: 4ch;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+
+  /* Tooltip */
+  .rt-tooltip {
+    z-index: var(--rt-z-tooltip);
+    box-sizing: border-box;
+    max-inline-size: 240px;
+    padding: calc(var(--rt-space-4) + var(--rt-space-2)) var(--rt-space-12);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    box-shadow: 4px 4px 0 0 var(--rt-color-border-strong);
+    animation: rt-feedback-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
+  }
+
+  @media (forced-colors: active) {
+    .rt-progress__fill {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-skeleton,
+    .rt-progress[data-state="indeterminate"] .rt-progress__fill,
+    .rt-skeleton-region__content,
+    .rt-tooltip {
+      animation: none;
+    }
+
+    .rt-progress__fill {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-skeleton,
+  [data-reduce-motion="true"] .rt-progress[data-state="indeterminate"] .rt-progress__fill,
+  [data-reduce-motion="true"] .rt-skeleton-region__content,
+  [data-reduce-motion="true"] .rt-tooltip {
+    animation: none;
+  }
+}
+
+@keyframes rt-skeleton-drift {
+  to {
+    background-position: 6px 0;
+  }
+}
+
+@keyframes rt-feedback-fade {
+  from {
+    opacity: 0;
+  }
+}
