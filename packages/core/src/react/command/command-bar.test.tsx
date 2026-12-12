@@ -1,5 +1,6 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
 import { setMedia } from "../../../test/react/media";
@@ -113,5 +114,24 @@ describe("useBackToClose", () => {
     rerender({ on: false });
     expect(back).toHaveBeenCalledOnce();
     back.mockRestore();
+  });
+  test("Escape returns focus to the button that opened it", async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <CommandBarButton onClick={() => setOpen(true)} />
+          <CommandBar open={open} onOpenChange={setOpen} items={items()} />
+        </>
+      );
+    }
+    render(<Harness />);
+    const button = screen.getByRole("button", { name: /Search/ });
+    await user.click(button);
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(button);
   });
 });

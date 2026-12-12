@@ -113,6 +113,9 @@ export function CommandBar({
   const [query, setQuery] = useState("");
   const vp = useVisualViewport(open && phone);
   const swipeFrom = useRef<number | null>(null);
+  // The palette is opened by a hotkey or any button, not a Radix trigger, so Radix has nothing to
+  // return focus to: remember what had focus when it opened and restore it on every close.
+  const opener = useRef<HTMLElement | null>(null);
   const close = () => onOpenChange(false);
   useBackToClose(open && phone, close);
 
@@ -161,6 +164,15 @@ export function CommandBar({
         <RadixDialog.Content
           className={cx("rt-command", className)}
           aria-describedby={undefined}
+          onOpenAutoFocus={() => {
+            const el = document.activeElement;
+            opener.current = el instanceof HTMLElement && el !== document.body ? el : null;
+          }}
+          onCloseAutoFocus={(e) => {
+            if (!opener.current) return;
+            e.preventDefault();
+            opener.current.focus();
+          }}
           style={vp ? ({ "--_vvh": `${vp.height}px`, "--_vvb": `${vp.bottom}px` } as ComponentProps<"div">["style"]) : undefined}
         >
           <RadixDialog.Title className="rt-visually-hidden">{label}</RadixDialog.Title>
@@ -222,7 +234,8 @@ export function CommandBar({
   );
 }
 
-export type CommandBarButtonProps = ButtonProps & {
+// No asChild: the key hint makes two children, and Slot takes exactly one.
+export type CommandBarButtonProps = Extract<ButtonProps, { asChild?: false }> & {
   /** The key hint. Default "Ctrl K". */
   hint?: string;
 };
