@@ -41,6 +41,7 @@ export { SkipLink, type SkipLinkProps } from "./nav/skip-link";
 // Dialog and ConfirmDialog (batch 8, plan 3.12), client components on Radix.
 export { ConfirmDialog, type ConfirmDialogProps } from "./dialog/confirm-dialog";
 export { Dialog, DialogClose, DialogContent, type DialogContentProps, DialogTrigger } from "./dialog/dialog";
+export { type ToastApi, type ToastKind, type ToastOptions, ToastProvider, type ToastProviderProps, type ToastUndo, useToast } from "./toast/toast";
 // Feedback primitives (batch 7, plan 3.18 and 3.19): Skeleton is server-safe, the rest are client components.
 export { ProgressBar, type ProgressBarProps } from "./feedback/progress-bar";
 export { Skeleton, type SkeletonProps } from "./feedback/skeleton-block";

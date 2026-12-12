@@ -10,7 +10,7 @@ Provenance. A value is one of three kinds:
 
 - Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes, and from 2026-12-09 the ghost, danger and quiet danger buttons, the button loading looks, the Stale and Cached badges and the red Down status on B10 to B12).
 - Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
-- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), switch, select list, error toast, typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
+- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), switch, select list, typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
 
 Treat proposed values as drafts to confirm on a board before the component ships.
 
@@ -426,16 +426,16 @@ Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping 
 
 ### 3.9 Toast
 
-Radix Toast. Bottom right, 24px inset, 360px max, 3 stacked, `F8` to focus, swipe right to dismiss. Phone: full width minus 24px above the bottom bar, swipe down.
+Radix Toast (board B22 and its Bands twin, Picked 2026-12-12). Desktop: top right, 24px inset, 400px wide, newest on top, at most 3 (overflow drops the oldest that is not an error), `F8` to focus, swipe right to dismiss. Phone: bottom, full width less 16px each side, above the bottom bar and the home indicator, swipe down. Every toast has a visible Close button (44px).
 
 | Kind | Look | Behaviour |
 |---|---|---|
-| Working | Paper, 2px navy, `4px 4px` blue; "Working" and a 12px dither bar | No auto-dismiss, `role="status"` |
-| Done | Navy fill, paper text, `4px 4px` pink | 6s, pauses on hover, focus and window blur |
+| Working | Paper, 2px navy, `4px 4px` blue; the title and a 12px bar (Bands: the band fill) | Stays until it resolves; announced politely |
+| Done | Navy fill, paper text, `4px 4px` pink (Bands: teal fill, navy word, a tick) | 5s, paused while hovered, focused or the window is in the background |
 | Undo | Done plus an Undo button (44px min, 2px paper border, pink underline) | 8s; runs the inverse and shows "Undone" for 3s |
-| Error | Red fill, navy text, 2px navy border, `4px 4px` navy, Retry | Until dismissed, `role="alert"` |
+| Error | Look B (default): paper with a red head strip holding a triangle and "Failed", the sentence, the reason and a Retry button, `4px 4px` blue (Bands: a panel with a coral head and the two-layer shadow, Retry the ultraviolet primary). Opt-in A: the whole toast red with a navy shadow (Bands: coral). Opt-in C: Overprint navy like Done with a red "Failed" chip and red shadow; Bands a paper toast with a tilted coral "Failed" sticker | Never times out; leaves on Retry or Close; announced assertively without taking focus |
 
-Working turns into Done in place under one toast id: the bar collapses in 80ms, the surface changes in 140ms, and the live region announces once ("Done. Loop saved."). Never stack both.
+Retry turns the same toast into Working ("Retrying", with the bar), then Done, or back to the error if it fails again. Working turns into Done in place under one toast id: the surface changes in 140ms and the live region announces once ("Done. Loop saved."). Never stack both. Radix renders every toast with `role="status"` and announces foreground toasts (errors) assertively and background toasts politely; that is the behaviour `role="alert"` stood for here. Reduced motion: toasts appear in place, no slide or tilt, and the Working bar is still.
 
 ### 3.10 Dialog, confirm, typed confirm
 
@@ -707,7 +707,7 @@ Still open. Each question states the spec's default, which is the current decisi
 6. Is a 20px Sixtyfour floor too strict for DNS counter tiles on a phone? Default unless changed: 20px static, 40px animated.
 7. Mobile body size. Default unless changed: 18px.
 8. Dark hard shadows are pink and sky. Default unless changed: kept as specced (dark is not shipped yet).
-9. Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
+9. Switch and Select list shadow have no canvas (the error toast has one: B22, Picked 2026-12-12). Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
 10. Inked table header is 20px 800 paper on blue (4.21:1, passes as large text). Default unless changed: accept.
 11. Phone command sheet. Default unless changed: input pinned at the bottom, results growing upward.
 12. Phone dialog button order. Default unless changed: action first, Cancel last, nearest the thumb.
