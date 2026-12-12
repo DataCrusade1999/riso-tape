@@ -56,7 +56,7 @@ const isTrue = (v: unknown): boolean => v === true || v === "true";
 
 /**
  * Button (DESIGN.md 3.2, plan 3.2). Disabled is `aria-disabled`, not the `disabled`
- * attribute, so it stays focusable and can say why; its clicks are swallowed and a submit
+ * attribute (a `disabled` prop is mapped to it), so it stays focusable and can say why; its clicks are swallowed and a submit
  * button does not submit. Client component (Radix Slot and event handling).
  */
 export function Button(props: ButtonProps): JSX.Element {
@@ -76,9 +76,11 @@ export function Button(props: ButtonProps): JSX.Element {
     onClick,
     onKeyDown,
     "aria-describedby": describedBy,
+    // The native attribute would make the button inert and unfocusable; it maps to the designed aria-disabled state.
+    disabled: nativeDisabled,
     ...rest
   } = props;
-  const disabled = isTrue(rest["aria-disabled"]);
+  const disabled = isTrue(rest["aria-disabled"]) || nativeDisabled === true;
   const reasonId = useId();
   const showReason = disabled && Boolean(disabledReason);
 
@@ -108,6 +110,7 @@ export function Button(props: ButtonProps): JSX.Element {
 
   const shared = {
     ...rest,
+    "aria-disabled": disabled || undefined,
     className: cx("rt-button", className),
     "data-variant": variant,
     "data-ghost-hover": variant === "ghost" && ghostHover && ghostHover !== "border" ? ghostHover : undefined,
