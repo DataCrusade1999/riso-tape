@@ -64,7 +64,8 @@ describe("Tracklist", () => {
         <TracklistRow name="Loops" description="d" href="/" index={1} />
       </Tracklist>,
     );
-    expect(container.querySelector("ul")?.hasAttribute("data-ordered")).toBe(true);
+    expect(container.querySelector("ul")).toBeNull();
+    expect(container.querySelector("ol")?.hasAttribute("data-ordered")).toBe(true);
     expect(container.querySelector(".rt-tracklist__index")?.textContent).toBe("01");
   });
 
