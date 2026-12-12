@@ -58,6 +58,8 @@ export { Tracklist, type TracklistProps, TracklistRow, type TracklistRowProps } 
 
 // The 2D SVG cassette (batch 11, plan 3.22), server-safe.
 export { Cassette, type CassetteProps } from "./cassette/cassette";
+// CallToAction (Bands, boards B18 and B19), client.
+export { CallToAction, type CallToActionLook, type CallToActionProps, type CallToActionState } from "./cta/call-to-action";
 
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";

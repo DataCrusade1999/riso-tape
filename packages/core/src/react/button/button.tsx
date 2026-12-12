@@ -1,18 +1,17 @@
 "use client";
 import { Slot } from "radix-ui";
 import {
-  cloneElement,
   type ComponentProps,
-  isValidElement,
   type JSX,
   type KeyboardEvent,
   type MouseEvent,
-  type ReactElement,
   type ReactNode,
   useEffect,
   useId,
 } from "react";
+import { BandStrip } from "../internal/band-strip";
 import { cx } from "../internal/cx";
+import { withoutActivation } from "../internal/without-activation";
 
 export type ButtonVariant = "primary" | "secondary" | "deep" | "ghost" | "danger" | "quiet-danger";
 
@@ -200,7 +199,12 @@ export function Button(props: ButtonProps): JSX.Element {
             <span />
           </span>
         ) : null}
-        {loading && loader === "bar" ? <span className="rt-button__bar" aria-hidden="true" /> : null}
+        {loading && loader === "bar" ? (
+          <span className="rt-button__bar" aria-hidden="true">
+            {/* Shown only under Bands (button.css): the band-fill bar. */}
+            <BandStrip run />
+          </span>
+        ) : null}
       </button>
       {/* Outside the button: a button's children are presentational, and a name change on a
           focused button is not reliably announced. Always present, so the change is spoken. */}
@@ -210,17 +214,6 @@ export function Button(props: ButtonProps): JSX.Element {
       {reason}
     </>,
   );
-}
-
-const ACTIVATION = ["onClick", "onClickCapture", "onAuxClick", "onAuxClickCapture", "onKeyDown", "onKeyDownCapture", "onPointerDown", "onPointerDownCapture", "onPointerUp", "onPointerUpCapture", "onMouseDown", "onMouseDownCapture", "onMouseUp", "onMouseUpCapture"];
-
-// While disabled or busy, an asChild child loses its own activation handlers: Slot would
-// otherwise run them (capture and bubble) before Button's guards on the same element.
-function withoutActivation(children: ReactNode): ReactNode {
-  if (!isValidElement(children)) return children;
-  const props = children.props as Record<string, unknown>;
-  if (!ACTIVATION.some((k) => props[k] !== undefined)) return children;
-  return cloneElement(children as ReactElement<Record<string, unknown>>, Object.fromEntries(ACTIVATION.map((k) => [k, undefined])));
 }
 
 // Rendered whenever the loader is chosen, hidden until loading, so the width never changes.

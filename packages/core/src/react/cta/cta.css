@@ -1,0 +1,381 @@
+/* CallToAction (DESIGN.md 13.4, boards B18 and B19): lift and press on a two-layer hard shadow,
+   an optional sticker, and a progress fill while it works. Bands sets the coral and teal shadow,
+   the gold sticker and the five-band fill; Overprint takes its own fill and shadow roles and a
+   blue and pink bar, so it never shows green or puts text on pink. */
+@layer riso-tape.components {
+  .rt-cta {
+    --_fill: var(--rt-color-fill-primary);
+    --_fg: var(--rt-color-fill-on-primary);
+    --_s1: var(--rt-color-shadow-primary);
+    --_s2: var(--rt-color-shadow-secondary);
+    --_s3: var(--rt-color-shadow-confirm);
+    --_s4: var(--rt-color-border-strong);
+    --_sticker-bg: var(--rt-color-surface-raised);
+    --_tip-fg: var(--rt-paper-base);
+    --_shadow-rest: 4px 4px 0 var(--_s1), 8px 8px 0 var(--_s2);
+    --_shadow-hover: 6px 6px 0 var(--_s1), 12px 12px 0 var(--_s2);
+    position: relative;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    min-block-size: max(52px, var(--_target));
+    padding: 0 var(--rt-space-24);
+    border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--_fill);
+    color: var(--_fg);
+    font-family: var(--rt-font-family-text);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--_shadow-rest);
+    transition:
+      transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  :where([data-theme="bands"]) .rt-cta {
+    --_s1: var(--rt-band-coral);
+    --_s2: var(--rt-band-teal);
+    --_s3: var(--rt-band-gold);
+    --_s4: var(--rt-band-magenta);
+    --_sticker-bg: var(--rt-band-gold);
+    --_tip-fg: var(--rt-ink-navy);
+    border-radius: var(--rt-radius-lg);
+  }
+
+  :where([data-theme="bands"]) .rt-cta[data-tone="magenta"] {
+    --_fill: var(--rt-band-magenta);
+    --_fg: var(--rt-paper-base);
+  }
+
+  .rt-cta:focus-visible {
+    outline: var(--_ring);
+    outline-offset: 6px;
+  }
+
+  .rt-cta__label,
+  .rt-cta__pct {
+    position: relative;
+  }
+
+  .rt-cta__pct {
+    min-inline-size: 3.5ch;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rt-cta__glyph,
+  .rt-cta__arrow {
+    inline-size: 20px;
+    block-size: 20px;
+    flex: none;
+  }
+
+  /* Lift and press (every look): up 2px with a deeper shadow on hover, into the shadow on press. */
+  @media (hover: hover) {
+    .rt-cta:not([data-state], [aria-disabled="true"]):hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--_shadow-hover);
+    }
+  }
+
+  .rt-cta:not([data-state], [aria-disabled="true"]):active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  /* Disabled (aria-disabled, not busy): raised paper, disabled ink, a dashed border, no shadow,
+     no lift; as Button. */
+  .rt-cta[aria-disabled="true"]:not([data-state="loading"]) {
+    --_fill: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-disabled);
+    --_sticker-bg: var(--rt-color-surface-raised);
+    border-style: var(--rt-border-style-dashed);
+    border-color: var(--rt-color-border-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* The sticker: a tilted pill on the top corner that wiggles twice on hover. */
+  .rt-cta__sticker {
+    position: absolute;
+    inset-block-start: -16px;
+    inset-inline-end: -22px;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 28px;
+    padding: 0 var(--rt-space-8);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-pill);
+    background-color: var(--_sticker-bg);
+    color: var(--rt-color-text-primary);
+    font-size: 14px;
+    font-weight: 800;
+    transform: rotate(9deg);
+  }
+
+  @media (hover: hover) {
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sticker {
+      animation: rt-cta-wiggle 400ms var(--rt-motion-easing-standard) 2;
+    }
+  }
+
+  /* B19: loading presses the button in and fills a band bar along the bottom edge. */
+  .rt-cta[data-state="loading"] {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+    cursor: progress;
+  }
+
+  /* The bar holds a band strip (styles/band-strip.css) and shows it up to --_pct. */
+  .rt-cta__bar {
+    --_pct: 100%;
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    block-size: 7px;
+    overflow: hidden;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    clip-path: inset(0 calc(100% - var(--_pct)) 0 0);
+  }
+
+  .rt-cta__bar[data-known] {
+    transition: clip-path var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
+  }
+
+  .rt-cta[data-state="failed"] {
+    --_fill: var(--rt-color-state-danger);
+    --_fg: var(--rt-color-state-on-danger);
+    --_shadow-rest: 4px 4px 0 var(--rt-color-border-strong);
+  }
+
+  /* Opt-in looks (B18). */
+  .rt-cta[data-look="nudge"]:not([data-state], [aria-disabled="true"]) {
+    animation: rt-cta-nudge 1100ms var(--rt-motion-easing-standard) 1s 3;
+  }
+
+  /* Sheen: a hard-edged, skewed paper band at 38% that crosses the label (no gradient), clipped
+     to the button by its own box so the sticker can still overhang the corner. */
+  .rt-cta__sheen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .rt-cta__sheen > span {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 24%;
+    background-color: color-mix(in srgb, var(--rt-paper-base) 38%, transparent);
+    transform: translateX(-150%) skewX(-15deg);
+    animation: rt-cta-sheen 1400ms var(--rt-motion-easing-standard) 800ms 3;
+  }
+
+  /* Slide: the band strip grows in under the label on hover or focus. */
+  .rt-cta__slide {
+    --_pct: 0%;
+    transition: clip-path 300ms var(--rt-motion-easing-standard);
+  }
+
+  .rt-cta:focus-visible .rt-cta__slide {
+    --_pct: 100%;
+  }
+
+  @media (hover: hover) {
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sheen > span {
+      animation: rt-cta-sheen-again 900ms var(--rt-motion-easing-standard) 1;
+    }
+
+    .rt-cta[data-look="slide"]:not([aria-disabled="true"]):hover .rt-cta__slide {
+      --_pct: 100%;
+    }
+
+    .rt-cta[data-look="arrow"]:not([aria-disabled="true"]):hover .rt-cta__arrow {
+      animation: rt-cta-arrow 500ms var(--rt-motion-easing-standard) infinite alternate;
+    }
+
+    .rt-cta[data-look="cycle"]:not([data-state], [aria-disabled="true"]):hover {
+      animation: rt-cta-cycle 1200ms steps(1, end) infinite;
+    }
+
+    .rt-cta[data-look="split"]:not([aria-disabled="true"]):hover .rt-cta__tip {
+      background-color: var(--_s2);
+    }
+  }
+
+  .rt-cta[data-look="split"] {
+    gap: 0;
+    padding: 0;
+    min-block-size: max(60px, var(--_target));
+  }
+
+  /* asChild: the child's own text is the label, so the root takes the label's start padding. */
+  .rt-cta[data-look="split"][data-as-child] {
+    gap: var(--rt-space-24);
+    padding-inline-start: var(--rt-space-24);
+  }
+
+  .rt-cta[data-look="split"] > .rt-cta__label {
+    padding: 0 var(--rt-space-24);
+  }
+
+  .rt-cta__tip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+  }
+
+  .rt-cta[data-look="split"] .rt-cta__tip {
+    inline-size: 58px;
+    border-inline-start: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--_s1);
+    color: var(--_tip-fg);
+    transition: background-color var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  @media (forced-colors: active) {
+    .rt-cta {
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+  }
+
+  /* Reduced motion: no lift, press (loading included), wiggle or sweep; the unknown bar is a still 62% fill. */
+  @media (prefers-reduced-motion: reduce) {
+    .rt-cta,
+    .rt-cta__sheen > span,
+    .rt-cta__sticker,
+    .rt-cta__arrow,
+    .rt-cta__tip,
+    .rt-cta__bar {
+      animation: none;
+      transition: none;
+    }
+
+    .rt-cta:not([data-state]):hover,
+    .rt-cta:not([data-state]):active,
+    .rt-cta[data-state="loading"] {
+      transform: none;
+    }
+
+    .rt-cta__bar:not([data-known], .rt-cta__slide) {
+      --_pct: 62%;
+    }
+
+    /* The animated selectors themselves, so their specificity cannot win over the resets above. */
+    .rt-cta[data-look="nudge"]:not([data-state]),
+    .rt-cta[data-look="cycle"]:not([data-state], [aria-disabled="true"]):hover,
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sticker,
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sheen > span,
+    .rt-cta[data-look="arrow"]:not([aria-disabled="true"]):hover .rt-cta__arrow {
+      animation: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-cta,
+  [data-reduce-motion="true"] .rt-cta__sheen > span,
+  [data-reduce-motion="true"] .rt-cta__sticker,
+  [data-reduce-motion="true"] .rt-cta__arrow,
+  [data-reduce-motion="true"] .rt-cta__tip,
+  [data-reduce-motion="true"] .rt-cta__bar {
+    animation: none;
+    transition: none;
+  }
+
+  [data-reduce-motion="true"] .rt-cta:not([data-state]):hover,
+  [data-reduce-motion="true"] .rt-cta:not([data-state]):active,
+  [data-reduce-motion="true"] .rt-cta[data-state="loading"] {
+    transform: none;
+  }
+
+  [data-reduce-motion="true"] .rt-cta__bar:not([data-known], .rt-cta__slide) {
+    --_pct: 62%;
+  }
+
+  [data-reduce-motion="true"] .rt-cta[data-look="nudge"]:not([data-state]),
+  [data-reduce-motion="true"] .rt-cta[data-look="cycle"]:not([data-state], [aria-disabled="true"]):hover,
+  [data-reduce-motion="true"] .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sticker,
+  [data-reduce-motion="true"] .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sheen > span,
+  [data-reduce-motion="true"] .rt-cta[data-look="arrow"]:not([aria-disabled="true"]):hover .rt-cta__arrow {
+    animation: none;
+  }
+}
+
+@keyframes rt-cta-wiggle {
+  0%,
+  100% {
+    transform: rotate(9deg);
+  }
+
+  50% {
+    transform: rotate(-6deg) scale(1.08);
+  }
+}
+
+@keyframes rt-cta-nudge {
+  0%,
+  100% {
+    transform: none;
+    box-shadow: var(--_shadow-rest);
+  }
+
+  50% {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2);
+  }
+}
+
+@keyframes rt-cta-sheen {
+  from {
+    transform: translateX(-150%) skewX(-15deg);
+  }
+
+  to {
+    transform: translateX(520%) skewX(-15deg);
+  }
+}
+
+@keyframes rt-cta-sheen-again {
+  from {
+    transform: translateX(-150%) skewX(-15deg);
+  }
+
+  to {
+    transform: translateX(520%) skewX(-15deg);
+  }
+}
+
+@keyframes rt-cta-arrow {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes rt-cta-cycle {
+  0% {
+    box-shadow: 5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2);
+  }
+
+  33% {
+    box-shadow: 5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4);
+  }
+
+  66% {
+    box-shadow: 5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1);
+  }
+}

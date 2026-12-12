@@ -756,7 +756,7 @@ Still open. Each question states the spec's default, which is the current decisi
 
 Bands is riso-tape's second theme: loud, warm and charming where Overprint is quiet and printed. It is built to be clicked: launches, onboarding, celebrations, drops, toasts and friendly errors (Showcase S4 to S6). Overprint stays the better choice for long reading, dense dashboards and print (S1 to S3). A site picks one theme per page, or uses Bands for marketing moments inside a Overprint product.
 
-Bands is in the tokens (#192): the `band` primitives and the `color.bands` roles, which `tokens.css` emits as `[data-theme="bands"]` under the same `--rt-color-*` names as Overprint's light roles. Its grounds are in `grounds.css` (#193); its status badges and the `Panel` are built (#194); the call to action and its loading are not built yet (#195). The contrast table below is gated (`contrast-pairs.json`, ids prefixed `bands:`).
+Bands is in the tokens (#192): the `band` primitives and the `color.bands` roles, which `tokens.css` emits as `[data-theme="bands"]` under the same `--rt-color-*` names as Overprint's light roles. Its grounds are in `grounds.css` (#193); its status badges and the `Panel` are built (#194); the call to action and its loading are built (#195). The contrast table below is gated (`contrast-pairs.json`, ids prefixed `bands:`).
 
 ### 13.1 Palette
 
@@ -837,4 +837,4 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 
 ### 13.5 Tokens and code
 
-Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Grounds built (#193). Status badges and panels built (#194): `color.*.state.on-ok` is the word on the OK fill, `component.badge.live-*` and `down-*` alias the state roles so the theme sets them, `shadow.stacked` is the two-layer shadow, and `Panel` takes it under Bands. Still to build: the call to action and loading (#195), the Storybook theme switch (#196).
+Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Grounds built (#193). Status badges and panels built (#194): `color.*.state.on-ok` is the word on the OK fill, `component.badge.live-*` and `down-*` alias the state roles so the theme sets them, `shadow.stacked` is the two-layer shadow, and `Panel` takes it under Bands. Built (#195): `CallToAction` with every B18 look (lift the default), the sticker and the B19 run (`state`, `progress`), and `Button`'s band-fill bar under Bands, all drawn as solid band segments (component CSS bans gradients). The Storybook theme switch is built (#196).

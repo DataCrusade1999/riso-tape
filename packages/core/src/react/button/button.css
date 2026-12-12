@@ -182,6 +182,23 @@
     animation: rt-button-bar 1100ms var(--rt-motion-easing-linear) infinite;
   }
 
+  /* Bands (DESIGN.md 13.4, board B21): the bar is the band fill, the five bands running along the
+     whole bottom edge; a still 62% fill under reduced motion. */
+  .rt-button__bar > .rt-band-strip {
+    display: none;
+  }
+
+  :where([data-theme="bands"]) .rt-button__bar {
+    inline-size: 100%;
+    overflow: hidden;
+    background-color: transparent;
+    animation: none;
+  }
+
+  :where([data-theme="bands"]) .rt-button__bar > .rt-band-strip {
+    display: flex;
+  }
+
   /* Loader: three 6px squares after the label, filling in over 900ms. */
   .rt-button__steps {
     display: inline-flex;
@@ -282,6 +299,10 @@
     .rt-button__steps > span {
       opacity: 1;
     }
+
+    :where([data-theme="bands"]) .rt-button__bar {
+      inline-size: 62%;
+    }
   }
 
   [data-reduce-motion="true"] .rt-button {
@@ -296,6 +317,11 @@
 
   [data-reduce-motion="true"] .rt-button__steps > span {
     opacity: 1;
+  }
+
+  :where([data-theme="bands"]) [data-reduce-motion="true"] .rt-button__bar,
+  :where([data-theme="bands"][data-reduce-motion="true"]) .rt-button__bar {
+    inline-size: 62%;
   }
 }
 
