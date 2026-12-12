@@ -1,4 +1,4 @@
-import { type ComponentProps, type JSX, useId } from "react";
+import type { ComponentProps, JSX } from "react";
 import { cx } from "../internal/cx";
 
 export interface CassetteProps extends Omit<ComponentProps<"svg">, "name"> {
@@ -36,11 +36,11 @@ function Reel({ cx: x }: { cx: number }): JSX.Element {
  * Server-safe.
  */
 export function Cassette({ name, reels = "idle", state = "tape", emptyLabel = "No tape", decorative = true, className, ...rest }: CassetteProps): JSX.Element {
-  const titleId = useId();
-  const a11y = decorative ? { "aria-hidden": true, focusable: false } : { role: "img", "aria-labelledby": titleId };
+  // Not decorative: an image whose <title> (its first child) names it; no id needed, so no hook.
+  const a11y = decorative ? { "aria-hidden": true, focusable: false } : { role: "img" };
   return (
     <svg {...rest} {...a11y} viewBox="0 0 520 330" className={cx("rt-cassette", className)} data-reels={state === "empty" ? "off" : reels} data-state={state}>
-      {decorative ? null : <title id={titleId}>{state === "empty" ? emptyLabel : name}</title>}
+      {decorative ? null : <title>{state === "empty" ? emptyLabel : name}</title>}
       <rect x={1} y={1} width={518} height={328} rx={16} className="rt-cassette__shell" />
       {[
         [20, 20],
