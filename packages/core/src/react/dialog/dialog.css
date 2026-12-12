@@ -1,0 +1,204 @@
+/* Dialog and ConfirmDialog (plan 3.12): paper, 2px navy, an 8px blue offset shadow, over a
+   navy scrim at 60% with a 6px dither layer. A bottom sheet at 600px and below. */
+@layer riso-tape.components {
+  .rt-dialog__scrim {
+    position: fixed;
+    inset: 0;
+    z-index: var(--rt-z-scrim);
+    background-color: color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-paper-base) 18%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+    animation: rt-dialog-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
+  }
+
+  .rt-dialog {
+    position: fixed;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    z-index: var(--rt-z-dialog);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-16);
+    inline-size: min(480px, calc(100vw - 2 * var(--rt-space-16)));
+    max-block-size: calc(100dvh - 2 * var(--rt-space-32));
+    overflow: auto;
+    padding: var(--rt-space-24);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    box-shadow: var(--rt-shadow-overlay);
+    transform: translate(-50%, -50%);
+    animation: rt-dialog-in var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
+  }
+
+  .rt-dialog[data-size="form"] {
+    inline-size: min(640px, calc(100vw - 2 * var(--rt-space-16)));
+  }
+
+  .rt-dialog[data-state="closed"] {
+    animation: rt-dialog-out var(--rt-motion-duration-exit) var(--rt-motion-easing-standard);
+  }
+
+  .rt-dialog:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  .rt-dialog__handle {
+    display: none;
+  }
+
+  .rt-dialog__title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .rt-dialog__description {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .rt-dialog__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-12);
+  }
+
+  .rt-dialog__code {
+    padding: 0 var(--rt-space-4);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-xs);
+    background-color: var(--rt-color-surface-sunk);
+    font-family: var(--rt-font-family-mono);
+  }
+
+  .rt-dialog__matches,
+  .rt-dialog__error {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    min-block-size: 1.5em;
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .rt-dialog__matches > svg,
+  .rt-dialog__error > svg {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+  }
+
+  /* The error block: a red fill with a navy word and a triangle (never red text). */
+  .rt-dialog__error {
+    padding: var(--rt-space-8) var(--rt-space-12);
+    background-color: var(--rt-color-state-danger);
+    color: var(--rt-color-state-on-danger);
+  }
+
+  .rt-dialog__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--rt-space-12);
+  }
+
+  /* Phone: a bottom sheet, full width, a 3px rule on top, a dither handle, stacked buttons. */
+  @media (max-width: 600px) {
+    .rt-dialog,
+    .rt-dialog[data-size="form"] {
+      inset-block: auto 0;
+      inset-inline: 0;
+      inline-size: 100%;
+      max-block-size: 85dvh;
+      padding-block-end: calc(var(--rt-space-24) + env(safe-area-inset-bottom));
+      border-width: var(--rt-border-width-rule) 0 0;
+      border-color: var(--rt-color-border-rule);
+      border-radius: var(--rt-radius-lg) var(--rt-radius-lg) 0 0;
+      box-shadow: none;
+      transform: none;
+      animation: rt-dialog-sheet var(--rt-motion-duration-sheet) var(--rt-motion-easing-out);
+    }
+
+    .rt-dialog[data-state="closed"] {
+      animation: rt-dialog-sheet-out var(--rt-motion-duration-exit) var(--rt-motion-easing-standard);
+    }
+
+    .rt-dialog__handle {
+      display: block;
+      align-self: center;
+      inline-size: 40px;
+      block-size: 6px;
+      background-image: radial-gradient(var(--rt-color-border-strong) var(--rt-dither-dot-coarse), transparent calc(var(--rt-dither-dot-coarse) + 0.4px));
+      background-size: 4px 4px;
+    }
+
+    .rt-dialog__footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .rt-dialog__footer .rt-button {
+      inline-size: 100%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rt-dialog {
+      border-color: CanvasText;
+    }
+  }
+
+  /* Reduced motion: an opacity cut, no scale and no slide. */
+  @media (prefers-reduced-motion: reduce) {
+    .rt-dialog,
+    .rt-dialog[data-state="closed"],
+    .rt-dialog__scrim {
+      animation: rt-dialog-fade var(--rt-motion-duration-enter) steps(1, end);
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-dialog,
+  [data-reduce-motion="true"] .rt-dialog[data-state="closed"],
+  [data-reduce-motion="true"] .rt-dialog__scrim {
+    animation: rt-dialog-fade var(--rt-motion-duration-enter) steps(1, end);
+  }
+}
+
+@keyframes rt-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rt-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+@keyframes rt-dialog-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.98);
+  }
+}
+
+@keyframes rt-dialog-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes rt-dialog-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}

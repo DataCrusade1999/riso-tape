@@ -38,6 +38,9 @@ export { Footer, type FooterLink, type FooterProps } from "./nav/footer";
 export type { NavItem } from "./nav/nav-item";
 export { SiteHeader, type SiteHeaderProps } from "./nav/site-header";
 export { SkipLink, type SkipLinkProps } from "./nav/skip-link";
+// Dialog and ConfirmDialog (batch 8, plan 3.12), client components on Radix.
+export { ConfirmDialog, type ConfirmDialogProps } from "./dialog/confirm-dialog";
+export { Dialog, DialogClose, DialogContent, type DialogContentProps, DialogTrigger } from "./dialog/dialog";
 
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
