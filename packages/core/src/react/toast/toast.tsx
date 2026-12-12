@@ -100,11 +100,12 @@ function createStore() {
       return id;
     }
     // Newest first; closed toasts drop out here. Over the cap, the oldest toast that is neither
-    // an error nor the one just added goes; errors are never evicted.
+    // an error nor the one just added goes; only when every older toast is an error does the
+    // oldest error go, so the stack never passes three.
     let next = [entry, ...entries.filter((e) => e.open && e.id !== id)];
     while (next.length > MAX) {
-      const victim = next.findLast((e) => e.kind !== "error" && e !== entry);
-      if (!victim) break;
+      const victim =
+        next.findLast((e) => e.kind !== "error" && e !== entry) ?? next.findLast((e) => e !== entry);
       next = next.filter((e) => e !== victim);
     }
     set(next);
