@@ -272,6 +272,15 @@
     .rt-cta__bar:not([data-known], .rt-cta__slide) {
       --_pct: 62%;
     }
+
+    /* The animated selectors themselves, so their specificity cannot win over the resets above. */
+    .rt-cta[data-look="nudge"]:not([data-state]),
+    .rt-cta[data-look="cycle"]:not([data-state], [aria-disabled="true"]):hover,
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sticker,
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sheen > span,
+    .rt-cta[data-look="arrow"]:not([aria-disabled="true"]):hover .rt-cta__arrow {
+      animation: none;
+    }
   }
 
   [data-reduce-motion="true"] .rt-cta,
@@ -292,6 +301,14 @@
 
   [data-reduce-motion="true"] .rt-cta__bar:not([data-known], .rt-cta__slide) {
     --_pct: 62%;
+  }
+
+  [data-reduce-motion="true"] .rt-cta[data-look="nudge"]:not([data-state]),
+  [data-reduce-motion="true"] .rt-cta[data-look="cycle"]:not([data-state], [aria-disabled="true"]):hover,
+  [data-reduce-motion="true"] .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sticker,
+  [data-reduce-motion="true"] .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sheen > span,
+  [data-reduce-motion="true"] .rt-cta[data-look="arrow"]:not([aria-disabled="true"]):hover .rt-cta__arrow {
+    animation: none;
   }
 }
 
