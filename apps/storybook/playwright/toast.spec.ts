@@ -15,6 +15,15 @@ for (const id of IDS) {
   test(`${id}: no axe violations`, async ({ page }) => {
     await openStory(page, id, { width: 1440 });
     await expect(page.locator(".rt-toast")).toHaveCount(3);
+    // Axe blends partial opacity into its contrast check, so wait for the entrance fade to end.
+    await page.locator(".rt-toast").evaluateAll((els) =>
+      Promise.all(
+        els
+          .flatMap((el) => el.getAnimations())
+          .filter((a) => (a as CSSAnimation).animationName === "rt-toast-in")
+          .map((a) => a.finished),
+      ),
+    );
     await expectNoAxeViolations(page, id);
   });
 }
