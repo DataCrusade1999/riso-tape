@@ -65,6 +65,10 @@ export { CallToAction, type CallToActionLook, type CallToActionProps, type CallT
 export { CommandBar, CommandBarButton, type CommandBarButtonProps, type CommandBarProps, type CommandItem } from "./command/command-bar";
 export { useCommandHotkey } from "./command/use-command-hotkey";
 
+// Table primitives (server-safe) and DataTable (client), batch 9, plan 3.14.
+export { type Column, DataTable, type DataTableProps, type TableSort } from "./table/data-table";
+export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table/table";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
