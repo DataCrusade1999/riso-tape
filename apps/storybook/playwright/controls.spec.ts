@@ -30,12 +30,18 @@ test("rows are at least 44px on desktop and 48px on a phone", async ({ page }) =
 test("radio: arrow keys move and pick, skipping the disabled option", async ({ page }) => {
   await openStory(page, "components-form-controls--checkboxes", { width: 1440 });
   const group = page.getByTestId("radios");
+  // Radix moves focus on a timer and picks the option only while the arrow key is still down, so
+  // hold each key until the next option is checked (a real key press lasts that long; press() does not).
+  const arrowDown = async (name: string) => {
+    await page.keyboard.down("ArrowDown");
+    await expect(group.getByRole("radio", { name })).toBeFocused();
+    await page.keyboard.up("ArrowDown");
+    await expect(group.getByRole("radio", { name })).toBeChecked();
+  };
   await group.getByRole("radio", { name: "Last hour" }).focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(group.getByRole("radio", { name: "Today" })).toBeChecked();
-  await page.keyboard.press("ArrowDown");
-  await page.keyboard.press("ArrowDown");
-  await expect(group.getByRole("radio", { name: "Last hour" })).toBeChecked();
+  await arrowDown("Today");
+  await arrowDown("Last 7 days");
+  await arrowDown("Last hour");
 });
 
 test("switch C: 56 by 28, the word beside it, the knob slides to the right when on", async ({ page }) => {
