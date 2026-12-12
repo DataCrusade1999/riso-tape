@@ -167,7 +167,7 @@ export const RadiusPage = meta.story({
   name: "Radius",
   render: () => <Scale title="Radius" section="27-spacing-layout-radii-borders" group={tokens.radius} prefix="radius" draw={(v) => <span aria-hidden="true" style={{ display: "block", inlineSize: 64, blockSize: 40, borderRadius: v, border: "3px solid var(--rt-color-border-strong)" }} />} />,
 });
-export const BordersPage = meta.story({ name: "Borders and focus", render: () => <Scale title="Borders and focus" section="27-spacing-layout-radii-borders" group={{ ...tokens.border, focus: tokens.focus }} prefix="border" /> });
+export const BordersPage = meta.story({ name: "Borders and focus", render: () => <Scale title="Borders and focus" section="27-spacing-layout-radii-borders" group={{ border: tokens.border, focus: tokens.focus }} prefix="" /> });
 export const ShadowsPage = meta.story({ name: "Shadows", render: () => <Shadows /> });
 export const MotionPage = meta.story({ name: "Motion", render: () => <Scale title="Motion" section="5-motion" group={tokens.motion} prefix="motion" /> });
 export const LayersPage = meta.story({ name: "Z-layers", render: () => <Scale title="Z-layers" section="29-z-layers" group={tokens.z} prefix="z" /> });
@@ -179,11 +179,15 @@ export const GroundsPage = meta.story({
       <p>Put data-rt-ground="name" on a section (grounds.css). Cards on a ground carry data-rt-ground-label to keep paper. Bands grounds: DESIGN.md 13.2.</p>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--rt-space-16)" }}>
         {Object.keys(tokens.ground).map((g) => (
-          <section key={g} data-rt-ground={g} aria-label={g} style={{ inlineSize: 220, padding: "var(--rt-space-16)" }}>
-            <strong>{g}</strong>
-            <p style={{ margin: "var(--rt-space-8) 0 0" }}>
-              Text and <a href="#grounds">a link</a>
-            </p>
+          // Words sit on a paper label, as every ground's rules allow (screens and stripes
+          // require it): the ground shows around it.
+          <section key={g} data-rt-ground={g} aria-label={g} style={{ inlineSize: 220, padding: "var(--rt-space-24)" }}>
+            <div data-rt-ground-label style={{ padding: "var(--rt-space-8) var(--rt-space-12)" }}>
+              <strong>{g}</strong>
+              <p style={{ margin: "var(--rt-space-4) 0 0" }}>
+                Text and <a href="#grounds">a link</a>
+              </p>
+            </div>
           </section>
         ))}
       </div>
