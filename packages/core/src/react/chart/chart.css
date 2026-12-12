@@ -48,8 +48,18 @@
     border-block-end: var(--rt-component-chart-baseline) var(--rt-border-style-solid) var(--rt-color-border-strong);
   }
 
+  /* fill: the chart stretches with its grid or flex row; the frame and plot take the space. */
+  .rt-chart[data-height="fill"] .rt-chart__frame {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+
   .rt-chart[data-height="fill"] .rt-chart__plot {
-    block-size: clamp(240px, 100%, 520px);
+    flex: 1 1 auto;
+    block-size: auto;
+    min-block-size: 240px;
+    max-block-size: 520px;
   }
 
   .rt-chart__grid {

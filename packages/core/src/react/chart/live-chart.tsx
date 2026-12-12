@@ -1,6 +1,6 @@
 "use client";
 import { Collapsible, Tooltip as RadixTooltip } from "radix-ui";
-import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../button/button";
 import { Skeleton } from "../feedback/skeleton-block";
 import { cx } from "../internal/cx";
@@ -53,6 +53,12 @@ export interface LiveChartProps {
 const pad = (n: number) => String(n).padStart(2, "0");
 const defaultTime = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 const defaultValue = new Intl.NumberFormat().format;
+// Server and hydration render: UTC and a fixed locale, so the text matches whatever the
+// server's and browser's zones and locales; the local defaults take over after hydration.
+const stableTime = (d: Date) => `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
+const stableValue = new Intl.NumberFormat("en-US").format;
+const noop = () => () => {};
+const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 const SUMMARY_EVERY_MS = 30_000;
 
 /**
@@ -73,8 +79,8 @@ export function LiveChart({
   onRetry,
   tableLabel = "Show as table",
   height = "fixed",
-  formatTime = defaultTime,
-  formatValue = defaultValue,
+  formatTime: formatTimeProp,
+  formatValue: formatValueProp,
   olderLabel = "Older",
   newestLabel = "Newest",
   noReportLabel = "No report",
@@ -83,6 +89,9 @@ export function LiveChart({
   emptyTitle = "No reports yet",
   className,
 }: LiveChartProps): JSX.Element {
+  const hydrated = useHydrated();
+  const formatTime = formatTimeProp ?? (hydrated ? defaultTime : stableTime);
+  const formatValue = formatValueProp ?? (hydrated ? defaultValue : stableValue);
   const phone = useMedia("(max-width: 600px)");
   const coarse = useMedia("(pointer: coarse)");
   const count = phone ? 24 : 40;

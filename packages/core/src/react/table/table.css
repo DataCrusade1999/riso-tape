@@ -171,6 +171,11 @@
     box-shadow: 6px 0 0 0 color-mix(in srgb, var(--rt-ink-blue) 20%, transparent);
   }
 
+  /* An inked header keeps its blue when it sticks: its text is paper. */
+  .rt-data-table__scroll .rt-table[data-variant="inked"] .rt-table__th:first-child {
+    background-color: var(--rt-ink-blue);
+  }
+
   .rt-data-table__records {
     display: none;
   }
