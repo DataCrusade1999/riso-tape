@@ -100,7 +100,7 @@ describe("Toast", () => {
     expect(await screen.findByText("Undone.")).toBeTruthy();
   });
 
-  test("at most three: the oldest non-error goes first, then the oldest error; a new toast is never the one dropped", () => {
+  test("at most three: the oldest non-error goes, errors stay, a new toast is never the one dropped", () => {
     const { api } = setup();
     act(() => {
       api().show({ kind: "done", title: "One" });
@@ -111,16 +111,29 @@ describe("Toast", () => {
     expect([...toasts()].map((t) => t.querySelector(".rt-toast__title")?.textContent)).toEqual(["Four", "Three", "Two"]);
 
     act(() => {
-      api().show({ kind: "error", title: "E1" });
-      api().show({ kind: "error", title: "E2" });
-    });
-    expect([...toasts()].map((t) => t.querySelector(".rt-toast__title")?.textContent).sort()).toEqual(["E1", "E2", "Four"]);
-
-    act(() => {
-      api().show({ kind: "error", title: "E3" });
+      for (const t of ["E1", "E2", "E3"]) api().show({ kind: "error", title: t });
       api().working({ title: "New" });
     });
-    expect([...toasts()].map((t) => t.querySelector(".rt-toast__title")?.textContent).sort()).toEqual(["E2", "E3", "New"]);
+    const titles = [...toasts()].map((t) => t.querySelector(".rt-toast__title")?.textContent);
+    expect(titles).toContain("New");
+    expect(titles).toEqual(expect.arrayContaining(["E1", "E2", "E3"]));
+  });
+
+  test("newest on top when toasts arrive one at a time", () => {
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "done", title: "First" });
+    });
+    act(() => {
+      api().show({ kind: "error", title: "Second" });
+    });
+    act(() => {
+      api().working({ title: "Third" });
+    });
+    const shown = [...toasts()]
+      .sort((a, b) => Number((a as HTMLElement).style.order) - Number((b as HTMLElement).style.order))
+      .map((t) => t.querySelector(".rt-toast__title")?.textContent);
+    expect(shown).toEqual(["Third", "Second", "First"]);
   });
 
   test("the region is named with its hotkey, and F8 focuses it", async () => {

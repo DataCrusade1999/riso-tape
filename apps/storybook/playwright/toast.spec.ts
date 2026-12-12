@@ -21,7 +21,10 @@ for (const id of IDS) {
         els
           .flatMap((el) => el.getAnimations())
           .filter((a) => (a as CSSAnimation).animationName === "rt-toast-in")
-          .map((a) => a.finished),
+          .map((a) => a.finished.then(
+            () => {},
+            () => {},
+          )),
       ),
     );
     await expectNoAxeViolations(page, id);

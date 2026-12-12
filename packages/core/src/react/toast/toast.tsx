@@ -100,12 +100,11 @@ function createStore() {
       return id;
     }
     // Newest first; closed toasts drop out here. Over the cap, the oldest toast that is neither
-    // an error nor the one just added goes; only when every older toast is an error does the
-    // oldest error go, so the stack never passes three.
+    // an error nor the one just added goes; errors are never evicted.
     let next = [entry, ...entries.filter((e) => e.open && e.id !== id)];
     while (next.length > MAX) {
-      const victim =
-        next.findLast((e) => e.kind !== "error" && e !== entry) ?? next.findLast((e) => e !== entry);
+      const victim = next.findLast((e) => e.kind !== "error" && e !== entry);
+      if (!victim) break;
       next = next.filter((e) => e !== victim);
     }
     set(next);
@@ -215,7 +214,7 @@ export function ToastProvider({
     <Context.Provider value={store.api}>
       <RadixToast.Provider swipeDirection={phone ? "down" : "right"}>
         {children}
-        {entries.map((e) => {
+        {entries.map((e, i) => {
           const failed = e.kind === "error" && errorLook !== "slab";
           return (
             <RadixToast.Root
@@ -235,6 +234,9 @@ export function ToastProvider({
               type={e.kind === "error" ? "foreground" : "background"}
               duration={e.ms}
               className="rt-toast"
+              // Radix portals each toast into the viewport in mount order, so a later toast would
+              // land last; the flex order puts the store's newest-first order on screen.
+              style={{ order: i }}
               data-kind={e.kind}
               data-look={e.kind === "error" ? errorLook : undefined}
             >
