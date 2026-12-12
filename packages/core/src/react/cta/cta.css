@@ -78,15 +78,27 @@
 
   /* Lift and press (every look): up 2px with a deeper shadow on hover, into the shadow on press. */
   @media (hover: hover) {
-    .rt-cta:not([data-state]):hover {
+    .rt-cta:not([data-state], [aria-disabled="true"]):hover {
       transform: translate(-2px, -2px);
       box-shadow: var(--_shadow-hover);
     }
   }
 
-  .rt-cta:not([data-state]):active {
+  .rt-cta:not([data-state], [aria-disabled="true"]):active {
     transform: translate(4px, 4px);
     box-shadow: none;
+  }
+
+  /* Disabled (aria-disabled, not busy): raised paper, disabled ink, a dashed border, no shadow,
+     no lift; as Button. */
+  .rt-cta[aria-disabled="true"]:not([data-state="loading"]) {
+    --_fill: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-disabled);
+    --_sticker-bg: var(--rt-color-surface-raised);
+    border-style: var(--rt-border-style-dashed);
+    border-color: var(--rt-color-border-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
   }
 
   /* The sticker: a tilted pill on the top corner that wiggles twice on hover. */
@@ -108,7 +120,7 @@
   }
 
   @media (hover: hover) {
-    .rt-cta:hover .rt-cta__sticker {
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sticker {
       animation: rt-cta-wiggle 400ms var(--rt-motion-easing-standard) 2;
     }
   }
@@ -179,23 +191,23 @@
   }
 
   @media (hover: hover) {
-    .rt-cta:hover .rt-cta__sheen > span {
+    .rt-cta:not([aria-disabled="true"]):hover .rt-cta__sheen > span {
       animation: rt-cta-sheen-again 900ms var(--rt-motion-easing-standard) 1;
     }
 
-    .rt-cta[data-look="slide"]:hover .rt-cta__slide {
+    .rt-cta[data-look="slide"]:not([aria-disabled="true"]):hover .rt-cta__slide {
       --_pct: 100%;
     }
 
-    .rt-cta[data-look="arrow"]:hover .rt-cta__arrow {
+    .rt-cta[data-look="arrow"]:not([aria-disabled="true"]):hover .rt-cta__arrow {
       animation: rt-cta-arrow 500ms var(--rt-motion-easing-standard) infinite alternate;
     }
 
-    .rt-cta[data-look="cycle"]:not([data-state]):hover {
+    .rt-cta[data-look="cycle"]:not([data-state], [aria-disabled="true"]):hover {
       animation: rt-cta-cycle 1200ms steps(1, end) infinite;
     }
 
-    .rt-cta[data-look="split"]:hover .rt-cta__tip {
+    .rt-cta[data-look="split"]:not([aria-disabled="true"]):hover .rt-cta__tip {
       background-color: var(--_s2);
     }
   }
@@ -239,7 +251,7 @@
 
   }
 
-  /* Reduced motion: no lift, press, wiggle or sweep; the unknown bar is a still 62% fill. */
+  /* Reduced motion: no lift, press (loading included), wiggle or sweep; the unknown bar is a still 62% fill. */
   @media (prefers-reduced-motion: reduce) {
     .rt-cta,
     .rt-cta__sheen > span,
@@ -252,7 +264,8 @@
     }
 
     .rt-cta:not([data-state]):hover,
-    .rt-cta:not([data-state]):active {
+    .rt-cta:not([data-state]):active,
+    .rt-cta[data-state="loading"] {
       transform: none;
     }
 
@@ -272,7 +285,8 @@
   }
 
   [data-reduce-motion="true"] .rt-cta:not([data-state]):hover,
-  [data-reduce-motion="true"] .rt-cta:not([data-state]):active {
+  [data-reduce-motion="true"] .rt-cta:not([data-state]):active,
+  [data-reduce-motion="true"] .rt-cta[data-state="loading"] {
     transform: none;
   }
 
