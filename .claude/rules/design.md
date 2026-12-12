@@ -4,6 +4,7 @@ paths:
   - design/**
   - "**/*.css"
   - "**/*.html"
+  - "**/*.svg"
   - site/**
   - apps/storybook/**
   - packages/core/src/react/**
