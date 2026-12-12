@@ -1,6 +1,7 @@
 // Bands showcase scenes S4 to S6 (canvas boards, Picked; #202): example pages on fake data, built
 // only from the public components. Not published: they show how the parts compose in Bands.
 import {
+  BottomBar,
   Button,
   CallToAction,
   Chip,
@@ -52,7 +53,8 @@ function Launch(): JSX.Element {
   return (
     <>
       <SiteHeader wordmark="Mixtape" wordmarkHref="#top" items={NAV} />
-      <Page as="main">
+      {/* Below 900px the header hides its links; the bottom bar carries them. */}
+      <Page as="main" bottomBar>
         <Section>
           <Grid>
             <GridItem span={{ md: 12, lg: 7 }} style={stack("24")}>
@@ -144,6 +146,7 @@ function Launch(): JSX.Element {
           </Panel>
         </Section>
       </Page>
+      <BottomBar items={[NAV[0], NAV[1], NAV[2]]} />
     </>
   );
 }
