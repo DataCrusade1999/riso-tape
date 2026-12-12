@@ -4,8 +4,12 @@ import { expect, type Page } from "@playwright/test";
 /** The DESIGN.md 2.10 check widths, phone first. */
 export const WIDTHS = [390, 900, 1120, 1280, 1440, 1680, 1920, 2328] as const;
 
-/** The bare story URL: no Storybook manager, so the page's real viewport is the story's. */
-export const storyUrl = (id: string) => `/iframe.html?id=${encodeURIComponent(id)}&viewMode=story`;
+/**
+ * The bare story URL: no Storybook manager, so the page's real viewport is the story's. The a11y
+ * addon is set to manual: its automatic axe run after each render would overlap
+ * expectNoAxeViolations in the same frame ("Axe is already running", #205).
+ */
+export const storyUrl = (id: string) => `/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=a11y.manual:!true`;
 
 /**
  * Open a story at a viewport width and wait until it has rendered. Every failure message
