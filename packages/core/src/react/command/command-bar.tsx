@@ -63,19 +63,29 @@ export function useBackToClose(active: boolean, close: () => void): void {
   }, [active]);
 }
 
-/** Tracks the visual viewport's height as --_vvh, so the sheet sits above the keyboard. */
-function useVisualViewportHeight(active: boolean): number | undefined {
-  const [h, setH] = useState<number>();
+/**
+ * Tracks the visual viewport while open on a phone: its height (--_vvh) and how far its bottom sits
+ * above the layout viewport's (--_vvb), so the sheet and its input stay above the keyboard.
+ */
+function useVisualViewport(active: boolean): { height: number; bottom: number } | undefined {
+  const [vp, setVp] = useState<{ height: number; bottom: number }>();
   useEffect(() => {
     const vv = window.visualViewport;
     if (!active || !vv) return;
-    const update = () => setH(vv.height);
+    const update = () => setVp({ height: vv.height, bottom: Math.max(0, window.innerHeight - vv.offsetTop - vv.height) });
     update();
     vv.addEventListener("resize", update);
-    return () => vv.removeEventListener("resize", update);
+    vv.addEventListener("scroll", update);
+    return () => {
+      vv.removeEventListener("resize", update);
+      vv.removeEventListener("scroll", update);
+    };
   }, [active]);
-  return h;
+  return vp;
 }
+
+/** A downward swipe of more than 64px on the handle closes the sheet. */
+const SWIPE_CLOSE = 64;
 
 /**
  * CommandBar (plan 3.13): a palette on desktop (640px, 15vh from the top) and a bottom sheet on
@@ -101,7 +111,8 @@ export function CommandBar({
 }: CommandBarProps): JSX.Element {
   const phone = useMedia(PHONE);
   const [query, setQuery] = useState("");
-  const vvh = useVisualViewportHeight(open && phone);
+  const vp = useVisualViewport(open && phone);
+  const swipeFrom = useRef<number | null>(null);
   const close = () => onOpenChange(false);
   useBackToClose(open && phone, close);
 
@@ -150,11 +161,25 @@ export function CommandBar({
         <RadixDialog.Content
           className={cx("rt-command", className)}
           aria-describedby={undefined}
-          style={vvh ? ({ "--_vvh": `${vvh}px` } as ComponentProps<"div">["style"]) : undefined}
+          style={vp ? ({ "--_vvh": `${vp.height}px`, "--_vvb": `${vp.bottom}px` } as ComponentProps<"div">["style"]) : undefined}
         >
           <RadixDialog.Title className="rt-visually-hidden">{label}</RadixDialog.Title>
           <Command label={label} className="rt-command__root" onKeyDown={onKeyDown} shouldFilter={!showSuggestions}>
-            <span className="rt-command__handle" aria-hidden="true" />
+            <span
+              className="rt-command__handle"
+              aria-hidden="true"
+              onPointerDown={(e) => {
+                swipeFrom.current = e.clientY;
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+              }}
+              onPointerUp={(e) => {
+                if (swipeFrom.current !== null && e.clientY - swipeFrom.current > SWIPE_CLOSE) close();
+                swipeFrom.current = null;
+              }}
+              onPointerCancel={() => {
+                swipeFrom.current = null;
+              }}
+            />
             <div className="rt-command__input-row">
               <Command.Input value={query} onValueChange={setQuery} placeholder={placeholder} className="rt-command__input" />
               <kbd className="rt-command__esc" aria-hidden="true">

@@ -4,6 +4,8 @@
   .rt-command {
     /* The visual viewport's height, set inline while open on a phone. */
     --_vvh: 100dvh;
+    /* How far the visual viewport's bottom sits above the layout viewport's (the keyboard). */
+    --_vvb: 0px;
     position: fixed;
     inset-block-start: 15vh;
     inset-inline-start: 50%;
@@ -166,7 +168,7 @@
      the bottom, results in reverse so the best match sits nearest the thumb. */
   @media (max-width: 600px) {
     .rt-command {
-      inset-block: auto 0;
+      inset-block: auto var(--_vvb);
       inset-inline: 0;
       inline-size: 100%;
       max-block-size: calc(var(--_vvh) * 0.85);
@@ -198,15 +200,19 @@
       min-block-size: var(--rt-component-command-option-height-mobile);
     }
 
+    /* A 24px-tall swipe target; the dots are its middle 48 by 6px. */
     .rt-command__handle {
       display: block;
       order: 99;
-      align-self: center;
-      inline-size: 48px;
-      block-size: 6px;
-      margin-block: var(--rt-space-8);
+      align-self: stretch;
+      block-size: 24px;
+      touch-action: none;
       background-image: radial-gradient(var(--rt-color-border-strong) 1px, transparent 1.4px);
       background-size: 4px 4px;
+      background-repeat: repeat;
+      background-clip: content-box;
+      padding: 9px calc(50% - 24px);
+      box-sizing: border-box;
     }
   }
 }

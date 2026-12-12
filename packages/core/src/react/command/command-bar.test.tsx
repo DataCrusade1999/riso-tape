@@ -1,4 +1,4 @@
-import { act, render, renderHook, screen } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
@@ -61,6 +61,16 @@ describe("CommandBar", () => {
     render(<CommandBar open onOpenChange={() => {}} items={all} suggestions={all.slice(0, 2)} />);
     expect(screen.getByText("Suggested")).toBeTruthy();
     expect(screen.getAllByRole("option")).toHaveLength(2);
+  });
+
+  test("on a phone a downward swipe on the handle closes it", () => {
+    setMedia("(max-width: 600px)", true);
+    const onOpenChange = vi.fn();
+    render(<CommandBar open onOpenChange={onOpenChange} items={items()} />);
+    const handle = document.querySelector(".rt-command__handle") as HTMLElement;
+    fireEvent.pointerDown(handle, { clientY: 100, pointerId: 1 });
+    fireEvent.pointerUp(handle, { clientY: 200, pointerId: 1 });
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 
   test("CommandBarButton shows the key hint", () => {
