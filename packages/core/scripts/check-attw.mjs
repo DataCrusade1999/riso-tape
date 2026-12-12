@@ -7,11 +7,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const shell = process.platform === "win32";
+// Through cmd.exe a path with a space (a profile like C:\Users\First Last) would split: quote it.
+const arg = (path) => (shell ? `"${path}"` : path);
 const dir = mkdtempSync(join(tmpdir(), "riso-attw-"));
 try {
-  const out = execFileSync("npm", ["pack", "--json", "--pack-destination", dir], { encoding: "utf8", shell });
-  const [{ filename }] = JSON.parse(out);
-  execFileSync("npx", ["attw", join(dir, filename)], { stdio: "inherit", shell });
+  const out = execFileSync("npm", ["pack", "--json", "--pack-destination", arg(dir)], { encoding: "utf8", shell });
+  // npm 11 prints an array of packs, npm 12 an object keyed by package name.
+  const [{ filename }] = Object.values(JSON.parse(out));
+  execFileSync("npx", ["attw", arg(join(dir, filename))], { stdio: "inherit", shell });
 } catch (error) {
   if (error.status === undefined) throw error;
   process.exitCode = error.status || 1;
