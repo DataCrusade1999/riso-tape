@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands twin: B12. Button loading: more ideas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+.b{position:relative;overflow:hidden;min-width:168px;min-height:44px;padding:0 24px;border:2px solid #1d2340;border-radius:6px;font:700 18px 'Bricolage Grotesque','Trebuchet MS',sans-serif;cursor:progress;display:inline-flex;align-items:center;justify-content:center;gap:10px;isolation:isolate}
+.pri{background-color:#1d2340;color:#f1f2ee;box-shadow:4px 4px 0 #345995;--ink:#345995;--mark:#f1f2ee}
+.sec{background-color:#f1f2ee;color:#1d2340;box-shadow:4px 4px 0 #1d2340;--ink:#345995;--mark:#1d2340}
+.dgr{background-color:#FB4D3D;color:#1d2340;box-shadow:4px 4px 0 #1d2340;--ink:#1d2340;--mark:#1d2340}
+
+/* A. current: drifting dot grid over the whole button */
+.drift{background-image:radial-gradient(var(--ink) 1.4px,transparent 1.8px);background-size:6px 6px;animation:drift 600ms linear infinite}
+@keyframes drift{to{background-position:6px 0}}
+
+/* B. halftone band sweeping across */
+.sweep::before{content:"";position:absolute;inset:0 auto 0 0;width:40%;z-index:-1;background-image:radial-gradient(var(--ink) 1.6px,transparent 2px);background-size:6px 6px;animation:sweep 1200ms steps(20) infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+
+/* C. ink bar along the bottom edge */
+.bar::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:35%;background-color:var(--ink);animation:bar 1100ms ease-in-out infinite}
+.pri.bar::after{background-color:#CA1551}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+
+/* D. pressed and breathing: sits pressed, the shadow comes back and goes */
+.breathe{animation:breathe 900ms ease-in-out infinite alternate}
+.pri.breathe{animation-name:breathe-b}
+@keyframes breathe{from{transform:translate(4px,4px);box-shadow:0 0 0 #1d2340}to{transform:translate(2px,2px);box-shadow:2px 2px 0 #1d2340}}
+@keyframes breathe-b{from{transform:translate(4px,4px);box-shadow:0 0 0 #345995}to{transform:translate(2px,2px);box-shadow:2px 2px 0 #345995}}
+
+/* E. three stepping squares after the label */
+.steps::after{content:"";width:6px;height:6px;margin-right:24px;background-color:var(--mark);box-shadow:10px 0 0 var(--mark),20px 0 0 var(--mark);animation:steps 900ms steps(1) infinite}
+@keyframes steps{0%{opacity:1;box-shadow:10px 0 0 transparent,20px 0 0 transparent}33%{box-shadow:10px 0 0 var(--mark),20px 0 0 transparent}66%{box-shadow:10px 0 0 var(--mark),20px 0 0 var(--mark)}}
+
+/* F. misregistration: the pink plate drifts under the label */
+.misreg{animation:misreg 700ms ease-in-out infinite alternate}
+@keyframes misreg{from{text-shadow:-2px -1px 0 #CA1551}to{text-shadow:2px 1px 0 #CA1551}}
+
+/* G. scan line: a 3px pink bar crosses the button */
+.scan::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;z-index:-1;background-color:#CA1551;animation:scan 1000ms linear infinite}
+@keyframes scan{from{transform:translateX(-4px)}to{transform:translateX(220px)}}
+
+/* H. tape reels: two turning hubs (rotating glyph, so it breaks the no-spinner rule) */
+.reels::before{content:"";width:14px;height:14px;border:2px solid var(--mark);border-radius:50%;box-sizing:border-box;border-top-color:transparent;animation:spin 900ms linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* I. fill rises behind the label (determinate, real progress only) */
+.fill::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,62%);z-index:-1;background-image:radial-gradient(var(--ink) 1.6px,transparent 2px);background-size:6px 6px}
+
+@media (prefers-reduced-motion:reduce){.b,.b::before,.b::after{animation:none !important}}
+</style>
+</helmet>
+<div style="position: relative; border-top: 16px solid transparent; border-image: linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%) 1; width: 1440px; min-height: 1900px; box-sizing: border-box; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 40px">
+<p style="position: absolute; top: 20px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340">Bands twin of B12: same layout and parts, Riso inks swapped for Bands (blue to Nile, pink to magenta, red to coral, OK to teal). Contrast figures in the copy are Riso's.</p>
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid #345995; padding-bottom: 20px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.9">Loading: more ideas</h1>
+    <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.5">Every option keeps the spec's rules: the label changes to the in-progress verb, the width is locked, <code>aria-busy</code> is set, and with reduced motion the button shows one still frame. A is today's look, for comparison. Pick one, several (opt-in), or none.</p>
+  </header>
+
+  <div style="display: grid; grid-template-columns: 360px repeat(3, 1fr); gap: 36px 24px; align-items: center">
+    <span></span>
+    <span style="font-weight: 800; font-size: 18px">Primary</span>
+    <span style="font-weight: 800; font-size: 18px">Secondary</span>
+    <span style="font-weight: 800; font-size: 18px">Danger</span>
+    <sc-for list="{{opts}}" as="o" hint-placeholder-count="9">
+      <span style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-weight: 800; font-size: 22px">{{o.name}}</span>
+        <span style="font-size: 16px; line-height: 1.45; color: #345995">{{o.note}}</span>
+      </span>
+      <span><button type="button" tabindex="-1" aria-busy="true" class="{{o.cp}}">{{o.pri}}</button></span>
+      <span><button type="button" tabindex="-1" aria-busy="true" class="{{o.cs}}">{{o.sec}}</button></span>
+      <span><button type="button" tabindex="-1" aria-busy="true" class="{{o.cd}}">{{o.dgr}}</button></span>
+    </sc-for>
+  </div>
+
+  <section style="border-top: 2px dotted #345995; padding-top: 24px">
+    <h2 style="margin: 0 0 12px; font-weight: 800; font-size: 28px; font-stretch: 75%">Notes</h2>
+    <ul style="margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.6">
+      <li>B, C and G move one small thing instead of the whole surface, so the label stays calmer than in A.</li>
+      <li>F and G use magenta only as decoration under or beside navy or paper text, never as the text itself.</li>
+      <li>H is a rotating glyph. DESIGN.md 3.2 says "never a spinner", so picking it means changing that rule.</li>
+      <li>I is for operations with real progress (uploads); it can pair with any of the others for indeterminate waits.</li>
+      <li>Any option can add the elapsed time after 3 s ("Saving, 4 s") for long jobs.</li>
+    </ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = { pri: 'Saving', sec: 'Cancelling', dgr: 'Deleting' };
+    const opts = [
+      { cls: 'drift', name: 'A. Dot grid drift (today)', note: 'A 6px blue dot grid drifts over the whole button.' },
+      { cls: 'sweep', name: 'B. Halftone sweep', note: 'A band of dots passes left to right, like a print roller.' },
+      { cls: 'bar', name: 'C. Ink bar', note: 'A 4px bar slides along the bottom edge. Magenta on primary, blue on secondary, navy on danger.' },
+      { cls: 'breathe', name: 'D. Pressed and breathing', note: 'The button stays pressed down; its shadow comes back halfway and sinks again. No overlay at all.' },
+      { cls: 'steps', name: 'E. Stepping squares', note: 'Three 6px squares fill in one by one after the label.' },
+      { cls: 'misreg', name: 'F. Misregistration', note: 'The magenta plate drifts under the label, like a riso print out of register.' },
+      { cls: 'scan', name: 'G. Scan line', note: 'A 3px magenta line crosses the button behind the label.' },
+      { cls: 'reels', name: 'H. Tape reels', note: 'A turning hub before the label, from the cassette motif. Breaks the no-spinner rule.' },
+      { cls: 'fill', name: 'I. Dot fill (determinate)', note: 'Dots fill the button to the real progress, here 62%. Only when progress is known.' }
+    ];
+    return { opts: opts.map(o => Object.assign({ cp: 'b pri ' + o.cls, cs: 'b sec ' + o.cls, cd: 'b dgr ' + o.cls }, o, v)) };
+  }
+}
+</script>
+</body>
+</html>

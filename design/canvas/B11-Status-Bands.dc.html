@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands twin: B11. Status: Cached and the coral Down</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+</style>
+</helmet>
+<div style="position: relative; border-top: 16px solid transparent; border-image: linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%) 1; width: 1440px; min-height: 2560px; box-sizing: border-box; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 56px">
+<p style="position: absolute; top: 20px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340">Bands twin of B11: same layout and parts, Riso inks swapped for Bands (blue to Nile, pink to magenta, red to coral, OK to teal). Contrast figures in the copy are Riso's.</p>
+
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid #345995; padding-bottom: 20px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.9">Status: Cached, and Down in coral</h1>
+    <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.5">The fifth status, Cached, has no look yet (plan open item 5), and B4 and B5L still draw Down in magenta. Every status keeps a word, a glyph and its own border style, so none relies on colour.</p>
+  </header>
+
+  <section aria-labelledby="h-all">
+    <h2 id="h-all" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">All five statuses</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #345995">Badge: 18 px 800, for dashboards. Chip: 14 px 700, for tags in lists. Cached is drawn with option 2, the agreed look.</p>
+    <div style="display: grid; grid-template-columns: 120px repeat(5, 1fr); gap: 24px 20px; align-items: center">
+      <span style="font-weight: 800; font-size: 18px">Badge</span>
+      <sc-for list="{{badges}}" as="b" hint-placeholder-count="5">
+        <span style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+          <span style="{{b.style}}">
+            <sc-if value="{{b.live}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#CA1551" stroke="#1d2340" stroke-width="2"/></svg></sc-if>
+            <sc-if value="{{b.paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="4" height="10" fill="#345995"/><rect x="8" y="2" width="4" height="10" fill="#345995"/></svg></sc-if>
+            <sc-if value="{{b.down}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg></sc-if>
+            <sc-if value="{{b.stale}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 8V4"/></svg></sc-if>
+            <sc-if value="{{b.cached}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#345995" stroke-width="2" aria-hidden="true"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4M2 8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></sc-if>
+            {{b.word}}
+          </span>
+          <span style="font-size: 14px; color: #345995; line-height: 1.4">{{b.note}}</span>
+        </span>
+      </sc-for>
+      <span style="font-weight: 800; font-size: 18px">Chip</span>
+      <sc-for list="{{chips}}" as="b" hint-placeholder-count="5">
+        <span><span style="{{b.style}}">{{b.word}}</span></span>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cached">
+    <h2 id="h-cached" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Cached: three options, each next to Stale</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #345995">Cached means the page shows a stored copy on purpose; Stale means reports stopped. They must not be confused. The bottom row drops all colour to check they still differ by word, glyph and border.</p>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px">
+      <sc-for list="{{cachedOpts}}" as="o" hint-placeholder-count="3">
+        <div style="display: flex; flex-direction: column; gap: 16px; padding: 20px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 800; font-size: 22px">{{o.title}}</span>
+          <span style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+            <span style="display: inline-flex; align-items: center; gap: 8px; padding: 1px 12px; border: 2px dotted #1d2340; border-radius: 6px; background: #e6e8e2; color: #1d2340; font-size: 18px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 8V4"/></svg>Stale, 3 min</span>
+            <span style="{{o.style}}">
+              <sc-if value="{{o.ring}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#345995" stroke-width="2" stroke-dasharray="2.5 2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/></svg></sc-if>
+              <sc-if value="{{o.discs}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{o.ink}}" stroke-width="2" aria-hidden="true"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4M2 8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></sc-if>
+              Cached
+            </span>
+          </span>
+          <span style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; filter: grayscale(1)" aria-hidden="true">
+            <span style="display: inline-flex; align-items: center; gap: 8px; padding: 1px 12px; border: 2px dotted #1d2340; border-radius: 6px; background: #e6e8e2; color: #1d2340; font-size: 18px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 8V4"/></svg>Stale, 3 min</span>
+            <span style="{{o.style}}">
+              <sc-if value="{{o.ring}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#345995" stroke-width="2" stroke-dasharray="2.5 2"><circle cx="8" cy="8" r="6.5"/></svg></sc-if>
+              <sc-if value="{{o.discs}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="{{o.ink}}" stroke-width="2"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4M2 8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></sc-if>
+              Cached
+            </span>
+          </span>
+          <span style="font-size: 16px; line-height: 1.5">{{o.note}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-down">
+    <h2 id="h-down" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Down: magenta becomes coral</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #345995">Decided 2026-12-07 (DESIGN.md 11, decision 3): coral is for failures, magenta stays decoration. These boards still showed the old magenta.</p>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px">
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 2px dashed #5a6075; border-radius: 6px">
+        <span style="font-weight: 800; font-size: 20px; color: #5a6075">Before, B4 and B5L</span>
+        <span style="display: flex; gap: 20px; align-items: center">
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 6px; background: #FB4D3D; color: #1d2340; font-size: 18px; font-weight: 800"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg>Down</span>
+          <span style="font-size: 16px">navy on magenta, 4.98</span>
+        </span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border: 2px solid #1d2340; border-radius: 6px">
+        <span style="font-weight: 800; font-size: 20px">After</span>
+        <span style="display: flex; gap: 20px; align-items: center">
+          <span style="display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 6px; background: #FB4D3D; color: #1d2340; font-size: 18px; font-weight: 800"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg>Down</span>
+          <span style="font-size: 16px">navy on coral, 5.27 (gated)</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-b4">
+    <h2 id="h-b4" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">B4 tags, redrawn</h2>
+    <p style="margin: 0 0 20px; font-size: 16px; color: #345995">Tool status tags on cards: Public solid navy, Sign in outlined, Down coral under navy text with the navy square.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+      <span style="padding: 3px 10px; border-radius: 6px; background: #1d2340; color: #f1f2ee; font-size: 14px; font-weight: 700">Public</span>
+      <span style="padding: 1px 9px; border-radius: 6px; border: 2px solid #345995; color: #345995; font-size: 14px; font-weight: 700">Sign in</span>
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 6px; background: #FB4D3D; color: #1d2340; font-size: 14px; font-weight: 700"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="#1d2340"/></svg>Down</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-b5l">
+    <h2 id="h-b5l" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">B5L live panel, redrawn</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #345995">The header line in each state, and the service cards with one service down. Simulated values.</p>
+    <div style="display: flex; flex-direction: column; gap: 32px">
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px">
+        <sc-for list="{{headers}}" as="h" hint-placeholder-count="5">
+          <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+            <span style="{{h.style}}">
+              <sc-if value="{{h.live}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="#CA1551" stroke="#1d2340" stroke-width="2"/></svg></sc-if>
+              <sc-if value="{{h.paused}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="2" width="4" height="10" fill="#345995"/><rect x="8" y="2" width="4" height="10" fill="#345995"/></svg></sc-if>
+              <sc-if value="{{h.down}}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg></sc-if>
+              <sc-if value="{{h.stale}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 8V4"/></svg></sc-if>
+              <sc-if value="{{h.cached}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#345995" stroke-width="2" aria-hidden="true"><ellipse cx="8" cy="4" rx="6" ry="2.5"/><path d="M2 4v8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V4M2 8c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></sc-if>
+              {{h.word}}
+            </span>
+            <span style="font-size: 16px; font-weight: 700; color: #345995; font-variant-numeric: tabular-nums">{{h.line}}</span>
+          </li>
+        </sc-for>
+      </ul>
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px">
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Encrypted DNS</span>
+          <span style="align-self: flex-start; padding: 3px 12px; border-radius: 6px; background: #03CEA4; color: #1d2340; font-size: 18px; font-weight: 800">On</span>
+        </li>
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Unbound</span>
+          <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 3px 12px; border-radius: 6px; background: #FB4D3D; color: #1d2340; font-size: 18px; font-weight: 800"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#1d2340"/></svg>Down</span>
+        </li>
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Upstream</span>
+          <span style="align-self: flex-start; padding: 1px 12px; border-radius: 6px; border: 2px solid #345995; color: #345995; font-size: 18px; font-weight: 800">Backup: Quad9</span>
+        </li>
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Reports received</span>
+          <span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">412</span>
+        </li>
+      </ul>
+      <div role="status" style="display: flex; align-items: stretch; border: 2px solid #1d2340; border-radius: 6px; overflow: hidden">
+        <div aria-hidden="true" style="flex: 0 0 56px; display: flex; align-items: center; justify-content: center; background: #FB4D3D; border-right: 2px solid #1d2340">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1d2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L26 24H2z"/><path d="M14 11v6M14 21v.5"/></svg>
+        </div>
+        <p style="margin: 0; padding: 14px 18px; font-size: 18px; font-weight: 700; line-height: 1.4">The source has stopped reporting, so the numbers below are old. (Stale banner, already coral on B5L.)</p>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'display:inline-flex;align-items:center;gap:8px;border-radius:6px;font-size:18px;font-weight:800';
+    const chipBase = 'display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:14px;font-weight:700';
+    const looks = {
+      live: 'padding:3px 12px;background:#03CEA4;color:#1d2340',
+      paused: 'padding:1px 12px;border:2px solid #345995;color:#345995',
+      down: 'padding:3px 12px;background:#FB4D3D;color:#1d2340',
+      stale: 'padding:1px 12px;border:2px dotted #1d2340;background:#e6e8e2;color:#1d2340',
+      cached: 'padding:1px 12px;border:2px dashed #345995;background:#f1f2ee;color:#345995'
+    };
+    const flags = (k) => ({ live: k === 'live', paused: k === 'paused', down: k === 'down', stale: k === 'stale', cached: k === 'cached' });
+    const words = { live: 'Live', paused: 'Paused', down: 'Down', stale: 'Stale, 3 min', cached: 'Cached' };
+    const notes = {
+      live: 'Teal fill, navy words. Navy on teal 7.59',
+      paused: '2px deep outline, two bars. Deep on paper 7.00',
+      down: 'Coral fill, navy square. Navy on coral 4.56',
+      stale: 'Dotted navy, sunk fill, clock with one hand. 12.44',
+      cached: 'Dashed deep, paper fill, stacked discs. 7.00 (agreed)'
+    };
+    const keys = ['live', 'paused', 'down', 'stale', 'cached'];
+    const badges = keys.map(k => Object.assign({ style: base + ';' + looks[k], word: words[k], note: notes[k] }, flags(k)));
+    const chips = keys.map(k => ({ style: chipBase + ';' + looks[k].replace(/padding:(\d)px 12px/, (m, v) => 'padding:' + v + 'px 10px'), word: words[k].replace(', 3 min', '') }));
+    const cachedOpts = [
+      { title: '1. Dotted ring (plan)', ring: true, discs: false, ink: '#345995', style: base + ';padding:1px 12px;border:2px dotted #345995;background:#f1f2ee;color:#345995', note: 'Closest to the plan. Differs from Stale by word, glyph, fill and border colour, but both borders are dotted, so in forced colours only the word and glyph tell them apart.' },
+      { title: '2. Dashed, stored-copy glyph', ring: false, discs: true, ink: '#345995', style: base + ';padding:1px 12px;border:2px dashed #345995;background:#f1f2ee;color:#345995', note: 'Dashed instead of dotted, so the border itself differs from Stale even without colour. The stacked-discs glyph says "stored". Dashed is also the disabled look on buttons, which a badge never is.' },
+      { title: '3. Teal fill, stored-copy glyph', ring: false, discs: true, ink: '#1d2340', style: base + ';padding:3px 12px;background:#03CEA4;color:#1d2340', note: 'A solid teal fill (navy on teal 7.94), no border: the most distinct from Stale and Paused. Uses the teal ink, which so far only appears on the dark theme.' }
+    ];
+    const headers = [
+      Object.assign({ word: 'Live', line: 'Last report 2 s ago', style: base + ';align-self:flex-start;' + looks.live }, flags('live')),
+      Object.assign({ word: 'Paused', line: 'Paused 40 s ago', style: base + ';align-self:flex-start;' + looks.paused }, flags('paused')),
+      Object.assign({ word: 'Down', line: 'Source reported failure', style: base + ';align-self:flex-start;' + looks.down }, flags('down')),
+      Object.assign({ word: 'Stale, 3 min', line: 'No report for 3 min', style: base + ';align-self:flex-start;' + looks.stale }, flags('stale')),
+      Object.assign({ word: 'Cached', line: 'Showing the 12:00 copy', style: base + ';align-self:flex-start;' + looks.cached }, flags('cached'))
+    ];
+    return { badges, chips, cachedOpts, headers };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Showcase · Riso · Printed matter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.mono{font-family:ui-monospace,Consolas,monospace}
+
+.rt{width:1440px;background:#f1f2ee;color:#1d2340;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:2px solid #1d2340;border-radius:6px;font-weight:700;font-size:15px;background:#f1f2ee}
+.why{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:40px 64px 28px;border-bottom:3px solid #1d2340}
+.why h1{margin:0;font-weight:800;font-stretch:75%;font-size:64px;line-height:.95}
+.why p{margin:8px 0 0;max-width:720px;font-size:19px;line-height:1.5}
+.dots-b{background-image:radial-gradient(#0078bf 1.4px,transparent 1.8px);background-size:6px 6px}
+.dots-p{background-image:radial-gradient(#ff48b0 1.6px,transparent 2px);background-size:7px 7px}
+.over{display:grid}.over>span{grid-area:1/1}
+.over .p{color:#ff48b0;transform:translate(6px,4px)}.over .b{color:#0078bf;mix-blend-mode:multiply}
+a{color:#00558a;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:#ff48b0}
+a:focus-visible,button:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:6px;font-size:15px;font-weight:800;padding:3px 10px}
+.live{background:#1d2340;color:#f1f2ee}
+.paused{border:2px solid #00558a;color:#00558a;padding:1px 10px}
+.down{background:#f56a76;color:#1d2340}
+.stale{border:2px dotted #1d2340;background:#e6e8e2;padding:1px 10px}
+.cached{border:2px dashed #00558a;color:#00558a;padding:1px 10px}
+.sq{width:10px;height:10px;background:#1d2340;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff48b0;display:inline-block}
+
+.sheet{border:2px solid #1d2340;background:#f1f2ee;position:relative;overflow:hidden}
+.perf{border-left:3px dashed #1d2340}
+
+</style>
+</helmet>
+<div class="rt">
+<div class="why"><div><span class="tag">Riso shines</span> <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; min-height: 30px; font-size: 15px">Picked</span><h1 style="margin-top:14px">Printed matter</h1><p>Riso is a print process first. The same two inks make posters, tickets, receipts and zines that look right on screen and print on a real duplicator with no conversion: blue and pink plates, paper showing through.</p></div><div aria-hidden="true" style="position:relative;width:180px;height:120px"><span class="dots-p" style="position:absolute;left:10px;top:0;width:110px;height:110px;border-radius:50%"></span><span style="position:absolute;left:62px;top:8px;width:110px;height:110px;border-radius:50%;background:#0078bf;mix-blend-mode:multiply;opacity:.9"></span></div></div>
+<div style="padding:40px 64px 64px;display:grid;grid-template-columns:520px 1fr;gap:40px">
+<div class="sheet" style="height:720px;padding:36px;display:flex;flex-direction:column;justify-content:space-between">
+<span class="dots-p" aria-hidden="true" style="position:absolute;right:-80px;top:120px;width:420px;height:420px;border-radius:50%"></span>
+<span aria-hidden="true" style="position:absolute;right:20px;top:220px;width:260px;height:260px;border-radius:50%;background:#0078bf;mix-blend-mode:multiply"></span>
+<span class="mono" style="position:relative;font-size:15px">Poster, A2, two plates</span>
+<h2 class="over" style="position:relative;margin:0;font-weight:800;font-stretch:75%;font-size:140px;line-height:.82"><span class="p" aria-hidden="true">Tape<br>Night<br>Vol. 3</span><span class="b">Tape<br>Night<br>Vol. 3</span></h2>
+<div style="position:relative;display:flex;justify-content:space-between;font-weight:800;font-size:22px;background:#f1f2ee;padding:8px 0"><span>Fri 9 pm</span><span>The Basement</span><span>Free</span></div></div>
+<div style="display:flex;flex-direction:column;gap:32px">
+<div class="sheet" style="display:flex;height:220px"><div style="flex:1;padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between"><span class="mono" style="font-size:14px">Admit one, row C, seat 12</span><span style="font-weight:800;font-stretch:75%;font-size:64px;line-height:.9">Tape Night <span style="color:#00558a">Vol. 3</span></span><span style="font-size:16px">Fri 9 pm at The Basement</span></div><div class="perf dots-b" style="width:180px;display:flex;align-items:center;justify-content:center"><span style="background:#f1f2ee;border:2px solid #1d2340;padding:6px 10px;font-weight:800;font-size:28px;transform:rotate(-8deg)">No. 0412</span></div></div>
+<div style="display:grid;grid-template-columns:300px 1fr;gap:32px">
+<div class="sheet mono" style="padding:22px;font-size:15px;line-height:1.7;border-style:dashed"><div style="text-align:center;font-weight:700;font-size:18px">THE BASEMENT</div><div>------------------------------</div><div style="display:flex;justify-content:space-between"><span>Ticket x2</span><span>0.00</span></div><div style="display:flex;justify-content:space-between"><span>Zine, Vol. 3</span><span>4.00</span></div><div style="display:flex;justify-content:space-between"><span>Cassette</span><span>8.00</span></div><div>------------------------------</div><div style="display:flex;justify-content:space-between;font-weight:700"><span>TOTAL</span><span>12.00</span></div><div aria-hidden="true" style="height:40px;margin-top:10px;background:repeating-linear-gradient(90deg,#1d2340 0 2px,transparent 2px 5px,#1d2340 5px 6px,transparent 6px 9px)"></div></div>
+<div class="sheet" style="padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:360px"><span class="tag" style="align-self:flex-start">404</span><h3 class="over" style="margin:0;font-weight:800;font-stretch:75%;font-size:96px;line-height:.85"><span class="p" aria-hidden="true">Off the reel</span><span class="b">Off the reel</span></h3><p style="margin:0;font-size:19px;line-height:1.5;max-width:460px">This page was taped over. The rest of the mix is where you left it.</p><a href="#" style="align-self:flex-start;font-weight:800;font-size:19px;padding:10px 20px;border:2px solid #1d2340;border-radius:6px;background:#1d2340;color:#f1f2ee;text-decoration:none;box-shadow:4px 4px 0 #ff48b0">Back to the start</a></div>
+</div></div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

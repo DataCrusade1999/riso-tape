@@ -102,6 +102,8 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 **Two inks, overprinted.** Blue and fluorescent pink multiply where they overlap, like real riso ink. Pink is decoration only and never carries text.
 
+**A second, louder theme on the way.** Bands swaps the quiet print for five colour bands (neon teal, gold, coral, magenta, Nile blue) on a glowing Aurora ground, with stacked hard shadows, stickers on calls to action and confetti for the big moments. Riso stays the default and suits long reading, dashboards and print; Bands suits launches, onboarding and celebrations. Bands is designed (`DESIGN.md` 13) but not yet in the tokens or components.
+
 **Accessible by construction.** CI checks all 50 text and ink pairings in the spec for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Showcase · Riso · Long reading</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.mono{font-family:ui-monospace,Consolas,monospace}
+
+.rt{width:1440px;background:#f1f2ee;color:#1d2340;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:2px solid #1d2340;border-radius:6px;font-weight:700;font-size:15px;background:#f1f2ee}
+.why{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:40px 64px 28px;border-bottom:3px solid #1d2340}
+.why h1{margin:0;font-weight:800;font-stretch:75%;font-size:64px;line-height:.95}
+.why p{margin:8px 0 0;max-width:720px;font-size:19px;line-height:1.5}
+.dots-b{background-image:radial-gradient(#0078bf 1.4px,transparent 1.8px);background-size:6px 6px}
+.dots-p{background-image:radial-gradient(#ff48b0 1.6px,transparent 2px);background-size:7px 7px}
+.over{display:grid}.over>span{grid-area:1/1}
+.over .p{color:#ff48b0;transform:translate(6px,4px)}.over .b{color:#0078bf;mix-blend-mode:multiply}
+a{color:#00558a;text-decoration-thickness:2px;text-underline-offset:4px}
+a:hover{text-decoration-color:#ff48b0}
+a:focus-visible,button:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;border-radius:6px;font-size:15px;font-weight:800;padding:3px 10px}
+.live{background:#1d2340;color:#f1f2ee}
+.paused{border:2px solid #00558a;color:#00558a;padding:1px 10px}
+.down{background:#f56a76;color:#1d2340}
+.stale{border:2px dotted #1d2340;background:#e6e8e2;padding:1px 10px}
+.cached{border:2px dashed #00558a;color:#00558a;padding:1px 10px}
+.sq{width:10px;height:10px;background:#1d2340;display:inline-block}
+.dot{width:10px;height:10px;border-radius:50%;background:#ff48b0;display:inline-block}
+
+.art{display:grid;grid-template-columns:260px minmax(0,680px) 300px;gap:48px;padding:48px 64px 72px}
+.art p{font-size:20px;line-height:1.65;margin:0 0 22px}
+.toc{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:12px}
+.toc a{font-size:16px;color:#1d2340;text-decoration:none;padding:6px 10px;border-left:4px solid transparent}
+.toc a[aria-current]{border-left-color:#ff48b0;font-weight:800}
+.side{font-size:15px;line-height:1.5;color:#00558a;border-top:2px dashed #00558a;padding-top:8px;margin-bottom:28px}
+.code{background:#e6e8e2;border:2px solid #1d2340;border-radius:6px;padding:16px 18px;font-size:15px;line-height:1.6;white-space:pre;overflow:hidden}
+.pull{position:relative;margin:36px 0;padding:8px 0 8px 32px;font-weight:800;font-stretch:80%;font-size:40px;line-height:1.1}
+.pull::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:#ff48b0}
+
+</style>
+</helmet>
+<div class="rt">
+<div class="why"><div><span class="tag">Riso shines</span> <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; min-height: 30px; font-size: 15px">Picked</span><h1 style="margin-top:14px">Long reading</h1><p>Two inks on cool paper stay out of the way. Navy body text at 13.66 to 1, deep-blue sidenotes, pink only as decoration: an essay, a changelog or docs page reads for twenty minutes without fatigue.</p></div><div aria-hidden="true" style="position:relative;width:180px;height:120px"><span class="dots-p" style="position:absolute;left:10px;top:0;width:110px;height:110px;border-radius:50%"></span><span style="position:absolute;left:62px;top:8px;width:110px;height:110px;border-radius:50%;background:#0078bf;mix-blend-mode:multiply;opacity:.9"></span></div></div>
+<header style="display:flex;justify-content:space-between;align-items:center;padding:20px 64px;border-bottom:2px solid #1d2340"><span style="font-weight:800;font-size:22px">Field Notes <span class="mono" style="font-weight:400;font-size:15px;color:#5a6075">No. 14</span></span><nav style="display:flex;gap:28px;font-size:18px"><a href="#">Essays</a><a href="#">Changelog</a><a href="#">Docs</a><a href="#">About</a></nav></header>
+<div aria-hidden="true" style="height:6px;background:#e6e8e2"><div style="width:38%;height:100%;background:#0078bf"></div></div>
+<div class="art">
+<nav class="toc" aria-label="On this page"><span style="font-weight:800;font-size:15px;color:#5a6075">On this page</span><a href="#">Why small</a><a href="#" aria-current="true">One pipeline</a><a href="#">Testing first</a><a href="#">What broke</a><a href="#">Footnotes</a></nav>
+<article>
+<p class="mono" style="font-size:15px;color:#5a6075;margin:0 0 12px">Essay, 8 min read, updated last week</p>
+<h2 class="over" style="margin:0 0 28px;font-weight:800;font-stretch:75%;font-size:88px;line-height:.9"><span class="p" aria-hidden="true">A quiet pipeline that ships every change</span><span class="b">A quiet pipeline that ships every change</span></h2>
+<p>Every change goes through the same three rooms. It is recorded in dev, mixed in stage and released from main, and nothing skips a room. The pipeline is boring on purpose: when it is quiet you can hear the one thing that is wrong.<sup><a href="#">1</a></sup></p>
+<figure style="margin:8px 0 30px"><div aria-hidden="true" style="position:relative;height:260px;border:2px solid #1d2340;overflow:hidden;background:#f1f2ee"><span class="dots-p" style="position:absolute;left:60px;top:30px;width:220px;height:220px;border-radius:50%"></span><span class="dots-b" style="position:absolute;left:200px;top:20px;width:220px;height:220px;border-radius:50%"></span><span style="position:absolute;left:340px;top:40px;width:200px;height:200px;border-radius:50%;background:#0078bf;mix-blend-mode:multiply"></span><span style="position:absolute;left:300px;top:90px;width:120px;height:120px;border-radius:50%;background:#ff48b0;mix-blend-mode:multiply"></span></div><figcaption style="font-size:15px;margin-top:8px;color:#5a6075">Fig. 1. Dev, stage and main overprinted: where two inks meet, a third appears.</figcaption></figure>
+<p>Tests run before a change is allowed into stage, not after. A red check is a fact, not an opinion, and it shows as a word and a shape, never colour alone.</p>
+<blockquote class="pull">Boring on purpose: when it is quiet you can hear the one thing that is wrong.</blockquote>
+<p>The release step reads commit subjects and picks the version for you:</p>
+<div class="code mono">feat(react): add LiveLog          <span style="color:#00558a">→ minor</span>
+fix(tokens): darken deep blue      <span style="color:#00558a">→ patch</span>
+docs: tidy the readme              <span style="color:#5a6075">→ no release</span></div>
+<p style="margin-top:24px">Footnotes sit in the margin rather than at the bottom, so the eye drops two inches, not two pages.</p>
+</article>
+<aside><div class="side"><strong>1.</strong> "Quiet" means one notification per failed run, and none for a pass.</div><div class="side"><strong>2.</strong> Deep blue on paper is 7.00 to 1, so sidenotes can be small and still pass.</div><div style="border:2px solid #1d2340;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f1f2ee;box-shadow:4px 4px 0 #1d2340"><strong style="font-size:18px">Keep reading</strong><a href="#" style="font-size:17px">Testing first, in practice</a><a href="#" style="font-size:17px">The three rooms, drawn</a></div></aside>
+</div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2140}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

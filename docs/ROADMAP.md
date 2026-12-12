@@ -26,6 +26,6 @@ The issues were filed on 2026-12-09 from `docs/STATUS.md`, the open items in `do
 
 - a CHANGELOG file (release notes are the changelog);
 - pixel-comparison visual regression and Firefox, Safari and Edge runs in CI (the plan keeps CI to Chromium with no baselines);
-- success, warning and info states (green is banned; the statuses are Live, Paused, Down, Stale, Cached);
+- success, warning and info states (green is banned in Riso; the statuses are Live, Paused, Down, Stale, Cached. Since 2026-12-12 the Bands theme uses teal for OK, `DESIGN.md` 13);
 - building and shipping Button first (layout comes first, and nothing ships before batch 1 is complete);
 - testing 3D on phones (phones never load WebGL).

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands twin: B6. 3D cassette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@100..900&amp;family=Jacquard+24&amp;family=Rubik+Wet+Paint&amp;family=Tilt+Warp&amp;family=Climate+Crisis&amp;family=Sixtyfour&amp;family=Danfo&amp;display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+a{color:#345995}a:hover{color:#1d2340;text-decoration-color:#CA1551}
+a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+.logo,.press{color:#1d2340;text-decoration:none}
+.press{transition:transform 110ms ease,box-shadow 110ms ease;box-shadow:4px 4px 0 #1d2340}
+.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1d2340}
+.press:active{transform:translate(4px,4px);box-shadow:0 0 0 #1d2340;transition-duration:80ms}
+.rig{perspective:1400px;width:520px;height:330px;flex:0 0 auto;position:relative}
+.rig,.angle,.idle,.cas{transform-style:preserve-3d}
+.angle,.idle,.cas{position:absolute;left:0;top:0;width:520px;height:330px}
+.idle{animation:tilt 10s ease-in-out infinite alternate}
+.face{position:absolute;box-sizing:border-box;overflow:hidden;background:linear-gradient(115deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%);border:2px solid #1d2340;backface-visibility:hidden}
+.reel{animation:spin 7s linear infinite}
+.reel2{animation:spin 1.2s linear infinite;animation-play-state:paused}
+.rig:hover .reel2{animation-play-state:running}
+.shd{width:420px;margin-left:-210px}
+@keyframes tilt{from{transform:rotateX(-5deg) rotateY(-9deg)}to{transform:rotateX(5deg) rotateY(9deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:601px) and (max-width:1120px){.rig{transform:scale(.85)}}
+@media (max-width:600px){.stage{height:300px;overflow:hidden}.rig{transform:scale(.6)}.shd{width:260px;margin-left:-130px}}
+@media (max-width:400px){.rig{transform:scale(.5)}}
+@media (prefers-reduced-motion:reduce){.press{transition:none}.idle,.reel,.reel2{animation:none}}
+
+/* Bands skin: Aurora mesh */
+body{background:#d9ccff}
+.bands{background:radial-gradient(55% 45% at 8% 4%, #ff7ac6 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, #ffb38a 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, #a78bfa 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, #ff9a3c 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, #ffd1ec 0, transparent 70%), #d9ccff !important}
+.bands > div > section:not([style*="min-height: 190px"]), .bands > div > p{box-sizing:border-box;background:#f1f2ee !important;color:#1d2340;border:3px solid #1d2340 !important;border-radius:10px;padding:28px 32px !important;box-shadow:8px 8px 0 #ff7ac6, 16px 16px 0 #5b21b6 !important}
+.bands > div > section[style*="min-height: 190px"]{border:3px solid #1d2340;border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 #ff9a3c, 16px 16px 0 #1d2340}
+header{position:relative;padding-bottom:18px !important}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;border-radius:4px;background:linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%)}
+header > a:not([style*="background"]), header nav a{color:#1d2340 !important;text-decoration-color:#5b21b6 !important}
+header nav a[aria-current]{text-decoration-color:#1d2340 !important;text-decoration-thickness:6px !important}
+header a:focus-visible, footer a:focus-visible{outline-color:#1d2340 !important}
+footer{position:relative;border-top:0 !important;padding:28px 0 8px !important;color:#1d2340}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%)}
+footer a{color:#1d2340 !important;text-decoration-color:#5b21b6 !important;text-decoration-thickness:3px}
+.press{box-shadow:4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4 !important}
+.press:hover{box-shadow:6px 6px 0 #FB4D3D, 12px 12px 0 #03CEA4 !important}
+.press:active{box-shadow:0 0 0 #FB4D3D, 0 0 0 #03CEA4 !important}
+button.press{background:#5b21b6 !important;color:#f1f2ee !important}
+.bands > div > sc-if [role="status"], .bands > div > [role="status"]{background:#f1f2ee;color:#1d2340;box-shadow:8px 8px 0 #ff7ac6, 16px 16px 0 #5b21b6}
+</style>
+</helmet>
+<div class="bands" style="position: relative; border-top: 16px solid transparent; border-image: linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%) 1; min-height: 1640px; background: #d9ccff; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif">
+<p style="position: absolute; top: 20px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340"><span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; margin-right: 8px">Picked</span>Bands twin of B6: same layout and parts, dressed in the Aurora mesh ground (picked from B20): soft blobs of bubblegum, peach, tangerine and lilac, every block a paper panel on a bubblegum and ultraviolet stack, ultraviolet hero and primary buttons, teal OK, coral failure. Contrast figures in the copy are Riso's.</p>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) 64px; display: flex; flex-direction: column; gap: 56px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 20px 0 0">
+      <a href="#" class="logo" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; font-size: 22px">Your Name</a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Projects</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Blog</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Resume</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Tools</a>
+      </nav>
+    </header>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 40px 48px; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div aria-hidden="true" class="stage" style="position: relative; height: 470px; display: flex; align-items: center; justify-content: center">
+          <div class="shd" style="position: absolute; left: 50%; bottom: 36px; height: 46px; border-radius: 50%; background-image: radial-gradient(#345995 1.3px, transparent 1.7px); background-size: 6px 6px; opacity: 0.45"></div>
+          <div class="rig">
+            <div class="angle" style="{{angleStyle}}">
+              <div class="idle">
+                <div class="cas">
+
+                  <div class="face" style="left: 0; top: 0; width: 520px; height: 330px; border-radius: 16px; transform: translateZ(28px)">
+                    <div style="position: absolute; left: 0; top: 150px; width: 110px; height: 150px; background-image: radial-gradient(#f1f2ee 1.2px, transparent 1.6px); background-size: 7px 7px; opacity: 0.7"></div>
+                    <div style="position: absolute; right: 0; bottom: 0; width: 230px; height: 150px; background-image: radial-gradient(rgba(29,35,64,0.55) 1.1px, transparent 1.5px); background-size: 5px 5px"></div>
+                    <div style="position: absolute; right: 0; bottom: 150px; width: 330px; height: 40px; background-image: radial-gradient(rgba(29,35,64,0.4) 1px, transparent 1.4px); background-size: 9px 9px"></div>
+                    <div style="position: absolute; left: 30px; top: 25px; width: 464px; height: 122px; border: 2px solid #CA1551; background: transparent"></div>
+                    <div style="position: absolute; left: 24px; top: 22px; width: 464px; height: 122px; box-sizing: border-box; border: 2px solid #1d2340; background: #f1f2ee; overflow: hidden">
+                      <div style="{{labelStyle}}">
+                        <span style="grid-area: 1 / 1; color: #CA1551; transform: translate(4px, 3px); white-space: nowrap">Your Name</span>
+                        <span style="grid-area: 1 / 1; color: #345995; mix-blend-mode: multiply; white-space: nowrap">Your Name</span>
+                      </div>
+                      <div style="position: absolute; left: 20px; top: 64px; font-weight: 700; font-size: 18px; color: #345995; white-space: nowrap">QA engineer, growing into DevOps.</div>
+                      <div style="position: absolute; right: 18px; top: 58px; width: 48px; height: 48px; border-radius: 50%; background: #345995; mix-blend-mode: multiply"></div>
+                      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background-color: #345995; background-image: radial-gradient(rgba(29,35,64,0.3) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+                    </div>
+                    <div style="position: absolute; left: 112px; top: 168px; width: 296px; height: 88px; box-sizing: border-box; border: 3px solid #1d2340; border-radius: 44px; background: #f1f2ee; overflow: hidden">
+                      <div style="position: absolute; left: 22px; top: 2px; width: 80px; height: 80px; border-radius: 50%; background: #CA1551; mix-blend-mode: multiply"></div>
+                      <div style="position: absolute; left: 18px; top: 0; width: 80px; height: 80px; border-radius: 50%; background-color: #345995; mix-blend-mode: multiply; background-image: radial-gradient(rgba(29,35,64,0.35) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+                      <div style="position: absolute; left: 204px; top: 12px; width: 56px; height: 56px; border-radius: 50%; background: #CA1551; mix-blend-mode: multiply"></div>
+                      <div style="position: absolute; left: 200px; top: 10px; width: 56px; height: 56px; border-radius: 50%; background-color: #345995; mix-blend-mode: multiply; background-image: radial-gradient(rgba(29,35,64,0.35) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+                      <div class="reel" style="position: absolute; left: 30px; top: 12px; width: 56px; height: 56px">
+                        <div class="reel2" style="position: absolute; left: 0; top: 0; width: 56px; height: 56px; box-sizing: border-box; border: 5px solid #1d2340; border-radius: 50%; background: repeating-conic-gradient(#1d2340 0 18deg, transparent 18deg 60deg)">
+                          <div style="position: absolute; left: 9px; top: 9px; width: 28px; height: 28px; box-sizing: border-box; border: 4px solid #1d2340; border-radius: 50%; background: #f1f2ee"></div>
+                        </div>
+                      </div>
+                      <div class="reel" style="position: absolute; left: 204px; top: 12px; width: 56px; height: 56px">
+                        <div class="reel2" style="position: absolute; left: 0; top: 0; width: 56px; height: 56px; box-sizing: border-box; border: 5px solid #1d2340; border-radius: 50%; background: repeating-conic-gradient(#1d2340 0 18deg, transparent 18deg 60deg)">
+                          <div style="position: absolute; left: 9px; top: 9px; width: 28px; height: 28px; box-sizing: border-box; border: 4px solid #1d2340; border-radius: 50%; background: #f1f2ee"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="position: absolute; left: 70px; bottom: 0; width: 380px; height: 62px; clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); background-color: #345995; mix-blend-mode: multiply; background-image: radial-gradient(rgba(29,35,64,0.35) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+                    <div style="position: absolute; left: 122px; bottom: 20px; width: 18px; height: 18px; border-radius: 50%; background: #f1f2ee; border: 2px solid #1d2340; box-sizing: border-box"></div>
+                    <div style="position: absolute; right: 122px; bottom: 20px; width: 18px; height: 18px; border-radius: 50%; background: #f1f2ee; border: 2px solid #1d2340; box-sizing: border-box"></div>
+                    <div style="position: absolute; left: 12px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #1d2340"></div>
+                    <div style="position: absolute; right: 12px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: #1d2340"></div>
+                    <div style="position: absolute; left: 12px; bottom: 12px; width: 10px; height: 10px; border-radius: 50%; background: #1d2340"></div>
+                    <div style="position: absolute; right: 12px; bottom: 12px; width: 10px; height: 10px; border-radius: 50%; background: #1d2340"></div>
+                  </div>
+
+                  <div class="face" style="left: 0; top: 0; width: 520px; height: 330px; border-radius: 16px; transform: rotateY(180deg) translateZ(28px)">
+                    <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(29,35,64,0.45) 1.1px, transparent 1.5px); background-size: 6px 6px"></div>
+                    <div style="position: absolute; left: 24px; top: 22px; width: 472px; height: 122px; box-sizing: border-box; border: 2px solid #1d2340; background: #f1f2ee; overflow: hidden">
+                      <div style="{{sideStyle}}">Side B</div>
+                      <div style="position: absolute; left: 20px; top: 64px; font-weight: 700; font-size: 18px; color: #345995; white-space: nowrap">Writing</div>
+                      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background-color: #345995; background-image: radial-gradient(rgba(29,35,64,0.3) 1px, transparent 1.4px); background-size: 5px 5px"></div>
+                    </div>
+                    <div style="position: absolute; left: 112px; top: 168px; width: 296px; height: 88px; box-sizing: border-box; border: 3px solid #1d2340; border-radius: 44px; background: #f1f2ee"></div>
+                  </div>
+
+                  <div class="face" style="left: 0; top: 137px; width: 520px; height: 56px; transform: rotateX(90deg) translateZ(165px)">
+                    <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(29,35,64,0.45) 1.1px, transparent 1.5px); background-size: 6px 6px"></div>
+                    <div style="position: absolute; left: 60px; right: 60px; top: 18px; height: 16px; background-color: #345995; mix-blend-mode: multiply"></div>
+                  </div>
+                  <div class="face" style="left: 0; top: 137px; width: 520px; height: 56px; transform: rotateX(-90deg) translateZ(165px)">
+                    <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(29,35,64,0.6) 1.2px, transparent 1.6px); background-size: 4px 4px"></div>
+                  </div>
+                  <div class="face" style="left: 232px; top: 0; width: 56px; height: 330px; transform: rotateY(-90deg) translateZ(260px)">
+                    <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(29,35,64,0.55) 1.1px, transparent 1.5px); background-size: 5px 5px"></div>
+                  </div>
+                  <div class="face" style="left: 232px; top: 0; width: 56px; height: 330px; transform: rotateY(90deg) translateZ(260px)">
+                    <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-image: radial-gradient(rgba(29,35,64,0.35) 1px, transparent 1.4px); background-size: 8px 8px"></div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; text-align: center; font-size: 15px; color: #345995">A real build would render this with three.js and a dither shader.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 24px">
+        <h1 style="{{h1Style}}">
+          <span aria-hidden="true" style="grid-area: 1 / 1; color: #CA1551; transform: translate(7px, 5px)">Your<br>Name</span>
+          <span style="grid-area: 1 / 1; color: #345995; mix-blend-mode: multiply">Your<br>Name</span>
+        </h1>
+        <p style="margin: 0; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15; max-width: 480px">QA engineer, growing into DevOps.</p>
+        <div style="border-top: 2px dashed #1d2340; padding-top: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 520px">
+          <h2 style="margin: 0; font-weight: 700; font-size: 18px">Liner credit</h2>
+          <p style="margin: 0; font-size: 16px; line-height: 1.5">I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with Terraform, and a dev, stage, main pipeline that tests every change before it ships.</p>
+          <ol aria-label="Ship path" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px">
+            <sc-for list="{{envs}}" as="e" hint-placeholder-count="3">
+              <li style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px">{{e.name}}<span aria-hidden="true" style="{{e.sep}}"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h19M15 1l5 5-5 5"/></svg></span></li>
+            </sc-for>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 48px; align-items: start">
+      <div>
+        <h2 style="{{h2Style}}"><span style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #f1f2ee; border: 3px solid #1d2340; box-sizing: border-box; box-shadow: 4px 3px 0 #CA1551; align-items: center; justify-content: center; font-size: 28px">A</span>Tools</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
+          <sc-for list="{{tools}}" as="t" hint-placeholder-count="5">
+            <li><a href="#" class="press" style="box-sizing: border-box; min-height: 44px; display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px"><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><span style="font-variant-numeric: tabular-nums; font-weight: 700; font-size: 16px; color: #345995">{{t.no}}</span><span style="font-weight: 800; font-size: 22px">{{t.name}}</span><span aria-hidden="true" style="flex: 1; min-width: 12px; border-bottom: 3px dotted #345995"></span><span style="{{t.chip}}">{{t.state}}</span></span><span style="font-size: 15px; line-height: 1.4">{{t.desc}}</span></a></li>
+          </sc-for>
+        </ol>
+      </div>
+      <div>
+        <h2 style="{{h2Style}}"><span style="display: inline-flex; width: 48px; height: 48px; border-radius: 50%; background: #345995; color: #f1f2ee; align-items: center; justify-content: center; font-size: 28px">B</span>Writing</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
+          <sc-for list="{{posts}}" as="p" hint-placeholder-count="2">
+            <li><a href="#" class="press" style="box-sizing: border-box; min-height: 44px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px"><span aria-hidden="true" style="flex: 0 0 44px; height: 44px; border-radius: 6px; background-image: radial-gradient(#CA1551 2px, transparent 2.5px), radial-gradient(#345995 1.4px, transparent 1.8px); background-size: 8px 8px, 8px 8px; background-position: 0 0, 4px 4px"></span><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 800; font-size: 20px; line-height: 1.15">[POST TITLE]</span><span style="font-size: 15px; color: #345995; font-variant-numeric: tabular-nums">[DATE]</span></span></a></li>
+          </sc-for>
+        </ul>
+      </div>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 3px solid #345995">
+      <span style="font-weight: 800; font-size: 20px">Your Name</span>
+      <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Resume</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Email</a>
+      </nav>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"display":{"editor":"enum","options":["Bricolage","Grenze Gotisch","Jacquard 24","Rubik Wet Paint","Tilt Warp","Climate Crisis","Sixtyfour","Danfo"],"default":"Bricolage"},"angle":{"editor":"enum","options":["Three-quarter","Front","Edge"],"default":"Three-quarter"},"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const open = 'flex:0 0 auto;padding:3px 10px;border-radius:6px;background:#1d2340;color:#f1f2ee;font-size:14px;font-weight:700';
+    const sign = 'flex:0 0 auto;padding:1px 9px;border-radius:6px;border:2px solid #345995;color:#345995;font-size:14px;font-weight:700';
+    const tools = [
+      { no: '01', name: 'BGM Looper', desc: 'Upload a background-music track and get back a seamless, loudness-normalized loop.', state: 'Open', chip: open },
+      { no: '02', name: 'News Desk', desc: "Headlines and India's economic indicators, with questions you can ask about them.", state: 'Sign in', chip: sign },
+      { no: '03', name: 'Money Planner', desc: 'Monthly expenses, planned ahead.', state: 'Sign in', chip: sign },
+      { no: '04', name: 'DNS', desc: 'Private, encrypted DNS for my own devices.', state: 'Sign in', chip: sign },
+      { no: '05', name: 'VPN', desc: 'Server status and new peer configs.', state: 'Sign in', chip: sign }
+    ];
+    const posts = [{}, {}];
+    const envs = [
+      { name: 'dev', sep: 'display:flex' },
+      { name: 'stage', sep: 'display:flex' },
+      { name: 'main', sep: 'display:none' }
+    ];
+    const angles = {
+      'Three-quarter': 'rotateX(-14deg) rotateY(-32deg)',
+      'Front': 'rotateX(0deg) rotateY(0deg)',
+      'Edge': 'rotateX(-18deg) rotateY(-70deg)'
+    };
+    const key = (this.props && angles[this.props.angle]) ? this.props.angle : 'Three-quarter';
+    const angleStyle = 'transform:' + angles[key];
+    const faces = {
+      'Bricolage': { fam: "'Bricolage Grotesque', 'Trebuchet MS', sans-serif", w: 800, stretch: '75%', opsz: "'opsz' 96", h1: 'clamp(52px, 8vw, 112px)', h1lh: 0.88, lab: 46, lablh: 1, side: 46, h2: 40 },
+      'Grenze Gotisch': { fam: "'Grenze Gotisch', 'Bricolage Grotesque', serif", w: 800, stretch: '100%', opsz: 'normal', h1: 'clamp(56px, 7.5vw, 100px)', h1lh: 0.95, lab: 44, lablh: 1, side: 52, h2: 46 },
+      'Jacquard 24': { fam: "'Jacquard 24', 'Bricolage Grotesque', serif", w: 400, stretch: '100%', opsz: 'normal', h1: 'clamp(52px, 9vw, 120px)', h1lh: 0.95, lab: 48, lablh: 1, side: 56, h2: 48 },
+      'Rubik Wet Paint': { fam: "'Rubik Wet Paint', 'Bricolage Grotesque', sans-serif", w: 400, stretch: '100%', opsz: 'normal', h1: 'clamp(44px, 6.4vw, 88px)', h1lh: 1.05, lab: 38, lablh: 1.1, side: 46, h2: 38 },
+      'Tilt Warp': { fam: "'Tilt Warp', 'Bricolage Grotesque', sans-serif", w: 400, stretch: '100%', opsz: 'normal', h1: 'clamp(44px, 6.8vw, 92px)', h1lh: 1, lab: 40, lablh: 1, side: 46, h2: 38 },
+      'Climate Crisis': { fam: "'Climate Crisis', 'Bricolage Grotesque', sans-serif", w: 400, stretch: '100%', opsz: 'normal', h1: 'clamp(28px, 4.2vw, 54px)', h1lh: 1.1, lab: 24, lablh: 1.2, side: 36, h2: 28 },
+      'Sixtyfour': { fam: "'Sixtyfour', 'Bricolage Grotesque', monospace", w: 400, stretch: '100%', opsz: 'normal', h1: 'clamp(28px, 4.4vw, 56px)', h1lh: 1.1, lab: 26, lablh: 1.2, side: 36, h2: 28 },
+      'Danfo': { fam: "'Danfo', 'Bricolage Grotesque', serif", w: 400, stretch: '100%', opsz: 'normal', h1: 'clamp(44px, 6.8vw, 92px)', h1lh: 1, lab: 40, lablh: 1, side: 46, h2: 40 }
+    };
+    const dk = (this.props && faces[this.props.display]) ? this.props.display : 'Bricolage';
+    const f = faces[dk];
+    const face = 'font-family:' + f.fam + ';font-weight:' + f.w + ';font-stretch:' + f.stretch + ";font-variation-settings:" + f.opsz + ';font-synthesis:none;';
+    const h1Style = 'margin:0;display:grid;' + face + 'font-size:' + f.h1 + ';line-height:' + f.h1lh;
+    const labelStyle = 'position:absolute;left:20px;top:8px;display:grid;' + face + 'font-size:' + f.lab + 'px;line-height:' + f.lablh;
+    const sideStyle = 'position:absolute;left:20px;top:8px;color:#345995;white-space:nowrap;' + face + 'font-size:' + f.side + 'px;line-height:' + f.lablh;
+    const h2Style = 'margin:0 0 20px;display:flex;align-items:center;gap:14px;' + face + 'font-size:' + f.h2 + 'px;line-height:1.15';
+    return { tools, posts, envs, angleStyle, h1Style, labelStyle, sideStyle, h2Style };
+  }
+}
+</script>
+</body>
+</html>

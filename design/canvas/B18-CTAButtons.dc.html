@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B18. Buttons that ask to be clicked</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid #1d2340;border-radius:4px;background:#1d2340;color:#f1f2ee;font:700 18px 'Bricolage Grotesque','Trebuchet MS',sans-serif;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #FB4D3D,8px 8px 0 #03CEA4;transition:transform .15s ease,box-shadow .15s ease}
+.cta:focus-visible{outline:3px solid #345995;outline-offset:6px}
+.cta.sm{min-height:40px;padding:0 14px;font-size:15px;gap:6px;cursor:default}
+.arr{display:inline-block;width:20px;height:20px}
+.cta.sm,.cta.sm::after{animation:none !important;transition:none}
+.cta.sm .arr{width:16px;height:16px}
+
+/* 1 lift and press */
+.lift:hover,.lift.is-hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #FB4D3D,12px 12px 0 #03CEA4}
+.lift:active,.lift.is-press{transform:translate(8px,8px);box-shadow:0 0 0 #FB4D3D,0 0 0 #03CEA4}
+
+/* 2 idle nudge: three nudges after load, then still */
+@keyframes nudge{0%,100%{transform:none;box-shadow:4px 4px 0 #FB4D3D,8px 8px 0 #03CEA4}50%{transform:translate(-3px,-3px);box-shadow:7px 7px 0 #FB4D3D,14px 14px 0 #03CEA4}}
+.nudge{animation:nudge 1.1s ease-in-out 1s 3}
+.nudge:hover,.nudge.is-hover{animation:none;transform:translate(-2px,-2px);box-shadow:6px 6px 0 #FB4D3D,12px 12px 0 #03CEA4}
+.nudge:active{transform:translate(8px,8px);box-shadow:none}
+
+/* 3 sheen: crosses three times, and again on hover */
+@keyframes sheen{from{background-position:170% 0}to{background-position:-70% 0}}
+@keyframes sheen-h{from{background-position:170% 0}to{background-position:-70% 0}}
+.sheen{overflow:hidden}
+.sheen::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);background-size:250% 100%;background-position:170% 0;animation:sheen 1.4s ease-in-out .8s 3}
+.sheen:hover::after,.sheen.is-hover::after{animation:sheen-h .9s ease-in-out 1}
+.sheen.is-hover::after{background-position:50% 0;animation:none}
+
+/* 4 band slide: the palette slides in under the label */
+@keyframes bandrun{from{background-position:0 0}to{background-position:200px 0}}
+.slide::after{content:'';position:absolute;left:0;bottom:0;height:7px;width:0;background:linear-gradient(90deg,#03CEA4,#EAC435,#FB4D3D,#CA1551,#345995,#03CEA4) 0 0 / 200px 100% repeat-x;transition:width .3s ease}
+.slide:hover::after,.slide:focus-visible::after{width:100%;animation:bandrun .7s linear infinite}
+.slide.is-hover::after{width:100%}
+
+/* 5 arrow nudge on hover */
+@keyframes arr{from{transform:translateX(0)}to{transform:translateX(5px)}}
+.arrow:hover .arr,.arrow:focus-visible .arr{animation:arr .5s ease-in-out infinite alternate}
+.arrow.is-hover .arr{transform:translateX(5px)}
+.arrow:hover,.arrow.is-hover{box-shadow:6px 6px 0 #FB4D3D,12px 12px 0 #03CEA4}
+
+/* 6 colour cycle while hovered */
+@keyframes cycle{0%{box-shadow:5px 5px 0 #FB4D3D,10px 10px 0 #03CEA4}33%{box-shadow:5px 5px 0 #EAC435,10px 10px 0 #CA1551}66%{box-shadow:5px 5px 0 #03CEA4,10px 10px 0 #345995}}
+.cycle:hover,.cycle:focus-visible{animation:cycle 1.2s steps(1) infinite}
+.cycle.c2{box-shadow:5px 5px 0 #EAC435,10px 10px 0 #CA1551}
+.cycle.c3{box-shadow:5px 5px 0 #03CEA4,10px 10px 0 #345995}
+
+/* 7 sticker */
+.stick{position:absolute;top:-16px;right:-22px;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:2px solid #1d2340;border-radius:999px;background:#EAC435;color:#1d2340;font:800 14px 'Bricolage Grotesque','Trebuchet MS',sans-serif;transform:rotate(8deg);transition:transform .2s ease}
+.cta.sm .stick{top:-13px;right:-18px;min-height:22px;font-size:12px;padding:0 8px}
+.sticker:hover .stick,.sticker.is-hover .stick{transform:rotate(-6deg) scale(1.08)}
+
+/* 8 split */
+.cta.split{padding:0;gap:0;min-height:60px;overflow:hidden}
+.split .lab{display:flex;align-items:center;padding:0 22px;font-size:19px}
+.split .tip{display:flex;align-items:center;justify-content:center;align-self:stretch;width:58px;background:#FB4D3D;color:#1d2340;border-left:2px solid #1d2340;transition:background .15s ease}
+.split:hover .tip,.split.is-hover .tip{background:#03CEA4}
+.split:hover .arr,.split.is-hover .arr{transform:translateX(4px)}
+.split .arr{transition:transform .15s ease}
+.cta.sm.split{min-height:40px}.cta.sm.split .lab{padding:0 12px;font-size:15px}.cta.sm.split .tip{width:38px}
+
+@media (prefers-reduced-motion: reduce){
+  .cta,.cta::after,.arr,.stick,.split .tip{animation:none !important;transition:none !important}
+  .lift:hover,.nudge:hover,.lift:active,.nudge:active{transform:none}
+  .arrow:hover .arr{transform:translateX(5px)}
+}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1760px; box-sizing: border-box; padding: 56px 64px 72px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 980px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Buttons that ask to be clicked</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">Eight ways to make the coral and teal shadow button pull the eye. Hover and press the live button in each card (Prototype view); the row under it shows rest, hover and pressed side by side. Idle motion plays three times and stops, and none of it runs under reduced motion.</p>
+  </header>
+
+  <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+    <sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
+      <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340; background: #f1f2ee">
+        <div style="display: flex; align-items: center; justify-content: center; min-height: 170px; padding: 28px; border-bottom: 2px dashed #1d2340">
+          <a href="#" class="{{c.cls}}">
+            <sc-if value="{{c.split}}"><span class="lab">Get started</span><span class="tip"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+            <sc-if value="{{c.plain}}">Get started</sc-if>
+            <sc-if value="{{c.arrow}}"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+            <sc-if value="{{c.sticker}}"><span class="stick">Free</span></sc-if>
+          </a>
+        </div>
+        <div aria-hidden="true" style="display: flex; justify-content: space-around; align-items: flex-start; gap: 8px; padding: 22px 12px 14px; min-height: 96px; box-sizing: border-box">
+          <sc-for list="{{c.states}}" as="s" hint-placeholder-count="3">
+            <div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+              <span class="{{s.cls}}">
+                <sc-if value="{{c.split}}"><span class="lab">Start</span><span class="tip"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></sc-if>
+                <sc-if value="{{c.plain}}">Start</sc-if>
+                <sc-if value="{{c.arrow}}"><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+                <sc-if value="{{c.sticker}}"><span class="stick">Free</span></sc-if>
+              </span>
+              <span style="font-size: 14px; font-weight: 700">{{s.label}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 4px 22px 20px">
+          <span style="display: flex; align-items: center; gap: 10px"><span style="font-weight: 800; font-size: 20px">{{c.name}}</span><sc-if value="{{c.picked}}"><span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px">Picked</span></sc-if></span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.45">{{c.note}}</p>
+        </div>
+      </li>
+    </sc-for>
+    <li style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; border: 2px dashed #1d2340; border-radius: 6px">
+      <span style="font-weight: 800; font-size: 22px">Rules that keep it from shouting</span>
+      <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.45">
+        <li>One of these per screen: the action you most want. Everything else is a plain button.</li>
+        <li>Idle motion runs at most three times, then stops, so nothing moves for more than five seconds (WCAG 2.2.2).</li>
+        <li>Hover, focus and press always answer, with or without reduced motion; only the movement goes.</li>
+        <li>Label stays paper on navy (13.66:1). The colour is in the shadow and trim, never the words.</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = (base, list) => list.map(([label, extra]) => ({ label, cls: 'cta sm ' + base + (extra ? ' ' + extra : '') }));
+    const rhp = b => st(b, [['Rest'], ['Hover', 'is-hover'], ['Pressed', 'is-press']]);
+    const C = (name, cls, note, states, kind) => Object.assign({ name, note, cls: 'cta ' + cls, states, plain: false, arrow: false, sticker: false, split: false }, kind || { plain: true });
+    const cards = [
+      C('Lift and press', 'lift', 'Hover lifts it and widens the shadow; a press pushes it flat into the paper. The base for all the others.', rhp('lift')),
+      C('Idle nudge', 'nudge', 'A second after the page loads it lifts and settles three times, then waits. Says "start here" without a banner.', st('nudge', [['Rest'], ['Nudge peak', 'is-hover'], ['Pressed', 'is-press lift']])),
+      C('Sheen', 'sheen lift', 'A light sweep crosses the label three times after load, and once more on each hover. The foil idea on a button.', st('sheen lift', [['Rest'], ['Mid-sweep', 'is-hover'], ['Pressed', 'is-press']])),
+      C('Band slide', 'slide lift', 'On hover or focus the palette slides in along the bottom edge and keeps running, the colours melting into each other with no edges, like tape moving past the head. Still bands under reduced motion.', rhp('slide lift')),
+      C('Arrow', 'arrow lift', 'An arrow after the label that keeps stepping forward while hovered. Clear about where it goes.', rhp('arrow lift'), { arrow: true, plain: true }),
+      C('Colour cycle', 'cycle lift', 'While hovered the shadow steps through the palette pairs: coral and teal, gold and magenta, teal and Nile.', st('cycle', [['Coral, teal'], ['Gold, magenta', 'c2'], ['Teal, Nile', 'c3']])),
+      C('Sticker', 'sticker lift', 'A gold "Free" sticker on the corner that tips over on hover. For an offer or a new thing; navy on gold is 9.11:1.', rhp('sticker lift'), { sticker: true, plain: true }),
+      C('Split', 'split lift', 'Label and a coral arrow tab; on hover the tab turns teal and the arrow steps in. The biggest, for a hero.', rhp('split lift'), { split: true })
+    ];
+    const picked = ['Lift and press', 'Sticker'];
+    cards.forEach(c => { c.picked = picked.includes(c.name); });
+    return { cards };
+  }
+}
+</script>
+</body>
+</html>

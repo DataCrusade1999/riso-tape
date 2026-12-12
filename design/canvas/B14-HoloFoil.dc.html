@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B14. Holo foil</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+@keyframes drift{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes sheen{from{background-position:160% 0}to{background-position:-60% 0}}
+@keyframes twinkle{0%,100%{transform:scale(.35) rotate(0deg);opacity:.3}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.foilbtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid #1d2340;border-radius:4px;background:#f1f2ee;color:#1d2340;font:700 17px 'Bricolage Grotesque','Trebuchet MS',sans-serif;text-decoration:none;box-shadow:4px 4px 0 #1d2340;background-size:300% 300%}
+.foilbtn:hover,.foilbtn:focus-visible{background-image:linear-gradient(115deg,#ffd1ec,#c9e6ff,#e5d4ff,#fff2c2,#ffd1ec);animation:drift 3s ease-in-out infinite alternate}
+.foilbtn:focus-visible{outline:3px solid #00558a;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){[data-move],.foilbtn:hover,.foilbtn:focus-visible{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1960px; box-sizing: border-box; padding: 56px 64px 64px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 920px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Holo foil, explored</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">Six foils, then the foil on real parts. Every light foil keeps navy text above 10:1 on its darkest stop; the oil-slick foil is the dark one and takes paper text. The sheen and drift are decoration and stop under reduced motion.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">Six foils</h2>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <sc-for list="{{foils}}" as="f" hint-placeholder-count="6">
+        <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340; overflow: hidden; background: #f1f2ee">
+          <div data-move="" style="{{f.swatch}}">
+            <span aria-hidden="true" data-move="" style="{{f.sheen}}"></span>
+            <span aria-hidden="true" style="{{f.glitter}}"></span>
+            <div style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-weight: 800; font-stretch: 75%; font-size: 44px; line-height: 1">Side A, live</span>
+              <span style="font-size: 17px; line-height: 1.45">Blocked 37% of queries in the last hour.</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 22px 20px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <span style="font-weight: 800; font-size: 20px">{{f.name}}</span>
+              <span style="font-weight: 700; font-size: 15px">{{f.contrast}}</span>
+            </div>
+            <div aria-hidden="true" style="display: flex; gap: 6px">
+              <sc-for list="{{f.stops}}" as="s" hint-placeholder-count="5">
+                <span style="flex: 1; height: 18px; border: 2px solid #1d2340; border-radius: 3px; background: {{s.c}}"></span>
+              </sc-for>
+            </div>
+            <p style="margin: 0; font-size: 16px; line-height: 1.45">{{f.use}}</p>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">The foil on real parts <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; margin-left: 10px">Picked</span></h2>
+    <div data-move="" style="position: relative; overflow: hidden; isolation: isolate; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 6px 6px 0 #1d2340; padding: 56px 64px; min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: linear-gradient(115deg,#ffd1ec,#c9e6ff,#e5d4ff,#fff2c2,#ffd1ec,#c9e6ff); background-size: 300% 300%; animation: drift 10s ease-in-out infinite alternate">
+      <span aria-hidden="true" data-move="" style="{{heroSheen}}"></span>
+      <sc-for list="{{stars}}" as="s" hint-placeholder-count="7">
+        <span aria-hidden="true" data-move="" style="{{s.style}}"></span>
+      </sc-for>
+      <span style="position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 16px">Hero band</span>
+      <h3 style="position: relative; z-index: 1; margin: 0; font-weight: 800; font-stretch: 75%; font-size: 88px; line-height: .95">Side B is out</h3>
+      <p style="position: relative; z-index: 1; margin: 0; max-width: 640px; font-size: 21px; line-height: 1.45">Rainbow foil drifting behind the headline, with a slow sheen and a few stars. Navy everywhere: 11.12:1 at the darkest stop.</p>
+      <div style="position: relative; z-index: 1; display: flex; align-items: center; gap: 24px">
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid #1d2340; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 17px; text-decoration: none; box-shadow: 4px 4px 0 #ff48b0">Play side B</a>
+        <a href="#" style="color: #1d2340; font-weight: 700; font-size: 17px">Liner notes</a>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch">
+      <article style="display: flex; flex-direction: column; gap: 12px; padding: 26px 28px; border: 6px solid transparent; border-radius: 8px; background: linear-gradient(#f1f2ee, #f1f2ee) padding-box, linear-gradient(115deg,#ff48b0,#0078bf,#c9b3ff,#ffd1ec,#0078bf) border-box; box-shadow: 5px 5px 0 #1d2340">
+        <span style="font-weight: 700; font-size: 15px; color: #00558a">Foil edge card</span>
+        <h3 style="margin: 0; font-weight: 800; font-size: 28px; line-height: 1.1">DNS lookup, featured</h3>
+        <p style="margin: 0; font-size: 17px; line-height: 1.45">Paper inside, foil only on the edge. The text never sits on foil, so every existing pair holds. The quietest way in.</p>
+        <a href="#" style="color: #00558a; font-weight: 700; font-size: 16px">Open the tool</a>
+      </article>
+      <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; border: 2px dashed #1d2340; border-radius: 6px">
+        <div data-move="" style="position: relative; overflow: hidden; width: 150px; height: 150px; border-radius: 50%; border: 3px solid #1d2340; box-shadow: 4px 4px 0 #1d2340; transform: rotate(-10deg); display: flex; align-items: center; justify-content: center; background: conic-gradient(from 40deg, #ffc4e6, #bfe3ff, #dccbff, #fff0b3, #c8f0ff, #ffc4e6)">
+          <span aria-hidden="true" data-move="" style="{{stickerSheen}}"></span>
+          <span style="position: relative; font-weight: 800; font-stretch: 75%; font-size: 48px">New</span>
+        </div>
+        <a href="#" class="foilbtn">Hover me: foil on hover</a>
+        <span style="font-size: 15px; text-align: center">Sticker and a button that turns foil on hover and focus.</span>
+      </div>
+      <div style="display: flex; gap: 20px; align-items: stretch">
+        <div data-move="" style="position: relative; overflow: hidden; width: 84px; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #1d2340; display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg,#ffd1ec,#c9e6ff,#e5d4ff,#fff2c2,#ffd1ec); background-size: 100% 300%; animation: drift 8s ease-in-out infinite alternate">
+          <span style="writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 800; font-size: 22px; letter-spacing: 1px">riso-tape, side A, 2026</span>
+        </div>
+        <div style="display: flex; flex-direction: column; justify-content: center; gap: 10px">
+          <span style="font-weight: 800; font-size: 20px">J-card spine</span>
+          <span style="font-size: 16px; line-height: 1.45">A thin foil strip down the side of a page or a card: loud colour, tiny area.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sheen = a => 'position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,' + a + ') 50%,transparent 65%);background-size:250% 100%;animation:sheen 4.5s linear infinite';
+    const base = 'position:relative;overflow:hidden;isolation:isolate;min-height:200px;box-sizing:border-box;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid #1d2340;';
+    const lin = s => 'linear-gradient(115deg,' + s.concat(s[0]).join(',') + ');background-size:300% 300%;animation:drift 9s ease-in-out infinite alternate;';
+    const none = 'display:none';
+    const specks = 'position:absolute;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,#ffffff 1.4px,transparent 2px),radial-gradient(circle,#ff48b0 1px,transparent 1.6px),radial-gradient(circle,#0078bf 1.2px,transparent 1.8px);background-size:23px 29px,37px 31px,53px 47px;background-position:0 0,11px 17px,29px 5px';
+    const F = (name, stops, bg, fg, contrast, use, o) => ({
+      name, contrast, use,
+      stops: stops.map(c => ({ c })),
+      swatch: base + 'color:' + fg + ';background:' + bg,
+      sheen: sheen((o && o.dim) ? 0.2 : 0.6),
+      glitter: (o && o.glitter) ? specks : none
+    });
+    const rainbow = ['#ffd1ec', '#c9e6ff', '#e5d4ff', '#fff2c2'];
+    const duo = ['#ffd1ec', '#cfe6f5', '#f1dde5', '#bfdcf0'];
+    const pearl = ['#f7f4fb', '#e8f4f8', '#fbeef5', '#ffffff'];
+    const prism = ['#ffc4e6', '#bfe3ff', '#dccbff', '#fff0b3', '#c8f0ff'];
+    const oil = ['#0c2269', '#3a1c8a', '#002284', '#5a1f7a', '#0a337a'];
+    const foils = [
+      F('Rainbow', rainbow, lin(rainbow), '#1d2340', 'Navy 11.12+', 'The B13 foil: pink, sky, lilac, cream. Loudest of the light ones.'),
+      F('Riso duo', duo, lin(duo), '#1d2340', 'Navy 10.76+', 'Only tints of our two inks, so no new hue enters the system. The on-brand pick.'),
+      F('Pearl', pearl, lin(pearl), '#1d2340', 'Navy 13.65+', 'Near-white opal with a strong sheen. Shines without shouting; safe under body copy.', {}),
+      F('Prism shards', prism, 'conic-gradient(from 30deg at 30% 40%,#ffc4e6 0 60deg,#bfe3ff 60deg 130deg,#dccbff 130deg 200deg,#fff0b3 200deg 270deg,#c8f0ff 270deg 360deg);', '#1d2340', 'Navy 10.27+', 'Hard-edged facets, like cut holographic card. Static; only the sheen moves.'),
+      F('Glitter foil', rainbow, lin(rainbow), '#1d2340', 'Navy 11.12+', 'Rainbow foil with white, pink and blue glitter. Party mode: a launch band, a sticker.', { glitter: true }),
+      F('Oil slick', oil, lin(oil), '#f1f2ee', 'Paper 9.77+', 'Dark foil: navy, violet and plum drifting. Paper text. Footer, night hero, dark theme.', { dim: true })
+    ];
+    const spots = [[86, 8, 26], [93, 30, 14], [74, 12, 16], [80, 78, 20], [62, 86, 12], [95, 62, 18], [55, 6, 12]];
+    const stars = spots.map(([x, y, s], i) => ({
+      style: 'position:absolute;z-index:0;left:' + x + '%;top:' + y + '%;width:' + s + 'px;height:' + s + 'px;background:' + (i % 2 ? '#ff48b0' : '#ffffff') +
+        ';clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twinkle ' + (2.2 + (i % 3) * 0.6) + 's ease-in-out ' + (i * 0.37).toFixed(2) + 's infinite'
+    }));
+    return { foils, stars, heroSheen: sheen(0.55), stickerSheen: sheen(0.7) };
+  }
+}
+</script>
+</body>
+</html>

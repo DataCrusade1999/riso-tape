@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands twin: B5L. Live DNS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+a{color:#345995}a:hover{color:#1d2340;text-decoration-color:#CA1551}
+a:focus-visible,button:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+.press{transition:transform 110ms ease,box-shadow 110ms ease;box-shadow:4px 4px 0 #1d2340}
+.press:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1d2340}
+.press:active{transform:translate(4px,4px);box-shadow:0 0 0 #1d2340;transition-duration:80ms}
+.reel{animation:spin 2.4s linear infinite}
+.halt{animation-play-state:paused}
+.dot{width:18px;height:18px;border-radius:50%;background:#CA1551;border:2px solid #1d2340;box-sizing:border-box;flex:0 0 auto}
+.p0{animation:beat0 900ms ease-out 1}
+.p1{animation:beat1 900ms ease-out 1}
+.sl0{animation:slide0 420ms ease-out 1}
+.sl1{animation:slide1 420ms ease-out 1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes beat0{0%{transform:scale(1.35);box-shadow:0 0 0 0 rgba(202,21,81,0.9)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(202,21,81,0)}}
+@keyframes beat1{0%{transform:scale(1.35);box-shadow:0 0 0 0 rgba(202,21,81,0.9)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(202,21,81,0)}}
+@keyframes slide0{from{transform:translateY(-16px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes slide1{from{transform:translateY(-16px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){.press{transition:none}.reel,.p0,.p1,.sl0,.sl1{animation:none}}
+
+/* Bands skin: Aurora mesh */
+body{background:#d9ccff}
+.bands{background:radial-gradient(55% 45% at 8% 4%, #ff7ac6 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, #ffb38a 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, #a78bfa 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, #ff9a3c 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, #ffd1ec 0, transparent 70%), #d9ccff !important}
+.bands > div > section:not([style*="min-height: 190px"]), .bands > div > p{box-sizing:border-box;background:#f1f2ee !important;color:#1d2340;border:3px solid #1d2340 !important;border-radius:10px;padding:28px 32px !important;box-shadow:8px 8px 0 #ff7ac6, 16px 16px 0 #5b21b6 !important}
+.bands > div > section[style*="min-height: 190px"]{border:3px solid #1d2340;border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 #ff9a3c, 16px 16px 0 #1d2340}
+header{position:relative;padding-bottom:18px !important}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:8px;border-radius:4px;background:linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%)}
+header > a:not([style*="background"]), header nav a{color:#1d2340 !important;text-decoration-color:#5b21b6 !important}
+header nav a[aria-current]{text-decoration-color:#1d2340 !important;text-decoration-thickness:6px !important}
+header a:focus-visible, footer a:focus-visible{outline-color:#1d2340 !important}
+footer{position:relative;border-top:0 !important;padding:28px 0 8px !important;color:#1d2340}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;border-radius:4px;background:linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%)}
+footer a{color:#1d2340 !important;text-decoration-color:#5b21b6 !important;text-decoration-thickness:3px}
+.press{box-shadow:4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4 !important}
+.press:hover{box-shadow:6px 6px 0 #FB4D3D, 12px 12px 0 #03CEA4 !important}
+.press:active{box-shadow:0 0 0 #FB4D3D, 0 0 0 #03CEA4 !important}
+button.press{background:#5b21b6 !important;color:#f1f2ee !important}
+.bands > div > sc-if [role="status"], .bands > div > [role="status"]{background:#f1f2ee;color:#1d2340;box-shadow:8px 8px 0 #ff7ac6, 16px 16px 0 #5b21b6}
+</style>
+</helmet>
+<div class="bands" style="position: relative; border-top: 16px solid transparent; border-image: linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%) 1; min-height: 1900px; background: #d9ccff; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif">
+<p style="position: absolute; top: 20px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340"><span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; margin-right: 8px">Picked</span>Bands twin of B5L: same layout and parts, dressed in the Aurora mesh ground (picked from B20): soft blobs of bubblegum, peach, tangerine and lilac, every block a paper panel on a bubblegum and ultraviolet stack, ultraviolet hero and primary buttons, teal OK, coral failure. Contrast figures in the copy are Riso's.</p>
+  <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) 72px; display: flex; flex-direction: column; gap: 40px">
+    <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 20px 0 0">
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; font-size: 22px; color: #1d2340; text-decoration: none">Your Name</a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Projects</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Blog</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Resume</a>
+        <a href="#" aria-current="page" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; color: #1d2340; text-decoration-color: #CA1551; text-decoration-thickness: 5px; text-underline-offset: 6px">Tools</a>
+      </nav>
+    </header>
+
+    <section style="display: flex; min-height: 190px">
+      <div aria-hidden="true" style="flex: 0 0 40px; background: linear-gradient(180deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%)"></div>
+      <div style="flex: 1; position: relative; overflow: hidden; background: linear-gradient(to bottom left,#03CEA4 0 4%,#EAC435 4% 8%,#FB4D3D 8% 12%,#CA1551 12% 16%,#345995 16% 20%,transparent 20%), #5b21b6; padding: 28px clamp(24px,4vw,48px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div aria-hidden="true" style="position: absolute; right: -50px; top: -70px; width: 300px; height: 300px; border-radius: 50%; mix-blend-mode: multiply; background-image: radial-gradient(#CA1551 1.6px, transparent 2px); background-size: 7px 7px"></div>
+        <h1 style="position: relative; margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: clamp(72px, 12vw, 140px); line-height: 0.86; color: #f1f2ee">DNS</h1>
+        <p style="position: relative; margin: 0; font-weight: 700; font-size: 24px; line-height: 1.2; color: #f1f2ee; max-width: 420px">Private, encrypted DNS for my own devices.</p>
+      </div>
+    </section>
+
+    <section aria-label="Live feed controls" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; padding: 16px 20px; border: 3px solid #1d2340; border-radius: 6px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4">
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 14px; padding: 6px 12px; border: 3px solid #1d2340; border-radius: 10px; background-color: #f1f2ee; background-image: radial-gradient(rgba(52,89,149,0.35) 1px, transparent 1.4px); background-size: 6px 6px">
+        <svg class="{{reelCls}}" width="48" height="48" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="22" fill="#345995" stroke="#1d2340" stroke-width="3"/>
+          <circle cx="34" cy="14" r="8" fill="#CA1551" style="mix-blend-mode: multiply"/>
+          <circle cx="24" cy="24" r="9" fill="#f1f2ee" stroke="#1d2340" stroke-width="3"/>
+          <path d="M16 24h16M20 17.1l8 13.8M28 17.1l-8 13.8" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="{{reelCls}}" width="48" height="48" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="22" fill="#345995" stroke="#1d2340" stroke-width="3"/>
+          <circle cx="34" cy="14" r="8" fill="#CA1551" style="mix-blend-mode: multiply"/>
+          <circle cx="24" cy="24" r="9" fill="#f1f2ee" stroke="#1d2340" stroke-width="3"/>
+          <path d="M16 24h16M20 17.1l8 13.8M28 17.1l-8 13.8" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; min-height: 44px">
+        <span aria-hidden="true" class="{{dotCls}}"></span>
+        <span style="font-weight: 800; font-size: 22px">{{liveLabel}}</span>
+        <span style="font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; color: #345995; min-width: 190px">Last report {{since}} ago</span>
+      </div>
+      <dl style="display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0">
+        <div>
+          <dt style="font-size: 16px; font-weight: 700">Queries today</dt>
+          <dd style="margin: 0; font-size: 32px; font-weight: 800; font-stretch: 75%; font-variant-numeric: tabular-nums">{{queriesToday}}</dd>
+        </div>
+        <div>
+          <dt style="font-size: 16px; font-weight: 700">Blocked</dt>
+          <dd style="margin: 0; font-size: 32px; font-weight: 800; font-stretch: 75%; font-variant-numeric: tabular-nums">{{blockedPct}}%</dd>
+        </div>
+      </dl>
+      <button type="button" class="press" onClick="{{toggle}}" style="margin-left: auto; min-height: 48px; min-width: 120px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #345995; color: #f1f2ee; font: 800 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; cursor: pointer">{{btnLabel}}</button>
+      <p style="flex: 1 0 100%; margin: 0; font-size: 16px; line-height: 1.5">Simulated data. The real page reads the VM's report every [N] seconds.</p>
+    </section>
+
+    <section aria-label="Status">
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 24px">
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Encrypted DNS</span>
+          <span style="align-self: flex-start; padding: 3px 12px; border-radius: 6px; background: #03CEA4; color: #1d2340; font-size: 18px; font-weight: 800">On</span>
+        </li>
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Unbound</span>
+          <span style="align-self: flex-start; padding: 3px 12px; border-radius: 6px; background: #03CEA4; color: #1d2340; font-size: 18px; font-weight: 800">Up</span>
+        </li>
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Upstream</span>
+          <span style="align-self: flex-start; padding: 1px 12px; border-radius: 6px; border: 2px solid #345995; color: #345995; font-size: 18px; font-weight: 800">Backup: Quad9</span>
+        </li>
+        <li style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 2px solid #1d2340; border-radius: 6px">
+          <span style="font-weight: 700; font-size: 16px">Reports received</span>
+          <span style="font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums">{{reports}}</span>
+        </li>
+      </ul>
+    </section>
+
+    <sc-if value="{{stale}}" hint-placeholder-val="{{ true }}">
+      <div role="status" style="display: flex; align-items: stretch; border: 2px solid #1d2340; border-radius: 6px; overflow: hidden">
+        <div aria-hidden="true" style="flex: 0 0 56px; display: flex; align-items: center; justify-content: center; background: #FB4D3D; border-right: 2px solid #1d2340">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1d2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3L26 24H2z"/><path d="M14 11v6M14 21v.5"/></svg>
+        </div>
+        <p style="margin: 0; padding: 14px 18px; font-size: 18px; font-weight: 700; line-height: 1.4">The VM has stopped reporting, so the numbers below are old.</p>
+      </div>
+    </sc-if>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(520px, 100%), 1fr)); gap: 40px 48px; align-items: start">
+      <div aria-labelledby="qpm" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <h2 id="qpm" style="margin: 0; font-weight: 800; font-size: 36px; font-stretch: 75%">Queries per minute</h2>
+        <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; font-weight: 700">
+          <li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 20px; height: 20px; background: #345995; border-radius: 3px"></span>Answered</li>
+          <li style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="position: relative; width: 20px; height: 20px; background: #345995; border-radius: 3px; overflow: hidden"><span style="position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: #CA1551; mix-blend-mode: multiply"></span></span>Blocked share (purple where inks overlap)</li>
+        </ul>
+        <div style="display: flex; gap: 12px; padding: 20px 16px 12px; border: 2px solid #1d2340; border-radius: 6px">
+          <div aria-hidden="true" style="flex: 0 0 auto; height: 240px; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; color: #345995"><span>120</span><span>60</span><span>0</span></div>
+          <div style="flex: 1; min-width: 0">
+            <div role="img" aria-label="Bar chart of simulated queries per minute. The newest bar arrives on the right and the chart scrolls left. The blocked share is overprinted in each bar." style="height: 240px; display: flex; align-items: flex-end; overflow: hidden; border-bottom: 3px solid #1d2340; background-image: linear-gradient(rgba(29,35,64,0.25) 1px, transparent 1px); background-size: 100% 120px">
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="40">
+                <div style="{{b.col}}"><div style="{{b.bar}}"><div style="{{b.ink}}"></div></div></div>
+              </sc-for>
+            </div>
+            <div aria-hidden="true" style="display: flex; justify-content: space-between; padding-top: 6px; font-size: 14px; font-weight: 700; color: #345995"><span>Older</span><span>Newest</span></div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; max-width: 560px">The shape of these bars is simulated. A new bar stands in for each report from the VM.</p>
+      </div>
+
+      <div aria-labelledby="qlog" style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <h2 id="qlog" style="margin: 0; font-weight: 800; font-size: 36px; font-stretch: 75%">Query log</h2>
+        <ul aria-label="Simulated query log, newest first" style="margin: 0; padding: 0; list-style: none; overflow: hidden; border: 2px solid #1d2340; border-radius: 6px; min-height: 576px; background: #f1f2ee">
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+            <li class="{{r.cls}}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; min-height: 48px; box-sizing: border-box; padding: 6px 14px; border-top: 2px solid rgba(29,35,64,0.25); background: #f1f2ee">
+              <span style="flex: 0 0 72px; font-family: ui-monospace, Consolas, monospace; font-size: 15px; font-variant-numeric: tabular-nums; color: #345995">{{r.time}}</span>
+              <span style="flex: 0 0 96px; font-size: 15px; font-weight: 700">{{r.client}}</span>
+              <span style="flex: 1 1 180px; min-width: 0; font-family: ui-monospace, Consolas, monospace; font-size: 16px; overflow-wrap: anywhere">{{r.domain}}</span>
+              <span style="{{r.chip}}"><span aria-hidden="true" style="{{r.mark}}"><span style="position: absolute; left: 6px; top: 6px; width: 12px; height: 12px; background: #CA1551; mix-blend-mode: multiply"></span></span>{{r.label}}</span>
+            </li>
+          </sc-for>
+        </ul>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5; max-width: 560px">Newest queries appear at the top. The list keeps the last 12.</p>
+      </div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); gap: 40px 48px; align-items: start">
+      <div>
+        <h2 style="margin: 0 0 16px; font-weight: 800; font-size: 36px; font-stretch: 75%">Certificates</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 18px; border: 2px solid #1d2340">
+          <thead>
+            <tr style="background: #345995; background-image: radial-gradient(rgba(29,35,64,0.2) 1px, transparent 1.4px); background-size: 6px 6px; color: #f1f2ee">
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 800; font-size: 20px">Certificate</th>
+              <th scope="col" style="text-align: left; padding: 12px 16px; font-weight: 800; font-size: 20px">Expires in</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top: 2px solid #1d2340">
+              <th scope="row" style="text-align: left; padding: 14px 16px; font-weight: 700">DNS over TLS</th>
+              <td style="padding: 14px 16px; font-variant-numeric: tabular-nums">[DAYS] days</td>
+            </tr>
+            <tr style="border-top: 2px solid #1d2340">
+              <th scope="row" style="text-align: left; padding: 14px 16px; font-weight: 700">VPN server</th>
+              <td style="padding: 14px 16px; font-variant-numeric: tabular-nums">[DAYS] days</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 2px dotted #345995; border-radius: 6px">
+        <h2 style="margin: 0; font-weight: 800; font-size: 36px; font-stretch: 75%">Set up a phone</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.5">Paste this hostname into your phone's private DNS setting.</p>
+        <code style="display: block; padding: 12px 14px; border: 2px solid #1d2340; border-radius: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 18px; color: #345995; overflow-wrap: anywhere">[HOSTNAME]</code>
+        <button type="button" class="press" style="align-self: flex-start; min-height: 48px; padding: 0 24px; border: 2px solid #1d2340; border-radius: 6px; background: #345995; color: #f1f2ee; font: 800 18px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; cursor: pointer">Copy hostname</button>
+      </div>
+    </section>
+
+    <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 3px solid #345995">
+      <span style="font-weight: 800; font-size: 20px">Your Name</span>
+      <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Resume</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
+        <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Email</a>
+      </nav>
+    </footer>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+const DOMAINS = [
+  { d: 'api.example.com', b: false },
+  { d: 'cdn.example.net', b: false },
+  { d: 'time.example.org', b: false },
+  { d: 'updates.example.com', b: false },
+  { d: 'static.example.net', b: false },
+  { d: 'mail.example.com', b: false },
+  { d: 'img.cdn.example.net', b: false },
+  { d: 'push.example.com', b: false },
+  { d: 'telemetry.example.com', b: true },
+  { d: 'ads.example.net', b: true },
+  { d: 'tracker.example.org', b: true },
+  { d: 'metrics.ads.example.net', b: true }
+];
+function lcg(s) { return (Math.imul(s, 1664525) + 1013904223) >>> 0; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function clockStr(c) {
+  const t = c % 86400;
+  return pad(Math.floor(t / 3600)) + ':' + pad(Math.floor((t % 3600) / 60)) + ':' + pad(t % 60);
+}
+function makeRow(seed, clock) {
+  seed = lcg(seed); const di = (seed >>> 16) % DOMAINS.length;
+  seed = lcg(seed); const dev = 1 + ((seed >>> 16) % 4);
+  seed = lcg(seed); const cached = ((seed >>> 16) % 5) === 0;
+  seed = lcg(seed); const add = 1 + ((seed >>> 16) % 4);
+  const dom = DOMAINS[di];
+  const res = dom.b ? 'Blocked' : (cached ? 'Cached' : 'Allowed');
+  return { seed, add, row: { time: clockStr(clock), client: '[DEVICE ' + dev + ']', domain: dom.d, res } };
+}
+function makeBar(seed, prevT) {
+  seed = lcg(seed); const t = Math.max(24, Math.min(104, prevT + ((seed >>> 16) % 21) - 10));
+  seed = lcg(seed); const b = 14 + ((seed >>> 16) % 18);
+  return { seed, bar: { t, b } };
+}
+function initState() {
+  let seed = 20261207, t = 60, clock = 14 * 3600 + 32 * 60 + 7;
+  const bars = [];
+  for (let i = 0; i < 40; i++) { const r = makeBar(seed, t); seed = r.seed; t = r.bar.t; bars.push(r.bar); }
+  const rows = [];
+  for (let i = 0; i < 12; i++) { const r = makeRow(seed, clock - i); seed = r.seed; rows.push(r.row); }
+  return { seed, clock, bars, rows, n: 0, rowSeq: 0, reports: 1, pulse: 0, since: 0, paused: false, pausedFor: 0, queries: 18420, blocked: 4630, reduced: false };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = initState();
+    this.dt = 0.5;
+    this.timer = null;
+    this.toggle = () => this.setState(p => ({ paused: !p.paused, pausedFor: 0 }));
+  }
+  componentDidMount() {
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this.dt = reduced ? 5 : 0.5;
+    if (reduced) this.setState({ reduced: true });
+    this.timer = setInterval(() => this.setState(p => this.step(p)), this.dt * 1000);
+  }
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+  step(p) {
+    const dt = this.dt;
+    const slow = dt >= 5;
+    const n = p.n + 1;
+    if (p.paused) {
+      return Object.assign({}, p, { n, since: p.since + dt, pausedFor: p.pausedFor + dt });
+    }
+    const s = Object.assign({}, p, { n, since: p.since + dt });
+    if (slow || n % 2 === 0) {
+      const r = makeRow(s.seed, s.clock);
+      s.seed = r.seed;
+      s.clock = s.clock + (slow ? 5 : 1);
+      s.rows = [r.row].concat(s.rows).slice(0, 12);
+      s.rowSeq = s.rowSeq + 1;
+      s.queries = s.queries + r.add;
+      if (r.row.res === 'Blocked') s.blocked = s.blocked + r.add;
+    }
+    if (slow || n % 3 === 0) {
+      const r = makeBar(s.seed, s.bars[s.bars.length - 1].t);
+      s.seed = r.seed;
+      s.bars = s.bars.slice(1).concat([r.bar]);
+      s.reports = s.reports + 1;
+      s.pulse = 1 - s.pulse;
+      s.since = 0;
+    }
+    return s;
+  }
+  renderVals() {
+    const s = this.state || initState();
+    const bars = s.bars.map(b => {
+      const col = 'flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;padding:0 1px;box-sizing:border-box';
+      const bar = 'position:relative;width:100%;height:' + (b.t / 1.2).toFixed(1) + '%;background:#345995;border-radius:2px 2px 0 0';
+      const ink = 'position:absolute;left:2px;right:-2px;bottom:0;height:' + b.b + '%;background:#CA1551;mix-blend-mode:multiply';
+      return { col, bar, ink };
+    });
+    const base = 'display:inline-flex;align-items:center;gap:8px;flex:0 0 112px;box-sizing:border-box;justify-content:center;padding:1px 10px;border-radius:6px;font-size:16px;font-weight:800;color:#1d2340;';
+    const rows = s.rows.map((r, i) => {
+      let chip, mark = 'display:none';
+      if (r.res === 'Allowed') chip = base + 'border:2px solid #1d2340';
+      else if (r.res === 'Cached') chip = base + 'border:2px dotted #345995;color:#345995';
+      else { chip = base + 'border:2px solid transparent'; mark = 'position:relative;display:inline-block;width:24px;height:24px;background:#345995;border-radius:3px;overflow:hidden;flex:0 0 auto'; }
+      const cls = (i === 0 && !s.reduced && s.rowSeq > 0) ? 'sl' + (s.rowSeq % 2) : '';
+      return { time: r.time, client: r.client, domain: r.domain, label: r.res, chip, mark, cls };
+    });
+    const pct = s.queries ? (s.blocked / s.queries * 100).toFixed(1) : '0.0';
+    const stale = s.paused && s.pausedFor > 10;
+    return {
+      bars, rows, stale,
+      reelCls: s.paused ? 'reel halt' : 'reel',
+      dotCls: s.paused ? 'dot' : 'dot p' + s.pulse,
+      liveLabel: s.paused ? 'Paused' : 'Live',
+      since: Math.floor(s.since) + 's',
+      queriesToday: s.queries.toLocaleString('en-US'),
+      blockedPct: pct,
+      reports: s.reports.toLocaleString('en-US'),
+      btnLabel: s.paused ? 'Resume' : 'Pause',
+      toggle: this.toggle
+    };
+  }
+}
+</script>
+</body>
+</html>
