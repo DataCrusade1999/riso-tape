@@ -124,6 +124,22 @@ describe("CallToAction", () => {
     expect(parent).not.toHaveBeenCalled();
   });
 
+  test("disabled maps to aria-disabled and blocks an asChild link too", async () => {
+    const own = vi.fn();
+    render(
+      <CallToAction asChild disabled>
+        <a href="#go" onClick={own}>
+          Go
+        </a>
+      </CallToAction>,
+    );
+    const link = screen.getByRole("link");
+    expect(link.getAttribute("aria-disabled")).toBe("true");
+    expect(link.hasAttribute("disabled")).toBe(false);
+    await userEvent.click(link);
+    expect(own).not.toHaveBeenCalled();
+  });
+
   test("asChild with the split look keeps the divided tip", () => {
     render(
       <CallToAction asChild look="split">

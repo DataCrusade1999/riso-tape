@@ -102,10 +102,13 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     children,
     type,
     onClick,
+    disabled = false,
     ...rest
   } = props;
   const loading = state === "loading";
-  const blocked = loading || rest["aria-disabled"] === true || rest["aria-disabled"] === "true";
+  // As in Button, `disabled` maps to aria-disabled: the control stays focusable, and an asChild
+  // link (where native disabled means nothing) is blocked too.
+  const blocked = loading || disabled || rest["aria-disabled"] === true || rest["aria-disabled"] === "true";
   const known = loading && typeof progress === "number" && Number.isFinite(progress);
   const pct = known ? clamp(progress) : undefined;
 
@@ -116,7 +119,7 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     "data-tone": tone === "primary" ? undefined : tone,
     "data-state": state === "idle" ? undefined : state,
     "aria-busy": loading || undefined,
-    "aria-disabled": loading || rest["aria-disabled"] || undefined,
+    "aria-disabled": loading || disabled || rest["aria-disabled"] || undefined,
     onClick,
     // Busy or aria-disabled: in the capture phase, before any child or bubble handler, a click,
     // a middle-click (auxclick, a new tab for a link) or Enter on an asChild link does nothing
