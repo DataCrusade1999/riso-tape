@@ -36,7 +36,7 @@ export const Readouts = meta.story({
 });
 
 export const Empty = meta.story({
-  render: () => <EmptyState title="No loops yet" body="Loops you start show here, newest first." action={<Button>Start a loop</Button>} />,
+  render: () => <EmptyState title="No loops yet" body="Loops you start show here, newest first." action={<Button variant="primary">Start a loop</Button>} />,
 });
 
 export const Error = meta.story({
@@ -63,7 +63,7 @@ export const Bands = meta.story({
   globals: { theme: "bands" },
   render: () => (
     <div style={{ display: "grid", gap: 24 }}>
-      <EmptyState title="No loops yet" body="Loops you start show here." action={<Button>Start a loop</Button>} />
+      <EmptyState title="No loops yet" body="Loops you start show here." action={<Button variant="primary">Start a loop</Button>} />
       <ErrorState title="We couldn't load the loops" body="Check your connection, then try again." onRetry={() => {}} focusOnMount={false} />
     </div>
   ),

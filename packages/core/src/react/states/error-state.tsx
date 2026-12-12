@@ -87,7 +87,11 @@ export function ErrorState({
         <div className="rt-error-state__body">{body}</div>
         {onRetry || homeHref ? (
           <div className="rt-error-state__actions">
-            {onRetry ? <Button onClick={onRetry}>{retryLabel}</Button> : null}
+            {onRetry ? (
+              <Button variant="primary" onClick={onRetry}>
+                {retryLabel}
+              </Button>
+            ) : null}
             {homeHref ? (
               <a className="rt-link" href={homeHref}>
                 {homeLabel}

@@ -9,7 +9,7 @@ export interface CounterProps {
   reason?: string;
   /** Change as text: "+12 in the last minute". */
   delta?: string;
-  /** Default Intl.NumberFormat for the page's language. */
+  /** Default Intl.NumberFormat("en"): fixed, so the server and the browser print the same text. Pass your own for another locale. */
   format?: (n: number) => string;
   /** Width reserved for the value, in ch, so digits roll without layout shift. */
   widthCh?: number;
@@ -20,7 +20,8 @@ export interface CounterProps {
   className?: string;
 }
 
-const defaultFormat = new Intl.NumberFormat();
+// A fixed locale: the runtime default can differ between the server and the visitor, which breaks hydration.
+const defaultFormat = new Intl.NumberFormat("en");
 
 /**
  * Counter (plan 3.17): a `dt` label and a `dd` value, so put counters in a CounterGroup (a `dl`).

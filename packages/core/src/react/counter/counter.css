@@ -58,8 +58,11 @@
     font-size: var(--rt-typography-desktop-data-xl-font-size);
   }
 
+  /* A number keeps its reading order inside right-to-left text. */
   .rt-counter__digits {
     display: inline-flex;
+    direction: ltr;
+    unicode-bidi: isolate;
   }
 
   /* One digit: a 1em-high window over a 0 to 9 strip moved by --_d. */
