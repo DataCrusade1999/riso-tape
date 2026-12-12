@@ -2,7 +2,7 @@
 
 Status: specification, version 0.1. Code is not yet written. Tokens are in `tokens/tokens.json`.
 
-riso-tape has two themes (owner, 2026-12-12). **Riso**, the original, is what sections 1 to 12 describe. **Bands**, a louder five-colour theme, is section 13, which also lists every place it departs from the Riso rules. Type, spacing, layout, motion, accessibility and the component inventory are shared. Where a rule below says "Riso", Bands follows section 13 instead.
+riso-tape has two themes (owner, 2026-12-12; the first was called Riso on the canvas until it was renamed the same day, to keep it apart from the package name). **Overprint**, the original, is what sections 1 to 12 describe. **Bands**, a louder five-colour theme, is section 13, which also lists every place it departs from the Overprint rules. Type, spacing, layout, motion, accessibility and the component inventory are shared. The Overprint theme is not the same thing as the `overprint` ground (2.11) or the `overprint.*` inks (2.1): those are parts of it. Where a rule below says "Overprint", Bands follows section 13 instead.
 
 Source of truth for the look is the canvas boards: B6 cassette, B4 components, B5L live DNS, B2 tracklist, B1 liner, B3 inks, B7 type lab. Where two drafts disagreed, the value that appears on a board won. Section 12 lists every resolved conflict.
 
@@ -18,7 +18,7 @@ Treat proposed values as drafts to confirm on a board before the component ships
 
 riso-tape is the visual and interaction system behind ashutosh-pandey.com, built to be reused by other projects. It looks like a two-colour risograph print on tape-label stock: blue and fluorescent pink ink on cool paper, dither dots, hard offset shadows, slightly misregistered type.
 
-These principles are Riso's. Bands keeps 3 and 5 to 7, the word-and-shape status rule, hard offset shadows and no blur, and replaces the rest as section 13 sets out.
+These principles are Overprint's. Bands keeps 3 and 5 to 7, the word-and-shape status rule, hard offset shadows and no blur, and replaces the rest as section 13 sets out.
 
 1. Two inks and one text ink. Blue `#0078BF` and pink `#FF48B0` print on paper `#F1F2EE`. Navy `#1D2340` and deep blue `#00558A` carry text.
 2. Pink never carries readable text and never carries information alone. It is 2.74:1 on paper. It is a fill, a shadow, a ghost, the current-page underline and a hover underline, always with a second cue (shape, word, weight or navy border).
@@ -70,7 +70,7 @@ Semantic roles (light / dark):
 | `focus.ring` | navy | paper |
 | `selected.row` | pink-tint, navy text, 6px left bar in navy (paper in dark) | same |
 
-In Riso there is no green. OK is a solid chip with the word ("On", "Up", "Live"). Bands uses neon teal for OK (13.3). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dashed border, Stale a dotted outline.
+In Overprint there is no green. OK is a solid chip with the word ("On", "Up", "Live"). Bands uses neon teal for OK (13.3). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dashed border, Stale a dotted outline.
 
 ### 2.2 Dark theme (Night stock)
 
@@ -292,7 +292,7 @@ Gaps and section gaps grow with width. Vertical rhythm inside a group does not c
 
 ### 2.11 Grounds (owner direction 2026-12-08, boards B9a–c)
 
-These are Riso's grounds. Bands has its own (13.2).
+These are Overprint's grounds. Bands has its own (13.2).
 
 Cool paper is riso-tape's own ground and the default everywhere. Every other ground is an option a site may pick per section; nothing requires them. They come from `css/grounds.css`: put `data-rt-ground="<name>"` on a section and it gets that ground's surface plus the colours for text, links, strong borders and the focus ring, and hard offset shadows sitting directly on it (`--rt-ground-text`, `--rt-ground-link`, `--rt-ground-border`, `--rt-ground-shadow`, and `--rt-ground-blend` for overprints). Cards, fields, chips and labels sitting on a ground carry `data-rt-ground-label`: it gives them a paper surface and resets every role to the paper set, so their own text and links stay navy and deep. Without it they would inherit the ground's inks (sky links on paper, for instance, are 1.72:1). Plain links (an `a` with no class) take the ground's link ink automatically; a link the site styles with its own class sets `color: var(--rt-ground-link)` itself, since a design system cannot tell a site's text-link classes from its button classes.
 
@@ -317,15 +317,15 @@ Night stock is not a ground: it is the dark theme (2.2), still unshipped.
 
 **Section rhythm (B9b).** A page may change ground from section to section, for example: hero on paper, a band of cards on `wash-blue`, a live strip on `pink`, an inverse list on `overprint`, one headline on `blue`, the footer on `sunk`. Rules: the hero and long reading stay on paper; no two neighbouring sections share a non-paper ground; at most one `pink` and one `blue` section per page; a section's ground runs the full width, edge to edge.
 
-### 2.12 Riso add-ons (owner, 2026-12-12, boards B13 to B15)
+### 2.12 Overprint add-ons (owner, 2026-12-12, boards B13 to B15)
 
-Opt-in finishes a site may put on a Riso page. None is the default, and none carries text on its own: text sits on a paper label or a navy fill on top of it.
+Opt-in finishes a site may put on a Overprint page. None is the default, and none carries text on its own: text sits on a paper label or a navy fill on top of it.
 
 - **Holo foil (B14).** A pastel holographic sheen used on real parts: a hero band, a foil-edge card, a sticker, a foil-on-hover button, a J-card spine. Picked: the applied set ("foil on real parts").
-- **Duo prism (B15).** Prism shards cut from the two Riso inks and their tints. Picked: **Shard bands**, the shards laid as diagonal bands. Fine shards, double prism, overprint crystal and night prism stay opt-in. Navy on the lightest shard tints is 8.9 or better; text still sits on a label.
+- **Duo prism (B15).** Prism shards cut from the two Overprint inks and their tints. Picked: **Shard bands**, the shards laid as diagonal bands. Fine shards, double prism, overprint crystal and night prism stay opt-in. Navy on the lightest shard tints is 8.9 or better; text still sits on a label.
 - **Loud grounds (B13).** Glitter, foil and coloured-stock grounds with twinkling specks. Still in review; not part of the system yet.
 
-Foil and prism are the one sanctioned exception to "no gradient washes" in Riso: they are hard-stop or sheen finishes on named parts, never a page wash behind text. Their sparkle moves only on hover, and not at all under reduced motion.
+Foil and prism are the one sanctioned exception to "no gradient washes" in Overprint: they are hard-stop or sheen finishes on named parts, never a page wash behind text. Their sparkle moves only on hover, and not at all under reduced motion.
 
 ## 3. Components
 
@@ -634,20 +634,20 @@ Do:
 
 Don't (every item below is banned):
 
-- Cream or warm paper in Riso. The ground is cool `#F1F2EE`. (Bands has its own grounds, 13.2.)
+- Cream or warm paper in Overprint. The ground is cool `#F1F2EE`. (Bands has its own grounds, 13.2.)
 - A near-black ground with one accent colour (both themes). Dark theme is Night stock, a deep overprint blue with both inks in play.
-- Teal in Riso. (Bands uses neon teal `#03CEA4` for OK and decoration, 13.3.)
+- Teal in Overprint. (Bands uses neon teal `#03CEA4` for OK and decoration, 13.3.)
 - Instrument Serif, IBM Plex, Space Grotesk, Inter, JetBrains Mono.
 - A masthead over a 2px rule with hairline rows.
 - Tracked all-caps labels.
 - Middle-dot meta strings.
 - A "->" or arrow glyph appended to link text.
 - Numbering (01, 02, 03) on any list without a real order, including the home tracklist.
-- Gradient washes as decoration, outside the sanctioned finishes: Riso's holo foil and duo prism (2.12) and Bands' Aurora mesh, holo sheen and band stripes (13.2).
+- Gradient washes as decoration, outside the sanctioned finishes: Overprint's holo foil and duo prism (2.12) and Bands' Aurora mesh, holo sheen and band stripes (13.2).
 - Emoji.
 - A generic SaaS card kit.
 - Chakra.
-- In Riso: pink text, red text on paper, or pink as the only indicator. In Bands: coral or teal text on paper, coral for anything but failure and decoration, or any colour as the only indicator.
+- In Overprint: pink text, red text on paper, or pink as the only indicator. In Bands: coral or teal text on paper, coral for anything but failure and decoration, or any colour as the only indicator.
 - Blur shadows, glow, bounce easing.
 - A third display face on a page, or a display face for body text, buttons, labels or navigation.
 - 3D that carries information not present in HTML, or 3D on phones.
@@ -688,13 +688,13 @@ Decided 2026-12-07:
 
 Decided 2026-12-12 (owner; every board marked Picked on the canvas):
 
-1. riso-tape has two themes, Riso and Bands (section 13). Riso stays the default and the canonical spec; Bands is opt-in.
+1. riso-tape has two themes, Overprint and Bands (section 13). Overprint stays the default and the canonical spec; Bands is opt-in.
 2. Bands status: teal is OK, coral is failure, each always with a word and a shape. This lifts "no green" for Bands only.
 3. Bands screens use the Aurora mesh ground (B20); the other five B20 grounds ship as opt-in options.
 4. Bands call to action: lift and press with a two-layer coral and teal shadow, plus an optional sticker (B18). Bands loading: a progress fill with the sticker waiting (B19).
 5. Bands palette cuts: Full bands, Nile night and Band rule (B16), and every B17 variant, chosen by context.
-6. Riso add-ons: holo foil on real parts (B14) and duo prism Shard bands (B15), opt-in (2.12).
-7. Where each theme fits (Showcase, S1 to S6): Riso for long reading, calm dashboards under load and printed matter; Bands for launches, onboarding and celebration, drops, toasts and friendly errors.
+6. Overprint add-ons: holo foil on real parts (B14) and duo prism Shard bands (B15), opt-in (2.12).
+7. Where each theme fits (Showcase, S1 to S6): Overprint for long reading, calm dashboards under load and printed matter; Bands for launches, onboarding and celebration, drops, toasts and friendly errors.
 8. The canvas compares the themes in paired rows by topic, with each theme's extras listed on the page; the strict one-to-one comparison was dropped in favour of showing each theme's strengths.
 
 Still open. Each question states the spec's default, which is the current decision until changed:
@@ -754,13 +754,13 @@ Still open. Each question states the spec's default, which is the current decisi
 
 ## 13. Bands theme (owner, 2026-12-12, boards B16 to B20, S4 to S6)
 
-Bands is riso-tape's second theme: loud, warm and charming where Riso is quiet and printed. It is built to be clicked: launches, onboarding, celebrations, drops, toasts and friendly errors (Showcase S4 to S6). Riso stays the better choice for long reading, dense dashboards and print (S1 to S3). A site picks one theme per page, or uses Bands for marketing moments inside a Riso product.
+Bands is riso-tape's second theme: loud, warm and charming where Overprint is quiet and printed. It is built to be clicked: launches, onboarding, celebrations, drops, toasts and friendly errors (Showcase S4 to S6). Overprint stays the better choice for long reading, dense dashboards and print (S1 to S3). A site picks one theme per page, or uses Bands for marketing moments inside a Overprint product.
 
 Bands is drawn on the canvas but not yet in the tokens or the code. Until it is (STATUS planned work), the values below are the board values and the contrast figures are computed from them, not gated.
 
 ### 13.1 Palette
 
-The five band inks, plus navy and paper from Riso:
+The five band inks, plus navy and paper from Overprint:
 
 | Colour | Hex | Role |
 |---|---|---|
@@ -804,9 +804,9 @@ Contrast (WCAG 2.x, computed from the board values):
 
 These grounds are the sanctioned gradients in Bands. Text never sits on a band stripe or on a gradient edge it has not been checked against; it sits on navy-safe colour or on a paper panel.
 
-### 13.3 Rules that differ from Riso
+### 13.3 Rules that differ from Overprint
 
-| Riso rule | In Bands |
+| Overprint rule | In Bands |
 |---|---|
 | Two inks, blue and pink | Five band inks plus the Aurora colours (13.1) |
 | Cool paper ground | Aurora mesh by default; paper is the panel colour |
@@ -823,9 +823,9 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 - **Call to action (B18).** Lift and press: ultraviolet fill (or magenta), paper text, 3px navy border, shadow `4px 4px 0 coral, 8px 8px 0 teal`; hover lifts 2px and grows the shadow to 6 and 12; press moves 4px and drops the shadow. Optional **sticker**: a gold pill with navy text, tilted 9 degrees, that wiggles twice on hover (still under reduced motion). The other B18 looks (idle nudge, sheen, band slide with blended colours on hover, arrow, colour cycle, split) ship as opt-in.
 - **Loading (B19).** Progress fill with the sticker waiting: the button becomes a bar that fills with the bands while a percentage counts up and the sticker stays on its corner. Under reduced motion it shows a still 62% fill. The whole run: rest, pressed, loading, done ("You're in" with a tick), failed (coral fill, navy text, triangle).
 - **Panels.** Paper, 3px navy border, 10 to 14px radius, the two-layer bubblegum and ultraviolet shadow.
-- **Status.** As Riso's StatusBadge, recoloured: Live teal fill with navy word, Down coral fill with navy word and square, Paused Nile outline, Stale dotted navy, Cached dashed Nile.
+- **Status.** As Overprint's StatusBadge, recoloured: Live teal fill with navy word, Down coral fill with navy word and square, Paused Nile outline, Stale dotted navy, Cached dashed Nile.
 - **Moments (S5, S6).** Stepper of band segments, filter chips (selected: ultraviolet fill, paper text, tick), confetti in band colours (still under reduced motion), badge stickers, countdown tiles on gold, toasts with a coloured tab and a glyph (teal tick, coral triangle, ultraviolet info), a notification count on bubblegum.
 
 ### 13.5 Tokens and code
 
-Not built. Bands needs its own token set (a `[data-theme="bands"]` palette and roles), grounds, the stacked-shadow and sticker styles and a contrast table the gate checks. When it lands, `check-css-vars.mjs`'s green check must apply to Riso tokens only, since teal is a Bands colour.
+Not built. Bands needs its own token set (a `[data-theme="bands"]` palette and roles), grounds, the stacked-shadow and sticker styles and a contrast table the gate checks. When it lands, `check-css-vars.mjs`'s green check must apply to Overprint tokens only, since teal is a Bands colour.

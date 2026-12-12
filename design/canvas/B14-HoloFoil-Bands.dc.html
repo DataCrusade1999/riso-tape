@@ -22,7 +22,7 @@ a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
 </style>
 </helmet>
 <div style="position: relative; border-top: 16px solid transparent; border-image: linear-gradient(90deg,#03CEA4 0 20%,#EAC435 20% 40%,#FB4D3D 40% 60%,#CA1551 60% 80%,#345995 80%) 1; width: 1440px; min-height: 1960px; box-sizing: border-box; padding: 56px 64px 64px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 40px">
-<p style="position: absolute; top: 20px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340">Bands twin of B14: same layout and parts, Riso inks swapped for Bands (blue to Nile, pink to magenta, red to coral, OK to teal). Contrast figures in the copy are Riso's.</p>
+<p style="position: absolute; top: 20px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340">Bands twin of B14: same layout and parts, Overprint inks swapped for Bands (blue to Nile, pink to magenta, red to coral, OK to teal). Contrast figures in the copy are Overprint's.</p>
   <header style="display: flex; flex-direction: column; gap: 12px; max-width: 920px">
     <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Holo foil, explored</h1>
     <p style="margin: 0; font-size: 19px; line-height: 1.5">Six foils, then the foil on real parts. Every light foil keeps navy text above 10:1 on its darkest stop; the oil-slick foil is the dark one and takes paper text. The sheen and drift are decoration and stop under reduced motion.</p>
@@ -123,7 +123,7 @@ class Component extends DCLogic {
     const oil = ['#172843', '#29072f', '#29072f', '#29072f', '#172843'];
     const foils = [
       F('Rainbow', rainbow, lin(rainbow), '#1d2340', 'Navy 11.12+', 'The B13 foil: magenta, teal, lilac, cream. Loudest of the light ones.'),
-      F('Riso duo', duo, lin(duo), '#1d2340', 'Navy 10.76+', 'Only tints of our two inks, so no new hue enters the system. The on-brand pick.'),
+      F('Overprint duo', duo, lin(duo), '#1d2340', 'Navy 10.76+', 'Only tints of our two inks, so no new hue enters the system. The on-brand pick.'),
       F('Pearl', pearl, lin(pearl), '#1d2340', 'Navy 13.65+', 'Near-white opal with a strong sheen. Shines without shouting; safe under body copy.', {}),
       F('Prism shards', prism, 'conic-gradient(from 30deg at 30% 40%,#f4c0b9 0 60deg,#aae7d8 60deg 130deg,#e5b0bf 130deg 200deg,#efe4b7 200deg 270deg,#b8c4d3 270deg 360deg);', '#1d2340', 'Navy 10.27+', 'Hard-edged facets, like cut holographic card. Static; only the sheen moves.'),
       F('Glitter foil', rainbow, lin(rainbow), '#1d2340', 'Navy 11.12+', 'Rainbow foil with white, magenta and blue glitter. Party mode: a launch band, a sticker.', { glitter: true }),

@@ -11,7 +11,7 @@ WCAG 2.2 level AA is the floor. riso-tape is stricter in a few places:
 | Target size | 24 by 24px (2.5.8) | 44px on desktop, 48px on a coarse pointer or at 600px and below (`--rt-target-min-*`) |
 | Focus indicator | Visible (2.4.7), not hidden by sticky content (2.4.11) | One 3px ring in `--rt-color-focus-ring`, at least 3:1 against the ground it sits on |
 | Text contrast | 4.5:1, or 3:1 at large sizes | The gated pairs in `DESIGN.md` 2.3. Federal blue text only at 24px, or 18.67px bold. Pink never carries text |
-| Use of colour | Not the only cue (1.4.1) | Every status has a word and a shape. Red (Riso) and coral (Bands) are only for failures and destructive actions; teal is Bands' OK. Pink, or any colour, is never the only indicator |
+| Use of colour | Not the only cue (1.4.1) | Every status has a word and a shape. Red (Overprint) and coral (Bands) are only for failures and destructive actions; teal is Bands' OK. Pink, or any colour, is never the only indicator |
 | Motion | Pause, stop or hide anything that moves for more than 5s (2.2.2); no flashes (2.3.1) | A reduced-motion path for everything that moves (`DESIGN.md` 5). Nothing flashes more than 3 times a second |
 
 ## Checklist for each component
