@@ -29,7 +29,7 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | Components | B4 Overview, B10 Buttons, B11 Status, B12 Loading | twins (recoloured, in review) | Overprint components; Bands status is teal OK, coral failure |
 | | | B18 Call-to-action buttons | Bands extra: lift and press, with an optional sticker |
 | | | B19 Call-to-action loading | Bands extra: progress fill with the sticker waiting |
-| | | B21 Components on Aurora (in review) | The B10 to B12 twins redrawn on Aurora with paper panels, stacked shadows and the `[data-theme="bands"]` roles; panel, status and loading options for the owner to pick (#197) |
+| | | B21 Components on Aurora | Picked (2026-12-12): the B10 to B12 twins on Aurora, replacing the plain recolours. Option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins |
 | Screens | B1 Liner, B2 Tracklist, B5 DNS tool, B5L Live DNS, B6 Cassette | twins on Aurora | Bands screens use the Aurora mesh ground |
 | | | B20 Ground options | Aurora mesh picked; Lilac pop, Tangerine, Ultraviolet, Holo sheen and Full-band stripes stay opt-in |
 
