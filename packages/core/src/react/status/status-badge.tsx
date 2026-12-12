@@ -20,6 +20,11 @@ export interface StatusBadgeProps extends ComponentProps<"span"> {
   size?: "badge" | "chip";
   /** Replaces the glyph (LiveStatusBadge passes the beating dot). */
   glyph?: ReactNode;
+  /**
+   * The sticker form (board B21): tilted a few degrees with a hard shadow, for launch and
+   * onboarding pages, not dashboards. Still: it never moves. Default false.
+   */
+  sticker?: boolean;
 }
 
 /**
@@ -27,9 +32,9 @@ export interface StatusBadgeProps extends ComponentProps<"span"> {
  * none relies on colour. Static and server-safe: no role. For a badge that changes live, use
  * LiveStatusBadge.
  */
-export function StatusBadge({ status, label, size = "badge", glyph, className, ...rest }: StatusBadgeProps): JSX.Element {
+export function StatusBadge({ status, label, size = "badge", glyph, sticker = false, className, ...rest }: StatusBadgeProps): JSX.Element {
   return (
-    <span {...rest} className={cx("rt-status", className)} data-status={status} data-size={size}>
+    <span {...rest} className={cx("rt-status", className)} data-status={status} data-size={size} data-sticker={sticker ? "" : undefined}>
       {glyph ?? <StatusGlyph status={status} className="rt-status__glyph" />}
       <span className="rt-status__word">{label ?? STATUS_WORDS[status]}</span>
     </span>

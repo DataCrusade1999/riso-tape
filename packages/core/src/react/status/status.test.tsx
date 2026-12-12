@@ -49,6 +49,20 @@ describe("StatusBadge", () => {
     expect(new Set(shapes).size).toBe(STATUSES.length);
   });
 
+  test("Live carries both the dot and the Bands tick, the CSS shows one per theme", () => {
+    const { container } = render(<StatusBadge status="live" />);
+    expect(container.querySelector(".rt-glyph-dot")).not.toBeNull();
+    expect(container.querySelector(".rt-glyph-tick")).not.toBeNull();
+  });
+
+  test("sticker sets data-sticker, off by default", async () => {
+    const { container, rerender } = render(<StatusBadge status="down" />);
+    expect(container.querySelector(".rt-status")!.hasAttribute("data-sticker")).toBe(false);
+    rerender(<StatusBadge status="down" sticker />);
+    expect(container.querySelector(".rt-status")!.hasAttribute("data-sticker")).toBe(true);
+    await expectNoA11yViolations(container);
+  });
+
   test("label replaces the word (Stale with its age); size chip", () => {
     const { container } = render(<StatusBadge status="stale" label="Stale, 3 min" size="chip" />);
     const badge = container.querySelector(".rt-status")!;

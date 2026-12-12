@@ -1,0 +1,33 @@
+/* Panel (DESIGN.md 13.4, board B21): paper, a strong navy border and a hard shadow. Overprint
+   uses its single panel shadow; Bands stacks two layers (never more) and rounds the corners. */
+@layer riso-tape.components {
+  .rt-panel {
+    box-sizing: border-box;
+    padding: var(--rt-space-24);
+    border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    box-shadow: var(--rt-shadow-panel);
+  }
+
+  :where([data-theme="bands"]) .rt-panel {
+    border-radius: var(--rt-radius-lg);
+    box-shadow: var(--rt-shadow-stacked);
+  }
+
+  /* An attribute outranks the :where() theme rule above, so these win in both themes. */
+  .rt-panel[data-shadow="single"] {
+    box-shadow: var(--rt-shadow-hover-secondary);
+  }
+
+  .rt-panel[data-shadow="nested"] {
+    box-shadow: 4px 4px 0 var(--rt-color-border-strong);
+  }
+
+  @media (forced-colors: active) {
+    .rt-panel {
+      border-color: CanvasText;
+    }
+  }
+}

@@ -10,6 +10,8 @@ export function StatusGlyph({ status, className }: { status: Status; className: 
       return (
         <svg {...common}>
           <circle className="rt-glyph-dot" cx="7" cy="7" r="5.5" strokeWidth="2" />
+          {/* Bands (DESIGN.md 13.4) shows a tick on the teal fill instead of the dot; the CSS picks one. */}
+          <path className="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" strokeWidth="2.5" />
         </svg>
       );
     case "paused":

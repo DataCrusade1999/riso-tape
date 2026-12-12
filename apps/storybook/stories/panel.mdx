@@ -1,0 +1,30 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./panel.stories";
+
+<Meta of={Stories} />
+
+# Panel
+
+A framed block of content: paper, a 3px navy border and a hard shadow. Server-safe.
+
+<Canvas of={Stories.Overprint} />
+
+## When to use
+
+- A dashboard tile, a form group or any block that sits on a ground other than plain paper. In Bands every block of content on Aurora or another loud ground sits on a panel (`DESIGN.md` 13.2).
+- `shadow="theme"` (default): Overprint's single blue panel shadow; in Bands the two-layer bubblegum and ultraviolet stack (board B21).
+- `shadow="single"`: one layer in the theme's secondary shadow colour (ultraviolet in Bands), for dense dashboards where many panels sit together.
+- `shadow="nested"`: a small navy shadow, for a panel inside another panel.
+
+<Canvas of={Stories.Bands} />
+
+## When not to use
+
+- Don't stack a third shadow layer: Bands allows two at most.
+- Don't wrap a whole page in a panel; the page ground carries it.
+
+## States
+
+Not interactive: no hover, focus, press, disabled or loading state. Name a panel that holds a heading with `aria-labelledby`.
+
+<Controls />
