@@ -50,7 +50,8 @@ describe("CallToAction", () => {
     expect(container.querySelector(".rt-cta__pct")!.textContent).toBe("62%");
     const bar = container.querySelector<HTMLElement>(".rt-cta__bar")!;
     expect(bar.hasAttribute("data-known")).toBe(true);
-    expect(bar.style.inlineSize).toBe("62%");
+    expect(bar.style.getPropertyValue("--_pct")).toBe("62%");
+    expect(bar.querySelector(".rt-band-strip")!.hasAttribute("data-run")).toBe(false);
     expect(screen.getByRole("status").textContent).toBe("Saving");
     await userEvent.click(button);
     expect(onClick).not.toHaveBeenCalled();
@@ -60,6 +61,7 @@ describe("CallToAction", () => {
     const { container } = render(<CallToAction state="loading">Save</CallToAction>);
     expect(container.querySelector(".rt-cta__pct")).toBeNull();
     expect(container.querySelector(".rt-cta__bar")!.hasAttribute("data-known")).toBe(false);
+    expect(container.querySelector(".rt-cta__bar .rt-band-strip")!.hasAttribute("data-run")).toBe(true);
     expect(screen.getByRole("status").textContent).toBe("Working");
   });
 
@@ -76,6 +78,38 @@ describe("CallToAction", () => {
     expect(container.querySelector("button")!.getAttribute("data-state")).toBe("failed");
     expect(container.querySelector("button")!.textContent).toBe("Failed, try again");
     expect(container.querySelector(".rt-cta__glyph path")!.getAttribute("d")).toMatch(/^M10 2/);
+  });
+
+  test("aria-disabled or loading: the click reaches neither onClick nor a parent", async () => {
+    const onClick = vi.fn();
+    const parent = vi.fn();
+    const { rerender } = render(
+      <div onClick={parent}>
+        <CallToAction aria-disabled onClick={onClick}>
+          Go
+        </CallToAction>
+      </div>,
+    );
+    await userEvent.click(screen.getByRole("button"));
+    rerender(
+      <div onClick={parent}>
+        <CallToAction state="loading" onClick={onClick}>
+          Go
+        </CallToAction>
+      </div>,
+    );
+    await userEvent.click(screen.getByRole("button"));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(parent).not.toHaveBeenCalled();
+  });
+
+  test("sheen and slide render their parts only when idle", () => {
+    const { container, rerender } = render(<CallToAction look="sheen">Go</CallToAction>);
+    expect(container.querySelector(".rt-cta__sheen")).not.toBeNull();
+    rerender(<CallToAction look="slide">Go</CallToAction>);
+    expect(container.querySelector(".rt-cta__slide .rt-band-strip")).not.toBeNull();
+    rerender(<CallToAction look="slide" state="done">Go</CallToAction>);
+    expect(container.querySelector(".rt-cta__slide")).toBeNull();
   });
 
   test("asChild renders the link with the look", () => {

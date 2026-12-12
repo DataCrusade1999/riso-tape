@@ -12,6 +12,7 @@ import {
   useEffect,
   useId,
 } from "react";
+import { BandStrip } from "../internal/band-strip";
 import { cx } from "../internal/cx";
 
 export type ButtonVariant = "primary" | "secondary" | "deep" | "ghost" | "danger" | "quiet-danger";
@@ -200,7 +201,12 @@ export function Button(props: ButtonProps): JSX.Element {
             <span />
           </span>
         ) : null}
-        {loading && loader === "bar" ? <span className="rt-button__bar" aria-hidden="true" /> : null}
+        {loading && loader === "bar" ? (
+          <span className="rt-button__bar" aria-hidden="true">
+            {/* Shown only under Bands (button.css): the band-fill bar. */}
+            <BandStrip run />
+          </span>
+        ) : null}
       </button>
       {/* Outside the button: a button's children are presentational, and a name change on a
           focused button is not reliably announced. Always present, so the change is spoken. */}

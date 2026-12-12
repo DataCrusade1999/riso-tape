@@ -1,6 +1,7 @@
 "use client";
 import { Slot } from "radix-ui";
-import type { ComponentProps, JSX, MouseEvent, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, JSX, MouseEvent, ReactNode } from "react";
+import { BandStrip } from "../internal/band-strip";
 import { cx } from "../internal/cx";
 
 /** Board B18 looks. "lift" is the picked default; the others are opt-in. */
@@ -98,6 +99,7 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     ...rest
   } = props;
   const loading = state === "loading";
+  const blocked = loading || rest["aria-disabled"] === true || rest["aria-disabled"] === "true";
   const known = loading && typeof progress === "number" && Number.isFinite(progress);
   const pct = known ? clamp(progress) : undefined;
 
@@ -109,9 +111,11 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     "data-state": state === "idle" ? undefined : state,
     "aria-busy": loading || undefined,
     "aria-disabled": loading || rest["aria-disabled"] || undefined,
+    // Busy or aria-disabled: the click does nothing here and reaches no parent handler.
     onClick: (event: MouseEvent<HTMLButtonElement>) => {
-      if (loading) {
+      if (blocked) {
         event.preventDefault();
+        event.stopPropagation();
         return;
       }
       onClick?.(event);
@@ -124,11 +128,26 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     </span>
   ) : null;
 
+  const sheen =
+    look === "sheen" ? (
+      <span className="rt-cta__sheen" aria-hidden="true">
+        <span />
+      </span>
+    ) : null;
+  const slide =
+    look === "slide" ? (
+      <span className="rt-cta__bar rt-cta__slide" aria-hidden="true">
+        <BandStrip run />
+      </span>
+    ) : null;
+
   if (asChild) {
     return (
       <Slot.Root {...shared}>
+        {sheen}
         <Slot.Slottable>{children}</Slot.Slottable>
         {look === "arrow" || look === "split" ? <Arrow /> : null}
+        {slide}
         {stickerEl}
       </Slot.Root>
     );
@@ -138,6 +157,7 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
   return (
     <>
       <button {...shared} type={type ?? "button"}>
+        {state === "idle" ? sheen : null}
         {state === "done" ? <Tick /> : state === "failed" ? <Triangle /> : null}
         <span className="rt-cta__label">{label}</span>
         {known ? <span className="rt-cta__pct">{pct}%</span> : null}
@@ -146,13 +166,16 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
             <Arrow />
           </span>
         ) : null}
+        {state === "idle" ? slide : null}
         {loading ? (
           <span
             className="rt-cta__bar"
             data-known={known ? "" : undefined}
-            style={known ? { inlineSize: `${pct}%` } : undefined}
+            style={known ? ({ "--_pct": `${pct}%` } as CSSProperties) : undefined}
             aria-hidden="true"
-          />
+          >
+            <BandStrip run={!known} />
+          </span>
         ) : null}
         {stickerEl}
       </button>

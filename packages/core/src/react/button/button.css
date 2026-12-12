@@ -184,10 +184,19 @@
 
   /* Bands (DESIGN.md 13.4, board B21): the bar is the band fill, the five bands running along the
      whole bottom edge; a still 62% fill under reduced motion. */
+  .rt-button__bar > .rt-band-strip {
+    display: none;
+  }
+
   :where([data-theme="bands"]) .rt-button__bar {
     inline-size: 100%;
-    background: linear-gradient(90deg, var(--rt-band-teal), var(--rt-band-gold), var(--rt-band-coral), var(--rt-band-magenta), var(--rt-band-nile), var(--rt-band-teal)) 0 0 / 200px 100% repeat-x;
-    animation: rt-button-band 900ms var(--rt-motion-easing-linear) infinite;
+    overflow: hidden;
+    background-color: transparent;
+    animation: none;
+  }
+
+  :where([data-theme="bands"]) .rt-button__bar > .rt-band-strip {
+    display: flex;
   }
 
   /* Loader: three 6px squares after the label, filling in over 900ms. */
@@ -313,16 +322,6 @@
   :where([data-theme="bands"]) [data-reduce-motion="true"] .rt-button__bar,
   :where([data-theme="bands"][data-reduce-motion="true"]) .rt-button__bar {
     inline-size: 62%;
-  }
-}
-
-@keyframes rt-button-band {
-  from {
-    background-position: 0 0;
-  }
-
-  to {
-    background-position: 200px 0;
   }
 }
 

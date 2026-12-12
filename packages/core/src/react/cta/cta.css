@@ -12,8 +12,6 @@
     --_s4: var(--rt-color-border-strong);
     --_sticker-bg: var(--rt-color-surface-raised);
     --_tip-fg: var(--rt-paper-base);
-    --_bands: linear-gradient(90deg, var(--rt-ink-blue) 0 50%, var(--rt-ink-pink) 50%);
-    --_run: linear-gradient(90deg, var(--rt-ink-blue) 0 50%, var(--rt-ink-pink) 50%);
     --_shadow-rest: 4px 4px 0 var(--_s1), 8px 8px 0 var(--_s2);
     --_shadow-hover: 6px 6px 0 var(--_s1), 12px 12px 0 var(--_s2);
     position: relative;
@@ -47,8 +45,6 @@
     --_s4: var(--rt-band-magenta);
     --_sticker-bg: var(--rt-band-gold);
     --_tip-fg: var(--rt-ink-navy);
-    --_bands: linear-gradient(90deg, var(--rt-band-teal), var(--rt-band-gold), var(--rt-band-coral), var(--rt-band-magenta), var(--rt-band-nile));
-    --_run: linear-gradient(90deg, var(--rt-band-teal), var(--rt-band-gold), var(--rt-band-coral), var(--rt-band-magenta), var(--rt-band-nile), var(--rt-band-teal));
     border-radius: var(--rt-radius-lg);
   }
 
@@ -124,20 +120,21 @@
     cursor: progress;
   }
 
+  /* The bar holds a band strip (styles/band-strip.css) and shows it up to --_pct. */
   .rt-cta__bar {
+    --_pct: 100%;
     position: absolute;
     inset-block-end: 0;
-    inset-inline-start: 0;
-    inline-size: 100%;
+    inset-inline: 0;
     block-size: 7px;
-    background: var(--_run) 0 0 / 200px 100% repeat-x;
-    animation: rt-cta-run 900ms var(--rt-motion-easing-linear) infinite;
+    overflow: hidden;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+    clip-path: inset(0 calc(100% - var(--_pct)) 0 0);
   }
 
   .rt-cta__bar[data-known] {
-    background: var(--_bands);
-    animation: none;
-    transition: inline-size var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
+    transition: clip-path var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
   }
 
   .rt-cta[data-state="failed"] {
@@ -151,41 +148,43 @@
     animation: rt-cta-nudge 1100ms var(--rt-motion-easing-standard) 1s 3;
   }
 
-  .rt-cta[data-look="sheen"]::after,
-  .rt-cta[data-look="slide"]::after {
-    content: "";
+  /* Sheen: a hard-edged, skewed paper band at 38% that crosses the label (no gradient), clipped
+     to the button by its own box so the sticker can still overhang the corner. */
+  .rt-cta__sheen {
     position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
     pointer-events: none;
   }
 
-  .rt-cta[data-look="sheen"]::after {
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--rt-paper-base) 38%, transparent) 50%, transparent 65%) 170% 0 / 250% 100% no-repeat;
+  .rt-cta__sheen > span {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 24%;
+    background-color: color-mix(in srgb, var(--rt-paper-base) 38%, transparent);
+    transform: translateX(-150%) skewX(-15deg);
     animation: rt-cta-sheen 1400ms var(--rt-motion-easing-standard) 800ms 3;
   }
 
-  .rt-cta[data-look="slide"]::after {
-    inset-block-end: 0;
-    inset-inline-start: 0;
-    inline-size: 0;
-    block-size: 7px;
-    background: var(--_run) 0 0 / 200px 100% repeat-x;
-    transition: inline-size 300ms var(--rt-motion-easing-standard);
+  /* Slide: the band strip grows in under the label on hover or focus. */
+  .rt-cta__slide {
+    --_pct: 0%;
+    transition: clip-path 300ms var(--rt-motion-easing-standard);
   }
 
-  .rt-cta[data-look="slide"]:focus-visible::after {
-    inline-size: 100%;
+  .rt-cta:focus-visible .rt-cta__slide {
+    --_pct: 100%;
   }
 
   @media (hover: hover) {
-    .rt-cta[data-look="sheen"]:hover::after {
-      animation: rt-cta-sheen 900ms var(--rt-motion-easing-standard) 1;
+    .rt-cta:hover .rt-cta__sheen > span {
+      animation: rt-cta-sheen-again 900ms var(--rt-motion-easing-standard) 1;
     }
 
-    .rt-cta[data-look="slide"]:hover::after {
-      inline-size: 100%;
-      animation: rt-cta-run 700ms var(--rt-motion-easing-linear) infinite;
+    .rt-cta[data-look="slide"]:hover .rt-cta__slide {
+      --_pct: 100%;
     }
 
     .rt-cta[data-look="arrow"]:hover .rt-cta__arrow {
@@ -232,16 +231,12 @@
       box-shadow: none;
     }
 
-    .rt-cta__bar {
-      forced-color-adjust: none;
-      background: CanvasText;
-    }
   }
 
   /* Reduced motion: no lift, press, wiggle or sweep; the unknown bar is a still 62% fill. */
   @media (prefers-reduced-motion: reduce) {
     .rt-cta,
-    .rt-cta::after,
+    .rt-cta__sheen > span,
     .rt-cta__sticker,
     .rt-cta__arrow,
     .rt-cta__tip,
@@ -255,14 +250,13 @@
       transform: none;
     }
 
-    .rt-cta__bar:not([data-known]) {
-      inline-size: 62%;
-      background: var(--_bands);
+    .rt-cta__bar:not([data-known], .rt-cta__slide) {
+      --_pct: 62%;
     }
   }
 
   [data-reduce-motion="true"] .rt-cta,
-  [data-reduce-motion="true"] .rt-cta::after,
+  [data-reduce-motion="true"] .rt-cta__sheen > span,
   [data-reduce-motion="true"] .rt-cta__sticker,
   [data-reduce-motion="true"] .rt-cta__arrow,
   [data-reduce-motion="true"] .rt-cta__tip,
@@ -276,9 +270,8 @@
     transform: none;
   }
 
-  [data-reduce-motion="true"] .rt-cta__bar:not([data-known]) {
-    inline-size: 62%;
-    background: var(--_bands);
+  [data-reduce-motion="true"] .rt-cta__bar:not([data-known], .rt-cta__slide) {
+    --_pct: 62%;
   }
 }
 
@@ -290,16 +283,6 @@
 
   50% {
     transform: rotate(-6deg) scale(1.08);
-  }
-}
-
-@keyframes rt-cta-run {
-  from {
-    background-position: 0 0;
-  }
-
-  to {
-    background-position: 200px 0;
   }
 }
 
@@ -318,11 +301,21 @@
 
 @keyframes rt-cta-sheen {
   from {
-    background-position: 170% 0;
+    transform: translateX(-150%) skewX(-15deg);
   }
 
   to {
-    background-position: -70% 0;
+    transform: translateX(520%) skewX(-15deg);
+  }
+}
+
+@keyframes rt-cta-sheen-again {
+  from {
+    transform: translateX(-150%) skewX(-15deg);
+  }
+
+  to {
+    transform: translateX(520%) skewX(-15deg);
   }
 }
 

@@ -1,0 +1,79 @@
+/* The band strip (internal/band-strip.tsx): solid band segments for the call to action's bar and
+   slide, and Button's band-fill loader under Bands. Hard stops only, no gradient. */
+@layer riso-tape.components {
+  .rt-band-strip {
+    --_band-1: var(--rt-ink-blue);
+    --_band-2: var(--rt-ink-pink);
+    --_band-3: var(--rt-ink-blue);
+    --_band-4: var(--rt-ink-pink);
+    --_band-5: var(--rt-ink-blue);
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    inline-size: 200%;
+  }
+
+  :where([data-theme="bands"]) .rt-band-strip {
+    --_band-1: var(--rt-band-teal);
+    --_band-2: var(--rt-band-gold);
+    --_band-3: var(--rt-band-coral);
+    --_band-4: var(--rt-band-magenta);
+    --_band-5: var(--rt-band-nile);
+  }
+
+  .rt-band-strip > span {
+    flex: 1 1 0;
+  }
+
+  .rt-band-strip > span:nth-child(5n + 1) {
+    background-color: var(--_band-1);
+  }
+
+  .rt-band-strip > span:nth-child(5n + 2) {
+    background-color: var(--_band-2);
+  }
+
+  .rt-band-strip > span:nth-child(5n + 3) {
+    background-color: var(--_band-3);
+  }
+
+  .rt-band-strip > span:nth-child(5n + 4) {
+    background-color: var(--_band-4);
+  }
+
+  .rt-band-strip > span:nth-child(5n) {
+    background-color: var(--_band-5);
+  }
+
+  .rt-band-strip[data-run] {
+    animation: rt-band-run 1800ms var(--rt-motion-easing-linear) infinite;
+  }
+
+  @media (forced-colors: active) {
+    .rt-band-strip > span {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-band-strip[data-run] {
+      animation: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-band-strip[data-run] {
+    animation: none;
+  }
+}
+
+@keyframes rt-band-run {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
