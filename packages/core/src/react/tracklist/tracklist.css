@@ -21,7 +21,8 @@
     min-block-size: 64px;
     padding-block: var(--rt-component-tracklist-row-padding-y);
     padding-inline: var(--rt-space-8);
-    color: var(--rt-color-text-primary);
+    /* The section's text role: a ground sets it, paper inherits the page's primary ink. */
+    color: inherit;
     text-decoration: none;
   }
 
@@ -80,6 +81,11 @@
     margin-block-start: var(--rt-space-4);
     font-family: var(--rt-font-family-text);
     font-size: var(--rt-component-tracklist-desc-size);
+  }
+
+  /* The description takes the free space, so a status tag sits at the row's end. */
+  .rt-tracklist__description {
+    flex: 1 1 auto;
   }
 
   /* "Sign in": navy border and navy text (deep text on the bar fails contrast, DESIGN.md 2.3). */

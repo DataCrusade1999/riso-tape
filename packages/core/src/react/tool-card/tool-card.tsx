@@ -51,8 +51,10 @@ export function ToolCard({ title, description, status, href, loading = false, he
     <LinkTag {...rest} href={href} className={cx("rt-tool-card", className)} data-tool={tool} data-status={status}>
       <span className="rt-tool-card__header">{header}</span>
       <span className="rt-tool-card__body">
-        <span className="rt-tool-card__title">{title}</span>
-        {tag ? <span className="rt-tool-card__tag"> {tag}</span> : null}
+        <span className="rt-tool-card__title-row">
+          <span className="rt-tool-card__title">{title}</span>
+          {tag ? <span className="rt-tool-card__tag"> {tag}</span> : null}
+        </span>
         <span className="rt-tool-card__description">{description}</span>
       </span>
     </LinkTag>

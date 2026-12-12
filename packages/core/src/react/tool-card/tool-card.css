@@ -49,6 +49,19 @@
     padding: var(--rt-component-card-body-padding);
   }
 
+  /* The title and the status tag share a row: the tag at the top right. */
+  .rt-tool-card__title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--rt-space-8);
+    inline-size: 100%;
+  }
+
+  .rt-tool-card__tag {
+    flex: none;
+  }
+
   .rt-tool-card__title {
     font-size: var(--rt-component-card-title-size);
     font-weight: 800;
