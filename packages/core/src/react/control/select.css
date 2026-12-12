@@ -1,0 +1,203 @@
+/* Select (DESIGN.md 3.5 and 13.4, plan 3.6, board B23): the trigger, the Radix list on desktop,
+   the phone's own picker (only the trigger styled). */
+@layer riso-tape.components {
+  .rt-select .rt-field__control {
+    align-items: center;
+  }
+
+  .rt-select__trigger {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rt-space-8);
+    inline-size: 100%;
+    min-block-size: var(--_target);
+    padding: 0 var(--rt-component-field-padding-x) 0 14px;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-field-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: box-shadow var(--rt-motion-duration-state) var(--rt-motion-easing-out);
+  }
+
+  .rt-select__trigger[data-placeholder] {
+    color: var(--rt-color-text-secondary);
+  }
+
+  @media (hover: hover) {
+    .rt-select__trigger:hover:not(:disabled, [data-disabled]) {
+      box-shadow: 3px 3px 0 0 var(--rt-color-shadow-primary);
+    }
+  }
+
+  .rt-select__trigger:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  .rt-field[data-invalid] .rt-select__trigger {
+    border-width: var(--rt-border-width-strong);
+  }
+
+  .rt-select__trigger:disabled,
+  .rt-select__trigger[data-disabled] {
+    border-style: var(--rt-border-style-dashed);
+    border-color: var(--rt-color-border-disabled);
+    color: var(--rt-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .rt-select__chevron {
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  /* The phone's own picker: the select is the trigger, the chevron sits over it. */
+  .rt-select__native {
+    appearance: none;
+    padding-inline-end: calc(var(--rt-component-field-padding-x) * 2 + 14px);
+  }
+
+  .rt-select__native + .rt-select__chevron {
+    position: absolute;
+    inset-inline-end: var(--rt-component-field-padding-x);
+    pointer-events: none;
+  }
+
+  .rt-select .rt-field__busy {
+    inset-inline-end: calc(var(--rt-component-field-padding-x) * 2 + 14px);
+  }
+
+  /* The list. */
+  .rt-select__content {
+    box-sizing: border-box;
+    z-index: var(--rt-z-popover);
+    overflow: hidden;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-field-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    box-shadow: var(--rt-shadow-rest);
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-select__viewport {
+    padding: 6px;
+  }
+
+  .rt-select__group {
+    padding: 6px var(--rt-space-8) var(--rt-space-4);
+    color: var(--rt-color-text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .rt-select__item {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    min-block-size: 40px;
+    padding: 0 var(--rt-space-8);
+    border-radius: var(--rt-radius-sm);
+    font-size: 16px;
+    outline: var(--rt-border-width-thin) var(--rt-border-style-solid) transparent;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .rt-select__item[data-state="checked"] {
+    font-weight: 700;
+  }
+
+  .rt-select__check {
+    display: grid;
+    margin-inline-start: auto;
+  }
+
+  .rt-select__check > svg {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  .rt-select__item[data-disabled] {
+    color: var(--rt-color-text-disabled);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .rt-select__note {
+    margin-inline-start: auto;
+    font-size: 14px;
+    text-decoration: none;
+  }
+
+  /* Active row, look B (default): navy fill, paper text (Bands: ultraviolet). */
+  .rt-select__content[data-active="row"] .rt-select__item[data-highlighted] {
+    background-color: var(--rt-color-fill-primary);
+    color: var(--rt-color-fill-on-primary);
+  }
+
+  /* Look A (opt-in): the selected-row tint and a 6px bar, so it never relies on the tint. */
+  .rt-select__content[data-active="tint"] .rt-select__viewport {
+    padding-inline: 0;
+  }
+
+  .rt-select__content[data-active="tint"] .rt-select__item {
+    padding: 0 14px;
+    border-radius: 0;
+  }
+
+  .rt-select__content[data-active="tint"] .rt-select__item[data-highlighted] {
+    padding-inline-start: var(--rt-space-8);
+    border-inline-start: 6px var(--rt-border-style-solid) var(--rt-color-selected-bar);
+    background-color: var(--rt-color-selected-row);
+    color: var(--rt-color-selected-text);
+  }
+
+  /* Bands (DESIGN.md 13.4, board B23 Bands): 3px borders, rounder, the list is a panel with the
+     two-layer shadow, a bubblegum hover shadow on the trigger. */
+  :where([data-theme="bands"]) .rt-select__trigger {
+    border-width: var(--rt-border-width-strong);
+    border-radius: var(--rt-radius-lg);
+  }
+
+  @media (hover: hover) {
+    :where([data-theme="bands"]) .rt-select__trigger:hover:not(:disabled, [data-disabled]) {
+      box-shadow: 4px 4px 0 0 var(--rt-color-shadow-primary);
+    }
+  }
+
+  :where([data-theme="bands"]) .rt-select__content {
+    border-width: var(--rt-border-width-strong);
+    border-radius: 12px;
+    box-shadow: var(--rt-shadow-stacked);
+    overflow: visible;
+  }
+
+  @media (forced-colors: active) {
+    .rt-select__item[data-highlighted] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+      outline: 3px solid CanvasText;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-select__trigger {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-select__trigger {
+    transition: none;
+  }
+}

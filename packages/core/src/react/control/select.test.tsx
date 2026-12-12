@@ -1,0 +1,124 @@
+// Select (plan 3.6, board B23): the Radix list on desktop, the phone's own picker, form
+// submission for both, errors, axe and SSR.
+import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/react/axe";
+import { resetMedia, setMedia } from "../../../test/react/media";
+import { expectCleanHydration } from "../../../test/react/ssr";
+import { Select } from "./select";
+
+const PHONE = "(pointer: coarse), (max-width: 600px)";
+const OPTIONS = [
+  { value: "hour", label: "Last hour", group: "Recent" },
+  { value: "day", label: "Today", group: "Recent" },
+  { value: "week", label: "Last 7 days" },
+  { value: "custom", label: "Custom range", disabled: true },
+];
+
+afterEach(() => resetMedia());
+
+describe("Select, desktop", () => {
+  test("the label names the trigger; the list opens, groups and picks", async () => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(<Select label="Range" options={OPTIONS} placeholder="Pick a range" onValueChange={onValueChange} />);
+    const trigger = screen.getByRole("combobox", { name: "Range" });
+    expect(trigger.textContent).toContain("Pick a range");
+    expect(trigger.hasAttribute("data-placeholder")).toBe(true);
+    await user.click(trigger);
+    const list = await screen.findByRole("listbox");
+    expect(within(list).getByText("Recent").className).toContain("rt-select__group");
+    const custom = within(list).getByRole("option", { name: /Custom range/ });
+    expect(custom.getAttribute("aria-disabled")).toBe("true");
+    expect(custom.textContent).toContain("Not available");
+    await user.click(within(list).getByRole("option", { name: "Today" }));
+    expect(onValueChange).toHaveBeenCalledWith("day");
+    expect(trigger.textContent).toContain("Today");
+  });
+
+  test("the hidden native select submits the name with the form", () => {
+    render(
+      <form data-testid="form">
+        <Select label="Range" name="range" options={OPTIONS} defaultValue="week" />
+      </form>,
+    );
+    const data = new FormData(screen.getByTestId("form") as HTMLFormElement);
+    expect(data.get("range")).toBe("week");
+  });
+
+  test("error, helper and required reach the trigger", () => {
+    render(<Select label="Range" options={OPTIONS} helper="Applies to every chart." error="Choose a range first." required />);
+    const trigger = screen.getByRole("combobox", { name: /^Range ?\(required\)$/ });
+    expect(trigger.getAttribute("aria-invalid")).toBe("true");
+    const described = (trigger.getAttribute("aria-describedby") ?? "").split(" ").map((id) => document.getElementById(id)?.textContent);
+    expect(described).toEqual(["Applies to every chart.", "Choose a range first."]);
+  });
+
+  test("no options shows a disabled No options row", async () => {
+    const user = userEvent.setup();
+    render(<Select label="Host" options={[]} />);
+    await user.click(screen.getByRole("combobox", { name: "Host" }));
+    const row = within(await screen.findByRole("listbox")).getByRole("option", { name: "No options" });
+    expect(row.getAttribute("aria-disabled")).toBe("true");
+  });
+});
+
+describe("Select, phone", () => {
+  test("a coarse pointer or 600px and under swaps in the native select", () => {
+    setMedia(PHONE, true);
+    const onValueChange = vi.fn();
+    render(
+      <form data-testid="form">
+        <Select label="Range" name="range" options={OPTIONS} placeholder="Pick a range" onValueChange={onValueChange} />
+      </form>,
+    );
+    const select = screen.getByRole("combobox", { name: "Range" }) as HTMLSelectElement;
+    expect(select.tagName).toBe("SELECT");
+    expect(select.querySelector("optgroup")?.getAttribute("label")).toBe("Recent");
+    expect((select.querySelector('option[value="custom"]') as HTMLOptionElement).disabled).toBe(true);
+    act(() => {
+      select.value = "day";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    expect(onValueChange).toHaveBeenCalledWith("day");
+    expect(new FormData(screen.getByTestId("form") as HTMLFormElement).get("range")).toBe("day");
+  });
+
+  test("native={true} forces it; native={false} keeps the list on a phone", () => {
+    setMedia(PHONE, true);
+    render(
+      <>
+        <Select label="A" options={OPTIONS} native />
+        <Select label="B" options={OPTIONS} native={false} />
+      </>,
+    );
+    expect(screen.getByRole("combobox", { name: "A" }).tagName).toBe("SELECT");
+    expect(screen.getByRole("combobox", { name: "B" }).tagName).toBe("BUTTON");
+  });
+});
+
+describe("Select, both", () => {
+  test("no axe violations: desktop closed and open, and native", async () => {
+    const user = userEvent.setup();
+    const { container, unmount } = render(<Select label="Range" options={OPTIONS} defaultValue="day" error="Fix it." />);
+    await expectNoA11yViolations(container);
+    await user.click(screen.getByRole("combobox", { name: "Range" }));
+    await screen.findByRole("listbox");
+    await expectNoA11yViolations(document.body);
+    unmount();
+    setMedia(PHONE, true);
+    const native = render(<Select label="Range" options={OPTIONS} helper="Help." />);
+    await expectNoA11yViolations(native.container);
+  });
+
+  test("renders on the server and hydrates cleanly", async () => {
+    const { unmount } = await expectCleanHydration(
+      <div>
+        <Select label="Range" options={OPTIONS} placeholder="Pick a range" />
+        <Select label="Host" options={OPTIONS} defaultValue="week" native={false} />
+      </div>,
+    );
+    unmount();
+  });
+});

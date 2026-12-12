@@ -337,12 +337,14 @@ interface SelectProps {
   value?: string; defaultValue?: string; onValueChange?: (v: string) => void;
   name?: string; required?: boolean; disabled?: boolean; placeholder?: string;
   native?: "auto" | boolean;                 // default "auto": native on (pointer: coarse) or width <= 600px
+  activeLook?: "row" | "tint";               // board B23: B (default) or A
+  disabledText?: string;                     // beside a disabled row, default "Not available"
 }
 ```
 
 - Radix: `Select` on desktop (includes its hidden native select so `name` and form submission work). Native `<select>` on phone per spec 3.5 and open decision 14.
 - Switching: `useMediaQuery("(pointer: coarse), (max-width: 600px)")` through `useSyncExternalStore` whose server snapshot is `false`. The server and first client render use the Radix version, so hydration matches; on phones the tree swaps to native right after hydrate. Both variants share the same `FieldShell` and a fixed outer height so nothing shifts. A phone user sees one frame of the desktop trigger at most; if this proves visible, render the native `<select>` visually in the trigger's place on the server too (it is a valid fallback for everyone, and Radix upgrades on fine pointers). Decision for the first build: Radix first, measure, then change only if the flip is noticeable.
-- Desktop look: trigger like the input plus a chevron; list is paper, 2px navy, `6px 6px` navy shadow (proposed), items 44px, highlighted item uses the command-row style (pink-tint, 6px navy left bar, 3px navy outline for forced colours). Radix `position="popper"` with collision handling; `data-state` on content for enter (180ms) and exit (120ms).
+- Desktop look (board B23, Picked 2026-12-12; `DESIGN.md` 3.5 and 13.4): trigger like the input plus a chevron; list is paper, 2px navy, `4px 4px` blue shadow, rows 40px; the active row fills navy with paper text (look B, Bands ultraviolet) by default, and `activeLook="tint"` gives look A (the selected-row tint and a 6px bar). Disabled rows are struck through with "Not available" (`disabledText`). Radix `position="popper"` with collision handling; `data-state` on content for enter (180ms) and exit (120ms).
 - States: D/H/F/A/X/E as TextField. L: dither square in the trigger. M: `placeholder` shown dim; an options-empty state shows a disabled item "No options".
 - A11y: Radix handles combobox/listbox roles, typeahead, Home/End. Native variant gets `aria-invalid`, `aria-describedby` through `FieldShell`. `Select.ItemText` carries the plain label text so the hidden native select has readable option text.
 - Test caveat: Radix Select in jsdom needs `Element.prototype.scrollIntoView`, `hasPointerCapture`, `releasePointerCapture` stubs (in `test/setup.ts`).
