@@ -1,0 +1,32 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./feedback.stories";
+
+<Meta of={Stories} />
+
+# Skeleton, ProgressBar and Tooltip
+
+Plan 3.18 and 3.19. Dots on the 6px grid instead of a gradient sweep; nothing blurs.
+
+## Skeleton and SkeletonRegion
+
+<Canvas of={Stories.Region} />
+
+- Wrap content that loads in `SkeletonRegion` and pass a `fallback` built from `Skeleton` blocks sized like the final boxes, so nothing shifts when it lands.
+- The region sets `aria-busy` and keeps a status line: "Loading" (hidden), then at 3s "Still loading." (visible), at 8s "Your connection looks slow.", and at 15s it calls `onTimeout` so the page can show its error state.
+- Skeleton blocks are `aria-hidden`. Under reduced motion the dots stop drifting.
+- Don't use a skeleton for under 300ms of waiting, or for content that has no known shape.
+
+## ProgressBar
+
+<Canvas of={Stories.Progress} />
+
+- Radix Progress: `role="progressbar"`, named by `label`; determinate sets `aria-valuenow`, indeterminate (`value={null}`) does not. `showPercent` prints the number as text.
+- Use it when there is a measure of progress or a long unknown wait inside a region; a button's own wait uses its loading state.
+
+## Tooltip
+
+<Canvas of={Stories.Tip} />
+
+- Put `TooltipProvider` once near the root. The tooltip opens on hover after 300ms and on focus; Esc closes; it describes its trigger (`aria-describedby`).
+- Never the only place for information: on touch screens (coarse pointer) it renders nothing extra, so the same value must be on the page, for example in a readout row.
+- Don't put interactive content in it.
