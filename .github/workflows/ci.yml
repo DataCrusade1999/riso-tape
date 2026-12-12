@@ -64,6 +64,8 @@ jobs:
           npm ci -w packages/core --include-workspace-root --ignore-scripts
           node packages/core/scripts/build-fonts.mjs
           npm run build:three -w packages/core
+      # The playground's three matches the root lockfile's, which the core tests use (#164).
+      - run: node scripts/check-three-version.mjs
       - run: npm ci
       - run: npm run build
       - run: npm run lint
