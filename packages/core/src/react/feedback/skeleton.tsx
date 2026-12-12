@@ -1,5 +1,5 @@
 "use client";
-import { type ComponentProps, type CSSProperties, type JSX, type ReactNode, useEffect, useState } from "react";
+import { type ComponentProps, type CSSProperties, type JSX, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx";
 
 export interface SkeletonProps extends ComponentProps<"div"> {
@@ -68,6 +68,10 @@ export function SkeletonRegion({
   ...rest
 }: SkeletonRegionProps): JSX.Element {
   const [stage, setStage] = useState(0);
+  // The latest handler, read when the 15s timer fires: a new function on a rerender must neither
+  // restart the clock nor be missed.
+  const timeoutRef = useRef(onTimeout);
+  timeoutRef.current = onTimeout;
 
   useEffect(() => {
     if (!loading) {
@@ -77,11 +81,9 @@ export function SkeletonRegion({
     const timers = [
       setTimeout(() => setStage(1), slowAfterMs),
       setTimeout(() => setStage(2), verySlowAfterMs),
-      setTimeout(() => onTimeout?.(), errorAfterMs),
+      setTimeout(() => timeoutRef.current?.(), errorAfterMs),
     ];
     return () => timers.forEach(clearTimeout);
-    // onTimeout is read when the timer fires; a new function each render must not restart the clock.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, slowAfterMs, verySlowAfterMs, errorAfterMs]);
 
   return (

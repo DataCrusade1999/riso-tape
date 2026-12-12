@@ -45,6 +45,24 @@ describe("SkeletonRegion", () => {
     expect(screen.getByRole("status").textContent).toBe("");
   });
 
+  test("a handler supplied on a later render still runs at 15s, without restarting the clock", async () => {
+    const { advance } = useFakeTimers();
+    const onTimeout = vi.fn();
+    const { rerender } = render(
+      <SkeletonRegion loading fallback={<Skeleton />}>
+        <p>x</p>
+      </SkeletonRegion>,
+    );
+    await advance(10_000);
+    rerender(
+      <SkeletonRegion loading fallback={<Skeleton />} onTimeout={onTimeout}>
+        <p>x</p>
+      </SkeletonRegion>,
+    );
+    await advance(5000);
+    expect(onTimeout).toHaveBeenCalledOnce();
+  });
+
   test("skeleton blocks are hidden from assistive tech; large adds the border marker", async () => {
     const { container } = render(<Skeleton large width="100%" height={120} />);
     const block = container.firstElementChild as HTMLElement;
