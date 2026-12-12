@@ -1,0 +1,44 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./controls.stories";
+
+<Meta of={Stories} />
+
+# Checkbox, RadioGroup and Switch
+
+`DESIGN.md` 3.5 and 13.4, board B23 and its Bands twin (Picked 2026-12-12). All three are Radix underneath and are client components.
+
+<Canvas of={Stories.Checkboxes} />
+
+<Canvas of={Stories.Switches} />
+
+## When to use
+
+- **Checkbox** for choices applied on submit, alone or as a list where several can be on. `checked="indeterminate"` for a parent of a partly picked list.
+- **RadioGroup** for one choice from a short list (up to about six options) that should all be visible. Each option can carry its own `helper`.
+- **Switch** for a setting that acts at once. It never waits for a Save button. Return a promise from `onCheckedChange` and the switch waits: it shows a dither in the knob, sets `aria-busy`, and flips only when the promise resolves. A rejection leaves it unchanged and calls `onError`, where you show an error toast.
+
+## Looks
+
+- Switch `look="square"` (default, board C): a square track and knob with the word beside it. Under Bands it is the gold sticker knob that tilts as it slides.
+- `look="word"` (A, opt-in): the word inside a pill track.
+- `look="glyph"` (B, opt-in): a dash or a check in the knob, with no word.
+- `onText` and `offText` change the words (default "On" and "Off").
+
+<Canvas of={Stories.AsyncSwitch} />
+
+## When not to use
+
+- A switch inside a form that is saved later: use a checkbox.
+- More than about six options, or options that need searching: use a select.
+- A radio group with one option: use a checkbox.
+
+## Accessibility
+
+- The whole label is clickable, and every control sits in a 44px row (48px on coarse pointers).
+- RadioGroup is a `radiogroup` named by its legend; arrow keys move and pick, and disabled options are skipped. `required` adds the word "(required)" to the legend.
+- `error` sets `aria-invalid`, a 3px border and the error block under the control, linked by `aria-describedby`.
+- Switch exposes `role="switch"` with `aria-checked`. The visible word is `aria-hidden`, because the state is already announced.
+- On and off differ by more than colour: a word or a glyph, and the knob's position.
+- Reduced motion: the knob jumps; nothing slides or tilts.
+
+<Controls of={Stories.Switches} />

@@ -318,11 +318,12 @@ interface SwitchProps extends Omit<ComponentPropsWithoutRef<typeof RadixSwitch.R
   onCheckedChange?: (next: boolean) => void | Promise<void>;   // async: the thumb flips only after success
   onError?: (err: unknown) => void;                             // called when onCheckedChange rejects; the caller shows an error toast
   onText?: string; offText?: string;                            // default "On" and "Off", visible beside the track
+  look?: "square" | "word" | "glyph";                          // board B23: square (C, default), word in the track (A), glyph in the knob (B)
 }
 ```
 
 - Radix: `Checkbox`, `RadioGroup`, `Switch`, `Label`. Our code must not strip Radix attributes: tests assert `role`, `aria-checked`, `data-state`, `aria-required`.
-- Checkbox: 24px square, radius 4px, navy when on with a check glyph; sits in a 44/48px row with a clickable label. Indeterminate supported (`checked="indeterminate"`, a bar glyph). RadioGroup: 24px circle, 12px dot, uses `fieldset`-like semantics through `role="radiogroup"` with `aria-labelledby` on the legend; arrow keys by Radix. Switch: 52 by 32 track, 22px thumb, "On"/"Off" text beside it; for settings that apply immediately.
+- Checkbox: 24px square, radius 4px, navy when on with a check glyph; sits in a 44/48px row with a clickable label. Indeterminate supported (`checked="indeterminate"`, a bar glyph). RadioGroup: 24px circle, 12px dot, uses `fieldset`-like semantics through `role="radiogroup"` with `aria-labelledby` on the legend; arrow keys by Radix. Switch (board B23, Picked 2026-12-12; `DESIGN.md` 3.5 and 13.4): look C by default, a 56 by 28 square track with a 20px square knob and the word beside it (Bands: the gold sticker knob on a 68 by 34 track); looks A (word in the track) and B (glyph in the knob) are opt-ins through `look`; for settings that apply immediately.
 - States: D, H (hover media), F ring on the 24px box (target itself is the row; ring drawn on the box plus row outline offset), A, X dashed dim border, E 3px border plus group error block, L (switch only): 12px dither in the thumb, `aria-busy`, the control keeps its previous checked state until the promise resolves, rejection leaves it unchanged and calls `onError?.(err)` (the caller shows an error toast). Transitions 140ms, thumb snap 80ms.
 - Mobile: rows 48px with 12px gap. Reduced motion: instant snap, no thumb travel animation.
 - A11y: `Label` wraps the row so the whole row clicks. Switch exposes `role="switch"`; the visible On/Off text is `aria-hidden` (state is already announced) to avoid double speech.
