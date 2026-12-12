@@ -107,11 +107,16 @@
   }
 
   /* Rows sit a full target apart (the 28px chip plus the rest of its 44px or 48px hit area),
-     so wrapped hit areas never overlap. */
+     so wrapped hit areas never overlap. Every chip in a group is at least 28px high, so an
+     icon-only chip keeps the row height the gap assumes. */
   .rt-chip-group {
     display: flex;
     flex-wrap: wrap;
     gap: max(var(--rt-space-8), calc(var(--_target) - 28px)) var(--rt-space-8);
+  }
+
+  .rt-chip-group > .rt-chip {
+    min-block-size: 28px;
   }
 
   @media (forced-colors: active) {

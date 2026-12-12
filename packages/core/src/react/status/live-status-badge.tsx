@@ -24,15 +24,16 @@ export function LiveStatusBadge({ announce = false, announceEveryMs = 10_000, he
   const beat = useBeat(reportKey, heartbeat && badge.status === "live");
   const [spoken, setSpoken] = useState("");
   const lastAt = useRef(Number.NEGATIVE_INFINITY);
-  // Compare with the last word rather than counting effect runs, so StrictMode's replayed
-  // mount effect stays silent too.
+  // Compare with the last word spoken (or shown on mount) rather than counting effect runs, so
+  // StrictMode's replayed mount effect stays silent too. It is set when the word is spoken, not
+  // when it is queued: a cancelled queue (announceEveryMs changed, or a new word) then retries.
   const lastWord = useRef(word);
   useEffect(() => {
     if (!announce || word === lastWord.current) return;
-    lastWord.current = word;
     const wait = lastAt.current + announceEveryMs - Date.now();
     const speak = () => {
       lastAt.current = Date.now();
+      lastWord.current = word;
       setSpoken(word);
     };
     if (wait <= 0) {
