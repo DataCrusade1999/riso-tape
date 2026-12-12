@@ -15,7 +15,7 @@ const ITEMS: [NavItem, NavItem, NavItem, NavItem] = [
   { label: "About", href: "#about", icon: glyph("M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 21c1-5 15-5 16 0") },
 ];
 
-function Site(): JSX.Element {
+function SiteDemo(): JSX.Element {
   return (
     <>
       <SkipLink targetId="main" />
@@ -43,6 +43,6 @@ function Site(): JSX.Element {
 const meta = preview.meta({ title: "Components/Navigation", parameters: { layout: "fullscreen" } });
 
 /** A whole page frame: SkipLink, SiteHeader, Page, Footer and BottomBar. Resize below 900px for the bottom bar. */
-export const SiteFrame = meta.story({ name: "Site", render: () => <Site /> });
+export const Site = meta.story({ render: () => <SiteDemo /> });
 /** The same under Bands. */
-export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <Site /> });
+export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <SiteDemo /> });
