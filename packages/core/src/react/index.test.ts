@@ -4,6 +4,6 @@ import * as react from "./index";
 test("the ./react barrel loads in jsdom and exports the components", () => {
   expect(typeof document).toBe("object");
   expect(Object.keys(react).sort()).toEqual(
-    ["BottomBar", "Button", "Chip", "ConfirmDialog", "Counter", "CounterGroup", "Dialog", "DialogClose", "DialogContent", "DialogTrigger", "EmptyState", "ErrorState", "FilterChip", "FilterChipGroup", "FilterChipGroupItem", "Footer", "GRID_BREAKPOINTS", "Grid", "GridItem", "Heartbeat", "Link", "LiveLog", "LiveStatusBadge", "Measure", "NAMED_SPANS", "OfflineBar", "Page", "Panel", "ProgressBar", "STATUS_WORDS", "Section", "SiteHeader", "Skeleton", "SkeletonRegion", "SkipLink", "StatusBadge", "TRACK_MIN", "TextArea", "TextField", "Tooltip", "TooltipProvider", "WrapList", "WrapListItem", "deriveStatus", "focusFirstInvalid"].sort(),
+    ["BottomBar", "Button", "Chip", "ConfirmDialog", "Counter", "CounterGroup", "Dialog", "DialogClose", "DialogContent", "DialogTrigger", "EmptyState", "ErrorState", "FilterChip", "FilterChipGroup", "FilterChipGroupItem", "Footer", "GRID_BREAKPOINTS", "Grid", "GridItem", "Heartbeat", "Link", "LiveLog", "LiveStatusBadge", "Measure", "NAMED_SPANS", "OfflineBar", "Page", "Panel", "ProgressBar", "STATUS_WORDS", "Section", "SiteHeader", "Skeleton", "SkeletonRegion", "SkipLink", "StatusBadge", "TRACK_MIN", "TextArea", "TextField", "ToolCard", "Tooltip", "TooltipProvider", "Tracklist", "TracklistRow", "WrapList", "WrapListItem", "deriveStatus", "focusFirstInvalid"].sort(),
   );
 });

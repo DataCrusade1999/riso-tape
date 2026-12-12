@@ -1,0 +1,28 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./tool-card.stories";
+
+<Meta of={Stories} />
+
+# ToolCard and Tracklist
+
+Plan 3.9 and 3.10. Both are server-safe and take a `linkComponent` (such as `next/link`).
+
+## ToolCard
+
+<Canvas of={Stories.Cards} />
+
+- The whole card is one link; its text reads as the title, then the status tag.
+- A locked tool is still a link (to sign-in) with a "Sign in" tag: there is no disabled card. `status="error"` shows Down.
+- Put `container-type: inline-size` on the wrapping grid item: from 680px wide (two card tracks) the card turns horizontal.
+- `data-tool` (the `tool` prop) lets the app's own 3D layer find the card; the card has no 3D code.
+
+## Tracklist
+
+<Canvas of={Stories.List} />
+
+- A `ul` of rows, one link each. The name uses the page's display face through `--rt-display-font` (set it to one of the `--rt-font-family-*` faces); the component never picks a face.
+- In a cell the name sizes with the cell (40 to 64px); `fullWidth` rows size with the viewport (46 to 92px). Names do not wrap.
+- `ordered` shows each row's `index`.
+- Hover fades in a pink multiply bar and moves the name 4px; reduced motion keeps the bar and drops the move.
+
+<Canvas of={Stories.Ordered} />

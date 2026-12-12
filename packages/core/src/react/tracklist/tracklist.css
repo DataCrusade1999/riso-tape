@@ -1,0 +1,145 @@
+/* Tracklist (plan 3.10): rows with the name in the page's display face, sized to the cell; a
+   pink multiply bar behind each row. */
+@layer riso-tape.components {
+  .rt-tracklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-tracklist__row {
+    container-type: inline-size;
+    border-block-end: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+  }
+
+  .rt-tracklist__link {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--rt-space-16);
+    min-block-size: 64px;
+    padding-block: var(--rt-component-tracklist-row-padding-y);
+    padding-inline: var(--rt-space-8);
+    color: var(--rt-color-text-primary);
+    text-decoration: none;
+  }
+
+  .rt-tracklist__link:focus-visible {
+    outline: var(--_ring);
+    outline-offset: calc(-1 * var(--rt-focus-width));
+  }
+
+  .rt-tracklist__bar {
+    position: absolute;
+    inset: 0;
+    background-color: var(--rt-ink-pink);
+    mix-blend-mode: multiply;
+    opacity: 0;
+    transition:
+      opacity var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  .rt-tracklist__index {
+    display: none;
+    position: relative;
+    font-family: var(--rt-font-family-data);
+    font-size: 20px;
+  }
+
+  .rt-tracklist[data-ordered] .rt-tracklist__index {
+    display: inline;
+  }
+
+  .rt-tracklist:not([data-ordered]) .rt-tracklist__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rt-tracklist__name {
+    position: relative;
+    font-family: var(--rt-display-font, var(--rt-font-family-text));
+    font-size: clamp(var(--rt-component-tracklist-name-size-cell-min), 10cqi, var(--rt-component-tracklist-name-size-cell-max));
+    font-weight: 800;
+    line-height: var(--rt-component-tracklist-name-line-height);
+    white-space: nowrap;
+    transition: transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  .rt-tracklist__row[data-full] .rt-tracklist__name {
+    font-size: clamp(var(--rt-component-tracklist-name-size-min), 7vw, var(--rt-component-tracklist-name-size-max));
+  }
+
+  .rt-tracklist__meta {
+    position: relative;
+    grid-column: -2 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-4) var(--rt-space-12);
+    margin-block-start: var(--rt-space-4);
+    font-family: var(--rt-font-family-text);
+    font-size: var(--rt-component-tracklist-desc-size);
+  }
+
+  /* "Sign in": navy border and navy text (deep text on the bar fails contrast, DESIGN.md 2.3). */
+  .rt-tracklist__locked,
+  .rt-tool-card__locked {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 28px;
+    padding: 0 var(--rt-space-8);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-ink-navy);
+    border-radius: var(--rt-radius-pill);
+    color: var(--rt-ink-navy);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  @media (hover: hover) {
+    .rt-tracklist__link:hover .rt-tracklist__bar {
+      opacity: var(--rt-component-tracklist-bar-opacity-hover);
+      transform: translate(var(--rt-component-tracklist-bar-shift-x), var(--rt-component-tracklist-bar-shift-y));
+    }
+
+    .rt-tracklist__link:hover .rt-tracklist__name {
+      transform: translateX(var(--rt-component-tracklist-name-shift-x));
+    }
+  }
+
+  .rt-tracklist__link:active .rt-tracklist__bar {
+    opacity: var(--rt-component-tracklist-bar-opacity-active);
+  }
+
+  @media (max-width: 600px) {
+    .rt-tracklist__name,
+    .rt-tracklist__row[data-full] .rt-tracklist__name {
+      font-size: clamp(var(--rt-component-tracklist-name-size-min-mobile), 9vw, var(--rt-component-tracklist-name-size-min));
+    }
+
+    .rt-tracklist__meta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-tracklist__bar,
+    .rt-tracklist__name {
+      transition: none;
+    }
+
+    .rt-tracklist__link:hover .rt-tracklist__name {
+      transform: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-tracklist__bar,
+  [data-reduce-motion="true"] .rt-tracklist__name {
+    transition: none;
+  }
+
+  [data-reduce-motion="true"] .rt-tracklist__link:hover .rt-tracklist__name {
+    transform: none;
+  }
+}

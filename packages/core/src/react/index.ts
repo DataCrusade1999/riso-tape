@@ -52,6 +52,10 @@ export { EmptyState, type EmptyStateProps } from "./states/empty-state";
 export { ErrorState, type ErrorStateProps } from "./states/error-state";
 export { OfflineBar, type OfflineBarProps } from "./states/offline-bar";
 
+// ToolCard and Tracklist (batch 11, plan 3.9 and 3.10), server-safe.
+export { ToolCard, type ToolCardProps } from "./tool-card/tool-card";
+export { Tracklist, type TracklistProps, TracklistRow, type TracklistRowProps } from "./tracklist/tracklist";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
