@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands twin: B11. Status: Cached and the coral Down</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+  <helmet>
+    <style>
+      html, body { margin: 0; height: 100%; }
+    </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+</style>
+  </helmet>
+<p style="position: absolute; top: 189px; right: 40px; z-index: 5; margin: 0; max-width: 420px; padding: 10px 14px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 4px; box-shadow: 4px 4px 0 #FB4D3D, 8px 8px 0 #03CEA4; font: 600 14px/1.4 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340; position: absolute; left: 0px; top: 0px; right: auto; bottom: auto; margin: 0px; box-sizing: border-box; width: 452px;">Bands twin of B11: same layout and parts, Overprint inks swapped for Bands (blue to Nile, pink to magenta, red to coral, OK to teal). Contrast figures in the copy are Overprint's.</p>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'display:inline-flex;align-items:center;gap:8px;border-radius:6px;font-size:18px;font-weight:800';
+    const chipBase = 'display:inline-flex;align-items:center;gap:6px;border-radius:6px;font-size:14px;font-weight:700';
+    const looks = {
+      live: 'padding:3px 12px;background:#03CEA4;color:#1d2340',
+      paused: 'padding:1px 12px;border:2px solid #345995;color:#345995',
+      down: 'padding:3px 12px;background:#FB4D3D;color:#1d2340',
+      stale: 'padding:1px 12px;border:2px dotted #1d2340;background:#e6e8e2;color:#1d2340',
+      cached: 'padding:1px 12px;border:2px dashed #345995;background:#f1f2ee;color:#345995'
+    };
+    const flags = (k) => ({ live: k === 'live', paused: k === 'paused', down: k === 'down', stale: k === 'stale', cached: k === 'cached' });
+    const words = { live: 'Live', paused: 'Paused', down: 'Down', stale: 'Stale, 3 min', cached: 'Cached' };
+    const notes = {
+      live: 'Teal fill, navy words. Navy on teal 7.59',
+      paused: '2px deep outline, two bars. Deep on paper 7.00',
+      down: 'Coral fill, navy square. Navy on coral 4.56',
+      stale: 'Dotted navy, sunk fill, clock with one hand. 12.44',
+      cached: 'Dashed deep, paper fill, stacked discs. 7.00 (agreed)'
+    };
+    const keys = ['live', 'paused', 'down', 'stale', 'cached'];
+    const badges = keys.map(k => Object.assign({ style: base + ';' + looks[k], word: words[k], note: notes[k] }, flags(k)));
+    const chips = keys.map(k => ({ style: chipBase + ';' + looks[k].replace(/padding:(\d)px 12px/, (m, v) => 'padding:' + v + 'px 10px'), word: words[k].replace(', 3 min', '') }));
+    const cachedOpts = [
+      { title: '1. Dotted ring (plan)', ring: true, discs: false, ink: '#345995', style: base + ';padding:1px 12px;border:2px dotted #345995;background:#f1f2ee;color:#345995', note: 'Closest to the plan. Differs from Stale by word, glyph, fill and border colour, but both borders are dotted, so in forced colours only the word and glyph tell them apart.' },
+      { title: '2. Dashed, stored-copy glyph', ring: false, discs: true, ink: '#345995', style: base + ';padding:1px 12px;border:2px dashed #345995;background:#f1f2ee;color:#345995', note: 'Dashed instead of dotted, so the border itself differs from Stale even without colour. The stacked-discs glyph says "stored". Dashed is also the disabled look on buttons, which a badge never is.' },
+      { title: '3. Teal fill, stored-copy glyph', ring: false, discs: true, ink: '#1d2340', style: base + ';padding:3px 12px;background:#03CEA4;color:#1d2340', note: 'A solid teal fill (navy on teal 7.94), no border: the most distinct from Stale and Paused. Uses the teal ink, which so far only appears on the dark theme.' }
+    ];
+    const headers = [
+      Object.assign({ word: 'Live', line: 'Last report 2 s ago', style: base + ';align-self:flex-start;' + looks.live }, flags('live')),
+      Object.assign({ word: 'Paused', line: 'Paused 40 s ago', style: base + ';align-self:flex-start;' + looks.paused }, flags('paused')),
+      Object.assign({ word: 'Down', line: 'Source reported failure', style: base + ';align-self:flex-start;' + looks.down }, flags('down')),
+      Object.assign({ word: 'Stale, 3 min', line: 'No report for 3 min', style: base + ';align-self:flex-start;' + looks.stale }, flags('stale')),
+      Object.assign({ word: 'Cached', line: 'Showing the 12:00 copy', style: base + ';align-self:flex-start;' + looks.cached }, flags('cached'))
+    ];
+    return { badges, chips, cachedOpts, headers };
+  }
+}
+</script>
+</body>
+</html>

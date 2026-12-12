@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B22 twin. Bands toast: the error toast with Retry</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#d9ccff}
+button:focus-visible{outline:3px solid #1d2340;outline-offset:4px}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1800px; box-sizing: border-box; padding: 48px 48px 80px; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #1d2340; background: radial-gradient(55% 45% at 8% 4%, #ff7ac6 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, #ffb38a 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, #a78bfa 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, #ff9a3c 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, #ffd1ec 0, transparent 70%), #d9ccff; display: flex; flex-direction: column; gap: 40px">
+
+  <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; line-height: 1; position: absolute; top: 0; right: 0; z-index: 60; border-radius: 0 0 0 6px">Picked</span>
+  <header style="display: grid; grid-template-columns: 1fr 560px; gap: 32px; align-items: end">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.92">Bands toast: when it fails, Retry</h1>
+    <div style="background: #f1f2ee; border: 3px solid #1d2340; border-radius: 12px; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; padding: 16px 20px; font-size: 16px; line-height: 1.5">
+      <p style="margin: 0">The B22 twin on Aurora. Coral is failure, teal is done, each a fill with a navy word and a shape. Working uses the picked band-fill bar. Picked (2026-12-12): B, the panel with a coral head, and the Retry flow; toasts sit top right on desktop. A and C ship as opt-ins.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-opts" style="background: #f1f2ee; border: 3px solid #1d2340; border-radius: 14px; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+    <h2 id="h-opts" style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 32px">The error toast: three looks</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 8px 12px 8px 0; align-items: start">
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div role="alert" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 8px 14px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #fb4d3d; color: #1d2340; box-shadow: 4px 4px 0 #1d2340">
+          <svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg>
+          <div style="display: flex; flex-direction: column; gap: 10px; flex: 1">
+            <span style="font-size: 18px; font-weight: 800; line-height: 1.3">Couldn't save the loop.</span>
+            <span style="font-size: 16px; font-weight: 700; line-height: 1.4">The connection dropped.</span>
+            <span><button type="button" style="min-height: 44px; padding: 0 18px; border: 3px solid #1d2340; border-radius: 10px; background: #f1f2ee; color: #1d2340; font: 700 16px 'Bricolage Grotesque', sans-serif; cursor: pointer">Retry</button></span>
+          </div>
+          <button type="button" aria-label="Close" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5"><strong>A. Coral slab.</strong> The whole toast is coral with a navy shadow, like the danger button. Navy on coral 4.56, so the reason line is bold.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <div role="alert" style="display: flex; flex-direction: column; border: 3px solid #1d2340; border-radius: 12px; background: #f1f2ee; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; overflow: hidden">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 2px 16px; background: #fb4d3d; border-bottom: 3px solid #1d2340">
+            <span style="display: inline-flex; gap: 8px; align-items: center; font-size: 16px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg>Failed</span>
+            <button type="button" aria-label="Close" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px 16px">
+            <span style="font-size: 18px; font-weight: 800; line-height: 1.3">Couldn't save the loop.</span>
+            <span style="font-size: 16px; line-height: 1.4">The connection dropped.</span>
+            <span><button type="button" style="min-height: 44px; padding: 0 18px; border: 3px solid #1d2340; border-radius: 10px; background: #5b21b6; color: #f1f2ee; font: 700 16px 'Bricolage Grotesque', sans-serif; box-shadow: 4px 4px 0 #ff7ac6; cursor: pointer">Retry</button></span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; background: #1d2340; color: #f1f2ee; font-weight: 800; font-size: 14px; border-radius: 6px; vertical-align: middle">Picked</span><strong>B. Panel with a coral head.</strong> A paper panel with the two-layer shadow; coral only in the head. Retry is the ultraviolet primary.</p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 12px">
+        <div role="alert" style="position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 22px 8px 14px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #f1f2ee; box-shadow: 6px 6px 0 #fb4d3d, 12px 12px 0 #1d2340">
+          <span style="position: absolute; top: -16px; left: 14px; display: inline-flex; gap: 6px; align-items: center; padding: 4px 12px; background: #fb4d3d; color: #1d2340; border: 2px solid #1d2340; border-radius: 999px; box-shadow: 3px 3px 0 #1d2340; transform: rotate(-3deg); font-size: 14px; font-weight: 800"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg>Failed</span>
+          <div style="display: flex; flex-direction: column; gap: 10px; flex: 1">
+            <span style="font-size: 18px; font-weight: 800; line-height: 1.3">Couldn't save the loop.</span>
+            <span style="font-size: 16px; line-height: 1.4">The connection dropped.</span>
+            <span><button type="button" style="min-height: 44px; padding: 0 18px; border: 3px solid #1d2340; border-radius: 10px; background: #5b21b6; color: #f1f2ee; font: 700 16px 'Bricolage Grotesque', sans-serif; box-shadow: 4px 4px 0 #ff7ac6; cursor: pointer">Retry</button></span>
+          </div>
+          <button type="button" aria-label="Close" style="flex: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5"><strong>C. Sticker.</strong> A paper toast with a tilted coral Failed sticker, the B21 sticker badge, and a coral then navy shadow.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-flow" style="background: #f1f2ee; border: 3px solid #1d2340; border-radius: 14px; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+    <h2 id="h-flow" style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 32px">Retry, start to finish</h2>
+    <div style="display: grid; grid-template-columns: 1fr 48px 1fr 48px 1fr; gap: 16px; align-items: center; padding-right: 12px">
+      <div role="alert" style="display: flex; gap: 12px; align-items: center; padding: 8px 8px 8px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #fb4d3d; box-shadow: 4px 4px 0 #1d2340">
+        <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" style="flex: none"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg>
+        <span style="flex: 1; font-size: 18px; font-weight: 800">Couldn't save the loop.</span>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 3px solid #1d2340; border-radius: 10px; background: #f1f2ee; color: #1d2340; font: 700 16px 'Bricolage Grotesque', sans-serif; cursor: pointer">Retry</button>
+      </div>
+      <svg width="48" height="20" viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10h40M34 3l8 7-8 7" fill="none" stroke="#5b21b6" stroke-width="3"/></svg>
+      <div role="status" style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #f1f2ee; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6">
+        <span style="font-size: 18px; font-weight: 700">Retrying…</span>
+        <span aria-hidden="true" style="display: flex; height: 12px; border: 2px solid #1d2340; border-radius: 6px; overflow: hidden"><span style="display: flex; width: 62%"><span style="flex: 1; background: #03cea4"></span><span style="flex: 1; background: #eac435"></span><span style="flex: 1; background: #fb4d3d"></span><span style="flex: 1; background: #ca1551"></span><span style="flex: 1; background: #345995"></span></span></span>
+      </div>
+      <svg width="48" height="20" viewBox="0 0 48 20" aria-hidden="true"><path d="M2 10h40M34 3l8 7-8 7" fill="none" stroke="#5b21b6" stroke-width="3"/></svg>
+      <div role="status" style="display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #03cea4; box-shadow: 4px 4px 0 #1d2340">
+        <svg width="18" height="18" viewBox="0 0 14 14" aria-hidden="true" style="flex: none"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg>
+        <span style="flex: 1; font-size: 18px; font-weight: 800">Done. Loop saved.</span>
+        <button type="button" style="min-height: 44px; padding: 0 16px; border: 3px solid #1d2340; border-radius: 10px; background: #f1f2ee; color: #1d2340; font: 700 16px 'Bricolage Grotesque', sans-serif; cursor: pointer">Undo</button>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5">Done is teal with a navy check and word. The bands fill the Working bar as B21 picked; reduced motion shows a still fill.</p>
+  </section>
+
+  <section aria-labelledby="h-place" style="background: #f1f2ee; border: 3px solid #1d2340; border-radius: 14px; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; padding: 28px 32px; display: flex; flex-direction: column; gap: 20px">
+    <h2 id="h-place" style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 32px">Where toasts sit, and how they behave</h2>
+    <div style="display: grid; grid-template-columns: 1fr 260px; gap: 40px; align-items: start">
+      <div aria-hidden="true" style="position: relative; height: 360px; border: 3px solid #1d2340; border-radius: 12px; background: radial-gradient(60% 60% at 10% 10%, #ff7ac6 0, transparent 70%), radial-gradient(60% 60% at 90% 90%, #a78bfa 0, transparent 70%), #d9ccff">
+        <span style="position: absolute; top: 16px; left: 20px; padding: 2px 10px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; font-size: 15px; font-weight: 700">Desktop: top right, newest on top</span>
+        <div style="position: absolute; right: 24px; top: 60px; width: 380px; display: flex; flex-direction: column; gap: 14px">
+          <div style="border: 3px solid #1d2340; border-radius: 12px; background: #f1f2ee; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; overflow: hidden"><div style="display: flex; gap: 8px; align-items: center; padding: 4px 12px; background: #fb4d3d; border-bottom: 3px solid #1d2340; font-size: 14px; font-weight: 800"><svg width="14" height="14" viewBox="0 0 16 16" style="flex: none"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg>Failed</div><div style="display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 12px; font-size: 15px; font-weight: 800"><span>Couldn't save the loop.</span><span style="padding: 4px 10px; border: 2px solid #1d2340; border-radius: 8px; background: #1d2340; color: #f1f2ee; font-weight: 700">Retry</span></div></div>
+          <div style="display: flex; gap: 10px; align-items: center; padding: 12px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #03cea4; box-shadow: 4px 4px 0 #1d2340; font-size: 16px; font-weight: 800"><svg width="16" height="16" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg>Done. Loop saved.</div>
+          <div style="padding: 12px 16px; border: 3px solid #1d2340; border-radius: 12px; background: #f1f2ee; box-shadow: 6px 6px 0 #ff7ac6, 12px 12px 0 #5b21b6; font-size: 16px; font-weight: 700">Working… exporting 3 tracks</div>
+        </div>
+      </div>
+      <div aria-hidden="true" style="position: relative; height: 460px; border: 3px solid #1d2340; border-radius: 28px; background: radial-gradient(70% 50% at 20% 10%, #ff7ac6 0, transparent 70%), radial-gradient(70% 50% at 80% 90%, #ffb38a 0, transparent 70%), #d9ccff">
+        <span style="position: absolute; top: 20px; left: 16px; padding: 2px 10px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; font-size: 15px; font-weight: 700">Phone: bottom</span>
+        <div style="position: absolute; left: 10px; right: 10px; bottom: 30px; display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 3px solid #1d2340; border-radius: 12px; background: #fb4d3d; box-shadow: 4px 4px 0 #1d2340; font-size: 15px; font-weight: 800"><svg width="14" height="14" viewBox="0 0 16 16" style="flex: none"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg><span style="flex: 1">Couldn't save.</span><span style="padding: 4px 8px; border: 2px solid #1d2340; border-radius: 8px; background: #f1f2ee; font-weight: 700">Retry</span></div>
+        <span style="position: absolute; left: 50%; bottom: 10px; width: 100px; height: 5px; margin-left: -50px; border-radius: 3px; background: #1d2340"></span>
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5">Same behaviour as Overprint: the error never times out and is announced as an alert without taking focus; Working and Done leave after 5 s. With reduced motion toasts appear in place, no slide or tilt animation.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

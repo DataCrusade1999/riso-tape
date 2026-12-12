@@ -11,7 +11,7 @@ riso-tape has two themes, **Overprint** and **Bands** (`DESIGN.md` 13). The canv
 - **Showcase**: situations where each theme is at its best, with a note listing each theme's add-ons. Overprint on top, Bands below.
 - **Colour, Type (shared), Components, Screens**: paired rows, the Overprint board on top and its Bands twin directly below in the same column, so the two can be compared. Extras one theme has and the other lacks are listed in a note on that page.
 
-Board file names keep their original names (for example `Intro-Riso`, `S1-Riso-Reading`): the theme was called Riso until 2026-12-12 and was renamed Overprint so it stands apart from the package name.
+Board file names keep their original names (for example `Intro-Riso`, `S1-Riso-Reading`): the theme was called Riso until 2026-12-12 and was renamed Overprint so it stands apart from the package name. The `Piece-*` files are small frameless notes placed on the Components page, not boards.
 
 Each frame is named `Theme · Name (board) — status`. The status is **Picked** (the owner decided; the board may also carry a navy "Picked" badge on the chosen variant) or **In review**. The boards of the rejected site and the five early directions were deleted from the canvas on 2026-12-12; they stay in this folder's git history.
 
@@ -30,6 +30,8 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | | B18 Call-to-action buttons | Bands extra: lift and press, with an optional sticker |
 | | | B19 Call-to-action loading | Bands extra: progress fill with the sticker waiting |
 | | | B21 Components on Aurora | Picked (2026-12-12): the B10 to B12 twins on Aurora, replacing the plain recolours. Option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins |
+| | B22 Toast, error with Retry | twin | Picked (2026-12-12, #98): error toast B (paper with a red head; Bands, a panel with a coral head), A and C opt-in; the Retry row as drawn (error, Retrying with the bar, Done); desktop top right, newest on top, at most three; phones bottom, full width |
+| | B23 Switch and Select list | twin | Picked (2026-12-12, #95): Switch C (square with the word beside; Bands, the sticker knob), A and B opt-in; Select list B (navy active row; Bands, ultraviolet), A opt-in; phones use the native picker with only the trigger styled |
 | Screens | B1 Liner, B2 Tracklist, B5 DNS tool, B5L Live DNS, B6 Cassette | twins on Aurora | Bands screens use the Aurora mesh ground |
 | | | B20 Ground options | Aurora mesh picked; Lilac pop, Tangerine, Ultraviolet, Holo sheen and Full-band stripes stay opt-in |
 
