@@ -103,6 +103,40 @@ describe("CallToAction", () => {
     expect(parent).not.toHaveBeenCalled();
   });
 
+  test("a disabled asChild link: its own handlers, middle-click and Enter do nothing", async () => {
+    const own = vi.fn();
+    const parent = vi.fn();
+    render(
+      <div onClick={parent} onAuxClick={parent}>
+        <CallToAction asChild aria-disabled>
+          <a href="#go" onClick={own}>
+            Go
+          </a>
+        </CallToAction>
+      </div>,
+    );
+    const link = screen.getByRole("link");
+    await userEvent.click(link);
+    await userEvent.pointer({ keys: "[MouseMiddle]", target: link });
+    link.focus();
+    await userEvent.keyboard("{Enter}");
+    expect(own).not.toHaveBeenCalled();
+    expect(parent).not.toHaveBeenCalled();
+  });
+
+  test("known progress is a progressbar outside the button; unknown has none", () => {
+    const { rerender } = render(
+      <CallToAction state="loading" progress={40} loadingLabel="Uploading">
+        Go
+      </CallToAction>,
+    );
+    const bar = screen.getByRole("progressbar", { name: "Uploading" });
+    expect(bar.getAttribute("aria-valuenow")).toBe("40");
+    expect(bar.closest("button")).toBeNull();
+    rerender(<CallToAction state="loading">Go</CallToAction>);
+    expect(screen.queryByRole("progressbar")).toBeNull();
+  });
+
   test("sheen and slide render their parts only when idle", () => {
     const { container, rerender } = render(<CallToAction look="sheen">Go</CallToAction>);
     expect(container.querySelector(".rt-cta__sheen")).not.toBeNull();

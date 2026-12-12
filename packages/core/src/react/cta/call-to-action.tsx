@@ -1,8 +1,9 @@
 "use client";
 import { Slot } from "radix-ui";
-import type { ComponentProps, CSSProperties, JSX, MouseEvent, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, JSX, KeyboardEvent, MouseEvent, ReactNode } from "react";
 import { BandStrip } from "../internal/band-strip";
 import { cx } from "../internal/cx";
+import { withoutActivation } from "../internal/without-activation";
 
 /** Board B18 looks. "lift" is the picked default; the others are opt-in. */
 export type CallToActionLook = "lift" | "nudge" | "sheen" | "slide" | "arrow" | "cycle" | "split";
@@ -49,6 +50,11 @@ export type CallToActionProps = CallToActionBase &
   );
 
 const clamp = (n: number) => Math.min(100, Math.max(0, Math.round(n)));
+
+const stop = (event: MouseEvent<HTMLElement> | KeyboardEvent<HTMLElement>) => {
+  event.preventDefault();
+  event.stopPropagation();
+};
 
 function Arrow(): JSX.Element {
   return (
@@ -111,15 +117,18 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     "data-state": state === "idle" ? undefined : state,
     "aria-busy": loading || undefined,
     "aria-disabled": loading || rest["aria-disabled"] || undefined,
-    // Busy or aria-disabled: the click does nothing here and reaches no parent handler.
-    onClick: (event: MouseEvent<HTMLButtonElement>) => {
-      if (blocked) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
-      onClick?.(event);
-    },
+    onClick,
+    // Busy or aria-disabled: in the capture phase, before any child or bubble handler, a click,
+    // a middle-click (auxclick, a new tab for a link) or Enter on an asChild link does nothing
+    // and reaches no parent. As in Button.
+    onClickCapture: blocked ? stop : rest.onClickCapture,
+    onAuxClickCapture: blocked ? stop : rest.onAuxClickCapture,
+    onKeyDownCapture:
+      blocked && asChild
+        ? (event: KeyboardEvent<HTMLButtonElement>) => {
+            if (event.key === "Enter") stop(event);
+          }
+        : rest.onKeyDownCapture,
   };
 
   const stickerEl = sticker ? (
@@ -145,7 +154,7 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
     return (
       <Slot.Root {...shared}>
         {sheen}
-        <Slot.Slottable>{children}</Slot.Slottable>
+        <Slot.Slottable>{blocked ? withoutActivation(children) : children}</Slot.Slottable>
         {look === "arrow" || look === "split" ? <Arrow /> : null}
         {slide}
         {stickerEl}
@@ -179,6 +188,8 @@ export function CallToAction(props: CallToActionProps): JSX.Element {
         ) : null}
         {stickerEl}
       </button>
+      {/* The determinate progress, outside the button (whose children are presentational). */}
+      {known ? <span role="progressbar" className="rt-visually-hidden" aria-label={loadingLabel} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} /> : null}
       {/* Outside the button, always present, so the change is spoken (as in Button). */}
       <span role="status" className="rt-visually-hidden">
         {state === "idle" ? "" : label}
