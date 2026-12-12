@@ -83,6 +83,9 @@ const meta = preview.meta({ title: "Components/Button", component: Button, param
 
 export const States = meta.story({ render: () => <ButtonStates /> });
 export const WidthHold = meta.story({ render: () => <WidthHoldDemo /> });
+
+/** Bands on Aurora (board B21): the loading bar is the band fill along the whole bottom edge. */
+export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <ButtonStates /> });
 export const Playground = meta.story({
   args: { children: "Save", variant: "secondary", loading: false, loadingLabel: "Saving" },
 });
