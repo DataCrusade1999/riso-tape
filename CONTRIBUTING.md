@@ -21,7 +21,7 @@ A component belongs here only if another project could use it unchanged: props i
 1. **Idea** in Discussions.
 2. **Board.** Every new or changed look starts as a board on the design canvas, and the maintainer gives an opinion there before any spec, token or code changes. Every variant that passes the rules ships as an opt-in option, with the picked one as the default.
 3. **Issue** with scope and acceptance criteria, in a milestone.
-4. **Branch and PR** off `dev`, named `<type>/<issue>-<slug>` (for example `feat/12-dns-tooltip`), closing the issue. PRs are squash-merged into `dev`; `dev` reaches `main` through a promotion PR, and every push to `main` releases automatically.
+4. **Branch and PR** off `dev`, named `<type>/<issue>-<slug>` (for example `feat/12-dns-tooltip`), closing the issue. PRs are squash-merged into `dev`; `dev` reaches `main` through a promotion PR when the maintainer chooses. A promotion cuts a release only when it carries a `feat`, `fix`, `perf`, `revert` or breaking commit touching `packages/core` or `tokens`; docs-only promotions release nothing.
 
 ## Rules that are checked
 
