@@ -9,7 +9,8 @@ test("components-commandbar--default: Ctrl K opens, typing filters, Esc returns 
   await page.keyboard.press("Control+k");
   await expect(page.getByRole("dialog", { name: "Search" })).toBeVisible();
   await expect(page.getByRole("combobox")).toBeFocused();
-  await page.keyboard.type("cert");
+  // cmdk scores fuzzily: "cert" also matches "Projects" faintly, "certificate" only the TLS tool.
+  await page.keyboard.type("certificate");
   await expect(page.getByRole("option")).toHaveCount(1);
   await expectNoAxeViolations(page, "components-commandbar--default");
   await page.keyboard.press("Escape");
