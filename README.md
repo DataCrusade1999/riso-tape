@@ -58,7 +58,7 @@ npm install @datacrusade1999/riso-tape
 @import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
 
-/* CSS variables: light in :root, dark under [data-theme="dark"] */
+/* CSS variables: Overprint in :root, Bands under [data-theme="bands"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
 /* Tailwind v4: a @theme block built from the same tokens */
@@ -114,6 +114,70 @@ export default function Home() {
 Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component's props, states and common mistakes are on its Storybook docs page.
 
 Every export is listed in the [package README](packages/core/README.md).
+
+### Themes and grounds
+
+Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on `<html>` (or on any element, to theme just that part). The roles swap under it, so every component recolours, and the few Bands-only looks (the stacked panel shadow, the call to action, the band-fill loader) switch on with it:
+
+```html
+<html lang="en" data-theme="bands">
+```
+
+Grounds are per section, from `grounds.css`: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. Cards and fields on a ground carry `data-rt-ground-label` so they keep paper and navy. Overprint's grounds are listed in `DESIGN.md` 2.11, Bands' (Aurora and the rest) in 13.2:
+
+```html
+<section data-rt-ground="aurora">
+  <div data-rt-ground-label>…</div>
+</section>
+```
+
+### Next.js (App Router)
+
+From the Next.js smoke app CI builds against the packed package (`scripts/smoke/next`). Import the CSS once in the root layout's stylesheet; with Tailwind, declare the layer order first:
+
+```css
+/* app/globals.css */
+@layer theme, base, riso-tape, components, utilities;
+@import "tailwindcss";
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+```tsx
+// app/page.tsx: a Server Component, no directive needed
+import { Grid, GridItem, Page, Section } from "@datacrusade1999/riso-tape/react";
+
+export default function Home() {
+  return (
+    <Page as="main">
+      <Section gap={false} aria-labelledby="h">
+        <h1 id="h">Hello</h1>
+        <Grid className="mt-4">
+          <GridItem span={{ md: 12, lg: 6 }}>one</GridItem>
+          <GridItem span={{ md: 12, lg: 6 }}>two</GridItem>
+        </Grid>
+      </Section>
+    </Page>
+  );
+}
+```
+
+Server-safe components (layout, `StatusBadge`, `Chip`, `Panel` and the like) render on the server; interactive ones (`Button`, `CallToAction`, `Link`, fields, `FilterChip`, `Heartbeat`, `LiveStatusBadge`, `LiveLog`) carry `"use client"` themselves, so a Server Component page can import them directly.
+
+### Vite
+
+From the Vite smoke app (`scripts/smoke/vite`): no Tailwind and no plugin, just the two stylesheets imported in the entry. A plain `<button>` outside the components looks exactly as it would without riso-tape; CI checks that no style leaks.
+
+```tsx
+// src/main.tsx
+import "@datacrusade1999/riso-tape/css/tokens.css";
+import "@datacrusade1999/riso-tape/react/styles.css";
+import { Page, Section } from "@datacrusade1999/riso-tape/react";
+```
+
+### Upgrading and questions
+
+Versions follow semver from the commit history; each [release](https://github.com/DataCrusade1999/riso-tape/releases) lists its changes, with a "Migration notes" section when something breaks ([docs/versioning.md](docs/versioning.md)). Questions and ideas go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions), bugs to [Issues](https://github.com/DataCrusade1999/riso-tape/issues).
 
 ### Browser support
 
