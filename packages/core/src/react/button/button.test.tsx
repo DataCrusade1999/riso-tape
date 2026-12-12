@@ -121,10 +121,18 @@ describe("Button", () => {
     expect(document.activeElement).toBe(button);
   });
 
-  test("without disabledReason there is no wrapper", () => {
-    const { container } = render(<Button>Send</Button>);
-    expect(container.querySelector(".rt-button-stack")).toBeNull();
-    expect(container.firstElementChild!.tagName).toBe("BUTTON");
+  test("a reason passed only while disabled: the button is not remounted, focus stays", () => {
+    const { container, rerender } = render(
+      <Button aria-disabled disabledReason="Fill in the address first">
+        Send
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    button.focus();
+    rerender(<Button>Send</Button>);
+    expect(screen.getByRole("button")).toBe(button);
+    expect(document.activeElement).toBe(button);
+    expect(container.querySelector(".rt-button-stack")!.hasAttribute("data-reason")).toBe(false);
   });
 
   test("loading: aria-busy, the label swaps, the status region fills, and clicks are ignored", async () => {

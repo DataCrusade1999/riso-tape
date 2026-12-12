@@ -148,18 +148,15 @@ export function Button(props: ButtonProps): JSX.Element {
       {disabledReason}
     </span>
   ) : null;
-  // With a reason, the button and the reason share a column wrapper, so the reason stays under
-  // the button even when the parent is a flex row (#177). The wrapper is there whenever
-  // disabledReason is passed, not only while disabled, so enabling the button never remounts it
-  // (which would drop focus).
-  const stack = (content: JSX.Element): JSX.Element =>
-    disabledReason ? (
-      <span className="rt-button-stack" data-full-phone={fullWidthOnPhone ? "" : undefined}>
-        {content}
-      </span>
-    ) : (
-      content
-    );
+  // The button and its reason share a wrapper, so the reason stays under the button even when
+  // the parent is a flex row (#177). The wrapper is always rendered (display: contents, so
+  // layout-neutral, until a reason shows): adding or removing the reason never remounts the
+  // button, which would drop focus.
+  const stack = (content: JSX.Element): JSX.Element => (
+    <span className="rt-button-stack" data-reason={showReason ? "" : undefined} data-full-phone={fullWidthOnPhone ? "" : undefined}>
+      {content}
+    </span>
+  );
 
   if (asChild) {
     return stack(
