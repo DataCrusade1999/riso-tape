@@ -30,7 +30,13 @@ export function DialogContent({ size = "default", title, description, footer, cl
   return (
     <RadixDialog.Portal>
       <RadixDialog.Overlay className="rt-dialog__scrim" />
-      <RadixDialog.Content {...rest} className={cx("rt-dialog", className)} data-size={size} aria-describedby={description ? undefined : rest["aria-describedby"]}>
+      <RadixDialog.Content
+        {...rest}
+        className={cx("rt-dialog", className)}
+        data-size={size}
+        // With a description, Radix links it; without one, an explicit undefined tells Radix none is meant.
+        {...(description ? {} : { "aria-describedby": rest["aria-describedby"] })}
+      >
         <span className="rt-dialog__handle" aria-hidden="true" />
         <RadixDialog.Title className="rt-dialog__title">{title}</RadixDialog.Title>
         {description ? <RadixDialog.Description className="rt-dialog__description">{description}</RadixDialog.Description> : null}
