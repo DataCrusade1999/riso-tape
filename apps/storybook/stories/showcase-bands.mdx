@@ -1,0 +1,30 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./showcase-bands.stories";
+
+<Meta of={Stories} />
+
+# Bands showcase
+
+The three places Bands is picked for (`DESIGN.md` 13; canvas boards S4 to S6, all Picked): launches, onboarding and big moments. Each scene is an example page on fake data, built only from the public components on the Aurora ground. Nothing here is published; copy the composition, not the copy.
+
+## Launch day (S4)
+
+One `CallToAction` per screen, with a sticker; `Button` (secondary) for the second choice. Every block of content sits on a `Panel`, with the bubblegum and ultraviolet shadow stack.
+
+<Canvas of={Stories.LaunchDay} />
+
+## First-run joy (S5)
+
+The vibe picker is a `FilterChipGroup`; the wait is the `CallToAction` loading state (the band fill with a waiting sticker); the finish is a Live `StatusBadge` sticker; the blank state is an `EmptyState`. Every step still says what it is in words ("Done", "Now").
+
+<Canvas of={Stories.FirstRunJoy} />
+
+## Big moments (S6)
+
+A drop with a `Counter` readout countdown; a declined payment as an `ErrorState` (coral fill, a triangle and words); a 404 as the `not-found` `ErrorState`.
+
+<Canvas of={Stories.BigMoments} />
+
+## Not shown yet
+
+The boards also hold parts that have no component yet, so these scenes leave them out rather than hand-roll a look: the stepper with band segments, the scrolling marquee, confetti, the countdown tiles, the achievements row, the notification bell with a count and the playlist cards' band headers. The S6 toasts arrive with `Toast` (#99).
