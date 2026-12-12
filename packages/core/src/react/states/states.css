@@ -1,0 +1,128 @@
+/* EmptyState, ErrorState and OfflineBar (plan 3.20). Static: no motion. */
+@layer riso-tape.components {
+  .rt-empty-state {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rt-space-12);
+    padding: var(--rt-space-32) var(--rt-space-24);
+    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-surface-raised);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-empty-state__title,
+  .rt-error-state__title {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .rt-empty-state__body,
+  .rt-error-state__body {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .rt-empty-state__action {
+    margin-block-start: var(--rt-space-8);
+  }
+
+  /* ErrorState */
+  .rt-error-state {
+    box-sizing: border-box;
+    overflow: hidden;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-error-state__strip {
+    display: flex;
+    align-items: center;
+    block-size: 56px;
+    padding-inline: var(--rt-space-24);
+    border-block-end: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-state-danger);
+    color: var(--rt-color-state-on-danger);
+  }
+
+  .rt-error-state__strip > svg {
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .rt-error-state__main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--rt-space-12);
+    padding: var(--rt-space-24);
+  }
+
+  .rt-error-state__title:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  .rt-error-state__actions,
+  .rt-error-state__details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-8) var(--rt-space-24);
+    margin-block-start: var(--rt-space-8);
+  }
+
+  .rt-error-state__code {
+    padding: var(--rt-space-4) var(--rt-space-8);
+    border-radius: var(--rt-radius-sm);
+    background-color: var(--rt-color-surface-sunk);
+    font-family: var(--rt-font-family-mono);
+    font-size: 16px;
+  }
+
+  /* OfflineBar: sunk paper, a hollow square and the word. */
+  .rt-offline-bar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-12);
+    min-block-size: 48px;
+    padding: var(--rt-space-8) var(--rt-space-16);
+    border-block: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-surface-sunk);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-weight: 700;
+  }
+
+  .rt-offline-bar__mark {
+    flex: none;
+    inline-size: 12px;
+    block-size: 12px;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) currentColor;
+  }
+
+  /* Phones: one full-width button; the bar sits above the bottom bar. */
+  @media (max-width: 899px) {
+    .rt-empty-state__action,
+    .rt-empty-state__action .rt-button,
+    .rt-error-state__actions .rt-button {
+      inline-size: 100%;
+    }
+
+    body[data-bottom-bar] .rt-offline-bar {
+      position: sticky;
+      inset-block-end: calc(var(--rt-layout-bottom-bar) + env(safe-area-inset-bottom));
+    }
+  }
+}

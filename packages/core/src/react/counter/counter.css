@@ -1,0 +1,126 @@
+/* Counter (plan 3.17): digits roll in clipped columns, transform only. */
+@layer riso-tape.components {
+  .rt-counter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rt-space-16) var(--rt-space-32);
+    margin: 0;
+  }
+
+  .rt-counter-group > .rt-counter {
+    flex: 1 1 160px;
+  }
+
+  .rt-counter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-4);
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-counter__label {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .rt-counter__value {
+    --_w: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--rt-space-4) var(--rt-space-12);
+    margin: 0;
+  }
+
+  .rt-counter__number {
+    min-inline-size: var(--_w);
+    font-size: 32px;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  .rt-counter[data-variant="readout"] .rt-counter__number {
+    font-family: var(--rt-font-family-data);
+    font-weight: 400;
+    font-stretch: normal;
+    font-size: var(--rt-typography-desktop-data-md-font-size);
+    font-variation-settings: "BLED" 20, "SCAN" 0;
+  }
+
+  .rt-counter[data-variant="readout"][data-size="lg"] .rt-counter__number {
+    font-size: var(--rt-typography-desktop-data-lg-font-size);
+  }
+
+  .rt-counter[data-variant="readout"][data-size="xl"] .rt-counter__number {
+    font-size: var(--rt-typography-desktop-data-xl-font-size);
+  }
+
+  /* A number keeps its reading order inside right-to-left text. */
+  .rt-counter__digits {
+    display: inline-flex;
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  /* One digit: a 1em-high window over a 0 to 9 strip moved by --_d. */
+  .rt-counter__digit {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    block-size: 1.1em;
+  }
+
+  .rt-counter__sizer {
+    visibility: hidden;
+  }
+
+  .rt-counter__strip {
+    --_d: 0;
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    inline-size: 1ch;
+    line-height: 1.1em;
+    word-break: break-all;
+    transform: translateY(calc(var(--_d) * -1.1em));
+    transition: transform var(--rt-motion-duration-digit-roll) var(--rt-motion-easing-out);
+  }
+
+  .rt-counter__reason,
+  .rt-counter__delta {
+    color: var(--rt-ground-text, var(--rt-color-text-secondary));
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 899px) {
+    .rt-counter__number {
+      font-size: 28px;
+    }
+
+    .rt-counter[data-variant="readout"] .rt-counter__number {
+      font-size: var(--rt-typography-mobile-data-md-font-size);
+    }
+
+    .rt-counter[data-variant="readout"][data-size="lg"] .rt-counter__number {
+      font-size: var(--rt-typography-mobile-data-lg-font-size);
+    }
+
+    .rt-counter[data-variant="readout"][data-size="xl"] .rt-counter__number {
+      font-size: var(--rt-typography-mobile-data-xl-font-size);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rt-counter__strip {
+      transition: none;
+    }
+  }
+
+  [data-reduce-motion="true"] .rt-counter__strip {
+    transition: none;
+  }
+}
