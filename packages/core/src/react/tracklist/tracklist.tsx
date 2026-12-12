@@ -10,7 +10,8 @@ export interface TracklistProps extends ComponentProps<"ul"> {
 
 /** Tracklist (plan 3.10): a list of rows, one link each. Server-safe. */
 export function Tracklist({ ordered = false, className, ...rest }: TracklistProps): JSX.Element {
-  return <ul {...rest} className={cx("rt-tracklist", className)} data-ordered={ordered ? "" : undefined} />;
+  // role="list" keeps the list announced in Safari, where list-style: none drops it.
+  return <ul role="list" {...rest} className={cx("rt-tracklist", className)} data-ordered={ordered ? "" : undefined} />;
 }
 
 export interface TracklistRowProps extends ComponentProps<"a"> {
