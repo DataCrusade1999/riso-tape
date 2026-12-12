@@ -89,6 +89,13 @@
     display: inline;
   }
 
+  /* LiveStatusBadge's heartbeat keeps a dot (the beat is the point) but a navy one, with a
+     paper flash under reduced motion, so no pink sits on the teal. */
+  :where([data-theme="bands"]) .rt-status[data-status="live"] .rt-beat-dot {
+    --_beat-rest: var(--rt-ink-navy);
+    --_beat-fill: var(--rt-paper-base);
+  }
+
   :where([data-theme="bands"]) .rt-status {
     border-radius: var(--rt-radius-pill);
   }

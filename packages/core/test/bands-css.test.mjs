@@ -16,6 +16,7 @@ describe("Bands component CSS", () => {
     const css = src("status/status.css");
     expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-status\[data-status="live"\] \.rt-glyph-dot \{\s*display: none;/);
     expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-status\[data-status="live"\] \.rt-glyph-tick \{\s*display: inline;/);
+    expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-status\[data-status="live"\] \.rt-beat-dot \{\s*--_beat-rest: var\(--rt-ink-navy\);/);
     const sticker = css.match(/\.rt-status\[data-sticker\] \{[^}]*\}/)[0];
     expect(sticker).not.toMatch(/animation|transition/);
   });
