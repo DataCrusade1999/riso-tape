@@ -492,5 +492,167 @@
     "spec": 3.43,
     "banned": true,
     "use": "Below 4.5: text on a row is navy, never deep"
+  },
+  {
+    "id": "bands: navy on paper",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "paper.base",
+    "spec": 13.66,
+    "min": 4.5,
+    "use": "All text on panels"
+  },
+  {
+    "id": "bands: navy on teal",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.teal",
+    "spec": 7.59,
+    "min": 4.5,
+    "use": "OK chips"
+  },
+  {
+    "id": "bands: navy on gold",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.gold",
+    "spec": 9.11,
+    "min": 4.5,
+    "use": "Stickers, countdown tiles"
+  },
+  {
+    "id": "bands: navy on coral",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.coral",
+    "spec": 4.56,
+    "min": 4.5,
+    "use": "Failure fills: 18px bold and up, or short words"
+  },
+  {
+    "id": "bands: navy on bubblegum",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.bubblegum",
+    "spec": 6.48,
+    "min": 4.5,
+    "use": "Badges, count bubbles"
+  },
+  {
+    "id": "bands: navy on tangerine",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.tangerine",
+    "spec": 7.27,
+    "min": 4.5,
+    "use": "Tangerine ground, tags"
+  },
+  {
+    "id": "bands: navy on lilac",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.lilac",
+    "spec": 5.65,
+    "min": 4.5,
+    "use": "The darkest Aurora blob, so the Aurora floor"
+  },
+  {
+    "id": "bands: navy on pale lilac",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.lilac-pale",
+    "spec": 10.27,
+    "min": 4.5,
+    "use": "Aurora base"
+  },
+  {
+    "id": "bands: navy on lilac pop",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.lilac-pop",
+    "spec": 8.09,
+    "min": 4.5,
+    "use": "Lilac pop ground"
+  },
+  {
+    "id": "bands: navy on blush",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.blush",
+    "spec": 11.4,
+    "min": 4.5,
+    "use": "Selected row"
+  },
+  {
+    "id": "bands: paper on ultraviolet",
+    "theme": "bands",
+    "fg": "paper.base",
+    "bg": "band.ultraviolet",
+    "spec": 7.99,
+    "min": 4.5,
+    "use": "Hero, primary buttons"
+  },
+  {
+    "id": "bands: paper on nile",
+    "theme": "bands",
+    "fg": "paper.base",
+    "bg": "band.nile",
+    "spec": 6.21,
+    "min": 4.5,
+    "use": "Nile fills"
+  },
+  {
+    "id": "bands: nile on paper",
+    "theme": "bands",
+    "fg": "band.nile",
+    "bg": "paper.base",
+    "spec": 6.21,
+    "min": 4.5,
+    "use": "Links and secondary text on panels"
+  },
+  {
+    "id": "bands: paper on magenta",
+    "theme": "bands",
+    "fg": "paper.base",
+    "bg": "band.magenta",
+    "spec": 5.0,
+    "min": 4.5,
+    "use": "Magenta fills only"
+  },
+  {
+    "id": "bands: teal on nile night",
+    "theme": "bands",
+    "fg": "band.teal",
+    "bg": "band.nile-night",
+    "spec": 7.3,
+    "min": 4.5,
+    "use": "Links on the Nile night cut"
+  },
+  {
+    "id": "bands: navy on magenta",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.magenta",
+    "spec": 2.73,
+    "banned": true,
+    "use": "Banned"
+  },
+  {
+    "id": "bands: navy on nile",
+    "theme": "bands",
+    "fg": "ink.navy",
+    "bg": "band.nile",
+    "spec": 2.2,
+    "banned": true,
+    "use": "Banned"
+  },
+  {
+    "id": "bands: paper on teal",
+    "theme": "bands",
+    "fg": "paper.base",
+    "bg": "band.teal",
+    "spec": 1.8,
+    "banned": true,
+    "use": "Banned"
   }
 ]

@@ -6,7 +6,9 @@
 //   and in a max-width condition may also be one of those minus 1px;
 // - pink never carries text (DESIGN.md 1 rule 2): no color, -webkit-text-fill-color or caret-color whose
 //   var() chain reaches --rt-ink-pink or --rt-ink-pink-tint (fills, shadows and underlines stay allowed);
-// - there is no green (DESIGN.md 2.1): no colour token with a green hue (#150).
+// - there is no green in Overprint (DESIGN.md 2.1): no colour token with a green hue (#150). Bands
+//   (DESIGN.md 13.3) uses teal for OK, so its primitives (--rt-band-*) and its [data-theme="bands"]
+//   block are out of scope.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,10 +54,14 @@ function hsl(hex) {
   return { h: (h + 360) % 360, s, l };
 }
 
-/** Colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
+const BANDS_BLOCK = /\[data-theme=["']?bands["']?\]\s*\{[^}]*\}/g;
+const isBandsToken = (name) => name.startsWith("--rt-band-");
+
+/** Overprint colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
 export function greenTokens(tokenCss) {
   const out = [];
-  for (const [, name, hex] of stripComments(tokenCss).matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b)/g)) {
+  for (const [, name, hex] of stripComments(tokenCss).replace(BANDS_BLOCK, "").matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b)/g)) {
+    if (isBandsToken(name)) continue;
     const { h, s, l } = hsl(hex);
     if (h >= 90 && h <= 160 && s >= 0.15 && l < 0.95) out.push(`${name}: ${hex} is green (hue ${Math.round(h)}°); DESIGN.md 2.1 has no green`);
   }

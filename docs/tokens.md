@@ -8,8 +8,8 @@ A token's path in `tokens.json` gives every output name. Path segments are lower
 
 | Output | Rule | `ink.blue` | `color.light.text.primary` |
 |---|---|---|---|
-| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*` and `color.dark.*` drop the theme segment and share one name: light sets it in `:root`, dark overrides it in `[data-theme="dark"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
-| Tailwind v4 (`dist/css/theme.css`) | Only these groups are mapped, always as `var(--rt-*)`: `ink`, `paper`, `night`, `overprint` and the light roles as `--color-*`; `font.family` as `--font-*`; `typography.desktop` as `--text-*`; `radius`, `shadow`, `motion.easing` as `--radius-*`, `--shadow-*`, `--ease-*`; `breakpoint` as literal `--breakpoint-*`. No `--spacing-*`: Tailwind keeps its 4px base | `bg-ink-blue` | `text-text-primary` |
+| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*`, `color.dark.*` and `color.bands.*` drop the theme segment and share one name: light sets it in `:root`, dark and bands override it in `[data-theme="dark"]` and `[data-theme="bands"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
+| Tailwind v4 (`dist/css/theme.css`) | Only these groups are mapped, always as `var(--rt-*)`: `ink`, `paper`, `night`, `overprint`, `band` and the light roles as `--color-*`; `font.family` as `--font-*`; `typography.desktop` as `--text-*`; `radius`, `shadow`, `motion.easing` as `--radius-*`, `--shadow-*`, `--ease-*`; `breakpoint` as literal `--breakpoint-*`. No `--spacing-*`: Tailwind keeps its 4px base | `bg-ink-blue` | `text-text-primary` |
 | JS (`dist/tokens.js`) | The same path, nested, with resolved values | `tokens.ink.blue` | `tokens.color.light.text.primary` |
 
 A `typography` token is the one exception to one-path-one-variable: it emits five, with longhand suffixes (`typography.desktop.h1` gives `--rt-typography-desktop-h1-font-family`, `-font-size`, `-font-weight`, `-letter-spacing` and `-line-height`).
@@ -22,7 +22,7 @@ Every top-level group belongs to exactly one tier. `test/build.test.mjs` checks 
 
 | Tier | Groups | What it means |
 |---|---|---|
-| Primitive | `ink`, `paper`, `night`, `overprint`, `ground`, `dither`, `misreg`, `font`, `display-face`, `space`, `radius`, `border`, `breakpoint`, `three` | Raw values named by what they are (a colour, a step, a face). No knowledge of where they are used. |
+| Primitive | `ink`, `paper`, `night`, `overprint`, `band`, `ground`, `dither`, `misreg`, `font`, `display-face`, `space`, `radius`, `border`, `breakpoint`, `three` | Raw values named by what they are (a colour, a step, a face). No knowledge of where they are used. |
 | Semantic | `color`, `focus`, `shadow`, `motion`, `typography`, `layout`, `target`, `z` | Named by purpose (text, border, hover, dialog). Usually aliases of primitives. Themes swap at this tier. |
 | Component | `component` | Values one component needs that no semantic token covers. Alias a semantic token where one fits. |
 
