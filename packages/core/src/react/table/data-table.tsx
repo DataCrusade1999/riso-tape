@@ -211,7 +211,10 @@ export function DataTable<T>({
       )}
       {stacked ? (
         <div className="rt-data-table__records">
-          {captionHidden ? null : <p className="rt-table__caption">{caption}</p>}
+          {/* The table, and its caption, are hidden here, so the records carry the label. */}
+          <p id={`${captionId}-records`} className={captionHidden ? "rt-visually-hidden" : "rt-table__caption"}>
+            {caption}
+          </p>
           {state === "loading" ? (
             <div aria-busy="true">
               {Array.from({ length: 3 }, (_, i) => (
@@ -223,7 +226,7 @@ export function DataTable<T>({
           ) : state === "empty" ? (
             emptyBlock
           ) : (
-            <ul className="rt-data-table__list">
+            <ul className="rt-data-table__list" aria-labelledby={`${captionId}-records`}>
               {rows.map((row) => {
                 const id = getRowId(row);
                 const selected = selectedIds?.has(id) ?? false;

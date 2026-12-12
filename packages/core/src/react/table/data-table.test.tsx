@@ -99,6 +99,11 @@ describe("DataTable", () => {
     expect(container.querySelector(".rt-data-table__records")).toBeNull();
   });
 
+  test("stacked records are a list named by the caption, even when the caption is hidden", () => {
+    render(<DataTable {...base} captionHidden />);
+    expect(screen.getByRole("list", { name: "Loops" })).toBeTruthy();
+  });
+
   test("hydrates cleanly", async () => {
     const { unmount } = await expectCleanHydration(<DataTable {...base} />);
     unmount();
