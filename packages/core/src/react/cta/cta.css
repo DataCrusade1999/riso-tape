@@ -156,7 +156,7 @@
   }
 
   /* Opt-in looks (B18). */
-  .rt-cta[data-look="nudge"]:not([data-state]) {
+  .rt-cta[data-look="nudge"]:not([data-state], [aria-disabled="true"]) {
     animation: rt-cta-nudge 1100ms var(--rt-motion-easing-standard) 1s 3;
   }
 
