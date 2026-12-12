@@ -1,32 +1,6 @@
 "use client";
-import { type ComponentProps, type CSSProperties, type JSX, type ReactNode, useEffect, useRef, useState } from "react";
+import { type ComponentProps, type JSX, type ReactNode, useEffect, useRef, useState } from "react";
 import { cx } from "../internal/cx";
-
-export interface SkeletonProps extends ComponentProps<"div"> {
-  width?: number | string;
-  height?: number | string;
-  /** A large block: adds the dotted border. */
-  large?: boolean;
-}
-
-const size = (v: number | string | undefined) => (typeof v === "number" ? `${v}px` : v);
-
-/**
- * A placeholder block (plan 3.18): blue dots at 35% on a 6px grid that drift 6px over 900ms,
- * no gradient sweep. Decorative (aria-hidden); SkeletonRegion carries the loading state.
- * Server-safe in itself; exported from the same client module as SkeletonRegion.
- */
-export function Skeleton({ width, height, large = false, className, style, ...rest }: SkeletonProps): JSX.Element {
-  return (
-    <div
-      aria-hidden="true"
-      {...rest}
-      className={cx("rt-skeleton", className)}
-      data-large={large ? "" : undefined}
-      style={{ inlineSize: size(width), blockSize: size(height), ...style } as CSSProperties}
-    />
-  );
-}
 
 export interface SkeletonRegionProps extends Omit<ComponentProps<"div">, "children"> {
   loading: boolean;

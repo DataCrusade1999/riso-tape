@@ -7,7 +7,8 @@ import { setMedia } from "../../../test/react/media";
 import { expectCleanHydration } from "../../../test/react/ssr";
 import { useFakeTimers } from "../../../test/react/timers";
 import { ProgressBar } from "./progress-bar";
-import { Skeleton, SkeletonRegion } from "./skeleton";
+import { SkeletonRegion } from "./skeleton";
+import { Skeleton } from "./skeleton-block";
 import { Tooltip, TooltipProvider } from "./tooltip";
 
 describe("SkeletonRegion", () => {
