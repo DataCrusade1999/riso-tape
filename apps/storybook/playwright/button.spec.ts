@@ -112,7 +112,8 @@ test.describe(`${STATES}: phone`, () => {
     for (const h of heights) expect(h, `story "${STATES}" button height on a phone`).toBeGreaterThanOrEqual(48);
     const { button, parent } = await page.getByTestId("full-phone").evaluate((el) => ({
       button: el.getBoundingClientRect().width,
-      parent: el.parentElement!.getBoundingClientRect().width,
+      // The button's own wrapper is display: contents (no box); measure the box it lays out in.
+      parent: (getComputedStyle(el.parentElement!).display === "contents" ? el.parentElement!.parentElement! : el.parentElement!).getBoundingClientRect().width,
     }));
     expect(button, `story "${STATES}" full-width button`).toBe(parent);
   });
