@@ -1,0 +1,26 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./live-chart.stories";
+
+<Meta of={Stories} />
+
+# LiveChart
+
+Plan 3.15. Bars drawn with plain elements in a 2px navy frame: blue bars, the share overprinted pink (and printed as a number in the tooltip and table), a gap as a dotted ghost that is never zero, a real zero as a 2px bar.
+
+<Canvas of={Stories.Live} />
+
+## How it updates
+
+The chart does not fetch: pass `points` (newest last). It takes a snapshot once per tick (500ms on desktop, 1s on phones, 5s with reduced motion), so it renders at that rate however fast reports arrive, and each bar is memoized, so a tick renders only the new bar. It shows the last 40 points (24 on phones). The caller renders the Live badge; `deriveChartStatus(points)` gives live, stale (three gaps in a row) or paused.
+
+## Accessibility
+
+- The plot is one tab stop (`role="group"`). Its name is a summary that changes at most every 30 seconds; the readout line below describes it.
+- Arrow keys move along the bars, Home and End jump, Esc clears; the readout and the bar's tooltip show the value. The readout is not a live region.
+- "Show as table" opens the same data as a table, with "No report" for gaps.
+- On touch screens there are no tooltips: tap-free reading is the readout and the table.
+
+<Canvas of={Stories.Paused} />
+<Canvas of={Stories.Loading} />
+<Canvas of={Stories.Empty} />
+<Canvas of={Stories.ErrorState} />
