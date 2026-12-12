@@ -27,6 +27,7 @@ a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
 </style>
 </helmet>
 <div style="width: 1440px; min-height: 3500px; box-sizing: border-box; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 56px">
+<span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; position: absolute; top: 0; right: 0; z-index: 60; border-radius: 0 0 0 6px">Picked</span>
 
   <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid #0078bf; padding-bottom: 20px">
     <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.9">Components, side A and side B</h1>
@@ -118,7 +119,7 @@ a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
         <h2 id="h-form" style="margin: 0 0 16px; font-weight: 800; font-size: 32px; font-stretch: 75%">Input, select, checkbox</h2>
         <div style="display: flex; flex-direction: column; gap: 24px; max-width: 460px">
           <div style="display: flex; flex-direction: column; gap: 6px"><label for="f1" style="font-weight: 700; font-size: 18px">Email address</label><input id="f1" class="fld" type="email" value="" placeholder="name@example.com" aria-describedby="f1h" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px"><span id="f1h" style="font-size: 16px; color: #00558a">Used for sign-in links only.</span></div>
-          <div style="display: flex; flex-direction: column; gap: 6px"><label for="f2" style="font-weight: 700; font-size: 18px">Email address, with error</label><input id="f2" class="fld" type="email" value="ashutosh@" aria-invalid="true" aria-describedby="f2e" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 3px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px"><span id="f2e" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-left: 6px solid #ff48b0; background: #e6e8e2; font-size: 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="M9 5v5M9 13v.5"/></svg>Enter a full address, like name@example.com.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 6px"><label for="f2" style="font-weight: 700; font-size: 18px">Email address, with error</label><input id="f2" class="fld" type="email" value="name@" aria-invalid="true" aria-describedby="f2e" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 12px; border: 3px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px"><span id="f2e" style="display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-left: 6px solid #ff48b0; background: #e6e8e2; font-size: 16px; font-weight: 700"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="M9 5v5M9 13v.5"/></svg>Enter a full address, like name@example.com.</span></div>
           <div style="display: flex; flex-direction: column; gap: 6px"><label for="f3" style="font-weight: 700; font-size: 18px">Environment</label><span style="position: relative; display: block"><select id="f3" class="fld" style="box-sizing: border-box; width: 100%; min-height: 44px; padding: 0 44px 0 12px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #1d2340; font-family: inherit; font-size: 18px; appearance: none; -webkit-appearance: none"><option>dev</option><option>stage</option><option>main</option></select><svg aria-hidden="true" width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#1d2340" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; right: 14px; top: 16px; pointer-events: none"><path d="M2 2l8 8 8-8"/></svg></span></div>
           <div style="display: flex; flex-wrap: wrap; gap: 0 28px">
             <label style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 18px"><input type="checkbox" style="width: 24px; height: 24px; margin: 0; accent-color: #1d2340">Remember me</label>
@@ -195,9 +196,9 @@ class Component extends DCLogic {
     const primary = st(pb, '#0078bf');
     const secondary = st(sb, '#1d2340').map((b, i) => ({ style: b.style, note: ['Rest', 'Hover', 'Active', 'Focus-visible'][i] }));
     const rows = [
-      { env: 'dev', host: 'dev.ashutosh-pandey.com' },
-      { env: 'stage', host: 'stage.ashutosh-pandey.com' },
-      { env: 'main', host: 'ashutosh-pandey.com' }
+      { env: 'dev', host: 'dev.example.com' },
+      { env: 'stage', host: 'stage.example.com' },
+      { env: 'main', host: 'example.com' }
     ];
     const spaces = [4, 8, 12, 16, 24, 32, 48, 64].map(n => ({ n, style: 'display:block;height:20px;width:' + n + 'px;background:#0078bf;border-radius:2px' }));
     const ty = (name, size, lh, opsz, wdth, w) => ({

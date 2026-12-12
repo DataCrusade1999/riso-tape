@@ -25,7 +25,7 @@ Every component in the `./react` export meets this contract before its PR merges
 
 - Plain CSS in the component's folder, classes prefixed `rt-`, every rule inside the `riso-tape` cascade layer.
 - Colour comes from the semantic `--rt-color-*` roles; raw `--rt-ink-*` only for ink decoration (dither, ghosts, overprint, loader bars). No colour literals and no `var()` that is not a token, a grounds variable or a private `--_x`. `check-css-vars` and `check-react-dist` enforce both.
-- The design bans hold (`.claude/rules/design.md`): pink never carries text, no green, red only for failures, a word and a shape on every status, display faces only at 40px and up, no letter-spacing, no uppercase, no blur shadows.
+- The design bans hold (`.claude/rules/design.md`). For the shipped Overprint theme: pink never carries text, no green, red only for failures, a word and a shape on every status, display faces only at 40px and up, no letter-spacing, no uppercase, no blur shadows.
 - A new text-on-fill pair is added in the same PR, following "Adding a token" in `docs/tokens.md`: `DESIGN.md` 2.3, `contrast-pairs.json` and the pair count in `test/build.test.mjs`.
 - Semantic roles only: native elements first, ARIA only to add what HTML lacks, Radix attributes never stripped. The full checklist is `docs/accessibility.md`.
 

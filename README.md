@@ -1,4 +1,4 @@
-<a href="https://ashutosh-pandey.is-a.dev/"><img src="docs/readme/hero.png" alt="riso-tape: a design system that prints like a two-colour risograph, blue and fluorescent pink ink on cool paper" width="100%"></a>
+<a href="https://ashutosh-pandey.is-a.dev/"><img src="docs/readme/hero.png" alt="riso-tape in its default Overprint theme: blue and fluorescent pink ink on cool paper, like a two-colour risograph" width="100%"></a>
 
 <p align="center">
   <a href="https://ashutosh-pandey.is-a.dev/"><b>Docs</b></a> ·
@@ -14,7 +14,36 @@
   <a href="https://www.bestpractices.dev/projects/17777"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17777/badge"></a>
 </p>
 
-Most design systems look like software. **riso-tape looks like print**: two inks on cool paper, dither dots instead of gradients, hard offset shadows instead of blur, and type that sits a hair out of register, like a risograph pulled one colour at a time. Then it moves: live charts stream, counters tick, and on desktop a cassette spins in 3D.
+Most design systems look like software. **riso-tape looks like print.** It is a design system built on printing: hard offset shadows instead of blur, dither dots, type a hair out of register, and a status that always shows a word and a shape, never colour alone. Then it moves: live charts stream, counters tick, and on desktop a cassette spins in 3D.
+
+One foundation (type, layout, motion, accessibility, components) wears more than one theme.
+
+## Two themes, one system
+
+<img src="docs/readme/themes.png" alt="The two themes side by side. Overprint: a blue wordmark with a pink ghost on cool dotted paper, with Live, Down and Stale chips, a blue button and a blue and pink bar chart. Bands: a navy wordmark with coral and teal shadows on a pink, peach and lilac Aurora ground, with a teal Live chip, a coral Failed chip, and an ultraviolet button wearing a gold Free sticker" width="100%">
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### Overprint
+**The default. Shipped.**
+
+Two inks, blue and fluorescent pink, that multiply where they overlap like real riso ink, on cool paper. Pink is decoration only and never carries text. Quiet and printed: made for long reading, dashboards that stay calm under load, and anything that ends up on paper.
+
+</td>
+<td width="50%" valign="top">
+
+### Bands
+**The loud one. Designed, coming soon.**
+
+Five colour bands (neon teal, gold, coral, magenta, Nile blue) on a glowing Aurora ground, paper panels on stacked hard shadows, stickers on calls to action and confetti for the big moments. Made for launches, onboarding and celebrations. The spec is in [`DESIGN.md` 13](DESIGN.md); the tokens and components are next ([#191](https://github.com/DataCrusade1999/riso-tape/issues/191)).
+
+</td>
+</tr>
+</table>
+
+Everything below ships today in Overprint.
 
 ## Use it today
 
@@ -98,9 +127,7 @@ riso-tape supports the last two major versions of Chrome, Edge, Firefox and Safa
 
 Features the built CSS relies on, all within the floor: custom properties, cascade layers (`@layer`, the React styles), `color-mix()`, `clamp()`, logical properties, `:focus-visible`, and the `prefers-reduced-motion`, `prefers-color-scheme` and `forced-colors` media queries. Newer features (`@starting-style`, anchor positioning, `@scope`, `light-dark()`, `text-wrap: balance` and the like) are not used until the floor covers them; the build fails if one appears in the token CSS or the React stylesheet (`scripts/browser-floor.mjs`). Older browsers are not tested and may render without colour mixing or layering. The playground's WebGL layer needs WebGL 2 and falls back to static SVG without it. Automated browser tests (Playwright on the built Storybook, in CI) run on Chromium only.
 
-## What makes it different
-
-**Two inks, overprinted.** Blue and fluorescent pink multiply where they overlap, like real riso ink. Pink is decoration only and never carries text.
+## What every theme gets
 
 **Accessible by construction.** CI checks all 50 text and ink pairings in the spec for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
 
@@ -108,7 +135,7 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 <a href="https://ashutosh-pandey.is-a.dev/type/"><img src="docs/readme/type.png" alt="Type specimen: display faces such as Sixtyfour, Shrikhand, Tilt Warp, Tilt Prism, Danfo and Bungee Shade, each printed in blue over a misregistered pink ghost" width="100%"></a>
 
-**Alive, but cheap.** On desktop, one shared WebGL canvas renders the riso look in a shader: Bayer dither, multiply overprint and misregistration, with no post-processing pass. Phones and touch devices never download it and get static SVG fallbacks.
+**Alive, but cheap.** On desktop, one shared WebGL canvas renders the print look in a shader: Bayer dither, multiply overprint and misregistration, with no post-processing pass. Phones and touch devices never download it and get static SVG fallbacks.
 
 <a href="https://ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
 
@@ -127,6 +154,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Built: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog, each with a Storybook docs page; the rest after 1.0 |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Built on `dev`; ships in the next release |
+| Bands, the second theme: tokens, grounds and component styles | Designed on the canvas ([#191](https://github.com/DataCrusade1999/riso-tape/issues/191)) |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing

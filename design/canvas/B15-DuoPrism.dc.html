@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B15. Overprint duo prism</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+@keyframes sheen{from{background-position:160% 0}to{background-position:-60% 0}}
+.sh{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:250% 100%;animation:sheen 4.5s linear infinite}
+.sh-dim{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);background-size:250% 100%}
+.box{position:relative;overflow:hidden;isolation:isolate;border:2px solid #1d2340;border-radius:6px;box-shadow:5px 5px 0 #1d2340;background:#f1f2ee}
+.up{position:relative;z-index:1}
+.lbl{font-weight:700;font-size:15px;color:#00558a}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #1d2340;border-radius:4px;background:#1d2340;color:#f1f2ee;font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;text-decoration:none;box-shadow:4px 4px 0 #ff48b0;cursor:pointer}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:2px solid #1d2340;border-radius:999px;font-weight:700;font-size:15px;color:#1d2340}
+.tab{min-height:44px;padding:0 18px;border:2px solid #1d2340;border-radius:4px 4px 0 0;background:#f1f2ee;color:#1d2340;font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;cursor:pointer}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid #00558a;outline-offset:3px}
+.duo{background:conic-gradient(from 30deg at 30% 40%,#ffd1ec 0 60deg,#cfe6f5 60deg 130deg,#f1dde5 130deg 200deg,#bfdcf0 200deg 270deg,#f6c6e2 270deg 360deg)}
+.night{background:conic-gradient(from 30deg at 30% 40%,#0c2269 0 60deg,#002284 60deg 130deg,#142254 130deg 200deg,#0a337a 200deg 270deg,#2a1f6e 270deg 360deg)}
+@media (prefers-reduced-motion: reduce){.sh,[data-move]{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2480px; box-sizing: border-box; padding: 56px 64px 64px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 940px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Overprint duo prism</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">The Overprint duo colours cut into prism shards: only tints of our blue and pink, hard-edged like holographic card. Six ways to cut it, then the prism across more of the kit. Navy text on every light shard; the night prism takes paper text. The sheen stops under reduced motion.</p>
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">Six cuts</h2>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <sc-for list="{{cuts}}" as="f" hint-placeholder-count="6">
+        <li class="box" style="display: flex; flex-direction: column">
+          <div style="{{f.swatch}}">
+            <span aria-hidden="true" class="{{f.sheen}}"></span>
+            <div class="up" style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-weight: 800; font-stretch: 75%; font-size: 44px; line-height: 1">Side A, live</span>
+              <span style="font-size: 17px; line-height: 1.45">Blocked 37% of queries in the last hour.</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <span style="display: inline-flex; align-items: center; gap: 10px"><span style="font-weight: 800; font-size: 20px">{{f.name}}</span><sc-if value="{{f.picked}}"><span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle">Picked</span></sc-if></span>
+              <span style="font-weight: 700; font-size: 15px">{{f.contrast}}</span>
+            </div>
+            <p style="margin: 0; font-size: 16px; line-height: 1.45">{{f.use}}</p>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">The prism across the kit</h2>
+
+    <div class="box" style="box-shadow: 5px 5px 0 #1d2340">
+      <nav aria-label="Example" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 28px">
+        <a href="#" style="display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 24px">
+          <span aria-hidden="true" class="duo" style="width: 32px; height: 32px; border: 2px solid #1d2340; border-radius: 4px"></span>riso-tape
+        </a>
+        <div style="display: flex; align-items: center; gap: 28px; font-weight: 700; font-size: 17px">
+          <a href="#" aria-current="page" style="font-weight: 800; text-decoration: underline; text-decoration-color: #ff48b0; text-decoration-thickness: 4px; text-underline-offset: 8px">Tools</a>
+          <a href="#" style="text-decoration: none">Type</a>
+          <a href="#" style="text-decoration: none">Grounds</a>
+          <a href="#" style="text-decoration: none">Docs</a>
+          <a href="#" class="btn">Get started</a>
+        </div>
+      </nav>
+      <div aria-hidden="true" class="duo" style="height: 10px; border-top: 2px solid #1d2340"></div>
+    </div>
+    <p style="margin: -12px 0 0; font-size: 16px">Nav: a prism square for the mark and a 10px prism rule under the bar. The current page keeps its pink underline and the bold weight.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <article class="box" style="display: flex; flex-direction: column">
+        <div aria-hidden="true" data-move="" class="duo" style="position: relative; overflow: hidden; height: 120px; border-bottom: 2px solid #1d2340"><span class="sh"></span></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 24px">
+          <span class="lbl">Prism header card</span>
+          <h3 style="margin: 0; font-weight: 800; font-size: 26px; line-height: 1.1">DNS lookup</h3>
+          <p style="margin: 0; font-size: 17px; line-height: 1.45">The prism caps the card; the words sit on paper below it.</p>
+          <a href="#" style="color: #00558a; font-weight: 700; font-size: 16px">Open the tool</a>
+        </div>
+      </article>
+      <article class="box duo" style="display: flex; flex-direction: column; gap: 12px; padding: 24px">
+        <span aria-hidden="true" class="sh"></span>
+        <span class="chip up" style="align-self: flex-start; background: #f1f2ee">Featured</span>
+        <h3 class="up" style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 44px; line-height: 1">Side B, live</h3>
+        <p class="up" style="margin: 0; font-size: 17px; line-height: 1.45">A whole card on prism, for the one thing on the page that should win. Navy 10.27 or better.</p>
+        <a href="#" class="btn up" style="align-self: flex-start">Play it</a>
+      </article>
+      <div class="box" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center">
+        <div aria-hidden="true" style="position: relative; width: 170px; height: 120px">
+          <span style="position: absolute; left: 0; top: 10px; width: 110px; height: 110px; background: #ffd1ec; clip-path: polygon(50% 0, 100% 100%, 0 80%); mix-blend-mode: multiply"></span>
+          <span style="position: absolute; left: 50px; top: 0; width: 120px; height: 110px; background: #bfdcf0; clip-path: polygon(0 20%, 100% 0, 70% 100%); mix-blend-mode: multiply"></span>
+          <span style="position: absolute; left: 30px; top: 40px; width: 90px; height: 80px; background: #f6c6e2; clip-path: polygon(20% 0, 100% 50%, 0 100%); mix-blend-mode: multiply"></span>
+        </div>
+        <h3 style="margin: 0; font-weight: 800; font-size: 24px">No lookups yet</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.45">Empty state: three shards overprinted, no stock art.</p>
+        <a href="#" class="btn">Run a lookup</a>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <div class="box" style="display: flex; flex-direction: column; gap: 10px; padding: 24px">
+        <span class="lbl">Prism focus ring</span>
+        <label for="b15-domain" style="font-weight: 700; font-size: 17px">Domain</label>
+        <div class="duo" style="padding: 4px; border-radius: 8px">
+          <input id="b15-domain" type="text" value="example.com" style="width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 14px; border: 2px solid #1d2340; border-radius: 4px; background: #f1f2ee; color: #1d2340; font: 500 17px 'Bricolage Grotesque', 'Trebuchet MS', sans-serif">
+        </div>
+        <span style="font-size: 15px">Shown focused. The navy border stays, so the ring is never the only cue.</span>
+      </div>
+      <div class="box" style="display: flex; flex-direction: column; gap: 16px; padding: 24px">
+        <span class="lbl">Chips and tabs</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <span class="chip duo">New</span>
+          <span class="chip duo">Beta</span>
+          <span class="chip" style="background: #f1f2ee">Stable</span>
+        </div>
+        <div style="display: flex; gap: 6px; border-bottom: 2px solid #1d2340">
+          <button type="button" class="tab duo" aria-pressed="true" style="border-bottom-color: transparent; margin-bottom: -2px; font-weight: 800">Records</button>
+          <button type="button" class="tab" aria-pressed="false">Headers</button>
+          <button type="button" class="tab" aria-pressed="false">Raw</button>
+        </div>
+        <span style="font-size: 15px">The active tab is prism and joins the panel; it is also bolder.</span>
+      </div>
+      <div class="box" style="display: flex; flex-direction: column; gap: 12px; padding: 24px">
+        <span class="lbl">Progress</span>
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 17px"><span>Uploading tape</span><span>62%</span></div>
+        <div role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading tape" style="height: 22px; border: 2px solid #1d2340; border-radius: 4px; background: #e6e8e2; overflow: hidden">
+          <div data-move="" class="duo" style="position: relative; overflow: hidden; width: 62%; height: 100%; border-right: 2px solid #1d2340; box-sizing: border-box"><span class="sh"></span></div>
+        </div>
+        <span style="font-size: 15px">Prism fill with the sheen as the "still working" motion; the number carries the value.</span>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <div role="status" class="box" style="display: flex; flex-direction: column">
+        <div aria-hidden="true" class="duo" style="height: 12px; border-bottom: 2px solid #1d2340"></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px">
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-weight: 800; font-size: 18px">Saved</span>
+            <span style="font-size: 16px">Your tape is ready to share.</span>
+          </div>
+          <a href="#" style="color: #00558a; font-weight: 700; font-size: 16px">Undo</a>
+        </div>
+      </div>
+      <div class="box" style="display: flex; align-items: center; justify-content: space-around; gap: 16px; padding: 24px">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <div class="duo" style="padding: 4px; border-radius: 50%; border: 2px solid #1d2340">
+            <span style="display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #f1f2ee; font-weight: 800; font-size: 22px">RT</span>
+          </div>
+          <span style="font-size: 15px">Avatar ring</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <span role="tooltip" class="duo" style="position: relative; padding: 8px 14px; border: 2px solid #1d2340; border-radius: 4px; font-weight: 700; font-size: 15px">Copied</span>
+          <button type="button" class="btn" style="box-shadow: 4px 4px 0 #0078bf">Copy</button>
+          <span style="font-size: 15px">Tooltip</span>
+        </div>
+      </div>
+      <div class="box" style="display: flex; flex-direction: column">
+        <div class="duo" style="display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-bottom: 2px solid #1d2340; font-weight: 700; font-size: 15px"><span>dns.ts</span><span>TypeScript</span></div>
+        <pre style="margin: 0; padding: 16px; background: #e6e8e2; font: 15px/1.6 ui-monospace, 'Cascadia Mono', Consolas, monospace; white-space: pre-wrap">const res = await lookup(name);
+if (res.ok) show(res.records);</pre>
+      </div>
+    </div>
+
+    <div aria-hidden="true" class="duo" style="height: 10px; border: 2px solid #1d2340; border-radius: 3px"></div>
+
+    <footer class="box night" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding: 36px 40px; color: #f1f2ee; border-color: #f1f2ee; box-shadow: 5px 5px 0 #1d2340">
+      <span aria-hidden="true" class="sh sh-dim"></span>
+      <div class="up" style="display: flex; flex-direction: column; gap: 10px; max-width: 560px">
+        <span style="font-weight: 800; font-stretch: 75%; font-size: 48px; line-height: 1">riso-tape</span>
+        <span style="font-size: 17px; line-height: 1.45">Night prism footer: navy and violet shards, paper text at 10.57 or better, sky links.</span>
+      </div>
+      <div class="up" style="display: flex; gap: 28px; font-weight: 700; font-size: 17px; color: #91c1db">
+        <a href="#">GitHub</a><a href="#">npm</a><a href="#">Docs</a>
+      </div>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2480}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'position:relative;overflow:hidden;isolation:isolate;min-height:200px;box-sizing:border-box;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid #1d2340;';
+    const C = (name, bg, fg, contrast, use, dim) => ({ name, contrast, use, sheen: dim ? 'sh sh-dim' : 'sh', swatch: base + 'color:' + fg + ';background:' + bg });
+    const cuts = [
+      C('Shards', 'conic-gradient(from 30deg at 30% 40%,#ffd1ec 0 60deg,#cfe6f5 60deg 130deg,#f1dde5 130deg 200deg,#bfdcf0 200deg 270deg,#f6c6e2 270deg 360deg)', '#1d2340', 'Navy 10.31+', 'Prism shards in the duo colours: five facets from one point. The one you asked for.'),
+      C('Fine shards', 'conic-gradient(from 10deg at 70% 35%,#ffd1ec 0 30deg,#bfdcf0 30deg 62deg,#f1dde5 62deg 100deg,#cfe6f5 100deg 135deg,#f6c6e2 135deg 170deg,#a9d0ea 170deg 205deg,#ffd1ec 205deg 245deg,#cfe6f5 245deg 280deg,#f6c6e2 280deg 320deg,#bfdcf0 320deg 360deg)', '#1d2340', 'Navy 9.44+', 'Ten narrow facets. Busier, closer to real holographic card.'),
+      C('Double prism', 'conic-gradient(from 200deg at 80% 75%,rgba(255,255,255,.5) 0 40deg,transparent 40deg 110deg,rgba(0,120,191,.12) 110deg 170deg,transparent 170deg 250deg,rgba(255,72,176,.12) 250deg 300deg,transparent 300deg),conic-gradient(from 30deg at 25% 35%,#ffd1ec 0 60deg,#cfe6f5 60deg 130deg,#f1dde5 130deg 200deg,#bfdcf0 200deg 270deg,#f6c6e2 270deg 360deg)', '#1d2340', 'Navy 8.9+', 'Two prisms from two corners, cutting each other into smaller facets.'),
+      C('Overprint crystal', 'linear-gradient(115deg,rgba(255,72,176,.22) 0 42%,transparent 42%),linear-gradient(35deg,rgba(0,120,191,.22) 0 55%,transparent 55%),linear-gradient(160deg,transparent 0 58%,rgba(0,120,191,.18) 58%),linear-gradient(80deg,transparent 0 70%,rgba(255,72,176,.18) 70%),#f1f2ee', '#1d2340', 'Navy 5.8+', 'The most riso: ink tints laid over paper; where they overlap they darken, like two plates.'),
+      C('Shard bands', 'linear-gradient(118deg,#ffd1ec 0 14%,#cfe6f5 14% 22%,#f6c6e2 22% 40%,#bfdcf0 40% 47%,#f1dde5 47% 63%,#a9d0ea 63% 70%,#ffd1ec 70% 86%,#cfe6f5 86%)', '#1d2340', 'Navy 9.44+', 'Uneven hard stripes at an angle, like light through a prism.'),
+      C('Night prism', 'conic-gradient(from 30deg at 30% 40%,#0c2269 0 60deg,#002284 60deg 130deg,#142254 130deg 200deg,#0a337a 200deg 270deg,#2a1f6e 270deg 360deg)', '#f1f2ee', 'Paper 10.57+', 'The same cut in navy, overprint and violet. Dark sections and the footer.', true)
+    ];
+    cuts.forEach(c => { c.picked = c.name === 'Shard bands'; });
+    return { cuts };
+  }
+}
+</script>
+</body>
+</html>

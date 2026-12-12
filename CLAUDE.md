@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-riso-tape is a design system (two-colour risograph look: blue and fluorescent pink ink on cool paper) built for ashutosh-pandey.com and reusable elsewhere. **Read `docs/STATUS.md` first**: it holds every decision, the ordered plan and the known issues. Keep it current when work lands or a decision changes. `DESIGN.md` is the spec; section 11 records decisions and defaults.
+riso-tape is a design system with two themes, built for ashutosh-pandey.com and reusable elsewhere: **Overprint** (the default, a two-colour risograph look: blue and fluorescent pink ink on cool paper) and **Bands** (a loud five-colour theme on an Aurora ground, `DESIGN.md` 13; on the canvas, not yet in tokens or code). **Read `docs/STATUS.md` first**: it holds every decision, the ordered plan and the known issues. Keep it current when work lands or a decision changes. `DESIGN.md` is the spec; section 11 records decisions and defaults.
 
 ## Commands
 
@@ -49,4 +49,4 @@ Per-area rules live in `.claude/rules/` and load when you touch that area's file
 - **Commit subjects must be Conventional Commits.** `.github/workflows/release.yml` derives the semver bump from them on every push to `main`: `!`/`BREAKING CHANGE` gives major, `feat` minor, `fix`/`perf`/`revert` patch, anything else nothing. It only counts commits touching `packages/core` or `tokens`. The version is stamped on the runner; never bump `package.json` by hand.
 - End commit messages with `Signed-off-by: Ashutosh Pandey <ashutosh.pandeyhlr007@gmail.com>`.
 - riso-tape is public and generic. Before adding a component, check `DESIGN.md` 10.1: it belongs here only if another project could use it unchanged (props in, no fetching, no product names or site copy). Site-specific pages are built in the consuming app (`supreme-enigma` for ashutosh-pandey.com).
-- Visual changes start on the design canvas (https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx, copy in `design/canvas/`), and the owner's opinion comes before any spec, token or code change. The bans (no green, pink never carries text, red only for failures, display faces 40px+) and browser-check widths are in `.claude/rules/design.md`.
+- Visual changes start on the design canvas (https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx, copy in `design/canvas/`), and the owner's opinion comes before any spec, token or code change. The bans per theme (Overprint: no green, pink never carries text, red only for failures; Bands: teal OK, coral failure; both: a word and a shape on every status, display faces 40px+) and browser-check widths are in `.claude/rules/design.md`. Canvas boards are copied into this public repo, so they carry no personal details.

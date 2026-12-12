@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme 1: Overprint</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}
+</style>
+</helmet>
+<div style="width: 1920px; height: 960px; box-sizing: border-box; padding: 88px 112px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 96px; position: relative; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; right: -160px; bottom: -200px; width: 620px; height: 620px; border-radius: 50%; background: #ff48b0; mix-blend-mode: multiply; opacity: .9"></div>
+  <div aria-hidden="true" style="position: absolute; right: 180px; bottom: -260px; width: 560px; height: 560px; border-radius: 50%; background: #0078bf; mix-blend-mode: multiply; opacity: .85"></div>
+
+  <div style="position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 26px">
+      <div style="display: flex; align-items: center; gap: 14px; font-size: 20px; font-weight: 700">
+        <span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 4px; background: #1d2340; color: #f1f2ee">riso-tape</span>
+        <span>Theme 1 of 2</span>
+      </div>
+      <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 168px; line-height: .85; letter-spacing: -3px; text-shadow: 7px 5px 0 #ff48b0">Overprint</h1>
+      <p style="margin: 0; max-width: 820px; font-size: 32px; line-height: 1.35">Two inks on cool paper, like a risograph print: federal blue and fluorescent pink, overprinting where they meet.</p>
+      <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 21px; line-height: 1.4; max-width: 820px">
+        <li><strong>Quiet by default.</strong> Navy text on paper, blue for rules and fills, pink only as fill, shadow and ghost.</li>
+        <li><strong>Grounds for loud sections:</strong> floods, foil and prism when a page needs to shine.</li>
+      </ul>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 14px 32px; font-size: 19px">
+      <span><strong>Where</strong> the top row of Colour, Components and Screens, with its Bands twin below</span>
+      <span><strong>Shared</strong> Type</span>
+    </div>
+  </div>
+
+  <div style="position: relative; display: flex; flex-direction: column; justify-content: center; gap: 28px">
+    <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px">
+      <sc-for list="{{inks}}" as="i" hint-placeholder-count="5">
+        <div style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 4px 4px 0 #1d2340; overflow: hidden">
+          <span style="height: 84px; border-bottom: 2px solid #1d2340; background: {{i.hex}}"></span>
+          <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px">
+            <strong style="font-size: 16px">{{i.name}}</strong>
+            <span style="font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 14px">{{i.hex}}</span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+    <article style="display: flex; flex-direction: column; gap: 14px; padding: 28px 30px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 6px 6px 0 #0078bf">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+        <span style="font-weight: 700; font-size: 17px; color: #00558a">Example tool</span>
+        <span style="display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 15px">Live</span>
+      </div>
+      <h2 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 56px; line-height: 1">Side A, live</h2>
+      <p style="margin: 0; font-size: 19px; line-height: 1.45">Blocked 37% of queries in the last hour.</p>
+      <div style="display: flex; align-items: center; gap: 24px">
+        <a href="#" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid #1d2340; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 18px; text-decoration: none; box-shadow: 4px 4px 0 #ff48b0">Open the log</a>
+        <a href="#" style="color: #00558a; font-weight: 700; font-size: 18px">All tools</a>
+      </div>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { inks: [
+      { name: 'Federal blue', hex: '#0078BF' },
+      { name: 'Fluoro pink', hex: '#FF48B0' },
+      { name: 'Navy', hex: '#1D2340' },
+      { name: 'Deep blue', hex: '#00558A' },
+      { name: 'Cool paper', hex: '#F1F2EE' }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

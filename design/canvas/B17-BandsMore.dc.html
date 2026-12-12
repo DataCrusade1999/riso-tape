@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B17. Full bands, Nile night, band rule: more</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+.box{position:relative;overflow:hidden;isolation:isolate;border:2px solid #1d2340;border-radius:6px;box-shadow:5px 5px 0 #1d2340;background:#f1f2ee}
+.label{display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#f1f2ee;border:2px solid #1d2340;border-radius:4px;color:#1d2340}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #1d2340;border-radius:4px;background:#1d2340;color:#f1f2ee;font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;text-decoration:none;cursor:pointer}
+.stack{box-shadow:4px 4px 0 #03CEA4,8px 8px 0 #EAC435,12px 12px 0 #FB4D3D,16px 16px 0 #CA1551,20px 20px 0 #345995}
+.btn.stack{box-shadow:4px 4px 0 #FB4D3D,8px 8px 0 #03CEA4}
+.btn-paper{background:#f1f2ee;color:#1d2340;box-shadow:4px 4px 0 #1d2340}
+.btn:focus-visible{outline:3px solid #345995;outline-offset:4px}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2620px; box-sizing: border-box; padding: 56px 64px 72px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 44px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 960px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Your three picks, pushed further <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; margin-left: 10px">Picked: all, by context</span></h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">Four more takes on each of Full bands, Nile night and Band rule, then all three working together on real parts. Same rules as B16: words on full bands sit on a paper label, words on Nile blue are paper (6.21:1), teal and coral stay decoration.</p>
+  </header>
+
+  <sc-for list="{{families}}" as="fam" hint-placeholder-count="3">
+    <section style="display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: baseline; gap: 16px">
+        <h2 style="margin: 0; font-weight: 800; font-size: 28px">{{fam.title}}</h2>
+        <span style="font-size: 17px">{{fam.sub}}</span>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px">
+        <sc-for list="{{fam.tiles}}" as="t" hint-placeholder-count="4">
+          <li class="box" style="display: flex; flex-direction: column">
+            <div style="{{t.swatch}}">
+              <div style="{{t.inner}}">
+                <span style="font-weight: 800; font-stretch: 75%; font-size: 40px; line-height: 1">Side A</span>
+                <span style="font-size: 16px; line-height: 1.4">37% blocked this hour.</span>
+                <span style="{{t.bar}}"></span>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; padding: 14px 18px 18px">
+              <span style="font-weight: 800; font-size: 19px">{{t.name}}</span>
+              <p style="margin: 0; font-size: 15px; line-height: 1.45">{{t.note}}</p>
+            </div>
+          </li>
+        </sc-for>
+      </ul>
+    </section>
+  </sc-for>
+
+  <section style="display: flex; flex-direction: column; gap: 24px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">All three on real parts</h2>
+
+    <div class="box">
+      <nav aria-label="Example" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 28px">
+        <span style="font-weight: 800; font-size: 24px">riso-tape</span>
+        <div style="display: flex; align-items: center; gap: 28px; font-weight: 700; font-size: 17px">
+          <a href="#" aria-current="page" style="font-weight: 800; text-decoration: underline; text-decoration-color: #CA1551; text-decoration-thickness: 4px; text-underline-offset: 8px">Tools</a>
+          <a href="#" style="text-decoration: none">Type</a>
+          <a href="#" style="text-decoration: none">Grounds</a>
+          <a href="#" class="btn stack">Get started</a>
+        </div>
+      </nav>
+      <div aria-hidden="true" style="{{segRule}}"></div>
+    </div>
+
+    <div class="box" style="min-height: 340px; padding: 52px 56px; display: flex; align-items: center; {{chevron}}">
+      <div class="label" style="gap: 16px; max-width: 600px; padding: 28px 32px; box-shadow: 5px 5px 0 #1d2340">
+        <h3 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 80px; line-height: .95">Side B is out</h3>
+        <p style="margin: 0; font-size: 20px; line-height: 1.45">Chevron full bands behind a paper label; the main button carries a two-step shadow, coral then neon teal.</p>
+        <div style="display: flex; align-items: center; gap: 28px">
+          <a href="#" class="btn stack">Play side B</a>
+          <a href="#" class="btn btn-paper">Liner notes</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+        <article class="box" style="{{c.style}}">
+          <span style="{{c.bar}}"></span>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 24px">
+            <span style="font-weight: 700; font-size: 15px; color: #345995">{{c.kind}}</span>
+            <h3 style="margin: 0; font-weight: 800; font-size: 26px; line-height: 1.1">{{c.title}}</h3>
+            <p style="margin: 0; font-size: 17px; line-height: 1.45">{{c.text}}</p>
+            <a href="#" style="color: #345995; font-weight: 700; font-size: 16px">Open the tool</a>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+
+    <div aria-hidden="true" style="{{tapeRule}}"></div>
+
+    <footer class="box" style="padding: 40px 44px; color: #f1f2ee; {{nileFooter}}">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 560px">
+        <span style="font-weight: 800; font-stretch: 75%; font-size: 52px; line-height: 1">riso-tape</span>
+        <span style="font-size: 17px; line-height: 1.45">Nile night footer: the bands burst in from the corner, every word on the blue.</span>
+        <div style="display: flex; gap: 28px; font-weight: 700; font-size: 17px">
+          <a href="#">GitHub</a><a href="#">npm</a><a href="#">Docs</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2620}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = '#03CEA4', G = '#EAC435', R = '#FB4D3D', M = '#CA1551', N = '#345995', NAVY = '#1d2340';
+    const full = [T, G, R, M, N];
+    const bands = deg => 'linear-gradient(' + deg + 'deg,' + T + ' 0 14%,' + G + ' 14% 22%,' + R + ' 22% 40%,' + M + ' 40% 47%,' + N + ' 47% 63%,' + G + ' 63% 70%,' + T + ' 70% 86%,' + R + ' 86%)';
+    const even = deg => 'linear-gradient(' + deg + 'deg,' + full.map((c, i) => c + ' ' + (i * 20) + '% ' + ((i + 1) * 20) + '%').join(',') + ')';
+    const registered = () => {
+      const cuts = [0, 14, 22, 40, 47, 63, 70, 86, 100];
+      const cols = [T, G, R, M, N, G, T, R];
+      const stops = [];
+      cols.forEach((c, i) => { stops.push(c + ' ' + cuts[i] + '% ' + (cuts[i + 1] - 0.6) + '%'); stops.push(NAVY + ' ' + (cuts[i + 1] - 0.6) + '% ' + cuts[i + 1] + '%'); });
+      return 'linear-gradient(118deg,' + stops.join(',') + ')';
+    };
+    const chevron = 'background:' + bands(60) + ' left top / 50% 100% no-repeat,' + bands(120) + ' right top / 50% 100% no-repeat';
+    const sw = 'position:relative;overflow:hidden;min-height:190px;box-sizing:border-box;padding:18px;display:flex;flex-direction:column;border-bottom:2px solid ' + NAVY + ';';
+    const label = 'display:flex;flex-direction:column;gap:6px;padding:12px 14px;background:#f1f2ee;border:2px solid #1d2340;border-radius:4px;color:#1d2340';
+    const onBlue = w => 'display:flex;flex-direction:column;gap:6px;color:#f1f2ee;max-width:' + w;
+    const plain = 'display:flex;flex-direction:column;gap:6px;color:#1d2340';
+    const none = 'display:none';
+    const tile = (name, note, bg, inner, end, bar) => ({ name, note, swatch: sw + 'justify-content:' + (end || 'flex-end') + ';background:' + bg, inner, bar: bar || none });
+
+    const fullTiles = [
+      tile('Steep', 'The same bands at 60°: faster, more like a racing stripe.', bands(60), label),
+      tile('Tape stripes', 'Five even vertical stripes, like a cassette label. Calmer rhythm.', even(90), label),
+      tile('Registered', 'Thin navy keylines between the bands, as if printed in register.', registered(), label),
+      tile('Chevron', 'Two halves meeting in a V. A hero pattern, not for small parts.', 'transparent;' + chevron, label)
+    ];
+    const nileTiles = [
+      tile('Right stripe', 'The B16 pick: the bands as a stripe on the right edge.', 'linear-gradient(118deg,' + N + ' 0 62%,' + T + ' 62% 66%,' + G + ' 66% 72%,' + R + ' 72% 80%,' + M + ' 80% 86%,' + N + ' 86%)', onBlue('62%')),
+      tile('Bottom stripe', 'The bands run across the foot; the words sit up top on the blue.', 'linear-gradient(180deg,' + N + ' 0 70%,' + T + ' 70% 76%,' + G + ' 76% 82%,' + R + ' 82% 88%,' + M + ' 88% 94%,' + N + ' 94%)', onBlue('100%'), 'flex-start'),
+      tile('Corner burst', 'The bands fan in from the top-right corner only.', 'linear-gradient(225deg,' + T + ' 0 7%,' + G + ' 7% 13%,' + R + ' 13% 19%,' + M + ' 19% 25%,' + N + ' 25%)', onBlue('100%')),
+      tile('Pinstripes', 'Four hairline bands with blue between them. The quietest Nile.', 'linear-gradient(118deg,' + N + ' 0 70%,' + T + ' 70% 71.6%,' + N + ' 71.6% 75%,' + G + ' 75% 76.6%,' + N + ' 76.6% 80%,' + R + ' 80% 81.6%,' + N + ' 81.6% 85%,' + M + ' 85% 86.6%,' + N + ' 86.6%)', onBlue('66%'))
+    ];
+    const ruleBar = (h, bg) => 'display:block;height:' + h + 'px;border-radius:2px;background:' + bg;
+    const seg = 'linear-gradient(90deg,' + T + ' 0 18%,transparent 18% 20.5%,' + G + ' 20.5% 38.5%,transparent 38.5% 41%,' + R + ' 41% 59%,transparent 59% 61.5%,' + M + ' 61.5% 79.5%,transparent 79.5% 82%,' + N + ' 82% 100%)';
+    const ruleTiles = [
+      tile('Frame', 'The bands as a 10px frame all round a paper card.', 'linear-gradient(#f1f2ee,#f1f2ee) padding-box,' + bands(90) + ' border-box;border:10px solid transparent', plain),
+      tile('Stacked shadow', 'A paper label throwing five offset shadows, one per colour.', '#f1f2ee', plain + ';padding:12px 14px;border:2px solid #1d2340;border-radius:4px;background:#f1f2ee;margin:0 20px 20px 0;box-shadow:4px 4px 0 ' + T + ',8px 8px 0 ' + G + ',12px 12px 0 ' + R + ',16px 16px 0 ' + M + ',20px 20px 0 ' + N, 'center'),
+      tile('Segmented', 'The top rule broken into five blocks with paper between them.', seg + ' top / 100% 14px no-repeat,#f1f2ee', plain),
+      tile('Heading underline', 'No rule on the card; a short band bar sits under the heading.', '#f1f2ee', plain, 'flex-end', ruleBar(10, even(90)) + ';width:150px;margin-top:4px')
+    ];
+    const families = [
+      { title: 'Full bands', sub: 'words on a paper label', tiles: fullTiles },
+      { title: 'Nile night', sub: 'paper words on the blue, 6.21:1', tiles: nileTiles },
+      { title: 'Band rule', sub: 'paper card, the bands only as an accent', tiles: ruleTiles }
+    ];
+    const cards = [
+      { kind: 'Top rule', title: 'DNS lookup', text: 'The B16 pick: a 16px band rule across the top.', style: 'display:flex;flex-direction:column', bar: 'display:block;height:16px;border-bottom:2px solid #1d2340;background:' + bands(90) },
+      { kind: 'Segmented', title: 'Headers check', text: 'Five blocks with gaps. Reads as tape segments.', style: 'display:flex;flex-direction:column', bar: 'display:block;height:16px;border-bottom:2px solid #1d2340;background:' + seg + ',#f1f2ee' },
+      { kind: 'Frame', title: 'Port scan', text: 'The bands all round, for the one featured card.', style: 'display:flex;flex-direction:column;border:10px solid transparent;background:linear-gradient(#f1f2ee,#f1f2ee) padding-box,' + bands(90) + ' border-box;box-shadow:5px 5px 0 #1d2340', bar: 'display:none' }
+    ];
+    return {
+      families, cards, chevron,
+      segRule: 'height:14px;border-top:2px solid #1d2340;background:' + seg + ',#f1f2ee',
+      tapeRule: 'height:12px;border:2px solid #1d2340;border-radius:3px;background:' + even(90),
+      nileFooter: 'background:linear-gradient(225deg,' + T + ' 0 6%,' + G + ' 6% 11%,' + R + ' 11% 16%,' + M + ' 16% 21%,' + N + ' 21%)'
+    };
+  }
+}
+</script>
+</body>
+</html>
