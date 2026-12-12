@@ -1,6 +1,6 @@
 "use client";
 import { AlertDialog } from "radix-ui";
-import { type JSX, type ReactNode, useId, useRef, useState } from "react";
+import { type JSX, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button } from "../button/button";
 import { TextField } from "../field/text-field";
 import { useMedia } from "../internal/use-media";
@@ -69,13 +69,18 @@ export function ConfirmDialog({
 
   const setOpen = (next: boolean) => {
     if (!next && pending) return;
-    if (!next) {
-      setTyped("");
-      setFailed(false);
-    }
     setOwnOpen(next);
     onOpenChange?.(next);
   };
+
+  // However it closes (Cancel, Esc, or a parent setting open to false), it reopens clean: the
+  // typed confirmation must be typed again.
+  useEffect(() => {
+    if (!open) {
+      setTyped("");
+      setFailed(false);
+    }
+  }, [open]);
 
   const matches = typedConfirm ? typed.trim() === typedConfirm.value : true;
 

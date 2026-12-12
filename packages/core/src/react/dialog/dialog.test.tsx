@@ -113,6 +113,16 @@ describe("ConfirmDialog", () => {
     expect(onConfirm).toHaveBeenCalledOnce();
   });
 
+  test("a controlled close clears the typed confirmation", async () => {
+    const props = { ...base, onConfirm: () => {}, typedConfirm: { value: "loop-prod" } };
+    const { rerender } = render(<ConfirmDialog {...props} open />);
+    await userEvent.type(screen.getByRole("textbox"), "loop-prod");
+    rerender(<ConfirmDialog {...props} open={false} />);
+    rerender(<ConfirmDialog {...props} open />);
+    expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe("");
+    expect(screen.getByRole("button", { name: /Delete 3 loops/ }).getAttribute("aria-disabled")).toBe("true");
+  });
+
   test("DOM button order matches the visual order: Cancel first on desktop, the action first on phones", async () => {
     const { unmount } = render(<ConfirmDialog {...base} open onConfirm={() => {}} />);
     let names = Array.from(screen.getByRole("alertdialog").querySelectorAll(".rt-dialog__footer button")).map((b) => b.textContent);
