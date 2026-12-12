@@ -8,7 +8,7 @@ import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
 import { FACES } from "../scripts/build-fonts.mjs";
-import { cssValue, isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
+import { cssValue, isDark, leaves, loadTokens, resolveValue, themeOf, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 const dist = (p) => join(PKG, "dist", p);
@@ -29,6 +29,7 @@ const declsOf = (selector) => {
 };
 const light = declsOf(":root");
 const dark = declsOf('[data-theme="dark"]');
+const bands = declsOf('[data-theme="bands"]');
 
 const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
 const namesFor = ({ path, type }) =>
@@ -106,16 +107,21 @@ describe("css/tokens.css", () => {
     expect(tokensCssRoot.nodes.length).toBeGreaterThan(0);
   });
 
-  it("declares every token, light ones in :root and dark roles in [data-theme=dark]", () => {
+  it("declares every token, light ones in :root and dark and bands roles in their [data-theme] blocks", () => {
     for (const t of all) {
-      const target = isDark(t.path) ? dark : light;
+      const target = { dark, bands }[themeOf(t.path)] ?? light;
       for (const name of namesFor(t)) expect(target.has(name), `${t.path.join(".")} -> ${name}`).toBe(true);
     }
   });
 
   it("declares nothing that is not a token", () => {
     const expected = new Set(all.flatMap(namesFor));
-    for (const name of [...light.keys(), ...dark.keys()]) expect(expected.has(name), name).toBe(true);
+    for (const name of [...light.keys(), ...dark.keys(), ...bands.keys()]) expect(expected.has(name), name).toBe(true);
+  });
+
+  it("gives bands exactly the light roles, under the same names", () => {
+    const lightRoles = all.filter((t) => themeOf(t.path) === "light").map((t) => varName(t.path)).sort();
+    expect([...bands.keys()].sort()).toEqual(lightRoles);
   });
 
   it("gives dark roles the same names as the light roles they override", () => {
@@ -357,6 +363,24 @@ describe("contrast check", () => {
     for (const [, a, b, ratio] of dark.matchAll(/(?:^|[.,:]\s+)(?:Night )?(\w+) on (?:screened )?(\w+) (\d+\.\d+)/g)) {
       expect(pairs.some((p) => p.spec === Number(ratio)), `dark ${a} on ${b} ${ratio}`).toBe(true);
     }
+  });
+
+  it("covers every row of the DESIGN.md 13.1 Bands table, with the printed ratios", () => {
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    const section = md.slice(md.indexOf("### 13.1 Palette"), md.indexOf("### 13.2"));
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const byId = new Map(pairs.map((p) => [p.id, p]));
+    let rows = 0;
+    for (const line of section.split("\n")) {
+      const cells = line.split("|").map((c) => c.trim());
+      if (cells.length < 4 || !/^\d+\.\d+$/.test(cells[2])) continue;
+      rows++;
+      const pair = byId.get(`bands: ${cells[1]}`);
+      expect(pair, `no pair for Bands row "${cells[1]}"`).toBeDefined();
+      expect(pair.theme).toBe("bands");
+      expect(pair.spec, cells[1]).toBe(Number(cells[2]));
+    }
+    expect(rows).toBe(pairs.filter((p) => p.theme === "bands").length);
   });
 
   it("fails a deliberately bad pair", () => {

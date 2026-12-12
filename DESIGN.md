@@ -656,7 +656,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 553 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 600 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `color.light`, `color.dark` and `color.bands` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -756,7 +756,7 @@ Still open. Each question states the spec's default, which is the current decisi
 
 Bands is riso-tape's second theme: loud, warm and charming where Overprint is quiet and printed. It is built to be clicked: launches, onboarding, celebrations, drops, toasts and friendly errors (Showcase S4 to S6). Overprint stays the better choice for long reading, dense dashboards and print (S1 to S3). A site picks one theme per page, or uses Bands for marketing moments inside a Overprint product.
 
-Bands is drawn on the canvas but not yet in the tokens or the code. Until it is (STATUS planned work), the values below are the board values and the contrast figures are computed from them, not gated.
+Bands is in the tokens (#192): the `band` primitives and the `color.bands` roles, which `tokens.css` emits as `[data-theme="bands"]` under the same `--rt-color-*` names as Overprint's light roles. Its grounds (#193) and component styles (#194, #195) are not built yet. The contrast table below is gated (`contrast-pairs.json`, ids prefixed `bands:`).
 
 ### 13.1 Palette
 
@@ -774,26 +774,30 @@ The five band inks, plus navy and paper from Overprint:
 
 The Aurora ground adds bubblegum `#FF7AC6`, peach `#FFB38A`, tangerine `#FF9A3C`, lilac `#A78BFA`, pale lilac `#D9CCFF` and blush `#FFD1EC`, and Bands uses ultraviolet `#5B21B6` for the hero and primary buttons. The other B20 grounds use lilac-pop `#C3B1FF` and the holo pastels.
 
-Contrast (WCAG 2.x, computed from the board values):
+Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below has a pair with this ratio):
 
 | Pair | Ratio | Use |
 |---|---|---|
-| Navy on paper | 13.66 | All text on panels |
-| Navy on teal | 7.59 | OK chips |
-| Navy on gold | 9.11 | Stickers, countdown tiles |
-| Navy on coral | 4.56 | Failure fills: 18px bold and up, or short words |
-| Navy on bubblegum | 6.48 | Badges, count bubbles |
-| Navy on tangerine | 7.27 | Tangerine ground, tags |
-| Navy on lilac `#A78BFA` | 5.65 | The darkest Aurora blob, so the Aurora floor |
-| Navy on pale lilac | 10.27 | Aurora base |
-| Paper on ultraviolet | 7.99 | Hero, primary buttons |
-| Paper on Nile blue | 6.21 | Nile fills |
-| Nile blue on paper | 6.21 | Links on panels |
-| Paper on magenta | 5.00 | Magenta fills only |
-| Teal on Nile night `#172843` | 7.30 | Links on the Nile night cut |
-| Navy on magenta | 2.73 | Banned |
-| Navy on Nile blue | 2.20 | Banned |
-| Paper on teal | 1.80 | Banned |
+| navy on paper | 13.66 | All text on panels |
+| navy on teal | 7.59 | OK chips |
+| navy on gold | 9.11 | Stickers, countdown tiles |
+| navy on coral | 4.56 | Failure fills: 18px bold and up, or short words |
+| navy on bubblegum | 6.48 | Badges, count bubbles |
+| navy on tangerine | 7.27 | Tangerine ground, tags |
+| navy on lilac | 5.65 | The darkest Aurora blob (`#A78BFA`), so the Aurora floor |
+| navy on pale lilac | 10.27 | Aurora base |
+| navy on lilac pop | 8.09 | Lilac pop ground |
+| navy on blush | 11.40 | Selected row |
+| paper on ultraviolet | 7.99 | Hero, primary buttons |
+| paper on nile | 6.21 | Nile fills |
+| nile on paper | 6.21 | Links and secondary text on panels |
+| paper on magenta | 5.00 | Magenta fills only |
+| teal on nile night | 7.30 | Links on the Nile night cut (`#172843`) |
+| navy on magenta | 2.73 | Banned |
+| navy on nile | 2.20 | Banned |
+| paper on teal | 1.80 | Banned |
+
+Roles (`color.bands`, the same names as `color.light`): page, raised and sunk surfaces stay paper (content sits on panels; dim disabled text is only 4.17 on pale lilac); text navy, secondary Nile, disabled dim; links Nile, hover navy, magenta hover underline; borders navy, rules and row separators Nile; primary fill ultraviolet and secondary Nile, both with paper text; shadows bubblegum (primary), ultraviolet (secondary) and teal (confirm); selected row blush with an ultraviolet bar; state OK and Live teal, Down and danger coral (navy word), info ultraviolet; `overprint` ultraviolet. Not assigned by the boards, so open for review: secondary text, the confirm shadow and the selected-row colours.
 
 ### 13.2 Grounds
 
@@ -828,4 +832,4 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 
 ### 13.5 Tokens and code
 
-Not built. Bands needs its own token set (a `[data-theme="bands"]` palette and roles), grounds, the stacked-shadow and sticker styles and a contrast table the gate checks. When it lands, `check-css-vars.mjs`'s green check must apply to Overprint tokens only, since teal is a Bands colour.
+Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Still to build: the grounds (#193), status colours and stacked panel shadows (#194), the call to action and loading (#195), the Storybook theme switch (#196).

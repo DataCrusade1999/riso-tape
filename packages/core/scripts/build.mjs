@@ -1,5 +1,5 @@
 // Token build: Style Dictionary v4 reads tokens/tokens.json (DTCG) and emits
-//   dist/css/tokens.css  CSS variables, light in :root, dark in [data-theme="dark"]
+//   dist/css/tokens.css  CSS variables, light in :root, dark and bands in [data-theme="dark"|"bands"]
 //   dist/css/theme.css   Tailwind v4 @theme, every value a var(--rt-*) except breakpoints
 //   dist/css/grounds.css opt-in grounds: data-rt-ground="<name>" re-points the --rt-ground-* roles
 //   dist/tokens.js + dist/tokens.d.ts   nested object of resolved values
@@ -7,7 +7,7 @@
 import { copyFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
-import { checkDeprecations, cssValue, isDark, leaves, loadTokens, PREFIX, TOKENS_PATH, varName } from "./tokens-lib.mjs";
+import { checkDeprecations, cssValue, leaves, loadTokens, PREFIX, themeOf, TOKENS_PATH, varName } from "./tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 // RISO_TOKENS and RISO_DIST point the build at another source and output folder (the deprecation tests use them).
@@ -80,12 +80,17 @@ const declarations = (tokens, indent = "  ") =>
 
 // ---- formats ----------------------------------------------------------------------------
 
-const GROUP_TITLES = { color: "Semantic roles, light", overprint: "Overprint (theme-independent primitives)" };
+const GROUP_TITLES = {
+  color: "Semantic roles, light",
+  overprint: "Overprint (theme-independent primitives)",
+  band: "Bands primitives (DESIGN.md 13.1)",
+};
 
 function tokensCss({ dictionary }) {
   const all = dictionary.allTokens;
-  const light = all.filter((t) => !isDark(t.path));
-  const dark = all.filter((t) => isDark(t.path));
+  const light = all.filter((t) => [undefined, "light"].includes(themeOf(t.path)));
+  const dark = all.filter((t) => themeOf(t.path) === "dark");
+  const bands = all.filter((t) => themeOf(t.path) === "bands");
   const lines = [`/* ${GENERATED} */`, ":root {"];
   let group;
   for (const t of light) {
@@ -106,6 +111,12 @@ function tokensCss({ dictionary }) {
     ...declarations(dark),
     "}",
     "",
+    '[data-theme="bands"] {',
+    "  /* Bands (DESIGN.md 13): the loud five-colour theme. Content sits on paper panels; the Aurora",
+    "     and the other Bands grounds come from grounds.css. */",
+    ...declarations(bands),
+    "}",
+    "",
   );
   return lines.join("\n");
 }
@@ -123,7 +134,7 @@ function themeCss({ dictionary }) {
   const under = (...prefix) => all.filter((t) => prefix.every((k, i) => t.path[i] === k) && t.path.length > prefix.length);
 
   section("Colour: --color-*");
-  for (const g of ["ink", "paper", "night", "overprint"]) for (const t of under(g)) add(`color-${t.path.join("-")}`, ref(t.path));
+  for (const g of ["ink", "paper", "night", "overprint", "band"]) for (const t of under(g)) add(`color-${t.path.join("-")}`, ref(t.path));
   for (const t of under("color", "light")) add(`color-${t.path.slice(2).join("-")}`, ref(t.path));
 
   section("Font family: --font-*");
@@ -192,7 +203,7 @@ const tsType = (v, pad, path = []) => {
 };
 
 const tokensJs = ({ dictionary }) =>
-  `// ${GENERATED}\n// Resolved values (aliases followed), nested by token path. Light and dark roles are under color.light and color.dark.\nexport const tokens = ${JSON.stringify(nest(dictionary.allTokens), null, 2)};\n\nexport default tokens;\n`;
+  `// ${GENERATED}\n// Resolved values (aliases followed), nested by token path. Light, dark and bands roles are under color.light, color.dark and color.bands.\nexport const tokens = ${JSON.stringify(nest(dictionary.allTokens), null, 2)};\n\nexport default tokens;\n`;
 
 const tokensDts = ({ dictionary }) =>
   `// ${GENERATED}\nexport declare const tokens: ${tsType(nest(dictionary.allTokens), "")};\n\nexport type Tokens = typeof tokens;\n\nexport default tokens;\n`;

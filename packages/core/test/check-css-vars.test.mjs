@@ -105,6 +105,13 @@ describe("there is no green", () => {
     expect(greenTokens(":root { --a: #0078bf; --b: #f56a76; --c: #f1f2ee; --d: #91c1db; --e: #5a6075; }")).toEqual([]);
   });
 
+  test("leaves Bands alone: its primitives and its theme block may be green", () => {
+    const green = "#2e9e4f";
+    expect(greenTokens(`:root { --rt-band-teal: #03cea4; --rt-band-ok: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="bands"] { --rt-color-state-ok: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="bands"] { --a: #fff; }\n:root { --rt-ink-ok: ${green}; }`)).toHaveLength(1);
+  });
+
   test("fails checkCssVars when tokens.css has a green token", () => {
     const errors = checkCssVars({ files: {}, tokenCss: `${tokenCss}\n:root { --rt-ink-ok: #2e9e4f; }`, groundsCss });
     expect(errors.some((e) => /is green/.test(e))).toBe(true);
