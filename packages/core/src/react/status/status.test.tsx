@@ -91,6 +91,19 @@ describe("LiveStatusBadge", () => {
     expect(region.textContent).toBe("Live");
   });
 
+  test("announce: changing announceEveryMs while a word waits still speaks it", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveStatusBadge status="live" announce announceEveryMs={10_000} />);
+    const region = screen.getByRole("status");
+    rerender(<LiveStatusBadge status="stale" announce announceEveryMs={10_000} />);
+    await advance(0);
+    rerender(<LiveStatusBadge status="down" announce announceEveryMs={10_000} />);
+    await advance(1000);
+    rerender(<LiveStatusBadge status="down" announce announceEveryMs={5000} />);
+    await advance(4000);
+    expect(region.textContent).toBe("Down");
+  });
+
   test("announce stays silent on mount under StrictMode's replayed effects", async () => {
     const { advance } = useFakeTimers();
     render(
