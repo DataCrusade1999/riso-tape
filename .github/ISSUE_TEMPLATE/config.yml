@@ -9,6 +9,9 @@ contact_links:
   - name: Suggest an idea
     url: https://github.com/DataCrusade1999/riso-tape/discussions/new?category=ideas
     about: Propose a token, component or change to the spec.
+  - name: How to contribute
+    url: https://github.com/DataCrusade1999/riso-tape/blob/dev/CONTRIBUTING.md
+    about: The route from idea to release, and the rules every change must pass.
   - name: Report a security vulnerability
     url: https://github.com/DataCrusade1999/riso-tape/security/advisories/new
     about: Report privately. Please don't post security problems in public.
