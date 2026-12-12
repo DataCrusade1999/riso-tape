@@ -15,6 +15,16 @@ const tokenCss = `:root {
 const groundsCss = `:root { --rt-ground-blend: multiply; }`;
 const run = (files) => checkCssVars({ files, tokenCss, groundsCss });
 
+describe("greenTokens with alpha hex (#155)", () => {
+  test("8- and 4-digit greens are caught; alpha is ignored", () => {
+    const css = ":root { --rt-ink-a: #00ff0080; --rt-ink-b: #0f08; --rt-ink-c: #ff48b0cc; }";
+    const found = greenTokens(css);
+    expect(found).toHaveLength(2);
+    expect(found[0]).toMatch(/--rt-ink-a/);
+    expect(found[1]).toMatch(/--rt-ink-b/);
+  });
+});
+
 describe("checkCssVars", () => {
   test("passes tokens, grounds variables, the consumer input and declared privates", () => {
     expect(
