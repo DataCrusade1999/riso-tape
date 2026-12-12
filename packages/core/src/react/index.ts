@@ -46,6 +46,11 @@ export { ProgressBar, type ProgressBarProps } from "./feedback/progress-bar";
 export { Skeleton, type SkeletonProps } from "./feedback/skeleton-block";
 export { SkeletonRegion, type SkeletonRegionProps } from "./feedback/skeleton";
 export { Tooltip, type TooltipProps, TooltipProvider } from "./feedback/tooltip";
+// Counter and the empty, error and offline states (batch 7, plan 3.17 and 3.20). ErrorState is client; the rest are server-safe.
+export { Counter, CounterGroup, type CounterProps } from "./counter/counter";
+export { EmptyState, type EmptyStateProps } from "./states/empty-state";
+export { ErrorState, type ErrorStateProps } from "./states/error-state";
+export { OfflineBar, type OfflineBarProps } from "./states/offline-bar";
 
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
