@@ -52,8 +52,9 @@
     font-size: var(--rt-component-command-input-size);
   }
 
-  .rt-command__input:focus {
-    outline: none;
+  .rt-command__input:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-space-4);
   }
 
   .rt-command__esc,
@@ -157,7 +158,7 @@
     }
   }
 
-  [data-reduce-motion] .rt-command {
+  [data-reduce-motion="true"] .rt-command {
     animation-timing-function: steps(1, end);
   }
 
