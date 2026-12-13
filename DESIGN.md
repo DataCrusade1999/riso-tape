@@ -870,7 +870,7 @@ Nothing of Gazette is built yet; #257 tracks the work. Its boards show real-worl
 | Lilac | `#E6DDF8` | The page ground, for now (14.2) | carbon 12.86, graphite 7.17, dim 4.85, press blue 6.36 |
 | Raised | `#F7F5EF` | Panels, tables, map panels, cards; the label colour on the dark inks | carbon 15.42, graphite 8.60, dim 5.81, press blue 7.63 |
 | Sunk | `#E3DFD5` | Quiet bands, inset rows, row hover | carbon 12.64, graphite 7.05, dim 4.76 (its floor), press blue 6.25 |
-| Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, an inverse ground | raised on carbon 15.42 |
+| Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, and the inverse surface of small parts such as tooltips | raised on carbon 15.42 |
 | Graphite | `#4A463F` | Secondary text, source lines, dotted row rules | |
 | Dim | `#645F56` | Disabled and placeholder text only | |
 | Press blue | `#1E4E8C` | Links, always underlined; the focus ring; never a data colour | |
@@ -879,9 +879,9 @@ Nothing of Gazette is built yet; #257 tracks the work. Its boards show real-worl
 
 Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G5 to G9 are drawn on lilac.
 
-Roles: the page is lilac and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow; destructive the red fill with a carbon word and a triangle; focus a press-blue ring; a selected filter fills carbon and gains a tick.
+Roles: the page is lilac and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; a selected filter fills carbon and gains a tick.
 
-Shadows mark what you can press or what floats: buttons, link cards, dialogs, toasts and the command bar keep riso-tape's 4px hard shadow, in carbon (toasts carbon or press blue, never pink). Data is flat and framed: tables, maps and charts get a 2px carbon frame and no shadow.
+Shadows mark what you can press or what floats: buttons, link cards, dialogs, toasts and the command bar keep riso-tape's 4px hard shadow: carbon by default, press blue under the carbon primary button; toasts carbon or press blue, never pink. Data is flat and framed: tables, maps and charts get a 2px carbon frame and no shadow.
 
 ### 14.2 Grounds
 
@@ -922,7 +922,7 @@ Under Overprint, navy on the four light inks is 4.60 or better.
 - No new faces for Latin text. Headlines stay Bricolage 800 condensed; names of people and places are Bricolage 700, never a display face.
 - **Nameplate:** Grenze Gotisch, at 40px and up, for the nameplate only.
 - **Indian scripts:** Anek, which covers nine Indian scripts with the same width axis as Bricolage, so condensed headings match across scripts (Anek Devanagari, Bangla, Tamil, Telugu, Gujarati and the rest), at 600 for names. Noto Nastaliq Urdu and Noto Sans Ol Chiki cover what Anek lacks. The stack is set per `lang`; digits stay Bricolage.
-- **Numbers** are tabular and lining, so columns line up; Indian digit grouping in every language (4,52,644), and lakh and crore spelled out in sentences.
+- **Numbers** are tabular and lining, so columns line up; Indian digit grouping in every language (12,34,567), and lakh and crore spelled out in sentences.
 - **Metadata** (source, counted at, data version): Bricolage 16px in graphite; 14px only on chips and timestamps. No monospace except codes and IDs.
 
 ### 14.5 Rules that differ from Overprint
@@ -935,7 +935,7 @@ Under Overprint, navy on the four light inks is 4.60 or better.
 | Red only for failures | Failures keep the red fill with a carbon word and a triangle; the red data ink never carries status |
 | No teal | Teal is only the swing ramp's pole |
 | No gradient washes | The split fountain, on grounds only, never on data marks |
-| Hard offset shadows by role, panels included (2.8) | Data (tables, maps, charts) is flat and framed; only what you press or what floats casts the 4px carbon shadow |
+| Hard offset shadows by role, panels included (2.8) | Data (tables, maps, charts) is flat and framed; only what you press or what floats casts the 4px hard shadow (carbon, or press blue under the carbon primary) |
 | Chart bars do not animate; no scroll-triggered reveals (5) | Lifted for charts only (14.6) |
 
 Unchanged in Gazette: a word and a shape on every status (Final, Provisional, Could not load, Stale), pink never carries text, no blur or glow, display faces only at 40px and up, every animation with a reduced-motion form, no emoji, no middle-dot meta strings, no tracked all-caps labels, 4.5:1 for text. The hairline-rows ban holds (section 8): tables keep 2px dotted rows. There is no compact table density: tables keep riso-tape's row size (owner, 2026-12-13).
@@ -958,7 +958,7 @@ Gazette lets data move, once: when a chart first appears, or when its data chang
 
 `grow`, `fill`, `draw` and `tween` are proposed for Gazette (board G9); the others are section 5's. Kept as they are: nothing bounces; page and section changes are plain cuts; the live tick (500ms on desktop, 1s on phones) and at most one pulse per 500ms.
 
-Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D shows one still frame.
+Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7).
 
 ### 14.7 3D
 

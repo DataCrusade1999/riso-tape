@@ -20,6 +20,8 @@ One foundation (type, layout, motion, accessibility, components) wears more than
 
 ## Three themes, one system
 
+The picture shows Overprint and Bands; Gazette is not pictured yet.
+
 <img src="docs/readme/themes.png" alt="The two themes side by side. Overprint: a blue wordmark with a pink ghost on cool dotted paper, with Live, Down and Stale chips, a blue button and a blue and pink bar chart. Bands: a navy wordmark with coral and teal shadows on a pink, peach and lilac Aurora ground, with a teal Live chip, a coral Failed chip, and an ultraviolet button wearing a gold Free sticker" width="100%">
 
 <table>
