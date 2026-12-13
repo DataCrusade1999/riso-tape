@@ -35,6 +35,8 @@ for (const [id, look] of [
     await page.keyboard.press("Enter");
     await expect(list).toBeHidden();
     await expect(trigger).toHaveText(/Last 7 days/);
+    // Radix hands focus back to the trigger after the list closes; an Enter sent before that is lost.
+    await expect(trigger).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(list).toBeVisible();
     await page.keyboard.press("Escape");
