@@ -2,7 +2,7 @@
 
 Status: specification, version 0.1. Code is not yet written. Tokens are in `tokens/tokens.json`.
 
-riso-tape has two themes (owner, 2026-12-12; the first was called Riso on the canvas until it was renamed the same day, to keep it apart from the package name). **Overprint**, the original, is what sections 1 to 12 describe. **Bands**, a louder five-colour theme, is section 13, which also lists every place it departs from the Overprint rules. Type, spacing, layout, motion, accessibility and the component inventory are shared. The Overprint theme is not the same thing as the `overprint` ground (2.11) or the `overprint.*` inks (2.1): those are parts of it. Where a rule below says "Overprint", Bands follows section 13 instead.
+riso-tape has three themes. **Overprint** (owner, 2026-12-12; called Riso on the canvas until it was renamed the same day, to keep it apart from the package name), the original, is what sections 1 to 12 describe. **Bands**, a louder five-colour theme (2026-12-12), is section 13. **Gazette**, a theme for dense civic data with eight shared data inks (2026-12-13), is section 14. Sections 13 and 14 each list every place their theme departs from the Overprint rules. Type, spacing, layout, motion, accessibility and the component inventory are shared. The Overprint theme is not the same thing as the `overprint` ground (2.11) or the `overprint.*` inks (2.1): those are parts of it. Where a rule below says "Overprint", Bands follows section 13 and Gazette section 14 instead.
 
 Source of truth for the look is the canvas boards: B6 cassette, B4 components, B5L live DNS, B2 tracklist, B1 liner, B3 inks, B7 type lab. Where two drafts disagreed, the value that appears on a board won. Section 12 lists every resolved conflict.
 
@@ -586,6 +586,8 @@ Live data rhythm: tick 500ms on desktop, 1000ms on phones, 5000ms under reduced 
 
 Page and section transitions are plain cuts. Entrances: content is present on load; only the hero object and new live rows animate. No scroll-triggered reveals. Lists stagger 40ms per item for at most 6 items.
 
+Gazette lifts two of these rules, for charts only: bars, dots and lines build once, the first time a chart is on screen, and tween when its data changes (14.6).
+
 Reduced motion (`prefers-reduced-motion: reduce`, or a "Pause live updates" setting that applies regardless): transitions are instant, spin, tilt, pulse and slide are removed, the heartbeat fills solid for 900ms, feeds batch every 5s without flashing, readouts freeze on one frame, 3D falls back to static, page transitions are cuts.
 
 ## 6. Writing
@@ -636,20 +638,20 @@ Do:
 
 Don't (every item below is banned):
 
-- Cream or warm paper in Overprint. The ground is cool `#F1F2EE`. (Bands has its own grounds, 13.2.)
-- A near-black ground with one accent colour (both themes). Dark theme is Night stock, a deep overprint blue with both inks in play.
-- Teal in Overprint. (Bands uses neon teal `#03CEA4` for OK and decoration, 13.3.)
+- Cream or warm paper in Overprint. The ground is cool `#F1F2EE`. (Bands and Gazette have their own grounds, 13.2 and 14.2.)
+- A near-black ground with one accent colour (every theme). Dark theme is Night stock, a deep overprint blue with both inks in play.
+- Teal in Overprint. (Bands uses neon teal `#03CEA4` for OK and decoration, 13.3; Gazette's swing ramp has a teal pole, 14.3.)
 - Instrument Serif, IBM Plex, Space Grotesk, Inter, JetBrains Mono.
-- A masthead over a 2px rule with hairline rows.
+- A masthead over a 2px rule with hairline rows (every theme; kept for Gazette by the owner, 2026-12-13).
 - Tracked all-caps labels.
 - Middle-dot meta strings.
 - A "->" or arrow glyph appended to link text.
 - Numbering (01, 02, 03) on any list without a real order, including the home tracklist.
-- Gradient washes as decoration, outside the sanctioned finishes: Overprint's holo foil and duo prism (2.12) and Bands' Aurora mesh, holo sheen and band stripes (13.2).
+- Gradient washes as decoration, outside the sanctioned finishes: Overprint's holo foil and duo prism (2.12), Bands' Aurora mesh, holo sheen and band stripes (13.2), and Gazette's split fountain on grounds (14.2).
 - Emoji.
 - A generic SaaS card kit.
 - Chakra.
-- In Overprint: pink text, red text on paper, or pink as the only indicator. In Bands: coral or teal text on paper, coral for anything but failure and decoration, or any colour as the only indicator.
+- In Overprint: pink text, red text on paper, or pink as the only indicator. In Bands: coral or teal text on paper, coral for anything but failure and decoration, or any colour as the only indicator. In Gazette: a data ink as text or as a status, pink text, or any colour as the only indicator.
 - Blur shadows, glow, bounce easing.
 - A third display face on a page, or a display face for body text, buttons, labels or navigation.
 - 3D that carries information not present in HTML, or 3D on phones.
@@ -697,7 +699,19 @@ Decided 2026-12-12 (owner; every board marked Picked on the canvas):
 5. Bands palette cuts: Full bands, Nile night and Band rule (B16), and every B17 variant, chosen by context.
 6. Overprint add-ons: holo foil on real parts (B14) and duo prism Shard bands (B15), opt-in (2.12).
 7. Where each theme fits (Showcase, S1 to S6): Overprint for long reading, calm dashboards under load and printed matter; Bands for launches, onboarding and celebration, drops, toasts and friendly errors.
-8. The canvas compares the themes in paired rows by topic, with each theme's extras listed on the page; the strict one-to-one comparison was dropped in favour of showing each theme's strengths.
+8. ~~The canvas compares the themes in paired rows by topic, with each theme's extras listed on the page; the strict one-to-one comparison was dropped in favour of showing each theme's strengths.~~ Replaced 2026-12-13 (item 9 below).
+
+Decided 2026-12-13 (owner; boards G1 and G5 to G9):
+
+1. riso-tape has a third theme, Gazette (section 14), for dense civic data. It is opt-in, like Bands. Ballot, an earlier data-theme proposal, is dropped.
+2. Everything on G1 and G5 to G9 is approved except the page ground. The page ground is lilac `#E6DDF8` for now; it may change, and the options are on G10.
+3. The split fountain is Gazette's gradient; a page with a gradient ground has no carbon banners.
+4. Motion: "chart bars do not animate" and "no scroll-triggered reveals" are lifted for Gazette charts (14.6).
+5. 3D: both Gazette scenes stay, desktop only, with flat fallbacks (14.7).
+6. Rows: the hairline-rows ban (section 8) stays for every theme; Gazette tables keep 2px dotted rows.
+7. Density: no compact table density; Gazette tables keep riso-tape's row size.
+8. Data inks: one layer shared by all three themes (14.3), so Overprint and Bands pages can show the same groups.
+9. The canvas has a cover page, one page per theme, and an Experiments page grouped by theme for what was tried, is in review or was replaced.
 
 Still open. Each question states the spec's default, which is the current decision until changed:
 
@@ -842,3 +856,147 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 ### 13.5 Tokens and code
 
 Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Grounds built (#193). Status badges and panels built (#194): `color.*.state.on-ok` is the word on the OK fill, `component.badge.live-*` and `down-*` alias the state roles so the theme sets them, `shadow.stacked` is the two-layer shadow, and `Panel` takes it under Bands. Built (#195): `CallToAction` with every B18 look (lift the default), the sticker and the B19 run (`state`, `progress`), and `Button`'s band-fill bar under Bands, all drawn as solid band segments (component CSS bans gradients). The Storybook theme switch is built (#196).
+
+## 14. Gazette theme (owner, 2026-12-13, boards G1 and G5 to G9)
+
+Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
+
+Nothing of Gazette is built yet; #257 tracks the work. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. The ratios below were measured on the boards; they are not gated until the tokens land (14.9). A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
+
+### 14.1 Palette and roles
+
+| Colour | Hex | Role | Contrast |
+|---|---|---|---|
+| Lilac | `#E6DDF8` | The page ground, for now (14.2) | carbon 12.86, graphite 7.17, dim 4.85, press blue 6.36 |
+| Raised | `#F7F5EF` | Panels, tables, map panels, cards; the label colour on the dark inks | carbon 15.42, graphite 8.60, dim 5.81, press blue 7.63 |
+| Sunk | `#E3DFD5` | Quiet bands, inset rows, row hover | carbon 12.64, graphite 7.05, dim 4.76 (its floor), press blue 6.25 |
+| Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, and the inverse surface of small parts such as tooltips | raised on carbon 15.42 |
+| Graphite | `#4A463F` | Secondary text, source lines, dotted row rules | |
+| Dim | `#645F56` | Disabled and placeholder text only | |
+| Press blue | `#1E4E8C` | Links, always underlined; the focus ring; never a data colour | |
+| Red | `#F56A76` | Failure fill with a carbon word and a triangle: riso-tape's own red, lighter than any data red | carbon on it 5.77 |
+| Pink | `#FF48B0` | The current-page underline, the misregistration ghost, the live dot beside its word. Never text, never a data mark | non-text only (2.36 on lilac) |
+
+Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G5 to G9 are drawn on lilac.
+
+Roles: the page is lilac and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; a selected filter fills carbon and gains a tick.
+
+Shadows mark what you can press or what floats: buttons, link cards, dialogs, toasts and the command bar keep riso-tape's 4px hard shadow: carbon by default, press blue under the carbon primary button; toasts carbon or press blue, never pink. Data is flat and framed: tables, maps and charts get a 2px carbon frame and no shadow.
+
+### 14.2 Grounds
+
+- **Page:** lilac `#E6DDF8` (owner, 2026-12-13: "for now"; it may change, and the options are board G10). Content sits on raised paper panels.
+- **Hero:** the split fountain, `linear-gradient(in oklab 120deg, #FF6EC4, #F7F5EF, #5FD3C8)`: rani pink to raised paper to aqua. On a page with a gradient ground there are no carbon banners: the header and the nameplate sit on the gradient. A call to action may sit on it.
+- **Gradients** go on grounds only, never on data marks.
+- **The ground rule:** a ground stays off every ink hue, and a dark band stays at least 12 (OKLab ×100) from every ink. Lilac is 6° of hue from the violet ink, and 2.8 from Bands' holo lilac `#E5D4FF`, so a Gazette page and a Bands page start from nearly the same ground; weigh both if the ground changes.
+
+### 14.3 Data inks (shared by all three themes)
+
+The eight inks are one data layer that every theme can use (owner, 2026-12-13), so an Overprint or a Bands page can show the same groups. riso-tape ships numbered slots, used in this fixed order and never cycled; which group gets which slot is the app's choice, so real-world colours stay recognisable.
+
+| Slot | Ink | Hex | Label ink on it |
+|---|---|---|---|
+| 1 | Saffron | `#EA630C` | carbon 5.04 |
+| 2 | Sky | `#37A8EC` | carbon 6.39 |
+| 3 | Red | `#A52836` | raised 6.51 |
+| 4 | Green | `#519D5E` | carbon 5.07 |
+| 5 | Yellow | `#E9C852` | carbon 10.29 |
+| 6 | Maroon | `#5B161A` | raised 12.23 |
+| 7 | Indigo | `#19356B` | raised 10.93 |
+| 8 | Violet | `#5D09B7` | raised 8.80 |
+
+Under Overprint, navy on the four light inks is 4.60 or better.
+
+- **Inks are for data.** They never carry text (values, labels and legends stay carbon, or the label ink on a fill), and they never carry status, so a data red and the failure red never stand for the same thing. Charts that are not about groups (turnout, totals, time) use press blue and graphite.
+- **Every series has a word.** Two or more series get a legend or direct labels; change uses a triangle and a number, never colour alone.
+- **Checked, not guessed.** Worst of the 28 ink pairs: 9.2 with red-green colour blindness (target 8) and 17.2 with full colour vision (floor 15); saffron and green are the closest pair.
+- **Fails on purpose.** Yellow is too light, and maroon, indigo and violet too dark, for the validator's lightness band; yellow, sky, saffron and green sit under 3:1 on a light ground. They stay so real-world colours stay true. So every filled shape gets a paper outline, a label or a table row: nobody relies on the fill alone.
+- **Screens mark sub-groups, never new identities.** Each ink has a hatch (45° and 135°, 1.8px lines at a 4px pitch) and a dot screen (4px pitch, 1.25px dots). A screen shares the label and legend of its family, the two alliance hatches run in opposite directions, and marks under 12px use solids only. Screens do not separate inks on their own: averaged over a mark, a red hatch and a maroon hatch are almost the same to a colour-blind reader (0.6).
+- **Past eight groups, the rest fold into Other**, drawn in carbon dots (at least 14.3 from every solid). No ninth ink is generated.
+- **Margin (sequential):** carbon at five densities, `#ADA699` to `#3E3A35`, each step with its word.
+- **Swing (diverging):** teal `#0B6A6E`, through grey `#D8D3C8`, to umber `#704014`. The poles are 11.9 apart with red-green colour blindness and the inner steps 10.9; each step carries its word and the sides carry triangles.
+- Neither ramp shares a hue with the inks, and neither appears on the same map as group fills.
+
+### 14.4 Type
+
+- No new faces for Latin text. Headlines stay Bricolage 800 condensed; names of people and places are Bricolage 700, never a display face.
+- **Nameplate:** Grenze Gotisch, at 40px and up, for the nameplate only.
+- **Indian scripts:** Anek, which covers nine Indian scripts with the same width axis as Bricolage, so condensed headings match across scripts (Anek Devanagari, Bangla, Tamil, Telugu, Gujarati and the rest), at 600 for names. Noto Nastaliq Urdu and Noto Sans Ol Chiki cover what Anek lacks. The stack is set per `lang`; digits stay Bricolage.
+- **Numbers** are tabular and lining, so columns line up; Indian digit grouping in every language (12,34,567), and lakh and crore spelled out in sentences.
+- **Metadata** (source, counted at, data version): Bricolage 16px in graphite; 14px only on chips and timestamps. No monospace except codes and IDs.
+
+### 14.5 Rules that differ from Overprint
+
+| Overprint rule | In Gazette |
+|---|---|
+| Two inks, blue and pink | Carbon chrome and press-blue links; eight data inks for data only (14.3) |
+| Cool paper ground | Lilac page for now, split-fountain hero, raised paper panels (14.2) |
+| No green | Green is a data ink; status never uses an ink |
+| Red only for failures | Failures keep the red fill with a carbon word and a triangle; the red data ink never carries status |
+| No teal | Teal is only the swing ramp's pole |
+| No gradient washes | The split fountain, on grounds only, never on data marks |
+| Hard offset shadows by role, panels included (2.8) | Data (tables, maps, charts) is flat and framed; only what you press or what floats casts the 4px hard shadow (carbon, or press blue under the carbon primary) |
+| Chart bars do not animate; no scroll-triggered reveals (5) | Lifted for charts only (14.6) |
+
+Unchanged in Gazette: a word and a shape on every status (Final, Provisional, Could not load, Stale), pink never carries text, no blur or glow, display faces only at 40px and up, every animation with a reduced-motion form, no emoji, no middle-dot meta strings, no tracked all-caps labels, 4.5:1 for text. The hairline-rows ban holds (section 8): tables keep 2px dotted rows. There is no compact table density: tables keep riso-tape's row size (owner, 2026-12-13).
+
+### 14.6 Motion
+
+Gazette lets data move, once: when a chart first appears, or when its data changes. Two section 5 rules are lifted for Gazette charts only (owner, 2026-12-13):
+
+- "Chart bars do not animate": bars, dots and lines build once, the first time the chart is on screen.
+- "No scroll-triggered reveals": only for charts, only once, and the numbers are in the HTML before they move.
+
+| Token | Value | Use |
+|---|---|---|
+| `grow` | 600ms ease-out, 40ms stagger | Bars grow from the baseline |
+| `digit-roll` | 300ms ease-out (section 5) | Numbers count |
+| `fill` | 900ms, left to right | Unit grids fill |
+| `draw` | 800ms ease-out | Lines draw |
+| `tween` | 400ms | Marks move to new values when the data set changes, instead of cutting |
+| `pulse`, `row-in` | 1.6s, 420ms (section 5) | Live dots and new rows |
+
+`grow`, `fill`, `draw` and `tween` are proposed for Gazette (board G9); the others are section 5's. Kept as they are: nothing bounces; page and section changes are plain cuts; the live tick (500ms on desktop, 1s on phones) and at most one pulse per 500ms.
+
+Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7).
+
+### 14.7 3D
+
+Two three.js scenes restate the results on desktop (owner, 2026-12-13: both stay):
+
+- **The hemicycle:** every seat as a short disc on tiered rows, swaying on the `tilt` token (10s). A 6° sway and pointer parallax up to 6° are proposed.
+- **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` in 600ms (proposed). They are decorative: the table beside them is what people read.
+
+Inks are unlit and flat, never shaded, so one group's ink never drifts toward another's. Every number is also in the HTML beside the scene. The gate, the fallbacks and the budget are section 4.1's, unchanged: phones, no WebGL, reduced motion or a failed gate get a flat SVG of the same data in the same place, server-rendered at the same size, with the 3D cross-fading in over 180ms. Under 4.1 and 10.1 the scenes belong to the consuming app; riso-tape provides `RisoMaterial` and `canRender3D`. G9 draws them in CSS: they show the look, not the build.
+
+### 14.8 Components
+
+**riso-tape's components in Gazette (G5).** Same behaviour and names; Gazette changes the inks, the ground and the voice. Charts (ChartBar, LiveChart) use press blue and graphite, since the inks are for groups. Cards lift on hover by the 2.8 rule. Errors say what happened, on the red fill with carbon text; empty states say what to do next. Phones open their own picker for Select and tick every second, as elsewhere.
+
+**Tables (G7).** The DataTable gains a sticky header, column groups, a totals row, a bar inside a cell, Download and Cite slots and the Indian number formats (14.4), with stacked records on phones. Rows stay 2px dotted at riso-tape's row size.
+
+**New components (G6, G8).** Candidates, each checked against 10.1 (props in, no fetching, no names or site copy) before it is built:
+
+- Data primitives: Legend and Swatch, ShareBar (with a majority line), CompareBar (two data sets side by side), DeltaBar (gains and losses), UnitGrid (waffle and hemicycle), RampKey (margin and swing), SmallMultiples, TimeSeries (crosshair and tooltip), and PatternDefs, the SVG screens (14.9).
+- Geography and time: SegmentedControl, ShapeMap (flat 2D, shapes passed in, no bundled geography), SourceLine and the no-data mark.
+- Likely app-side, built in the consuming app first: a seat search, a candidate card, a winners timeline, an election picker, and the geography trail unless it generalises into a plain breadcrumb.
+
+Every component is drawn with its loading, empty, error and no-data states.
+
+### 14.9 Tokens and code (planned, #257)
+
+The same shape as Bands, plus the shared data layer:
+
+| Tier | Group | Holds | Output |
+|---|---|---|---|
+| Primitive | `gazette` | Lilac, raised, sunk, carbon, graphite, dim, press blue | `--rt-gazette-*`, like `band` |
+| Primitive | `data` | The eight inks, five margin steps, five swing steps; shared by all three themes | `--rt-data-ink-saffron`, `--rt-data-margin-1` |
+| Primitive | `pattern` | Hatch (45° and 135°, 1.8px line, 4px pitch), dots (4px pitch, 1.25px), cross | Dimensions and angles, drawn by the `PatternDefs` SVG component |
+| Semantic | `color.gazette` | The usual roles: surfaces, text, links, borders, rules, fills, shadows, focus, state | `[data-theme="gazette"]`, the same `--rt-color-*` names |
+| Semantic | `color.*.data` | Slots 1 to 8 with their label inks, margin 1 to 5 and swing 1 to 5, each with its label ink, in every theme | `--rt-color-data-cat-1`, `--rt-color-data-on-cat-1` |
+
+- **Contrast gate:** about 40 pairs prefixed `gazette:` (chrome text on each surface, the label ink on every ink and ramp step) in `contrast-pairs.json`, and the table in 14.1 becomes a gated table.
+- **Checks:** `check-css-vars.mjs`'s Overprint colour checks are scoped so the data inks pass, as #192 did for Bands' teal; the eight-ink colour-blind check becomes a test.
+- **Hatches** are SVG patterns, because component CSS bans linear gradients (`check-react-dist.mjs`); dots may stay CSS radial gradients, like the dither.
+- **Browser floor** (Chrome 111, Safari 16.4, Firefox 128): no `text-wrap: balance` for headlines, no `light-dark()`. Component CSS stays in the `riso-tape.components` layer.
+- **Fonts:** the font build ships Latin subsets only today; Gazette needs the Indian script files too (14.4).
