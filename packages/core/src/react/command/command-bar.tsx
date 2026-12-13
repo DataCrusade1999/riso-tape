@@ -66,7 +66,20 @@ export function useBackToClose(active: boolean, close: () => void): (then: () =>
     window.addEventListener("popstate", onPop);
     return () => {
       window.removeEventListener("popstate", onPop);
-      if (!popped && ownEntryOnTop()) window.history.back();
+      const pending = after.current;
+      after.current = null;
+      if (pending) {
+        // Closed while a pick waits for its popstate: the Back is already on its way, so run the
+        // pick when it lands instead of sending a second one.
+        window.addEventListener(
+          "popstate",
+          () => {
+            pending();
+            closeRef.current();
+          },
+          { once: true },
+        );
+      } else if (!popped && ownEntryOnTop()) window.history.back();
     };
   }, [active]);
   return (then) => {

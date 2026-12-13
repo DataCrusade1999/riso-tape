@@ -129,16 +129,26 @@ describe("LiveChart", () => {
     expect((await screen.findByRole("tooltip")).textContent).toContain("10 queries at t0");
   });
 
-  test("a tapped bar stays in the readout after the finger lifts; Esc, blur or a mouse leaving clears", () => {
+  test("a tapped bar stays in the readout after the finger lifts; Esc, blur, a tap outside or a mouse leaving clears", () => {
     const { container } = render(<LiveChart {...base} points={pts([10, 20, 30])} />);
     const group = screen.getByRole("group");
     const readout = () => document.getElementById(group.getAttribute("aria-describedby") as string)?.textContent;
     const [first, second] = container.querySelectorAll(".rt-chart__slot") as NodeListOf<HTMLElement>;
-    const tap = (slot: HTMLElement) =>
+    // A finger passing over the bars (a scroll) picks nothing; a tap ends with a click.
+    const pass = (slot: HTMLElement) =>
       act(() => {
         fireEvent.pointerEnter(slot, { pointerType: "touch" });
+        fireEvent.pointerDown(slot, { pointerType: "touch" });
         fireEvent.pointerLeave(slot, { pointerType: "touch" });
       });
+    const tap = (slot: HTMLElement) => {
+      pass(slot);
+      act(() => {
+        fireEvent.click(slot);
+      });
+    };
+    pass(first as HTMLElement);
+    expect(readout()).toBe("Newest: 30 queries at t2");
     tap(first as HTMLElement);
     expect(readout()).toBe("10 queries at t0");
     tap(second as HTMLElement);
@@ -150,6 +160,11 @@ describe("LiveChart", () => {
     tap(first as HTMLElement);
     act(() => {
       fireEvent.blur(group);
+    });
+    expect(readout()).toBe("Newest: 30 queries at t2");
+    tap(first as HTMLElement);
+    act(() => {
+      fireEvent.pointerDown(document.body, { pointerType: "touch" });
     });
     expect(readout()).toBe("Newest: 30 queries at t2");
     act(() => {

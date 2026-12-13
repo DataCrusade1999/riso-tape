@@ -114,6 +114,16 @@ export function LiveChart({
   const [active, setActive] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const onHover = useCallback((at: number | null) => setHovered(at), []);
+  // A tap outside the bars lets go of a tapped bar (touch never sends the leave that a mouse does).
+  const barsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (hovered === null) return;
+    const onDown = (e: PointerEvent) => {
+      if (!barsRef.current?.contains(e.target as Node)) setHovered(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [hovered]);
   const activeIndex = active === null ? null : Math.min(active, shown.length - 1);
   const activeAt = activeIndex === null ? null : shown[activeIndex]?.at;
 
@@ -192,6 +202,7 @@ export function LiveChart({
       <div className="rt-chart__plot" data-dimmed={status === "error" ? "" : undefined}>
         <span className="rt-chart__grid" aria-hidden="true" />
         <div
+          ref={barsRef}
           className="rt-chart__bars"
           role="group"
           tabIndex={status === "error" ? -1 : 0}

@@ -25,7 +25,7 @@ Plan 3.13. A 640px palette 15vh from the top, with a 56px input row over a 3px b
 ## Accessibility
 
 - A Radix dialog holding a cmdk combobox and listbox; arrow keys move, Enter selects and closes, Esc closes and focus returns to the opener.
-- On phones the back button closes it too, and the arrow keys follow what you see (the list runs bottom-up). Picking an item takes the bar's history entry off before `onSelect` runs, so an `onSelect` that navigates leaves no extra Back step.
+- On phones the back button closes it too, and the arrow keys follow what you see (the list runs bottom-up). Picking an item takes the bar's history entry off before `onSelect` runs, so an `onSelect` that navigates leaves no extra Back step. On phones `onSelect` therefore runs just after the tap's event, so Safari may refuse a `window.open`, share or clipboard call made inside it.
 - The error is a red fill with a navy word and a triangle, announced as an alert; Enter retries.
 - Reduced motion: an opacity cut.
 - Screen reader pass: not yet recorded.

@@ -7,6 +7,9 @@ import { setMedia } from "../../../test/react/media";
 import { CommandBar, CommandBarButton, type CommandItem, useBackToClose } from "./command-bar";
 import { useCommandHotkey } from "./use-command-hotkey";
 
+// Unmounting an open phone bar queues an async history.back(); let any queued one land first.
+const settleHistory = () => act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+
 const items = (onSelect = vi.fn()): CommandItem[] => [
   { id: "dns", label: "DNS lookup", group: "Tools", keywords: ["dig"], onSelect },
   { id: "headers", label: "HTTP headers", group: "Tools", onSelect },
@@ -75,6 +78,7 @@ describe("CommandBar", () => {
   });
 
   test("on a phone a selection that navigates with pushState leaves no entry behind", async () => {
+    await settleHistory();
     setMedia("(max-width: 600px)", true);
     window.history.replaceState({ page: "before" }, "");
     const onSelect = vi.fn(() => window.history.pushState({ page: "after" }, ""));
@@ -136,6 +140,24 @@ describe("useBackToClose", () => {
     rerender({ on: true });
     rerender({ on: false });
     expect(back).toHaveBeenCalledOnce();
+    back.mockRestore();
+  });
+
+  test("closing while a pick waits for its popstate still runs the pick, with one Back", async () => {
+    await settleHistory();
+    const close = vi.fn();
+    const pick = vi.fn();
+    const { result, rerender } = renderHook(({ on }) => useBackToClose(on, close), { initialProps: { on: true } });
+    const back = vi.spyOn(window.history, "back");
+    act(() => result.current(pick));
+    rerender({ on: false });
+    expect(back).toHaveBeenCalledOnce();
+    await waitFor(() => expect(pick).toHaveBeenCalledOnce());
+    // Nothing is left pending: the next pick goes through.
+    rerender({ on: true });
+    const next = vi.fn();
+    act(() => result.current(next));
+    await waitFor(() => expect(next).toHaveBeenCalledOnce());
     back.mockRestore();
   });
   test("Escape returns focus to the button that opened it", async () => {

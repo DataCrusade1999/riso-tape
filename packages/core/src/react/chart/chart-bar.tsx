@@ -32,11 +32,15 @@ export const ChartBar: NamedExoticComponent<ChartBarProps> = memo(function Chart
       data-gap={gap ? "" : undefined}
       data-zero={value === 0 ? "" : undefined}
       data-active={active ? "" : undefined}
-      onPointerEnter={() => onHover(at)}
-      // A touch leaves the bar when the finger lifts: keep the tapped bar until another tap, Esc or blur.
+      // Touch picks a bar by tapping it, not by passing over it (a scroll), and keeps it after the
+      // finger lifts, until another tap, Esc, blur or a tap outside the chart.
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "touch") onHover(at);
+      }}
       onPointerLeave={(e) => {
         if (e.pointerType !== "touch") onHover(null);
       }}
+      onClick={() => onHover(at)}
     >
       <span className="rt-chart__bar" style={{ "--_h": `${h}%` } as CSSProperties}>
         {share !== undefined && !gap ? <span className="rt-chart__share" style={{ "--_s": `${Math.min(1, Math.max(0, share)) * 100}%` } as CSSProperties} /> : null}
