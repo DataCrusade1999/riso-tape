@@ -114,14 +114,16 @@ export function Select({
   }, [useNative]);
 
   const item = (o: SelectOption): ReactNode => (
-    <RadixSelect.Item key={o.value} value={o.value} disabled={o.disabled} className="rt-select__item">
+    <RadixSelect.Item
+      key={o.value}
+      value={o.value}
+      disabled={o.disabled}
+      className="rt-select__item"
+      // A disabled row's name carries its visible note too (WCAG 2.5.3, label in name).
+      {...(o.disabled ? { "aria-labelledby": undefined, "aria-label": `${o.label} ${disabledText}` } : {})}
+    >
       <RadixSelect.ItemText>{o.label}</RadixSelect.ItemText>
-      {/* aria-disabled already says it; hidden so the option's name matches its visible label. */}
-      {o.disabled ? (
-        <span className="rt-select__note" aria-hidden="true">
-          {disabledText}
-        </span>
-      ) : null}
+      {o.disabled ? <> <span className="rt-select__note">{disabledText}</span></> : null}
       <RadixSelect.ItemIndicator className="rt-select__check">
         <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
           <path d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" strokeWidth="2.5" />

@@ -29,7 +29,7 @@ describe("Select, desktop", () => {
     await user.click(trigger);
     const list = await screen.findByRole("listbox");
     expect(within(list).getByText("Recent").className).toContain("rt-select__group");
-    const custom = within(list).getByRole("option", { name: /Custom range/ });
+    const custom = within(list).getByRole("option", { name: "Custom range Not available" });
     expect(custom.getAttribute("aria-disabled")).toBe("true");
     expect(custom.textContent).toContain("Not available");
     await user.click(within(list).getByRole("option", { name: "Today" }));
