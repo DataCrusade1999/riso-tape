@@ -1,0 +1,35 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./select.stories";
+
+<Meta of={Stories} />
+
+# Select
+
+`DESIGN.md` 3.5 and 13.4, plan 3.6, board B23 and its Bands twin (Picked 2026-12-12). A trigger like the text field with a chevron. Client component.
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- One value from a list too long for a radio group (about seven options and up), or where space is short.
+- `group` on options puts them under headings; `disabled` options are struck through with "Not available" (`disabledText`).
+
+## When not to use
+
+- Up to about six options that should all stay visible: use a radio group.
+- Several values: use checkboxes or filter chips.
+- A list to search or run commands from: use the CommandBar.
+
+## Desktop and phones
+
+- Desktop: a Radix list opens under the trigger. Arrow keys move, typing jumps, Enter picks, Escape closes. The active row fills navy with paper text (look B, Bands ultraviolet); `activeLook="tint"` gives look A, the tint and a 6px bar.
+- Phones (a coarse pointer, or 600px and under): the phone's own picker, which people already know and which works with every screen reader; only the trigger is styled, 48px tall. `native` forces either one.
+- The server and the first client render use the desktop trigger, so hydration matches; a phone swaps to the native select right after.
+- Both submit `name` with a form.
+
+## Accessibility
+
+- The label names the trigger; helper and error are linked by `aria-describedby`; `error` sets `aria-invalid` and a 3px border.
+- The active row never relies on colour alone: in forced colours it takes the system highlight and an outline.
+
+<Controls of={Stories.Playground} />

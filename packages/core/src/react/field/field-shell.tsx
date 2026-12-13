@@ -20,7 +20,7 @@ interface ShellProps extends FieldCommon {
   required?: boolean;
   className?: string;
   describedBy?: string;
-  kind: "input" | "textarea";
+  kind: "input" | "textarea" | "select";
   children: (ids: { id: string; describedBy: string | undefined }) => ReactNode;
   id?: string;
 }
