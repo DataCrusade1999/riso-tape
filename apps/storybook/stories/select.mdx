@@ -26,6 +26,7 @@ import * as Stories from "./select.stories";
 - Phones (a coarse pointer, or 600px and under): the phone's own picker, which people already know and which works with every screen reader; only the trigger is styled, 48px tall. `native` forces either one.
 - The server and the first client render use the desktop trigger, so hydration matches; a phone swaps to the native select right after.
 - Both submit `name` with a form.
+- `""` means nothing is picked (the placeholder, and what a reset with no `defaultValue` reports), so an option with `value: ""` is left out, with a console warning outside production. Give a "none" choice its own value, such as `"any"`.
 
 ## Accessibility
 

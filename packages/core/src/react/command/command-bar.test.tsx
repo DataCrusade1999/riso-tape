@@ -1,4 +1,4 @@
-import { act, fireEvent, render, renderHook, screen } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, test, vi } from "vitest";
@@ -72,6 +72,29 @@ describe("CommandBar", () => {
     fireEvent.pointerDown(handle, { clientY: 100, pointerId: 1 });
     fireEvent.pointerUp(handle, { clientY: 200, pointerId: 1 });
     expect(onOpenChange).toHaveBeenCalledWith(false);
+  });
+
+  test("on a phone a selection that navigates with pushState leaves no entry behind", async () => {
+    setMedia("(max-width: 600px)", true);
+    window.history.replaceState({ page: "before" }, "");
+    const onSelect = vi.fn(() => window.history.pushState({ page: "after" }, ""));
+    function Harness() {
+      const [open, setOpen] = useState(true);
+      return <CommandBar open={open} onOpenChange={setOpen} items={items(onSelect)} />;
+    }
+    render(<Harness />);
+    expect(window.history.state).toEqual({ rtCommand: true });
+    await userEvent.click(screen.getByRole("option", { name: "DNS lookup" }));
+    await waitFor(() => expect(onSelect).toHaveBeenCalledOnce());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(window.history.state).toEqual({ page: "after" });
+    // One Back returns to the page the bar was opened on, not to a duplicate entry.
+    await act(async () => {
+      const popped = new Promise((resolve) => window.addEventListener("popstate", resolve, { once: true }));
+      window.history.back();
+      await popped;
+    });
+    expect(window.history.state).toEqual({ page: "before" });
   });
 
   test("CommandBarButton shows the key hint", () => {

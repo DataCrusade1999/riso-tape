@@ -20,7 +20,8 @@ test("components-feedback--region: no layout shift when the content lands", asyn
   await openStory(page, "components-feedback--region", { width: 1280 });
   const button = page.getByRole("button", { name: "Finish loading" });
   const before = await button.boundingBox();
-  await button.click();
+  // Enter, not a click: a pointer left over the button runs its hover lift while the box is read.
+  await button.press("Enter");
   const after = await page.getByRole("button", { name: "Load again" }).boundingBox();
   expect(after?.y).toBe(before?.y);
 });

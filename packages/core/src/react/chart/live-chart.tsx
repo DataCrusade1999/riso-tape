@@ -153,6 +153,7 @@ export function LiveChart({
     if (next === undefined) return;
     e.preventDefault();
     setActive(next);
+    if (next === null) setHovered(null);
   };
 
   const newest = shown[shown.length - 1];
@@ -197,7 +198,10 @@ export function LiveChart({
           aria-label={summary}
           aria-describedby={readoutId}
           onKeyDown={onKeyDown}
-          onBlur={() => setActive(null)}
+          onBlur={() => {
+            setActive(null);
+            setHovered(null);
+          }}
         >
           <span aria-hidden="true" className="rt-chart__bars-inner">
             {shown.map((p) => (
