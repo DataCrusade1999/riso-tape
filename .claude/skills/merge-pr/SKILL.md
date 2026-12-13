@@ -64,6 +64,8 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
 
 Two bots review PRs here, and both must be settled before a merge: the owner added CodeRabbit on 2026-12-08 alongside Codex. Wait for them in parallel, then triage every finding from either with the same rules (below).
 
+**Ask a bot only after CI passes on the head (owner, 2026-12-13).** Comment `@codex review`, `@coderabbitai review` or `@coderabbitai full review` only once every check of the current head other than `CodeRabbit` is `pass` or `skipping` (step 3). After pushing a fix, wait for its CI first; if CI fails, fix that and push before asking, so a review is never spent on a head that will change.
+
 **The review gate: no PR merges without a bot review (owner, 2026-12-12, #247).** A PR merges only when both of these hold:
 
 1. Each bot that applies has reviewed the PR at some commit. CodeRabbit does not apply when it skips the PR by design: a promotion, a PR by an author in `ignore_usernames` in `.coderabbit.yaml` (Dependabot; it posts nothing on those, so the script reports `none`), or a "Review skipped" notice from its own configuration (path filters). Codex always applies.
