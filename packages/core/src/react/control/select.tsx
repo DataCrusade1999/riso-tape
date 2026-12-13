@@ -6,6 +6,10 @@ import { cx } from "../internal/cx";
 import { useMedia } from "../internal/use-media";
 
 export interface SelectOption {
+  /**
+   * Not "": the empty string means nothing is picked (the placeholder, and what a form reset with
+   * no defaultValue reports), so an option with it is left out, with a warning outside production.
+   */
   value: string;
   /** Plain text: the phone's own picker shows it too. */
   label: string;
@@ -41,6 +45,9 @@ export interface SelectProps extends FieldCommon {
 
 const PHONE = "(pointer: coarse), (max-width: 600px)";
 const EMPTY = "\u0000rt-select-empty";
+
+const nodeEnv = (): string | undefined =>
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.NODE_ENV;
 
 const Chevron = () => (
   <svg className="rt-select__chevron" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
@@ -94,7 +101,14 @@ export function Select({
     setOwn(next);
     onValueChange?.(next);
   };
-  const { loose, groups } = grouped(options);
+  const usable = options.filter((o) => o.value !== "");
+  const dropped = options.length - usable.length;
+  const { loose, groups } = grouped(usable);
+  useEffect(() => {
+    if (dropped && nodeEnv() !== "production") {
+      console.warn(`riso-tape Select: ${dropped} option(s) with value "" left out; "" means nothing is picked, so give each option a non-empty value.`);
+    }
+  }, [dropped]);
 
   // A form reset goes back to defaultValue. Both variants hold the value in React, which would
   // otherwise put the picked value back after the browser resets the form's controls.
@@ -213,7 +227,7 @@ export function Select({
                 style={{ minInlineSize: "var(--radix-select-trigger-width)", maxBlockSize: "var(--radix-select-content-available-height)" }}
               >
                 <RadixSelect.Viewport className="rt-select__viewport">
-                  {options.length === 0 ? (
+                  {usable.length === 0 ? (
                     <RadixSelect.Item value={EMPTY} disabled className="rt-select__item">
                       <RadixSelect.ItemText>No options</RadixSelect.ItemText>
                     </RadixSelect.Item>

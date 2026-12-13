@@ -40,27 +40,58 @@ export interface CommandBarProps {
 const GROUPS = ["Tools", "Pages", "Actions"] as const;
 const PHONE = "(max-width: 600px)";
 
+const ownEntryOnTop = () => Boolean((window.history.state as { rtCommand?: boolean } | null)?.rtCommand);
+
 /**
  * While open on a phone, the back button closes it: one history entry is pushed on open, a
- * popstate closes, and closing any other way takes the entry back off. Exported for tests.
+ * popstate closes, and closing any other way takes the entry back off. The returned `leave(then)`
+ * takes the entry off and, once it is gone, runs `then` and closes, so a `then` that navigates
+ * with pushState leaves no entry behind. Exported for tests.
  */
-export function useBackToClose(active: boolean, close: () => void): void {
+export function useBackToClose(active: boolean, close: () => void): (then: () => void) => void {
   const closeRef = useRef(close);
   closeRef.current = close;
+  const after = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!active) return;
     window.history.pushState({ rtCommand: true }, "");
     let popped = false;
     const onPop = () => {
       popped = true;
+      const then = after.current;
+      after.current = null;
+      then?.();
       closeRef.current();
     };
     window.addEventListener("popstate", onPop);
     return () => {
       window.removeEventListener("popstate", onPop);
-      if (!popped && (window.history.state as { rtCommand?: boolean } | null)?.rtCommand) window.history.back();
+      const pending = after.current;
+      after.current = null;
+      if (pending) {
+        // Closed while a pick waits for its popstate: the Back is already on its way, so run the
+        // pick when it lands instead of sending a second one.
+        window.addEventListener(
+          "popstate",
+          () => {
+            pending();
+            closeRef.current();
+          },
+          { once: true },
+        );
+      } else if (!popped && ownEntryOnTop()) window.history.back();
     };
   }, [active]);
+  return (then) => {
+    if (after.current) return;
+    if (active && ownEntryOnTop()) {
+      after.current = then;
+      window.history.back();
+      return;
+    }
+    then();
+    closeRef.current();
+  };
 }
 
 /**
@@ -117,16 +148,14 @@ export function CommandBar({
   // return focus to: remember what had focus when it opened and restore it on every close.
   const opener = useRef<HTMLElement | null>(null);
   const close = () => onOpenChange(false);
-  useBackToClose(open && phone, close);
+  const leave = useBackToClose(open && phone, close);
 
   useEffect(() => {
     if (!open) setQuery("");
   }, [open]);
 
-  const select = (item: CommandItem) => {
-    item.onSelect();
-    close();
-  };
+  // On a phone the history entry comes off before onSelect runs, in case it navigates.
+  const select = (item: CommandItem) => leave(item.onSelect);
 
   // On phones the list renders bottom-up (best match nearest the thumb), so the arrow keys swap:
   // ArrowUp moves to the next match, which sits above.

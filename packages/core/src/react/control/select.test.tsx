@@ -142,6 +142,28 @@ describe("Select, both", () => {
     if (!native) expect(control.textContent).toContain("Last 7 days");
   });
 
+  test.each([
+    ["native", true],
+    ["list", false],
+  ])('the %s select drops an option whose value is "" and warns', async (_, native) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const user = userEvent.setup();
+    render(<Select label="Range" options={[{ value: "", label: "Any time" }, ...OPTIONS]} native={native} />);
+    const control = screen.getByRole("combobox", { name: "Range" });
+    if (native) {
+      const labels = [...(control as HTMLSelectElement).options].map((o) => o.text);
+      expect(labels).not.toContain("Any time");
+      expect(labels).toContain("Today");
+    } else {
+      await user.click(control);
+      const list = await screen.findByRole("listbox");
+      expect(within(list).queryByRole("option", { name: "Any time" })).toBeNull();
+      expect(within(list).getByRole("option", { name: "Today" })).toBeTruthy();
+    }
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('value ""'));
+    warn.mockRestore();
+  });
+
   test("renders on the server and hydrates cleanly", async () => {
     const { unmount } = await expectCleanHydration(
       <div>
