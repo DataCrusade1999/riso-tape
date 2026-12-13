@@ -18,7 +18,7 @@ Most design systems look like software. **riso-tape looks like print.** It is a 
 
 One foundation (type, layout, motion, accessibility, components) wears more than one theme.
 
-## Two themes, one system
+## Three themes, one system
 
 <img src="docs/readme/themes.png" alt="The two themes side by side. Overprint: a blue wordmark with a pink ghost on cool dotted paper, with Live, Down and Stale chips, a blue button and a blue and pink bar chart. Bands: a navy wordmark with coral and teal shadows on a pink, peach and lilac Aurora ground, with a teal Live chip, a coral Failed chip, and an ultraviolet button wearing a gold Free sticker" width="100%">
 
@@ -42,6 +42,11 @@ Five colour bands (neon teal, gold, coral, magenta, Nile blue) on a glowing Auro
 </td>
 </tr>
 </table>
+
+### Gazette
+**For dense data. Designed, not built yet.**
+
+Carbon text and press-blue links on a lilac page, content on raised paper, and eight data inks with hatch and dot screens for sub-groups, shared by every theme so any page can show the same groups. Charts build once and tween when the data changes; maps and tables stay flat and framed. Made for results, tables, maps and research tools. The spec is in [`DESIGN.md` 14](DESIGN.md); the build is tracked in [#257](https://github.com/DataCrusade1999/riso-tape/issues/257).
 
 Everything below ships today in Overprint.
 
@@ -219,6 +224,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Built: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog, each with a Storybook docs page; the rest after 1.0 |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Built on `dev`; ships in the next release |
 | Bands, the second theme: tokens, grounds and component styles | Designed on the canvas ([#191](https://github.com/DataCrusade1999/riso-tape/issues/191)) |
+| Gazette, the third theme: chrome, shared data inks, data components and motion | Designed on the canvas ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)) |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing
