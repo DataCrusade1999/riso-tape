@@ -1,6 +1,6 @@
 "use client";
 import { Select as RadixSelect } from "radix-ui";
-import { type JSX, type ReactNode, useState } from "react";
+import { type JSX, type ReactNode, useEffect, useRef, useState } from "react";
 import { type FieldCommon, FieldShell, hasFieldError } from "../field/field-shell";
 import { cx } from "../internal/cx";
 import { useMedia } from "../internal/use-media";
@@ -18,6 +18,7 @@ export interface SelectProps extends FieldCommon {
   options: SelectOption[];
   value?: string;
   defaultValue?: string;
+  /** Also called when the containing form resets: with defaultValue, or "" when there is none. */
   onValueChange?: (value: string) => void;
   /** Form field name: both variants submit it. */
   name?: string;
@@ -95,6 +96,23 @@ export function Select({
   };
   const { loose, groups } = grouped(options);
 
+  // A form reset goes back to defaultValue. Both variants hold the value in React, which would
+  // otherwise put the picked value back after the browser resets the form's controls.
+  const control = useRef<HTMLSelectElement & HTMLButtonElement>(null);
+  const latest = useRef({ value, defaultValue, onValueChange });
+  latest.current = { value, defaultValue, onValueChange };
+  useEffect(() => {
+    const form = control.current?.form;
+    if (!form) return;
+    const onReset = () => {
+      const { value: was, defaultValue: initial, onValueChange: report } = latest.current;
+      setOwn(initial);
+      if (was !== initial) report?.(initial ?? "");
+    };
+    form.addEventListener("reset", onReset);
+    return () => form.removeEventListener("reset", onReset);
+  }, [useNative]);
+
   const item = (o: SelectOption): ReactNode => (
     <RadixSelect.Item key={o.value} value={o.value} disabled={o.disabled} className="rt-select__item">
       <RadixSelect.ItemText>{o.label}</RadixSelect.ItemText>
@@ -123,6 +141,7 @@ export function Select({
         useNative ? (
           <>
             <select
+              ref={control}
               id={ids.id}
               className="rt-select__trigger rt-select__native"
               name={name}
@@ -165,6 +184,7 @@ export function Select({
             disabled={disabled}
           >
             <RadixSelect.Trigger
+              ref={control}
               id={ids.id}
               className="rt-select__trigger"
               aria-invalid={invalid || undefined}

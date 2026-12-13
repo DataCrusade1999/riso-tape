@@ -15,6 +15,7 @@ for (const [id, look] of [
 ] as const) {
   test(`${id}: keys move the ${look} highlight, Enter picks, Escape closes`, async ({ page }) => {
     await openStory(page, id, { width: 1440 });
+    await expectNoAxeViolations(page, id);
     const trigger = page.getByRole("combobox", { name: "Range" });
     await trigger.focus();
     await page.keyboard.press("Enter");
@@ -28,7 +29,9 @@ for (const [id, look] of [
     // Look B fills navy (29, 35, 64); look A takes the pink tint.
     if (look === "row") expect(bg).toBe("rgb(29, 35, 64)");
     else expect(bg).not.toBe("rgb(29, 35, 64)");
-    await expectNoAxeViolations(page, id);
+    // Open, Radix hides the rest of the page (aria-hidden, focus trapped in the list), and the
+    // list is portaled outside #storybook-root, so scan the list; the closed root was scanned before opening.
+    await expectNoAxeViolations(page, id, ".rt-select__content");
     await page.keyboard.press("Enter");
     await expect(list).toBeHidden();
     await expect(trigger).toHaveText(/Last 7 days/);

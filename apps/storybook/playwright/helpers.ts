@@ -38,10 +38,11 @@ export const matches = (page: Page, query: string) => page.evaluate((q) => match
 /**
  * axe on the story root with colour contrast on (it is off in jsdom). Page-level rules
  * (one main landmark, a page heading, content in landmarks) are off: a story is a fragment.
+ * Pass `include` to scan something else, such as a portaled popup.
  */
-export async function expectNoAxeViolations(page: Page, id: string) {
+export async function expectNoAxeViolations(page: Page, id: string, include = "#storybook-root") {
   const results = await new AxeBuilder({ page })
-    .include("#storybook-root")
+    .include(include)
     .disableRules(["landmark-one-main", "page-has-heading-one", "region"])
     .analyze();
   const found = results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(" ")).join(", ")})`);

@@ -112,6 +112,36 @@ describe("Select, both", () => {
     await expectNoA11yViolations(native.container);
   });
 
+  test.each([
+    ["native", true],
+    ["list", false],
+  ])("a form reset returns the %s select to its default and reports it", async (_, native) => {
+    const user = userEvent.setup();
+    const onValueChange = vi.fn();
+    render(
+      <form data-testid="form">
+        <Select label="Range" name="range" options={OPTIONS} defaultValue="week" native={native} onValueChange={onValueChange} />
+      </form>,
+    );
+    const form = screen.getByTestId("form") as HTMLFormElement;
+    const control = screen.getByRole("combobox", { name: "Range" });
+    if (native) {
+      act(() => {
+        (control as HTMLSelectElement).value = "day";
+        control.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    } else {
+      await user.click(control);
+      await user.click(within(await screen.findByRole("listbox")).getByRole("option", { name: "Today" }));
+    }
+    expect(new FormData(form).get("range")).toBe("day");
+    onValueChange.mockClear();
+    act(() => form.reset());
+    expect(onValueChange).toHaveBeenCalledWith("week");
+    expect(new FormData(form).get("range")).toBe("week");
+    if (!native) expect(control.textContent).toContain("Last 7 days");
+  });
+
   test("renders on the server and hydrates cleanly", async () => {
     const { unmount } = await expectCleanHydration(
       <div>
