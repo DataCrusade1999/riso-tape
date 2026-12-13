@@ -18,8 +18,10 @@ import {
   Section,
   SiteHeader,
   StatusBadge,
+  ToastProvider,
+  useToast,
 } from "@datacrusade1999/riso-tape/react";
-import type { CSSProperties, JSX } from "react";
+import { type CSSProperties, type JSX, useEffect } from "react";
 import preview from "../.storybook/preview";
 
 const meta = preview.meta({
@@ -224,6 +226,29 @@ function FirstRun(): JSX.Element {
 
 const two = (n: number) => String(n).padStart(2, "0");
 
+/** S6 toasts (board S6-Bands-Moments): a teal Done and a coral error with Retry, raised on load. */
+function MomentToasts(): JSX.Element {
+  const toast = useToast();
+  const raise = () => {
+    toast.show({ kind: "error", id: "s6-upload", title: "Upload failed", description: "The file was too big (max 200 MB).", retry: () => {} });
+    toast.show({ kind: "done", id: "s6-saved", title: "Saved", description: "Your mix is live. Share the link anytime." });
+  };
+  useEffect(raise, []);
+  return (
+    <Panel aria-labelledby="toasts-title" style={{ ...panelPad, ...row, justifyContent: "space-between" }}>
+      <div style={stack("8")}>
+        <h2 id="toasts-title" style={{ margin: 0, fontSize: 28, fontWeight: 800 }}>
+          Toasts
+        </h2>
+        <p style={body}>Done is teal with a tick; a failure is coral with a word, a triangle and Retry. They sit at the top right.</p>
+      </div>
+      <Button variant="secondary" onClick={raise}>
+        Show the toasts again
+      </Button>
+    </Panel>
+  );
+}
+
 /** S6: a drop with a countdown, and the serious moments kept serious (coral failure, a word and a shape). */
 function Moments(): JSX.Element {
   return (
@@ -244,6 +269,10 @@ function Moments(): JSX.Element {
           </CounterGroup>
           <CallToAction sticker="412 going">Save my spot</CallToAction>
         </Panel>
+      </Section>
+
+      <Section>
+        <MomentToasts />
       </Section>
 
       <Section>
@@ -283,5 +312,11 @@ export const LaunchDay = meta.story({ render: () => <Launch /> });
 /** S5 First-run joy: onboarding, the wait and the finish (board S5-Bands-FirstRun). */
 export const FirstRunJoy = meta.story({ render: () => <FirstRun /> });
 
-/** S6 Big moments: a drop, a declined payment and a 404 (board S6-Bands-Moments). */
-export const BigMoments = meta.story({ render: () => <Moments /> });
+/** S6 Big moments: a drop, the toasts, a declined payment and a 404 (board S6-Bands-Moments). */
+export const BigMoments = meta.story({
+  render: () => (
+    <ToastProvider>
+      <Moments />
+    </ToastProvider>
+  ),
+});
