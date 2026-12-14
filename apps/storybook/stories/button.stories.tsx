@@ -86,6 +86,10 @@ export const WidthHold = meta.story({ render: () => <WidthHoldDemo /> });
 
 /** Bands on Aurora (board B21): the loading bar is the band fill along the whole bottom edge. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <ButtonStates /> });
+
+/** Gazette on lilac (board G5): carbon primary with the press-blue shadow, raised secondary, and
+ * destructive on the red fill with a carbon triangle before the word. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <ButtonStates /> });
 export const Playground = meta.story({
   args: { children: "Save", variant: "secondary", loading: false, loadingLabel: "Saving" },
 });

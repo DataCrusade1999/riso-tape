@@ -35,6 +35,11 @@
     .rt-select__trigger:hover:not(:disabled, [data-disabled]) {
       box-shadow: 3px 3px 0 0 var(--rt-color-shadow-primary);
     }
+
+    /* Gazette (DESIGN.md 14.1): press blue is the primary button's shadow alone; others are carbon. */
+    :where([data-theme="gazette"]) .rt-select__trigger:hover:not(:disabled, [data-disabled]) {
+      box-shadow: 3px 3px 0 0 var(--rt-color-shadow-secondary);
+    }
   }
 
   .rt-select__trigger:focus-visible {
@@ -87,6 +92,11 @@
     color: var(--rt-color-text-primary);
     box-shadow: var(--rt-shadow-rest);
     font-family: var(--rt-font-family-text);
+  }
+
+  /* Gazette: the open list floats, with the 4px carbon shadow. */
+  :where([data-theme="gazette"]) .rt-select__content {
+    box-shadow: var(--rt-shadow-rest-secondary);
   }
 
   .rt-select__viewport {

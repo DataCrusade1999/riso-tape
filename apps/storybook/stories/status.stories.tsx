@@ -90,6 +90,8 @@ export const States = meta.story({ render: () => <StatusStates /> });
 export const Live = meta.story({ render: () => <LiveDemo /> });
 /** The same badges under data-theme="bands" on Aurora (board B21): teal Live with a tick, coral Down, Nile outlines. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <StatusStates /> });
+/** The same badges under data-theme="gazette" on lilac (DESIGN.md 14.1): carbon chrome, the live dot pink beside its word. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <StatusStates /> });
 
 /** The sticker form (B21 option B), opt-in for launch and onboarding pages. */
 export const Sticker = meta.story({

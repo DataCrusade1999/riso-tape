@@ -25,13 +25,14 @@ export default definePreview({
   addons: [addonA11y(), addonDocs()],
   globalTypes: {
     theme: {
-      description: 'Theme (data-theme on <html>): Overprint, the default, or Bands (DESIGN.md 13)',
+      description: 'Theme (data-theme on <html>): Overprint, the default, Bands (DESIGN.md 13) or Gazette (DESIGN.md 14)',
       toolbar: {
         title: "Theme",
         icon: "mirror",
         items: [
           { value: "overprint", title: "Overprint" },
           { value: "bands", title: "Bands" },
+          { value: "gazette", title: "Gazette" },
         ],
         dynamicTitle: true,
       },
@@ -70,7 +71,7 @@ export default definePreview({
   decorators: [
     (Story, { globals }) => {
       const root = document.documentElement;
-      if (globals.theme === "bands") root.setAttribute("data-theme", "bands");
+      if (globals.theme === "bands" || globals.theme === "gazette") root.setAttribute("data-theme", globals.theme);
       else root.removeAttribute("data-theme");
       if (globals.motion === "reduce") root.setAttribute("data-reduce-motion", "true");
       else root.removeAttribute("data-reduce-motion");

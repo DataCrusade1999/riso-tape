@@ -9,15 +9,21 @@ export const WIDTHS = [390, 900, 1120, 1280, 1440, 1680, 1920, 2328] as const;
  * addon is set to manual: its automatic axe run after each render would overlap
  * expectNoAxeViolations in the same frame ("Axe is already running", #205).
  */
-export const storyUrl = (id: string) => `/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=a11y.manual:!true`;
+export const storyUrl = (id: string, globals = "") =>
+  `/iframe.html?id=${encodeURIComponent(id)}&viewMode=story&globals=a11y.manual:!true${globals ? `;${globals}` : ""}`;
 
 /**
  * Open a story at a viewport width and wait until it has rendered. Every failure message
- * names the story, so a CI log points at the story to open.
+ * names the story, so a CI log points at the story to open. `globals` sets toolbar globals
+ * such as "theme:gazette" (a story's own globals still win).
  */
-export async function openStory(page: Page, id: string, { width, height = 900 }: { width?: number; height?: number } = {}) {
+export async function openStory(
+  page: Page,
+  id: string,
+  { width, height = 900, globals }: { width?: number; height?: number; globals?: string } = {},
+) {
   if (width !== undefined) await page.setViewportSize({ width, height });
-  const response = await page.goto(storyUrl(id));
+  const response = await page.goto(storyUrl(id, globals));
   expect(response?.ok(), `story "${id}": iframe.html did not load`).toBe(true);
   await expect(page.locator("body"), `story "${id}" failed to render (Storybook error display)`).not.toHaveClass(/sb-show-errordisplay/);
   await expect(page.locator("#storybook-root > *").first(), `story "${id}" rendered nothing`).toBeVisible();

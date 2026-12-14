@@ -16,6 +16,13 @@
     font-family: var(--rt-font-family-text);
   }
 
+  /* Gazette (board G5): a dashed carbon frame on plain raised paper, no blue dither. */
+  :where([data-theme="gazette"]) .rt-empty-state {
+    border-style: var(--rt-border-style-dashed);
+    border-color: var(--rt-color-border-strong);
+    background-image: none;
+  }
+
   .rt-empty-state__title,
   .rt-error-state__title {
     margin: 0;
@@ -103,6 +110,10 @@
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);
     font-weight: 700;
+  }
+
+  :where([data-theme="gazette"]) .rt-offline-bar {
+    border-block-style: var(--rt-border-style-dashed);
   }
 
   .rt-offline-bar__mark {

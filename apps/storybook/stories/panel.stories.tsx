@@ -1,4 +1,4 @@
-import { Panel, StatusBadge } from "@datacrusade1999/riso-tape/react";
+import { Heartbeat, Link, Panel, StatusBadge } from "@datacrusade1999/riso-tape/react";
 import type { CSSProperties, JSX } from "react";
 import preview from "../.storybook/preview";
 
@@ -9,13 +9,18 @@ function Panels(): JSX.Element {
   return (
     <div style={grid}>
       {(["theme", "single", "nested"] as const).map((shadow) => (
-        <Panel key={shadow} shadow={shadow} aria-labelledby={`panel-${shadow}`} style={{ flex: "1 1 280px" }} data-testid={`panel-${shadow}`}>
+        <Panel key={shadow} shadow={shadow} aria-labelledby={`panel-${shadow} panel-${shadow}-note`} style={{ flex: "1 1 280px" }} data-testid={`panel-${shadow}`}>
           <h2 id={`panel-${shadow}`} style={heading}>
             Queries today
           </h2>
           <p style={{ margin: "0 0 var(--rt-space-12)", font: "800 28px/1.2 var(--rt-font-family-text)" }}>48,210</p>
           <StatusBadge status="live" size="chip" />
-          <p style={{ margin: "var(--rt-space-12) 0 0" }}>shadow="{shadow}"</p>
+          {/* Inks that read the ground inside a panel: the link and the heartbeat's words. */}
+          <Heartbeat status="live" lastReportAt={Date.now() - 12_000} />
+          <Link href="#queries">
+            Every query
+          </Link>
+          <p id={`panel-${shadow}-note`} style={{ margin: "var(--rt-space-12) 0 0" }}>shadow="{shadow}"</p>
         </Panel>
       ))}
     </div>
@@ -29,3 +34,6 @@ export const Overprint = meta.story({ render: () => <Panels /> });
 
 /** Bands on Aurora (board B21): the two-layer bubblegum and ultraviolet shadow by default. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Panels /> });
+
+/** Gazette on lilac (DESIGN.md 14.5): flat raised paper in a 2px carbon frame, no shadow by default. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Panels /> });

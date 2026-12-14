@@ -14,6 +14,16 @@
     border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
   }
 
+  /* Gazette (board G5): dim dots on sunk paper; the large frame dotted graphite. */
+  :where([data-theme="gazette"]) .rt-skeleton {
+    background-color: var(--rt-color-surface-sunk);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-text-disabled) 35%, transparent) var(--rt-component-skeleton-dot-radius), transparent calc(var(--rt-component-skeleton-dot-radius) + 0.4px));
+  }
+
+  :where([data-theme="gazette"]) .rt-skeleton[data-large] {
+    border-color: var(--rt-color-border-row);
+  }
+
   .rt-skeleton-region__hint {
     display: block;
     margin-block-end: var(--rt-space-8);
@@ -72,6 +82,21 @@
     animation: rt-skeleton-drift var(--rt-motion-duration-dither-drift) linear infinite;
   }
 
+  /* Gazette (G5): a carbon frame around raised paper and a press-blue fill. */
+  :where([data-theme="gazette"]) .rt-progress__track {
+    border-color: var(--rt-color-border-strong);
+  }
+
+  :where([data-theme="gazette"]) .rt-progress__fill {
+    background-color: var(--rt-color-state-live);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-fill-on-primary) 35%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+  }
+
+  :where([data-theme="gazette"]) .rt-progress[data-state="indeterminate"] .rt-progress__fill {
+    background-color: transparent;
+    background-image: radial-gradient(var(--rt-color-state-live) 1.4px, transparent 1.8px);
+  }
+
   .rt-progress__pct {
     min-inline-size: 4ch;
     text-align: end;
@@ -95,6 +120,14 @@
     line-height: 1.35;
     box-shadow: 4px 4px 0 0 var(--rt-color-border-strong);
     animation: rt-feedback-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
+  }
+
+  /* Gazette (DESIGN.md 14.1, board G5): a tooltip is a small part, so it takes the inverse
+     surface: carbon with raised text (the gated primary-fill pair), and no shadow. */
+  :where([data-theme="gazette"]) .rt-tooltip {
+    background-color: var(--rt-color-fill-primary);
+    color: var(--rt-color-fill-on-primary);
+    box-shadow: none;
   }
 
   @media (forced-colors: active) {

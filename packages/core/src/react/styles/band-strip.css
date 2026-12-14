@@ -22,6 +22,16 @@
     --_band-5: var(--rt-band-nile);
   }
 
+  /* Gazette (DESIGN.md 14.5): no pink outside the live dot and the current-page underline, so the
+     strip runs press blue and raised paper, both readable on the carbon fill it sits on. */
+  :where([data-theme="gazette"]) .rt-band-strip {
+    --_band-1: var(--rt-color-shadow-primary);
+    --_band-2: var(--rt-color-fill-on-primary);
+    --_band-3: var(--rt-color-shadow-primary);
+    --_band-4: var(--rt-color-fill-on-primary);
+    --_band-5: var(--rt-color-shadow-primary);
+  }
+
   .rt-band-strip > span {
     flex: 1 1 0;
   }

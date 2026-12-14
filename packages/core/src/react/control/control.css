@@ -94,6 +94,11 @@
     .rt-control__row:hover > .rt-control__box:not([data-disabled]) {
       box-shadow: 3px 3px 0 0 var(--rt-color-shadow-primary);
     }
+
+    /* Gazette (DESIGN.md 14.1): press blue is the primary button's shadow alone; others are carbon. */
+    :where([data-theme="gazette"]) .rt-control__row:hover > .rt-control__box:not([data-disabled]) {
+      box-shadow: 3px 3px 0 0 var(--rt-color-shadow-secondary);
+    }
   }
 
   .rt-control[data-invalid] .rt-control__box {
@@ -307,6 +312,10 @@
     block-size: 12px;
     background-image: radial-gradient(var(--rt-ink-blue) 1px, transparent 1.5px);
     background-size: var(--rt-dither-pitch-micro) var(--rt-dither-pitch-micro);
+  }
+
+  :where([data-theme="gazette"]) .rt-switch__busy {
+    background-image: radial-gradient(var(--rt-color-state-live) 1px, transparent 1.5px);
   }
 
   .rt-switch__track[aria-busy="true"] {

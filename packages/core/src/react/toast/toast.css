@@ -336,6 +336,34 @@
     transform: rotate(-4deg);
   }
 
+  /* Gazette (DESIGN.md 14.1, board G5): toasts float, so they keep the 4px hard shadow, carbon or
+     press blue and never pink: carbon while working and for an error, press blue (the confirm
+     role) on Done and on the carbon badge error, where carbon would not show. The working bar is
+     a carbon frame with press-blue dots; Undo is underlined in its own word's colour. */
+  :where([data-theme="gazette"]) .rt-toast {
+    --_shadow: var(--rt-shadow-rest-secondary);
+  }
+
+  :where([data-theme="gazette"]) .rt-toast[data-kind="done"] {
+    --_shadow: 4px 4px 0 0 var(--rt-color-shadow-confirm);
+  }
+
+  :where([data-theme="gazette"]) .rt-toast[data-look="badge"] {
+    --_shadow: 4px 4px 0 0 var(--rt-color-shadow-primary);
+  }
+
+  :where([data-theme="gazette"]) .rt-toast__bar {
+    border-color: var(--rt-color-border-strong);
+  }
+
+  :where([data-theme="gazette"]) .rt-toast__dots {
+    background-image: radial-gradient(var(--rt-color-state-live) 1.4px, transparent 1.8px);
+  }
+
+  :where([data-theme="gazette"]) .rt-toast__undo {
+    text-decoration-color: currentColor;
+  }
+
   /* Phones: bottom, full width less 16px each side, above the bottom bar when there is one. */
   @media (max-width: 600px) {
     .rt-toast-viewport {
