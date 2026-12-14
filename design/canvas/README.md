@@ -11,7 +11,7 @@ riso-tape has three themes, **Overprint**, **Bands** (`DESIGN.md` 13) and **Gaze
 - **Overprint**, **Bands** and **Gazette**: each theme's settled boards, in rows: at its best (the S showcase boards), colour, components and screens; Bands adds its grounds.
 - **Experiments**: what was tried, is still in review, or was replaced by a later board, in one band per theme.
 
-The Gazette boards (G1 to G10) and the data-site boards (D1, E0, E1) show real-world data, so they stay on the private canvas and are not in this copy; the Gazette intro stays with them for now. This folder's `canvas.json` still holds the earlier paired-row layout; it is refreshed with the next board change copied here.
+The Gazette boards (G1 to G10) and the data-site boards (D1, E0, E1, E1m, E1s) show real-world data, so they stay on the private canvas and are not in this copy; the Gazette intro stays with them for now. This folder's `canvas.json` is the live layout with those boards taken out, and with the canvas notes that describe them (the Gazette decisions note, the Gazette experiments note, and the private-board lines of the two other Experiments notes) left out too.
 
 Board file names keep their original names (for example `Intro-Riso`, `S1-Riso-Reading`): the theme was called Riso until 2026-12-12 and was renamed Overprint so it stands apart from the package name. The `Piece-*` files are small frameless notes placed on the replaced B11 and B12 Bands twins, on the Experiments page, not boards.
 

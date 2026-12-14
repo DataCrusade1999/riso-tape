@@ -323,7 +323,7 @@ Opt-in finishes a site may put on a Overprint page. None is the default, and non
 
 - **Holo foil (B14).** A pastel holographic sheen used on real parts: a hero band, a foil-edge card, a sticker, a foil-on-hover button, a J-card spine. Picked: the applied set ("foil on real parts").
 - **Duo prism (B15).** Prism shards cut from the two Overprint inks and their tints. Picked: **Shard bands**, the shards laid as diagonal bands. Fine shards, double prism, overprint crystal and night prism stay opt-in. Navy on the lightest shard tints is 8.9 or better; text still sits on a label.
-- **Loud grounds (B13).** Glitter, foil and coloured-stock grounds with twinkling specks. Still in review; not part of the system yet.
+- **Loud grounds (B13).** Glitter, foil and coloured-stock grounds with twinkling specks. An experiment, not part of the system (owner, 2026-12-13, #279).
 
 Foil and prism are the one sanctioned exception to "no gradient washes" in Overprint: they are hard-stop or sheen finishes on named parts, never a page wash behind text. Their sparkle moves only on hover, and not at all under reduced motion.
 
@@ -423,7 +423,7 @@ J-card: folded layout with a front panel (name and tagline over pink disc and ri
 
 Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping causes no layout shift:
 
-- 2D CSS build, the default and the only build on phones. Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles). The 2D build is its front face with no tilt. Pink shell, 2px navy border, 16px radius; label window with misregistered name and a blue band; tape window 296 by 88 with 3px navy border; two 56px reel hubs with navy spokes; blue multiply trapezoid; four screws. Scales 0.85 (601 to 899px), 0.6 (600px and below), 0.5 (400px and below). From 900px it follows its column, `clamp(0.85, column / 520, 1.46)` (proposed, section 2.10). Reels turn at 7s idle and 1.2s on hover (B6); focus of the cassette's link doing the same is proposed. E and M show "No tape".
+- 2D build, the default and the only build on phones: the `Cassette` component, one inline SVG (shipped in #102). Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles); the 2D build is its front face with no tilt, drawn on a `0 0 520 330` viewBox. Pink shell, 2px navy border, 16px radius; four paper screws with a navy slot; a paper label window (440 by 76, 6px radius, 2px navy border) with a 15px blue band along its foot and the name centred in it; tape window 296 by 88 with a 3px navy border and a 10px radius; two 56px paper reel hubs with three navy spoke lines crossing at the axle; a blue multiply trapezoid with a 2px navy border. The name is SVG text, 40 units at 800, in the page's display face (`--rt-display-font`, falling back to the text face), navy, with a pink multiply ghost under it offset by `misreg.md` (4 by 3 units). Size: fluid, `inline-size: 100%` of its column with the 520:330 ratio, at least 260px and at most `layout.cassette-max` (760px); every part scales with it, ghost offset included. There are no stepped scales: a column of 0.85, 0.6 or 0.5 times 520 gives the old sizes. Reels: idle turns in 7s, `reels="live"` in 2.4s, `reels="off"` stops; hover or keyboard focus of an ancestor marked `data-cassette-link` turns them in 1.2s (B6); reduced motion stops them. E and M (`state="empty"`) show "No tape" (28 units, 800, navy) in the tape window and no reels. It is decorative by default (`aria-hidden`, not focusable, the page says the name in text); `decorative={false}` gives `role="img"` with a `<title>`. Server-safe. The ghost follows 2.6: none while the name renders under 40px, which is whenever the cassette is narrower than 520px. The CSS hides it at a viewport of 600px and under for now, so a small cassette in a narrow column on a wide screen still shows it (#235).
 - 3D build, desktop only, section 4.
 
 ### 3.9 Toast
@@ -463,7 +463,7 @@ Phone bottom bar: fixed, paper, 3px blue top rule, 64px plus safe area, 5 equal 
 
 ### 3.13 Table
 
-Native `<table>` with `<caption>` and `<th scope>`. Head has a 3px blue bottom rule, weight 800. Rows have 2px dotted blue separators, numbers right-aligned and tabular, ids and hosts in 14px mono. Inked variant (dashboards): blue head with 20% navy dots, paper 20px 800 text (see open question 10), 2px navy outer border. Sortable header is a button with `aria-sort`. L is 5 skeleton rows at real widths; E is one full-width row with the error block and Retry; M is a dot field saying what is missing and the next action. Selected row is pink-tint with a 6px navy bar.
+Native `<table>` with `<caption>` and `<th scope>`. Head has a 3px blue bottom rule, weight 800. Rows have 2px dotted blue separators, numbers right-aligned and tabular, ids and hosts in 14px mono. Inked variant (dashboards): blue head with 20% navy dots, paper 20px 800 text (section 11, item 10), 2px navy outer border. Sortable header is a button with `aria-sort`. L is 5 skeleton rows at real widths; E is one full-width row with the error block and Retry; M is a dot field saying what is missing and the next action. Selected row is pink-tint with a 6px navy bar.
 
 Phone (600px and below): each row is a stacked record (2px border, 12px padding, 18px 800 title, label and value pairs in a `dl`; low-priority columns move to "More"). Wide tabular tables scroll inside a `tabindex="0"` region with a sticky first column and a dither-dot edge, not a gradient.
 
@@ -528,7 +528,7 @@ riso-tape ships the building blocks, not the objects (decided 2026-12-10): the `
 
 | Place | Object | Behaviour | Fallback, and on phones |
 |---|---|---|---|
-| Home hero | Cassette | Idle tilt (10s, 5 degrees X, 9 degrees Y, board B6), reels at 7s, pointer parallax up to 6 degrees (proposed), three camera presets (three-quarter, front, edge, board B6) | 2D CSS cassette at the same size, no tilt |
+| Home hero | Cassette | Idle tilt (10s, 5 degrees X, 9 degrees Y, board B6), reels at 7s, pointer parallax up to 6 degrees, three camera presets (three-quarter, front, edge, board B6) | 2D SVG cassette (3.8) at the same size, no tilt |
 | Loaders | Reels | 1.2s spin replaces spinners on tool runs | The 48px SVG reel pair from B5L, same spin, stopped under reduced motion |
 | Tool cards | Small object per tool on hover or focus | Rises and turns for 220ms | Card is static; the lift and shadow of 2.8 still apply |
 | Live dashboards | Reel or tape counter driven by query rate | Speed tracks rate, stops on Paused, mirrors the HTML stats | The B5L SVG reels at 2.4s, hidden on phones (the heartbeat and counters carry the state) |
@@ -540,7 +540,7 @@ Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Ove
 
 Budget (targets; only the chunk size is measured): 200 KB gzip for three, R3F and drei in one lazy chunk (the playground measures 199 KB; most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
 
-Loading: the server renders the 2D CSS build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
+Loading: the server renders the 2D SVG build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
 
 Accessibility: the canvas is `aria-hidden`, not focusable, `pointer-events: none` (the hero reads pointer position from `window`). Any meaning (names, counts, status) is in HTML next to it. Nothing is only possible in 3D; keyboard users get the same hover speed-up through focus on the cassette's link. Reduced motion renders one still frame or the static build. Hidden tab pauses the loop.
 
@@ -678,7 +678,7 @@ riso-tape is a public design system: anyone may use it, and ashutosh-pandey.com 
 - When unsure, build it in the app first and move it here once a second place needs it. Making a component generic later is cheaper than untangling one that was made generic too early.
 - Site-shaped work may live here as **examples**, to show people what the system can build: the playground's DNS, live panel, the cassette hero, the tools grid, and other screens drawn from ashutosh-pandey.com and its tools. Examples run on fake, seeded data and are never part of an npm package. They are assembled only from the public components and tokens, the way any consumer would, so each one doubles as proof that the components are enough. When an example needs something the components lack, the gap is fixed in a component, not patched in the example. The production versions of these pages are still built in `supreme-enigma`.
 
-## 11. Open questions
+## 11. Decisions and defaults
 
 Decided 2026-12-07:
 
@@ -713,33 +713,37 @@ Decided 2026-12-13 (owner; boards G1 and G5 to G9):
 8. Data inks: one layer shared by all three themes (14.3), so Overprint and Bands pages can show the same groups.
 9. The canvas has a cover page, one page per theme, and an Experiments page grouped by theme for what was tried, is in review or was replaced.
 
-Still open. Each question states the spec's default, which is the current decision until changed:
+Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good with those", #279). These were the open questions; each keeps its number and is now decided on the default it stated:
 
-1. Link hover: navy colour change plus a pink underline, or a darker non-text pink? Default unless changed: navy plus pink underline, no darker pink.
-2. Federal blue text works only at 24px or 18.67px bold. Default unless changed: smaller blue text uses deep blue; no darker blue is added.
-3. Is Grenze Gotisch the default identity face? Default unless changed: yes, the site default, and each project may pick its own.
-4. Which display faces stay? Default unless changed: the context map in 2.6 as written.
-5. Rubik Wet Paint and Kablammo. Default unless changed: kept as opt-in and decorative, off on phones.
-6. Is a 20px Sixtyfour floor too strict for DNS counter tiles on a phone? Default unless changed: 20px static, 40px animated.
-7. Mobile body size. Default unless changed: 18px.
-8. Dark hard shadows are pink and sky. Default unless changed: kept as specced (dark is not shipped yet).
-9. Switch, Select list and the error toast now have boards (B23 and B22, Picked 2026-12-12); closed.
-10. Inked table header is 20px 800 paper on blue (4.21:1, passes as large text). Default unless changed: accept.
-11. Phone command sheet. Default unless changed: input pinned at the bottom, results growing upward.
-12. Phone dialog button order. Default unless changed: action first, Cancel last, nearest the thumb.
-13. Bottom bar slots. Default unless changed: Projects, Blog, Tools, Resume plus Search.
-14. Select. Default unless changed: Radix list on desktop, native picker on phone.
-15. Dialog overlay. Default unless changed: navy 60% with a 6px dither layer.
-16. Toast. Default unless changed: Radix Toast directly, no wrapper.
-17. Tracklist and J-card name. Default unless changed: stay in the display face.
-18. Tool-card hover objects. Default unless changed: a small object per tool, as in 4.1.
-19. Live tick. Default unless changed: 500ms on desktop, 1000ms on phones.
-20. Hero pointer follow. Default unless changed: pointer parallax up to 6 degrees, plus idle tilt.
-21. Pull to refresh. Default unless changed: not used.
-22. Misregistration in the 3D pass. Default unless changed: 2px in screen space; the CSS cassette label keeps 4px 3px at 520px wide.
+1. Link hover: navy colour change plus a pink underline; no darker non-text pink.
+2. Federal blue text only at 24px or 18.67px bold; smaller blue text uses deep blue, and no darker blue is added.
+3. Grenze Gotisch is the site's default identity face; each project may pick its own.
+4. Display faces: the context map in 2.6 as written. The type boards B7 and B8 stand as specced in 2.6.
+5. Rubik Wet Paint and Kablammo stay opt-in and decorative, off on phones.
+6. Sixtyfour floor: 20px static, 40px animated, DNS counter tiles on phones included.
+7. Mobile body size: 18px.
+8. Dark hard shadows are pink and sky, as specced (dark is still not shipped, #115).
+9. Switch, Select list and the error toast have boards (B23 and B22, Picked 2026-12-12); closed.
+10. The inked table header is 20px 800 paper on blue (4.21:1, passes as large text).
+11. Phone command sheet: input pinned at the bottom, results growing upward.
+12. Phone dialog button order: action first, Cancel last, nearest the thumb.
+13. Bottom bar slots: Projects, Blog, Tools, Resume plus Search.
+14. Select: Radix list on desktop, native picker on phones.
+15. Dialog overlay: navy 60% with a 6px dither layer.
+16. Toast: Radix Toast directly, no wrapper.
+17. The Tracklist and J-card name stay in the display face.
+18. Tool-card hover objects: a small object per tool, as in 4.1.
+19. Live tick: 500ms on desktop, 1000ms on phones.
+20. Hero pointer follow: pointer parallax up to 6 degrees, plus idle tilt.
+21. Pull to refresh is not used.
+22. Misregistration in the 3D pass: 2px in screen space; the 2D cassette label keeps 4px 3px at 520px wide.
 23. DTCG value forms. **Settled (#117, 2026-12-09):** colours, dimensions and durations use the 2025.10 object forms (`{ "colorSpace": "srgb", "components": [...], "hex": "#..." }`, `{ "value": 16, "unit": "px" }`); the build reads them through `cssValue` in `tokens-lib.mjs` and emits the same CSS, Tailwind theme and JS as before.
-24. Pause, Resume and Copy hostname buttons. Default unless changed: keep the Deep variant until B5L is redrawn.
-25. Proposed display minimums (Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56). Default unless changed: as listed, until confirmed against a board per face.
+24. Pause, Resume and Copy hostname keep the Deep variant until B5L is redrawn.
+25. Display minimums: Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56. Each is still to be confirmed against a board per face (#104).
+26. The Bands roles no board set stand: secondary text Nile, confirm shadow teal, selected row blush (13.1).
+27. Loud grounds (B13) stay an experiment, not part of the system (2.12).
+
+Nothing in this section is open any more. Questions that still need the owner have their own issues (labelled `needs decision`).
 
 ## 12. Resolved conflicts
 
