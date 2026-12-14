@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-riso-tape is a design system with three themes, built for ashutosh-pandey.com and reusable elsewhere: **Overprint** (the default, a two-colour risograph look: blue and fluorescent pink ink on cool paper), **Bands** (a loud five-colour theme on an Aurora ground, `DESIGN.md` 13; tokens, grounds, status badges, panels, the call to action and the Storybook switch are built, #191) and **Gazette** (for dense civic data: carbon chrome on a lilac ground, with eight data inks shared by every theme, `DESIGN.md` 14; designed, not built, #257). **Read `docs/STATUS.md` first**: it holds every decision, the ordered plan and the known issues. Keep it current when work lands or a decision changes. `DESIGN.md` is the spec; section 11 records decisions and defaults.
+riso-tape is a design system with three themes, built for ashutosh-pandey.com and reusable elsewhere: **Overprint** (the default, a two-colour risograph look: blue and fluorescent pink ink on cool paper), **Bands** (a loud five-colour theme on an Aurora ground, `DESIGN.md` 13; tokens, grounds, status badges, panels, the call to action and the Storybook switch are built, #191) and **Gazette** (for dense civic data: carbon chrome on a lilac ground, with eight data inks shared by every theme, `DESIGN.md` 14; colours, contrast gate and grounds built, the rest tracked in #257). **Read `docs/STATUS.md` first**: it holds every decision, the ordered plan and the known issues. Keep it current when work lands or a decision changes. `DESIGN.md` is the spec; section 11 records decisions and defaults.
 
 ## Commands
 

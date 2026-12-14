@@ -62,15 +62,15 @@ export function resolveValue(tree, dotted, seen = []) {
 }
 
 /** Role sets under `color`: light is :root, the others override it in [data-theme="<name>"]. */
-export const THEMES = ["light", "dark", "bands"];
+export const THEMES = ["light", "dark", "bands", "gazette"];
 
 /** The theme a token path belongs to: a THEMES name for a role, undefined for everything else. */
 export const themeOf = (path) => (path[0] === "color" && THEMES.includes(path[1]) ? path[1] : undefined);
 
 /**
- * CSS variable name for a token path. color.light.*, color.dark.* and color.bands.* share one
- * name (the theme segment is dropped) so [data-theme="dark"] and [data-theme="bands"] can
- * override what :root sets.
+ * CSS variable name for a token path. color.light.*, color.dark.*, color.bands.* and color.gazette.*
+ * share one name (the theme segment is dropped) so [data-theme="dark"], [data-theme="bands"] and
+ * [data-theme="gazette"] can override what :root sets.
  */
 export function varName(path) {
   const p = themeOf(path) ? [path[0], ...path.slice(2)] : path;

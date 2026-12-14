@@ -122,6 +122,13 @@ describe("there is no green", () => {
     expect(greenTokens(`[data-theme="bands"] { --a: #fff; }\n:root { --rt-ink-ok: ${green}; }`)).toHaveLength(1);
   });
 
+  test("leaves Gazette alone: its primitives and its theme block are its own palette", () => {
+    const green = "#2e9e4f";
+    expect(greenTokens(`:root { --rt-gazette-green: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="gazette"] { --rt-color-state-ok: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="gazette"] { --a: #fff; }\n:root { --rt-ink-ok: ${green}; }`)).toHaveLength(1);
+  });
+
   test("fails checkCssVars when tokens.css has a green token", () => {
     const errors = checkCssVars({ files: {}, tokenCss: `${tokenCss}\n:root { --rt-ink-ok: #2e9e4f; }`, groundsCss });
     expect(errors.some((e) => /is green/.test(e))).toBe(true);

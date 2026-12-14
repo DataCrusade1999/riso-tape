@@ -38,7 +38,7 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 <tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A lilac page, a split-fountain hero, raised paper</td></tr>
 <tr><td><b>Colour</b></td><td>Blue and fluorescent pink ink</td><td>Teal, gold, coral, magenta and Nile blue bands</td><td>Carbon and press blue; eight inks for data only</td></tr>
 <tr><td><b>Avoid for</b></td><td>Loud marketing moments</td><td>Pages read for hours, dense dashboards, print</td><td>Long prose and marketing</td></tr>
-<tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code> (planned)</td></tr>
+<tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code> (colours and grounds built on <code>dev</code>)</td></tr>
 <tr><td><b>Status</b></td><td>Shipped</td><td>Built, in the next release</td><td>Designed, being built (<a href="https://github.com/DataCrusade1999/riso-tape/issues/257">#257</a>)</td></tr>
 </table>
 
@@ -48,7 +48,7 @@ The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, B
 
 ## Use it today
 
-The tokens ship now: **640 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **693 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
@@ -59,7 +59,7 @@ npm install @datacrusade1999/riso-tape
 @import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
 
-/* CSS variables: Overprint in :root, Bands under [data-theme="bands"] */
+/* CSS variables: Overprint in :root, Bands and Gazette under [data-theme="bands"] and [data-theme="gazette"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
 /* Tailwind v4: a @theme block built from the same tokens */
@@ -124,7 +124,7 @@ Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on
 <html lang="en" data-theme="bands">
 ```
 
-Gazette will switch the same way, with `data-theme="gazette"`, once it is built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
+Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate and grounds are built on `dev`; the shared data inks, the components' Gazette looks and the data components are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
 
 Grounds are per section, from `grounds.css`: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. Cards and fields on a ground carry `data-rt-ground-label` so they keep paper and navy. Overprint's grounds are listed in `DESIGN.md` 2.11, Bands' (Aurora and the rest) in 13.2:
 

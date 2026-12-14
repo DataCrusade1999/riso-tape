@@ -1,5 +1,5 @@
 // Token build: Style Dictionary v4 reads tokens/tokens.json (DTCG) and emits
-//   dist/css/tokens.css  CSS variables, light in :root, dark and bands in [data-theme="dark"|"bands"]
+//   dist/css/tokens.css  CSS variables, light in :root, dark, bands and gazette in [data-theme="dark"|"bands"|"gazette"]
 //   dist/css/theme.css   Tailwind v4 @theme, every value a var(--rt-*) except breakpoints
 //   dist/css/grounds.css opt-in grounds: data-rt-ground="<name>" re-points the --rt-ground-* roles
 //   dist/tokens.js + dist/tokens.d.ts   nested object of resolved values
@@ -94,6 +94,7 @@ const GROUP_TITLES = {
   color: "Semantic roles, light",
   overprint: "Overprint (theme-independent primitives)",
   band: "Bands primitives (DESIGN.md 13.1)",
+  gazette: "Gazette primitives (DESIGN.md 14.1)",
 };
 
 function tokensCss({ dictionary }) {
@@ -101,6 +102,7 @@ function tokensCss({ dictionary }) {
   const light = all.filter((t) => [undefined, "light"].includes(themeOf(t.path)));
   const dark = all.filter((t) => themeOf(t.path) === "dark");
   const bands = all.filter((t) => themeOf(t.path) === "bands");
+  const gazette = all.filter((t) => themeOf(t.path) === "gazette");
   const lines = [`/* ${GENERATED} */`, ":root {"];
   let group;
   for (const t of light) {
@@ -127,6 +129,12 @@ function tokensCss({ dictionary }) {
     ...declarations(bands),
     "}",
     "",
+    '[data-theme="gazette"] {',
+    "  /* Gazette (DESIGN.md 14): carbon chrome for dense data. The page is lilac for now and content sits on",
+    "     raised paper; the Gazette grounds come from grounds.css. */",
+    ...declarations(gazette),
+    "}",
+    "",
   );
   return lines.join("\n");
 }
@@ -144,7 +152,7 @@ function themeCss({ dictionary }) {
   const under = (...prefix) => all.filter((t) => prefix.every((k, i) => t.path[i] === k) && t.path.length > prefix.length);
 
   section("Colour: --color-*");
-  for (const g of ["ink", "paper", "night", "overprint", "band"]) for (const t of under(g)) add(`color-${t.path.join("-")}`, ref(t.path));
+  for (const g of ["ink", "paper", "night", "overprint", "band", "gazette"]) for (const t of under(g)) add(`color-${t.path.join("-")}`, ref(t.path));
   for (const t of under("color", "light")) add(`color-${t.path.slice(2).join("-")}`, ref(t.path));
 
   section("Font family: --font-*");
@@ -213,7 +221,7 @@ const tsType = (v, pad, path = []) => {
 };
 
 const tokensJs = ({ dictionary }) =>
-  `// ${GENERATED}\n// Resolved values (aliases followed), nested by token path. Light, dark and bands roles are under color.light, color.dark and color.bands.\nexport const tokens = ${JSON.stringify(nest(dictionary.allTokens), null, 2)};\n\nexport default tokens;\n`;
+  `// ${GENERATED}\n// Resolved values (aliases followed), nested by token path. Light, dark, bands and gazette roles are under color.light, color.dark, color.bands and color.gazette.\nexport const tokens = ${JSON.stringify(nest(dictionary.allTokens), null, 2)};\n\nexport default tokens;\n`;
 
 const tokensDts = ({ dictionary }) =>
   `// ${GENERATED}\nexport declare const tokens: ${tsType(nest(dictionary.allTokens), "")};\n\nexport type Tokens = typeof tokens;\n\nexport default tokens;\n`;
@@ -221,6 +229,8 @@ const tokensDts = ({ dictionary }) =>
 // Grounds (DESIGN.md 2.11): data-rt-ground="<name>" re-points the --rt-ground-* roles for a
 // section. :root holds the paper set, so the roles also work with no ground at all.
 const GROUND_ROLES = ["surface", "text", "link", "border", "shadow"];
+// The Gazette default ground: each ground role points at a Gazette colour role (color.gazette.*).
+const THEME_GROUND_ROLES = { surface: "surface-raised", text: "text-primary", link: "link-default", border: "border-strong", shadow: "shadow-secondary" };
 
 // Bands grounds (DESIGN.md 13.2, board B20): layered backgrounds over the flat surface colour,
 // every colour a band or ink token. Each entry gives background-image layers and, per layer,
@@ -239,6 +249,8 @@ const burst = (inks, dot) => {
 const COOL_BURST = [bandVar("ultraviolet"), bandVar("gold"), bandVar("coral"), bandVar("teal"), `var(${varName(["ink", "navy"])})`];
 const WARM_BURST = [bandVar("bubblegum"), bandVar("gold"), bandVar("coral"), bandVar("teal"), bandVar("tangerine")];
 const blob = (size, at, ink) => [`radial-gradient(${size} at ${at}, ${bandVar(ink)} 0, transparent 70%)`];
+// Gazette grounds (DESIGN.md 14.2): every colour a gazette token.
+const gazetteVar = (n) => `var(${varName(["gazette", n])})`;
 const GROUND_PATTERNS = {
   aurora: () => [
     blob("55% 45%", "8% 4%", "bubblegum"),
@@ -256,6 +268,8 @@ const GROUND_PATTERNS = {
       `linear-gradient(120deg, ${bandVar("blush")} 0%, ${bandVar("holo-lilac")} 22%, ${bandVar("holo-sky")} 44%, ${bandVar("holo-cream")} 66%, ${bandVar("blush")} 88%, ${bandVar("holo-lilac")} 100%)`,
     ],
   ],
+  // The split fountain, mixed in OKLab (in the browser floor: Chrome 111, Safari 16.4, Firefox 128).
+  "split-fountain": () => [[`linear-gradient(in oklab 120deg, ${gazetteVar("rani")}, ${gazetteVar("raised")}, ${gazetteVar("aqua")})`]],
   stripes: () => [
     [
       `repeating-linear-gradient(115deg, ${["teal", "gold", "coral", "magenta", "nile"].map((ink, i) => `${bandVar(ink)} ${i * 140}px ${(i + 1) * 140}px`).join(", ")})`,
@@ -318,6 +332,14 @@ function groundsCss() {
     "[data-rt-ground] a:not([class]),",
     "[data-rt-ground-label] a:not([class]) {",
     "  color: var(--rt-ground-link);",
+    "}",
+    "",
+    "/* Under Gazette (DESIGN.md 14.1) the default ground and every label are raised paper with the Gazette inks,",
+    "   not Overprint's paper and navy: the roles below follow [data-theme=\"gazette\"] in tokens.css. */",
+    '[data-theme="gazette"],',
+    '[data-theme="gazette"] [data-rt-ground-label] {',
+    ...Object.entries(THEME_GROUND_ROLES).map(([r, role]) => `  --rt-ground-${r}: var(--rt-color-${role});`),
+    "  --rt-ground-blend: multiply;",
     "}",
   ];
   for (const name of names.filter((n) => n !== "paper")) {
