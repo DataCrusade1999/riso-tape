@@ -67,9 +67,14 @@
     border-block-end-color: var(--rt-color-border-strong);
   }
 
-  /* Gazette (DESIGN.md 14.1, boards G5 and G7): a 3px carbon rule under the head, 2px dotted
-     graphite rows, the highlighted row lilac with its carbon bar, and the inked head carbon with
-     raised words (the gated primary-fill pair), with no dither. */
+  /* Gazette (DESIGN.md 14.1, boards G5 and G7): data is flat and framed, so every table has the
+     2px carbon frame; a 3px carbon rule under the head, 2px dotted graphite rows, the highlighted
+     row lilac with its carbon bar, and the inked head carbon with raised words (the gated
+     primary-fill pair), with no dither. */
+  :where([data-theme="gazette"]) .rt-table {
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
   :where([data-theme="gazette"]) .rt-table__th {
     border-block-end-color: var(--rt-color-border-rule);
   }

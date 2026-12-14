@@ -1,4 +1,4 @@
-import { Panel, StatusBadge } from "@datacrusade1999/riso-tape/react";
+import { Heartbeat, Link, Panel, StatusBadge } from "@datacrusade1999/riso-tape/react";
 import type { CSSProperties, JSX } from "react";
 import preview from "../.storybook/preview";
 
@@ -15,6 +15,11 @@ function Panels(): JSX.Element {
           </h2>
           <p style={{ margin: "0 0 var(--rt-space-12)", font: "800 28px/1.2 var(--rt-font-family-text)" }}>48,210</p>
           <StatusBadge status="live" size="chip" />
+          {/* Inks that read the ground inside a panel: the link and the heartbeat's words. */}
+          <Heartbeat status="live" lastReportAt={Date.now() - 12_000} />
+          <Link href="#queries">
+            Every query
+          </Link>
           <p id={`panel-${shadow}-note`} style={{ margin: "var(--rt-space-12) 0 0" }}>shadow="{shadow}"</p>
         </Panel>
       ))}

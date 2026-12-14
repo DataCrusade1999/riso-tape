@@ -115,9 +115,12 @@ for (const id of STORIES) {
     expect(await strayInks(page), `story "${id}" under Gazette paints Overprint inks`).toEqual([]);
   });
 
-  test(`${id} under Gazette at 390px: no sideways scroll`, async ({ page }) => {
+  // Phones get their own forms (stacked records, the bottom bar, sheets), so they are swept too.
+  test(`${id} under Gazette at 390px: axe, no Overprint inks, no sideways scroll`, async ({ page }) => {
     await openStory(page, id, { width: 390, globals: GAZETTE });
     await expectNoHorizontalScroll(page, id);
+    await expectNoAxeViolations(page, id);
+    expect(await strayInks(page), `story "${id}" under Gazette paints Overprint inks at 390px`).toEqual([]);
   });
 }
 
@@ -191,8 +194,35 @@ test.describe("Gazette rules (DESIGN.md 14.1, board G5)", () => {
     expect(await style(page, '.rt-toast[data-kind="working"]', "box-shadow")).toContain(rgb("#1f1d1a"));
   });
 
-  test("table rows are 2px dotted graphite under a 3px carbon head rule", async ({ page }) => {
+  test("inside a panel, links, text and the frame take the Gazette inks", async ({ page }) => {
+    await openStory(page, "components-panel--gazette", { width: 1440 });
+    const link = '[data-testid="panel-theme"] .rt-link';
+    expect(await style(page, link, "color")).toBe(`rgb(${PRESS_BLUE})`);
+    expect(await style(page, '[data-testid="panel-theme"] .rt-heartbeat', "color")).toBe(CARBON);
+  });
+
+  test("an open Select list floats on the carbon shadow, with no Overprint inks", async ({ page }) => {
+    await openStory(page, "components-select--open-row", { width: 1440, globals: GAZETTE });
+    await page.getByRole("combobox", { name: "Range" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("listbox")).toBeVisible();
+    expect(await style(page, ".rt-select__content", "box-shadow")).toContain(rgb("#1f1d1a"));
+    expect(await strayInks(page), "open Select under Gazette").toEqual([]);
+  });
+
+  test("a focused field has the press-blue ring and no blue shadow", async ({ page }) => {
+    await openStory(page, "components-textfield--states", { width: 1440, globals: GAZETTE });
+    const input = page.locator(".rt-field__input:not(:disabled)").first();
+    await input.focus();
+    expect(await input.evaluate((el) => getComputedStyle(el).outlineColor)).toBe(`rgb(${PRESS_BLUE})`);
+    expect(await input.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none");
+    expect(await strayInks(page), "focused field under Gazette").toEqual([]);
+  });
+
+  test("tables are framed in 2px carbon, with 2px dotted graphite rows under a 3px carbon head rule", async ({ page }) => {
     await openStory(page, "components-datatable--default", { width: 1440, globals: GAZETTE });
+    expect(await style(page, ".rt-table", "border-top-width")).toBe("2px");
+    expect(await style(page, ".rt-table", "border-left-color")).toBe(CARBON);
     expect(await style(page, ".rt-table__th", "border-bottom-width")).toBe("3px");
     expect(await style(page, ".rt-table__th", "border-bottom-color")).toBe(CARBON);
     expect(await style(page, ".rt-table tbody tr", "border-bottom-style")).toBe("dotted");

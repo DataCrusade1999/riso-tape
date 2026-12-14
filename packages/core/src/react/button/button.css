@@ -314,6 +314,11 @@
     .rt-button__steps > span {
       background-color: CanvasText;
     }
+
+    :where([data-theme="gazette"]) .rt-button[data-variant="danger"]::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
   }
 
   /* Reduced motion: state changes are instant, offsets stay, and each loader shows one still frame. */
