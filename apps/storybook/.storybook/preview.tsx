@@ -11,12 +11,13 @@ import "@datacrusade1999/riso-tape/css/grounds.css";
 import "@datacrusade1999/riso-tape/react/styles.css";
 import "./preview.css";
 
-// Every riso-tape ground (DESIGN.md 2.11, and the Bands grounds in 13.2). custom-light and custom-dark need a
+// Every riso-tape ground (DESIGN.md 2.11, the Bands grounds in 13.2 and the Gazette grounds in 14.2). custom-light and custom-dark need a
 // site colour, so they are left out.
 const GROUNDS = [
   "paper", "sunk", "wash-blue", "wash-pink", "sky", "pink", "blue", "overprint",
   "screen-blue", "screen-pink", "screen-double", "screen-coarse",
   "aurora", "lilac-pop", "tangerine", "ultraviolet", "holo", "stripes",
+  "gazette", "split-fountain",
 ];
 const WIDTHS = [390, 900, 1120, 1280, 1440, 1680, 1920];
 

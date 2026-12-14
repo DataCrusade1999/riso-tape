@@ -660,7 +660,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 640 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `color.light`, `color.dark` and `color.bands` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 693 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -865,32 +865,61 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 
 Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
 
-Nothing of Gazette is built yet; #257 tracks the work. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. The ratios below were measured on the boards; they are not gated until the tokens land (14.9). A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
+Built so far: the chrome tokens, roles and contrast gate (#260) and the two grounds (#262); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
 
 ### 14.1 Palette and roles
 
-| Colour | Hex | Role | Contrast |
-|---|---|---|---|
-| Lilac | `#E6DDF8` | The page ground, for now (14.2) | carbon 12.86, graphite 7.17, dim 4.85, press blue 6.36 |
-| Raised | `#F7F5EF` | Panels, tables, map panels, cards; the label colour on the dark inks | carbon 15.42, graphite 8.60, dim 5.81, press blue 7.63 |
-| Sunk | `#E3DFD5` | Quiet bands, inset rows, row hover | carbon 12.64, graphite 7.05, dim 4.76 (its floor), press blue 6.25 |
-| Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, and the inverse surface of small parts such as tooltips | raised on carbon 15.42 |
-| Graphite | `#4A463F` | Secondary text, source lines, dotted row rules | |
-| Dim | `#645F56` | Disabled and placeholder text only | |
-| Press blue | `#1E4E8C` | Links, always underlined; the focus ring; never a data colour | |
-| Red | `#F56A76` | Failure fill with a carbon word and a triangle: riso-tape's own red, lighter than any data red | carbon on it 5.77 |
-| Pink | `#FF48B0` | The current-page underline, the misregistration ghost, the live dot beside its word. Never text, never a data mark | non-text only (2.36 on lilac) |
+| Colour | Hex | Role |
+|---|---|---|
+| Lilac | `#E6DDF8` | The page ground, for now (14.2), and the highlighted row |
+| Raised | `#F7F5EF` | Panels, tables, map panels, cards; the label colour on the dark inks |
+| Sunk | `#E3DFD5` | Quiet bands, inset rows, row hover |
+| Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, and the inverse surface of small parts such as tooltips |
+| Graphite | `#4A463F` | Secondary text, source lines, dotted row rules |
+| Dim | `#645F56` | Disabled and placeholder text only |
+| Press blue | `#1E4E8C` | Links, always underlined; the focus ring; never a data colour |
+| Red | `#F56A76` | Failure fill with a carbon word and a triangle: riso-tape's own red (`ink.red`), lighter than any data red |
+| Pink | `#FF48B0` | The current-page underline, the misregistration ghost, the live dot beside its word (`ink.pink`). Never text, never a data mark |
+| Rani | `#FF6EC4` | The pink end of the split-fountain hero (14.2); grounds only |
+| Aqua | `#5FD3C8` | The aqua end of the split-fountain hero; grounds only |
 
 Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G5 to G9 are drawn on lilac.
 
-Roles: the page is lilac and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; a selected filter fills carbon and gains a tick.
+Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below has a `gazette:` pair with this ratio, and that the banned rows are not gated):
+
+| Pair | Ratio | Use |
+|---|---|---|
+| carbon on lilac | 12.86 | Text on the page |
+| graphite on lilac | 7.17 | Secondary text on the page |
+| dim on lilac | 4.85 | Disabled text on the page |
+| press blue on lilac | 6.36 | Links on the page |
+| carbon on raised | 15.42 | Text on panels, tables and cards |
+| graphite on raised | 8.60 | Secondary text and source lines on panels |
+| dim on raised | 5.81 | Disabled and placeholder text on panels |
+| press blue on raised | 7.63 | Links and the focus ring on panels |
+| carbon on sunk | 12.64 | Text in quiet bands, inset rows and row hover |
+| graphite on sunk | 7.05 | Secondary text in quiet bands |
+| dim on sunk | 4.76 | Disabled text: its floor |
+| press blue on sunk | 6.25 | Links in quiet bands |
+| raised on carbon | 15.42 | The primary fill, tooltips |
+| raised on graphite | 8.60 | The secondary fill (a default, below) |
+| carbon on red | 5.77 | Failure fills, with a triangle |
+| carbon on rani | 6.63 | Text and links on the split fountain: its lowest point, the pink end |
+| carbon on aqua | 9.32 | Text and links at the split fountain's aqua end |
+| graphite on rani | 3.70 | Banned: no secondary text on the split fountain |
+| press blue on rani | 3.28 | Banned: no press-blue links on the split fountain |
+| pink on lilac | 2.36 | Banned as text: the current-page underline, the ghost and the live dot only, each beside a word |
+
+Roles (`color.gazette`, `[data-theme="gazette"]`, the same names as `color.light`): the page is lilac (`surface.page` follows the `gazette` ground, so the page colour is set in one token) and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); the confirm shadow press blue (done toasts, the switched-on switch); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; the highlighted row lilac with a carbon bar; `state.live` press blue for live accents such as chart bars (the live dot itself stays pink); a selected filter fills carbon and gains a tick. Under Gazette, `grounds.css` also points the default ground and every `[data-rt-ground-label]` at raised paper with these inks, not Overprint's paper and navy.
+
+Defaults no board set, open for the owner's review (#260): link hover carbon with a carbon underline; the secondary fill graphite with raised text (G5 draws the secondary button as raised paper with a carbon border, which Button cannot take from one fill role yet, #265); `state.ok` a carbon fill with a raised word, as Overprint's navy OK chip (G5 draws Final as an outline chip with a carbon square); `overprint` carbon.
 
 Shadows mark what you can press or what floats: buttons, link cards, dialogs, toasts and the command bar keep riso-tape's 4px hard shadow: carbon by default, press blue under the carbon primary button; toasts carbon or press blue, never pink. Data is flat and framed: tables, maps and charts get a 2px carbon frame and no shadow.
 
 ### 14.2 Grounds
 
-- **Page:** lilac `#E6DDF8` (owner, 2026-12-13: "for now"; it may change, and the options are board G10). Content sits on raised paper panels.
-- **Hero:** the split fountain, `linear-gradient(in oklab 120deg, #FF6EC4, #F7F5EF, #5FD3C8)`: rani pink to raised paper to aqua. On a page with a gradient ground there are no carbon banners: the header and the nameplate sit on the gradient. A call to action may sit on it.
+- **Page:** lilac `#E6DDF8` (owner, 2026-12-13: "for now"; it may change, and the options are board G10), `data-rt-ground="gazette"`. Content sits on raised paper panels. To change the page, point `ground.gazette.surface` at another colour: the Gazette `surface.page` role follows it.
+- **Hero:** the split fountain, `data-rt-ground="split-fountain"`, `linear-gradient(in oklab 120deg, #FF6EC4, #F7F5EF, #5FD3C8)`: rani pink to raised paper to aqua. On a page with a gradient ground there are no carbon banners: the header and the nameplate sit on the gradient. A call to action may sit on it. Text on it, sampled along the OKLab mix: carbon is lowest at the pink end, 6.63, so text and links on the fountain are carbon; graphite (3.70) and press blue (3.28) fail there, so no secondary text and no blue links on it (14.1).
 - **Gradients** go on grounds only, never on data marks.
 - **The ground rule:** a ground stays off every ink hue, and a dark band stays at least 12 (OKLab ×100) from every ink. Lilac is 6° of hue from the violet ink, and 2.8 from Bands' holo lilac `#E5D4FF`, so a Gazette page and a Bands page start from nearly the same ground; weigh both if the ground changes.
 
@@ -987,20 +1016,21 @@ Inks are unlit and flat, never shaded, so one group's ink never drifts toward an
 
 Every component is drawn with its loading, empty, error and no-data states.
 
-### 14.9 Tokens and code (planned, #257)
+### 14.9 Tokens and code (#257)
 
 The same shape as Bands, plus the shared data layer:
 
 | Tier | Group | Holds | Output |
 |---|---|---|---|
-| Primitive | `gazette` | Lilac, raised, sunk, carbon, graphite, dim, press blue | `--rt-gazette-*`, like `band` |
+| Primitive | `gazette` | Lilac, raised, sunk, carbon, graphite, dim, press blue, and rani and aqua for the split fountain (built, #260) | `--rt-gazette-*`, like `band` |
 | Primitive | `data` | The eight inks, five margin steps, five swing steps; shared by all three themes | `--rt-data-ink-saffron`, `--rt-data-margin-1` |
 | Primitive | `pattern` | Hatch (45° and 135°, 1.8px line, 4px pitch), dots (4px pitch, 1.25px), cross | Dimensions and angles, drawn by the `PatternDefs` SVG component |
-| Semantic | `color.gazette` | The usual roles: surfaces, text, links, borders, rules, fills, shadows, focus, state | `[data-theme="gazette"]`, the same `--rt-color-*` names |
+| Primitive | `ground` | `gazette` (the page) and `split-fountain` (the hero) (built, #262) | `data-rt-ground="gazette"`, `"split-fountain"` in `grounds.css` |
+| Semantic | `color.gazette` | The usual roles: surfaces, text, links, borders, rules, fills, shadows, focus, state (built, #260) | `[data-theme="gazette"]`, the same `--rt-color-*` names |
 | Semantic | `color.*.data` | Slots 1 to 8 with their label inks, margin 1 to 5 and swing 1 to 5, each with its label ink, in every theme | `--rt-color-data-cat-1`, `--rt-color-data-on-cat-1` |
 
-- **Contrast gate:** about 40 pairs prefixed `gazette:` (chrome text on each surface, the label ink on every ink and ramp step) in `contrast-pairs.json`, and the table in 14.1 becomes a gated table.
-- **Checks:** `check-css-vars.mjs`'s Overprint colour checks are scoped so the data inks pass, as #192 did for Bands' teal; the eight-ink colour-blind check becomes a test.
+- **Contrast gate:** pairs prefixed `gazette:` in `contrast-pairs.json`: the chrome pairs of the 14.1 table (gated, #260), and the label ink on every ink and ramp step to come with the data layer (#261).
+- **Checks:** `check-css-vars.mjs`'s no-green check skips the `--rt-gazette-*` primitives and the `[data-theme="gazette"]` block, as #192 did for Bands (#260); the data inks get the same scope, and the eight-ink colour-blind check becomes a test (#261).
 - **Hatches** are SVG patterns, because component CSS bans linear gradients (`check-react-dist.mjs`); dots may stay CSS radial gradients, like the dither.
 - **Browser floor** (Chrome 111, Safari 16.4, Firefox 128): no `text-wrap: balance` for headlines, no `light-dark()`. Component CSS stays in the `riso-tape.components` layer.
 - **Fonts:** the font build ships Latin subsets only today; Gazette needs the Indian script files too (14.4).

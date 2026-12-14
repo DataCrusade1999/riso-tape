@@ -663,5 +663,185 @@
     "spec": 1.8,
     "banned": true,
     "use": "Banned"
+  },
+  {
+    "id": "gazette: carbon on lilac",
+    "theme": "gazette",
+    "fg": "gazette.carbon",
+    "bg": "ground.gazette.surface",
+    "spec": 12.86,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette: graphite on lilac",
+    "theme": "gazette",
+    "fg": "gazette.graphite",
+    "bg": "ground.gazette.surface",
+    "spec": 7.17,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette: dim on lilac",
+    "theme": "gazette",
+    "fg": "gazette.dim",
+    "bg": "ground.gazette.surface",
+    "spec": 4.85,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette: press blue on lilac",
+    "theme": "gazette",
+    "fg": "gazette.press-blue",
+    "bg": "ground.gazette.surface",
+    "spec": 6.36,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette: carbon on raised",
+    "theme": "gazette",
+    "fg": "gazette.carbon",
+    "bg": "gazette.raised",
+    "spec": 15.42,
+    "min": 4.5,
+    "use": "Text on panels, tables and cards"
+  },
+  {
+    "id": "gazette: graphite on raised",
+    "theme": "gazette",
+    "fg": "gazette.graphite",
+    "bg": "gazette.raised",
+    "spec": 8.6,
+    "min": 4.5,
+    "use": "Secondary text and source lines on panels"
+  },
+  {
+    "id": "gazette: dim on raised",
+    "theme": "gazette",
+    "fg": "gazette.dim",
+    "bg": "gazette.raised",
+    "spec": 5.81,
+    "min": 4.5,
+    "use": "Disabled and placeholder text on panels"
+  },
+  {
+    "id": "gazette: press blue on raised",
+    "theme": "gazette",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.raised",
+    "spec": 7.63,
+    "min": 4.5,
+    "use": "Links and the focus ring on panels"
+  },
+  {
+    "id": "gazette: carbon on sunk",
+    "theme": "gazette",
+    "fg": "gazette.carbon",
+    "bg": "gazette.sunk",
+    "spec": 12.64,
+    "min": 4.5,
+    "use": "Text in quiet bands, inset rows and row hover"
+  },
+  {
+    "id": "gazette: graphite on sunk",
+    "theme": "gazette",
+    "fg": "gazette.graphite",
+    "bg": "gazette.sunk",
+    "spec": 7.05,
+    "min": 4.5,
+    "use": "Secondary text in quiet bands"
+  },
+  {
+    "id": "gazette: dim on sunk",
+    "theme": "gazette",
+    "fg": "gazette.dim",
+    "bg": "gazette.sunk",
+    "spec": 4.76,
+    "min": 4.5,
+    "use": "Disabled text: its floor"
+  },
+  {
+    "id": "gazette: press blue on sunk",
+    "theme": "gazette",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.sunk",
+    "spec": 6.25,
+    "min": 4.5,
+    "use": "Links in quiet bands"
+  },
+  {
+    "id": "gazette: raised on carbon",
+    "theme": "gazette",
+    "fg": "gazette.raised",
+    "bg": "gazette.carbon",
+    "spec": 15.42,
+    "min": 4.5,
+    "use": "The primary fill, tooltips"
+  },
+  {
+    "id": "gazette: raised on graphite",
+    "theme": "gazette",
+    "fg": "gazette.raised",
+    "bg": "gazette.graphite",
+    "spec": 8.6,
+    "min": 4.5,
+    "use": "The secondary fill (a default, see the roles)"
+  },
+  {
+    "id": "gazette: carbon on red",
+    "theme": "gazette",
+    "fg": "gazette.carbon",
+    "bg": "ink.red",
+    "spec": 5.77,
+    "min": 4.5,
+    "use": "Failure fills, with a triangle"
+  },
+  {
+    "id": "gazette: carbon on rani",
+    "theme": "gazette",
+    "fg": "gazette.carbon",
+    "bg": "gazette.rani",
+    "spec": 6.63,
+    "min": 4.5,
+    "use": "Text and links on the split fountain: its lowest point, the pink end"
+  },
+  {
+    "id": "gazette: carbon on aqua",
+    "theme": "gazette",
+    "fg": "gazette.carbon",
+    "bg": "gazette.aqua",
+    "spec": 9.32,
+    "min": 4.5,
+    "use": "Text and links at the split fountain's aqua end"
+  },
+  {
+    "id": "gazette: graphite on rani",
+    "theme": "gazette",
+    "fg": "gazette.graphite",
+    "bg": "gazette.rani",
+    "spec": 3.7,
+    "banned": true,
+    "use": "Banned: no secondary text on the split fountain"
+  },
+  {
+    "id": "gazette: press blue on rani",
+    "theme": "gazette",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.rani",
+    "spec": 3.28,
+    "banned": true,
+    "use": "Banned: no press-blue links on the split fountain"
+  },
+  {
+    "id": "gazette: pink on lilac",
+    "theme": "gazette",
+    "fg": "ink.pink",
+    "bg": "ground.gazette.surface",
+    "spec": 2.36,
+    "banned": true,
+    "use": "Banned as text: the current-page underline, the ghost and the live dot only, each beside a word"
   }
 ]
