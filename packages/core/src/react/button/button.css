@@ -80,6 +80,33 @@
     --_shadow-hover: none;
   }
 
+  /* Gazette (DESIGN.md 14.1, board G5): the colours come from the roles (primary carbon with a
+     press-blue shadow, secondary raised paper with a carbon border and shadow); the loaders leave
+     pink for press blue, raised paper or carbon, whichever reads on the fill; destructive gains a
+     carbon triangle before its word. */
+  :where([data-theme="gazette"]) .rt-button {
+    --_loader: var(--rt-color-shadow-primary);
+  }
+
+  :where([data-theme="gazette"]) .rt-button[data-variant="primary"],
+  :where([data-theme="gazette"]) .rt-button[data-variant="deep"] {
+    --_loader: var(--rt-color-fill-on-primary);
+  }
+
+  :where([data-theme="gazette"]) .rt-button[data-variant="danger"],
+  :where([data-theme="gazette"]) .rt-button[data-variant="quiet-danger"] {
+    --_loader: var(--rt-color-state-on-danger);
+  }
+
+  :where([data-theme="gazette"]) .rt-button[data-variant="danger"]::before {
+    content: "";
+    inline-size: var(--rt-space-12);
+    block-size: 11px;
+    flex: none;
+    background-color: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
   .rt-button:focus-visible {
     outline: var(--_ring);
     outline-offset: var(--rt-focus-offset-button);
@@ -130,6 +157,11 @@
     --_shadow-rest: none;
     border-style: var(--rt-border-style-dashed);
     cursor: not-allowed;
+  }
+
+  /* Gazette (G5): a dotted border, so a disabled button reads apart from the solid live ones. */
+  :where([data-theme="gazette"]) .rt-button[aria-disabled="true"] {
+    border-style: var(--rt-border-style-dotted);
   }
 
   .rt-button[aria-disabled="true"][data-variant="ghost"] {

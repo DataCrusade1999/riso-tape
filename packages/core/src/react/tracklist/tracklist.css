@@ -12,6 +12,12 @@
     border-block-end: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
   }
 
+  /* Gazette (DESIGN.md 14.1): 2px dotted graphite rows, and the hover bar is the lilac of the
+     highlighted row instead of pink. */
+  :where([data-theme="gazette"]) .rt-tracklist__row {
+    border-block-end-color: var(--rt-color-border-row);
+  }
+
   .rt-tracklist__link {
     position: relative;
     display: grid;
@@ -40,6 +46,10 @@
     transition:
       opacity var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
       transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  :where([data-theme="gazette"]) .rt-tracklist__bar {
+    background-color: var(--rt-color-selected-row);
   }
 
   .rt-tracklist__index {
@@ -100,6 +110,12 @@
     color: var(--rt-ink-navy);
     font-size: 14px;
     font-weight: 700;
+  }
+
+  :where([data-theme="gazette"]) .rt-tracklist__locked,
+  :where([data-theme="gazette"]) .rt-tool-card__locked {
+    border-color: var(--rt-color-border-strong);
+    color: var(--rt-color-text-primary);
   }
 
   @media (hover: hover) {

@@ -133,6 +133,37 @@
     outline-offset: 1px;
   }
 
+  /* Gazette (DESIGN.md 14.1 and 14.8, board G5): a chart that is not about groups keeps the data
+     inks out; bars are press blue (the live accent), the share graphite, flat, with no multiply;
+     the gridline, the gap outline and the active outline are carbon and graphite. */
+  :where([data-theme="gazette"]) .rt-chart__swatch,
+  :where([data-theme="gazette"]) .rt-chart__bar {
+    background-color: var(--rt-color-state-live);
+  }
+
+  :where([data-theme="gazette"]) .rt-chart__share {
+    background-color: var(--rt-color-fill-secondary);
+    mix-blend-mode: normal;
+  }
+
+  :where([data-theme="gazette"]) .rt-chart__grid {
+    border-block-start-color: color-mix(in srgb, var(--rt-color-border-strong) 25%, transparent);
+  }
+
+  :where([data-theme="gazette"]) .rt-chart__slot[data-gap] .rt-chart__bar {
+    border-color: var(--rt-color-border-row);
+    background-color: transparent;
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-border-row) 30%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+  }
+
+  :where([data-theme="gazette"]) .rt-chart__slot[data-active] .rt-chart__bar {
+    outline-color: var(--rt-color-border-strong);
+  }
+
+  :where([data-theme="gazette"]) .rt-chart__plot--empty {
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-border-row) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+  }
+
   .rt-chart__skeleton {
     inline-size: 100%;
   }

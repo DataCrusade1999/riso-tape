@@ -41,3 +41,6 @@ export const Light = meta.story({});
 
 /** The same roles under data-theme="bands" (DESIGN.md 13.1), on the Aurora ground. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" } });
+
+/** The same roles under data-theme="gazette" (DESIGN.md 14.1), on the lilac page ground. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" } });

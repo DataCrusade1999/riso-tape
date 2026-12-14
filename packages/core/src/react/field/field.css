@@ -57,10 +57,19 @@
     opacity: 1;
   }
 
+  :where([data-theme="gazette"]) .rt-field__input::placeholder {
+    color: var(--rt-color-text-disabled);
+  }
+
   .rt-field__input:focus-visible {
     outline: var(--_ring);
     outline-offset: var(--rt-focus-offset-field);
     box-shadow: var(--rt-component-field-focus-shadow);
+  }
+
+  /* Gazette (DESIGN.md 14.1, board G5): focus is the press-blue ring alone, with no blue shadow. */
+  :where([data-theme="gazette"]) .rt-field__input:focus-visible {
+    box-shadow: none;
   }
 
   .rt-field__input:disabled {
@@ -89,6 +98,10 @@
     background-size: var(--rt-dither-pitch-micro) var(--rt-dither-pitch-micro);
   }
 
+  :where([data-theme="gazette"]) .rt-field__busy {
+    background-image: radial-gradient(var(--rt-color-state-live) 1px, transparent 1.5px);
+  }
+
   .rt-field__helper {
     margin: 0;
     color: var(--rt-color-text-secondary);
@@ -110,6 +123,12 @@
     font-family: var(--rt-font-family-text);
     font-size: 16px;
     line-height: 1.4;
+  }
+
+  /* Gazette (G5): no pink, so the bar is carbon; the triangle and the words carry the error. */
+  :where([data-theme="gazette"]) .rt-error {
+    border-inline-start-color: var(--rt-color-border-strong);
+    background-color: var(--rt-color-surface-sunk);
   }
 
   .rt-error__glyph {

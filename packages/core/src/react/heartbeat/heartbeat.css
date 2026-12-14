@@ -60,6 +60,12 @@
     --_beat-fill: var(--rt-ink-navy);
   }
 
+  /* Gazette (DESIGN.md 14.1): the live dot stays pink beside its word; the reduced-motion flash is
+     carbon, not navy. */
+  :where([data-theme="gazette"]) .rt-beat-dot {
+    --_beat-fill: var(--rt-color-border-strong);
+  }
+
   .rt-heartbeat__dot {
     inline-size: var(--rt-component-heartbeat-dot-size);
     block-size: var(--rt-component-heartbeat-dot-size);

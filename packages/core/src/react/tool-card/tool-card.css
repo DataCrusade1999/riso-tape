@@ -41,6 +41,13 @@
       var(--rt-component-card-dither-grid) var(--rt-component-card-dither-grid);
   }
 
+  /* Gazette (DESIGN.md 14.5): no pink, so the header's two inks are graphite over press blue. */
+  :where([data-theme="gazette"]) .rt-tool-card__header {
+    background-image:
+      radial-gradient(var(--rt-color-border-row) 2px, transparent 2.4px),
+      radial-gradient(var(--rt-color-state-live) 1.4px, transparent 1.8px);
+  }
+
   .rt-tool-card__body {
     display: flex;
     flex-direction: column;
@@ -96,6 +103,11 @@
     block-size: 16px;
     background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 35%, transparent) 1.3px, transparent 1.7px);
     background-size: 6px 6px;
+  }
+
+  :where([data-theme="gazette"]) .rt-tool-card[data-loading] .rt-tool-card__header,
+  :where([data-theme="gazette"]) .rt-tool-card__skeleton {
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-text-disabled) 35%, transparent) 1.3px, transparent 1.7px);
   }
 
   .rt-tool-card__skeleton[data-w="60"] {

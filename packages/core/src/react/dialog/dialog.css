@@ -34,6 +34,17 @@
     animation: rt-dialog-in var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
   }
 
+  /* Gazette (DESIGN.md 14.1, board G5): a dialog floats, so it keeps a 4px hard shadow, in carbon;
+     the scrim is carbon with raised-paper dither. */
+  :where([data-theme="gazette"]) .rt-dialog__scrim {
+    background-color: color-mix(in srgb, var(--rt-color-border-strong) 60%, transparent);
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-surface-raised) 18%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+  }
+
+  :where([data-theme="gazette"]) .rt-dialog {
+    box-shadow: var(--rt-shadow-rest-secondary);
+  }
+
   .rt-dialog[data-size="form"] {
     inline-size: min(640px, calc(100vw - 2 * var(--rt-space-16)));
   }

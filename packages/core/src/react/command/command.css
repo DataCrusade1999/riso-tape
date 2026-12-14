@@ -25,6 +25,12 @@
     animation: rt-dialog-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
   }
 
+  /* Gazette (DESIGN.md 14.1, board G5): the 4px carbon shadow of what floats; the highlighted
+     result is lilac with its carbon bar. */
+  :where([data-theme="gazette"]) .rt-command {
+    box-shadow: var(--rt-shadow-rest-secondary);
+  }
+
   .rt-command__root {
     display: flex;
     flex-direction: column;
@@ -101,6 +107,10 @@
     border-inline-start-color: var(--rt-color-border-strong);
     background-color: var(--rt-component-command-selected-bg);
     color: var(--rt-color-text-primary);
+  }
+
+  :where([data-theme="gazette"]) .rt-command__item[data-selected="true"] {
+    background-color: var(--rt-color-selected-row);
   }
 
   .rt-command__icon {

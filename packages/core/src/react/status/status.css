@@ -78,6 +78,11 @@
     display: none;
   }
 
+  /* Gazette (DESIGN.md 14.1): the live dot stays pink, always beside its word, with a carbon edge. */
+  :where([data-theme="gazette"]) .rt-glyph-dot {
+    stroke: var(--rt-color-border-strong);
+  }
+
   /* Bands (DESIGN.md 13.4, board B21): Live is a teal fill with a navy word and a tick; Down is
      coral (both from the theme's state roles); Paused, Cached and the panel rules take Nile from
      the outline and secondary roles. The tick replaces the dot, which would vanish on teal. */

@@ -67,6 +67,27 @@
     border-block-end-color: var(--rt-color-border-strong);
   }
 
+  /* Gazette (DESIGN.md 14.1, boards G5 and G7): a 3px carbon rule under the head, 2px dotted
+     graphite rows, the highlighted row lilac with its carbon bar, and the inked head carbon with
+     raised words (the gated primary-fill pair), with no dither. */
+  :where([data-theme="gazette"]) .rt-table__th {
+    border-block-end-color: var(--rt-color-border-rule);
+  }
+
+  :where([data-theme="gazette"]) .rt-table tbody tr {
+    border-block-end-color: var(--rt-color-border-row);
+  }
+
+  :where([data-theme="gazette"]) .rt-table tr[data-selected="true"] {
+    background-color: var(--rt-color-selected-row);
+  }
+
+  :where([data-theme="gazette"]) .rt-table[data-variant="inked"] .rt-table__th {
+    background-color: var(--rt-color-fill-primary);
+    background-image: none;
+    color: var(--rt-color-fill-on-primary);
+  }
+
   .rt-table__sort {
     display: inline-flex;
     align-items: center;
@@ -147,6 +168,12 @@
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
   }
 
+  :where([data-theme="gazette"]) .rt-table__empty {
+    border-style: var(--rt-border-style-dashed);
+    border-color: var(--rt-color-border-strong);
+    background-image: none;
+  }
+
   .rt-table__empty-title {
     margin: 0;
     font-size: 20px;
@@ -176,6 +203,15 @@
     background-color: var(--rt-ink-blue);
   }
 
+  :where([data-theme="gazette"]) .rt-data-table__scroll .rt-table__rowhead,
+  :where([data-theme="gazette"]) .rt-data-table__scroll .rt-table__th:first-child {
+    box-shadow: 6px 0 0 0 color-mix(in srgb, var(--rt-color-border-strong) 20%, transparent);
+  }
+
+  :where([data-theme="gazette"]) .rt-data-table__scroll .rt-table[data-variant="inked"] .rt-table__th:first-child {
+    background-color: var(--rt-color-fill-primary);
+  }
+
   .rt-data-table__records {
     display: none;
   }
@@ -200,6 +236,10 @@
   .rt-data-table__record[data-selected="true"] {
     background-color: var(--rt-component-table-selected-bg);
     box-shadow: inset 6px 0 0 0 var(--rt-color-selected-bar);
+  }
+
+  :where([data-theme="gazette"]) .rt-data-table__record[data-selected="true"] {
+    background-color: var(--rt-color-selected-row);
   }
 
   .rt-data-table__record-skeleton {

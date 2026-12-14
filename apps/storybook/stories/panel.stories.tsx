@@ -29,3 +29,6 @@ export const Overprint = meta.story({ render: () => <Panels /> });
 
 /** Bands on Aurora (board B21): the two-layer bubblegum and ultraviolet shadow by default. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Panels /> });
+
+/** Gazette on lilac (DESIGN.md 14.5): flat raised paper in a 2px carbon frame, no shadow by default. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Panels /> });

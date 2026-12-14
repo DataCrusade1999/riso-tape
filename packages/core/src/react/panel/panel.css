@@ -24,7 +24,14 @@
     box-shadow: var(--rt-shadow-stacked);
   }
 
-  /* An attribute outranks the :where() theme rule above, so these win in both themes. */
+  /* Gazette (DESIGN.md 14.1 and 14.5, board G5): content and data sit flat on raised paper in a
+     2px carbon frame; only what you press or what floats casts a shadow. */
+  :where([data-theme="gazette"]) .rt-panel {
+    border-width: var(--rt-border-width-thin);
+    box-shadow: none;
+  }
+
+  /* An attribute outranks the :where() theme rules above, so these win in every theme. */
   .rt-panel[data-shadow="single"] {
     box-shadow: var(--rt-shadow-hover-secondary);
   }
