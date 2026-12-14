@@ -79,6 +79,10 @@ export const Bands = meta.story({ render: () => <Looks /> });
 export const Loading = meta.story({ render: () => <Run /> });
 /** Overprint: the theme's fill and shadow roles, a blue and pink bar, no green. */
 export const Overprint = meta.story({ globals: { theme: "overprint", ground: "none" }, render: () => <Looks /> });
+/** Gazette on lilac (DESIGN.md 14.1): the carbon primary with one 4px press-blue shadow layer. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Looks /> });
+/** Gazette, the B19 run: the bar runs press blue and raised paper on the carbon fill. */
+export const GazetteLoading = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Run /> });
 /** Disabled: raised paper, disabled ink, a dashed border, no shadow or hover; it stays focusable. */
 export const Disabled = meta.story({ args: { children: "Start free", look: "split", sticker: "New", disabled: true } });
 export const Playground = meta.story({ args: { children: "Start free", look: "lift", sticker: "New" } });

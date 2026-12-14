@@ -160,10 +160,6 @@
     outline-color: var(--rt-color-border-strong);
   }
 
-  :where([data-theme="gazette"]) .rt-chart__plot--empty {
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-border-row) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
-  }
-
   .rt-chart__skeleton {
     inline-size: 100%;
   }
@@ -206,6 +202,10 @@
     text-align: center;
     background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
+  }
+
+  :where([data-theme="gazette"]) .rt-chart__plot--empty {
+    background-image: radial-gradient(color-mix(in srgb, var(--rt-color-border-row) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
   }
 
   .rt-chart__plot--empty > p {

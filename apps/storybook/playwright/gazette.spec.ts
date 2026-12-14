@@ -7,9 +7,17 @@ import { expectNoAxeViolations, expectNoHorizontalScroll, openStory } from "./he
 
 const GAZETTE = "theme:gazette";
 
-// Stories that pin their own theme (Bands), the site's 2D Cassette (an object, not part of the kit,
-// board G5) and the Foundations pages, which draw the Overprint primitives on purpose.
-const SKIP = [/--bands/, /--sticker$/, /^examples-bands-showcase--/, /^components-cassette--/, /^foundations-/];
+// Stories that pin their own theme (Bands, or Overprint for the call to action, whose stories pin
+// Bands at meta level), the site's 2D Cassette (an object, not part of the kit, board G5) and the
+// Foundations pages, which draw the Overprint primitives on purpose.
+const SKIP = [
+  /--bands/,
+  /--sticker$/,
+  /^examples-bands-showcase--/,
+  /^components-calltoaction--(?!gazette)/,
+  /^components-cassette--/,
+  /^foundations-/,
+];
 
 const index = JSON.parse(readFileSync(new URL("../storybook-static/index.json", import.meta.url), "utf8")) as {
   entries: Record<string, { id: string; type: string }>;
