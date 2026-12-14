@@ -843,5 +843,167 @@
     "spec": 2.36,
     "banned": true,
     "use": "Banned as text: the current-page underline, the ghost and the live dot only, each beside a word"
+  },
+  {
+    "id": "data: carbon on saffron",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.ink.saffron",
+    "spec": 5.04,
+    "min": 4.5,
+    "use": "Labels and values on slot 1, in every theme"
+  },
+  {
+    "id": "data: carbon on sky",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.ink.sky",
+    "spec": 6.39,
+    "min": 4.5,
+    "use": "Labels and values on slot 2, in every theme"
+  },
+  {
+    "id": "data: raised on red",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.ink.red",
+    "spec": 6.51,
+    "min": 4.5,
+    "use": "Labels and values on slot 3, in every theme"
+  },
+  {
+    "id": "data: carbon on green",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.ink.green",
+    "spec": 5.07,
+    "min": 4.5,
+    "use": "Labels and values on slot 4, in every theme"
+  },
+  {
+    "id": "data: carbon on yellow",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.ink.yellow",
+    "spec": 10.29,
+    "min": 4.5,
+    "use": "Labels and values on slot 5, in every theme"
+  },
+  {
+    "id": "data: raised on maroon",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.ink.maroon",
+    "spec": 12.23,
+    "min": 4.5,
+    "use": "Labels and values on slot 6, in every theme"
+  },
+  {
+    "id": "data: raised on indigo",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.ink.indigo",
+    "spec": 10.93,
+    "min": 4.5,
+    "use": "Labels and values on slot 7, in every theme"
+  },
+  {
+    "id": "data: raised on violet",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.ink.violet",
+    "spec": 8.8,
+    "min": 4.5,
+    "use": "Labels and values on slot 8, in every theme"
+  },
+  {
+    "id": "data: carbon on margin 1",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.margin.1",
+    "spec": 6.96,
+    "min": 4.5,
+    "use": "The step word on margin step 1"
+  },
+  {
+    "id": "data: carbon on margin 2",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.margin.2",
+    "spec": 4.92,
+    "min": 4.5,
+    "use": "The step word on margin step 2"
+  },
+  {
+    "id": "data: raised on margin 3",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.margin.3",
+    "spec": 4.57,
+    "min": 4.5,
+    "use": "The step word on margin step 3"
+  },
+  {
+    "id": "data: raised on margin 4",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.margin.4",
+    "spec": 6.78,
+    "min": 4.5,
+    "use": "The step word on margin step 4"
+  },
+  {
+    "id": "data: raised on margin 5",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.margin.5",
+    "spec": 10.35,
+    "min": 4.5,
+    "use": "The step word on margin step 5"
+  },
+  {
+    "id": "data: raised on swing 1",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.swing.1",
+    "spec": 5.84,
+    "min": 4.5,
+    "use": "The step word on swing step 1"
+  },
+  {
+    "id": "data: carbon on swing 2",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.swing.2",
+    "spec": 6.68,
+    "min": 4.5,
+    "use": "The step word on swing step 2"
+  },
+  {
+    "id": "data: carbon on swing 3",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.swing.3",
+    "spec": 11.27,
+    "min": 4.5,
+    "use": "The step word on swing step 3"
+  },
+  {
+    "id": "data: carbon on swing 4",
+    "theme": "data",
+    "fg": "gazette.carbon",
+    "bg": "data.swing.4",
+    "spec": 6.86,
+    "min": 4.5,
+    "use": "The step word on swing step 4"
+  },
+  {
+    "id": "data: raised on swing 5",
+    "theme": "data",
+    "fg": "gazette.raised",
+    "bg": "data.swing.5",
+    "spec": 7.92,
+    "min": 4.5,
+    "use": "The step word on swing step 5"
   }
 ]

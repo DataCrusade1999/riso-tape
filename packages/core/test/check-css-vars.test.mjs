@@ -122,6 +122,10 @@ describe("there is no green", () => {
     expect(greenTokens(`[data-theme="bands"] { --a: #fff; }\n:root { --rt-ink-ok: ${green}; }`)).toHaveLength(1);
   });
 
+  test("leaves the shared data inks alone: they carry data, never status", () => {
+    expect(greenTokens(":root { --rt-data-ink-green: #519d5e; }")).toEqual([]);
+  });
+
   test("leaves Gazette alone: its primitives and its theme block are its own palette", () => {
     const green = "#2e9e4f";
     expect(greenTokens(`:root { --rt-gazette-green: ${green}; }`)).toEqual([]);

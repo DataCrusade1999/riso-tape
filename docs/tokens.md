@@ -22,7 +22,7 @@ Every top-level group belongs to exactly one tier. `test/build.test.mjs` checks 
 
 | Tier | Groups | What it means |
 |---|---|---|
-| Primitive | `ink`, `paper`, `night`, `overprint`, `band`, `gazette`, `ground`, `dither`, `misreg`, `font`, `display-face`, `space`, `radius`, `border`, `breakpoint`, `three` | Raw values named by what they are (a colour, a step, a face). No knowledge of where they are used. |
+| Primitive | `ink`, `paper`, `night`, `overprint`, `band`, `gazette`, `data`, `pattern`, `ground`, `dither`, `misreg`, `font`, `display-face`, `space`, `radius`, `border`, `breakpoint`, `three` | Raw values named by what they are (a colour, a step, a face). No knowledge of where they are used. |
 | Semantic | `color`, `focus`, `shadow`, `motion`, `typography`, `layout`, `target`, `z` | Named by purpose (text, border, hover, dialog). Usually aliases of primitives. Themes swap at this tier. |
 | Component | `component` | Values one component needs that no semantic token covers. Alias a semantic token where one fits. |
 

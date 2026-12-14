@@ -8,7 +8,8 @@
 //   var() chain reaches --rt-ink-pink or --rt-ink-pink-tint (fills, shadows and underlines stay allowed);
 // - there is no green in Overprint (DESIGN.md 2.1): no colour token with a green hue (#150). Bands
 //   (DESIGN.md 13.3) uses teal for OK and Gazette (DESIGN.md 14.5) has its own palette, so their
-//   primitives (--rt-band-*, --rt-gazette-*) and their [data-theme] blocks are out of scope.
+//   primitives (--rt-band-*, --rt-gazette-*) and their [data-theme] blocks are out of scope, as are the
+//   shared data inks (--rt-data-*, DESIGN.md 14.3), which carry data, never status.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,7 +58,7 @@ function hsl(hex) {
 }
 
 const THEME_BLOCK = /\[data-theme=["']?(?:bands|gazette)["']?\]\s*\{[^}]*\}/g;
-const isThemeToken = (name) => name.startsWith("--rt-band-") || name.startsWith("--rt-gazette-");
+const isThemeToken = (name) => ["--rt-band-", "--rt-gazette-", "--rt-data-"].some((p) => name.startsWith(p));
 
 /** Overprint colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
 export function greenTokens(tokenCss) {
