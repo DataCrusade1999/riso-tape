@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
-import { shouldLoad3D, useMedia } from './capability'
+// The package's gate (DESIGN.md 4.1). support.js imports no three, so it stays in the main chunk.
+import { canRender3D } from '../../packages/core/dist/three/support.js'
+import { useMedia } from './capability'
 import { useSim } from './sim'
 import ThreeBoundary from './ThreeBoundary'
 import HeroFallback from './fallbacks/HeroFallback'
@@ -27,14 +29,15 @@ export default function App() {
   const [ready, setReady] = useState({ hero: false, reels: false })
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const narrow = useMedia('(max-width: 767px)')
-  const coarse = useMedia('(pointer: coarse)')
+  // The media half of canRender3D, kept live: a window resized under 900px goes back to the SVGs.
+  const desktop = useMedia('(min-width: 900px) and (pointer: fine) and (hover: hover)')
   const sim = useSim(narrow, reduced)
 
-  // Decide after first paint, so the 3D chunk never competes with it.
+  // Decide once, after first paint, so the 3D chunk never competes with it.
   useEffect(() => {
     let t = 0
     const raf = requestAnimationFrame(() => {
-      t = window.setTimeout(() => setAllowed(shouldLoad3D()), 0)
+      t = window.setTimeout(() => setAllowed(canRender3D()), 0)
     })
     return () => {
       cancelAnimationFrame(raf)
@@ -42,7 +45,7 @@ export default function App() {
     }
   }, [])
 
-  const enabled = allowed && !failed && !narrow && !coarse && root !== null && heroSlot !== null && reelsSlot !== null
+  const enabled = allowed && !failed && desktop && root !== null && heroSlot !== null && reelsSlot !== null
   const onReady = useCallback((slot: 'hero' | 'reels') => setReady((r) => ({ ...r, [slot]: true })), [])
   const onFail = useCallback(() => setFailed(true), [])
 
