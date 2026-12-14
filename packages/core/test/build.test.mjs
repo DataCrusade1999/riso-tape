@@ -125,10 +125,10 @@ describe("css/tokens.css", () => {
     expect([...bands.keys()].sort()).toEqual(lightRoles);
   });
 
-  it("gives gazette exactly the light roles, under the same names, from the gazette, ground and ink tokens", () => {
+  it("gives gazette exactly the light roles, under the same names, from the gazette, ground, ink and data tokens", () => {
     const lightRoles = all.filter((t) => themeOf(t.path) === "light").map((t) => varName(t.path)).sort();
     expect([...gazette.keys()].sort()).toEqual(lightRoles);
-    for (const [name, value] of gazette) expect(value, name).toMatch(/^var\(--rt-(gazette|ground-gazette|ink)-/);
+    for (const [name, value] of gazette) expect(value, name).toMatch(/^var\(--rt-(gazette|ground-gazette|ink|data)-/);
   });
 
   it("gives dark roles the same names as the light roles they override", () => {

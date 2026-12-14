@@ -660,7 +660,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 693 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 825 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -865,7 +865,7 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 
 Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
 
-Built so far: the chrome tokens, roles and contrast gate (#260) and the two grounds (#262); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
+Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262) and the shared data inks, ramps and screens (#261); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
 
 ### 14.1 Palette and roles
 
@@ -938,17 +938,40 @@ The eight inks are one data layer that every theme can use (owner, 2026-12-13), 
 | 7 | Indigo | `#19356B` | raised 10.93 |
 | 8 | Violet | `#5D09B7` | raised 8.80 |
 
-Under Overprint, navy on the four light inks is 4.60 or better.
+The label inks are carbon and raised paper in every theme (owner, 2026-12-14): the data layer brings its own, so a label reads the same on an Overprint, Bands or Gazette page. Navy and paper would fail on margin steps 2 and 3 (4.49 and 4.43). Tokens: `data.ink.*` in slot order, used through the `color.*.data` roles (`--rt-color-data-cat-1` to `-8` and `--rt-color-data-on-cat-1` to `-8`) in the light, Bands and Gazette role sets; dark waits for its board (#115).
 
 - **Inks are for data.** They never carry text (values, labels and legends stay carbon, or the label ink on a fill), and they never carry status, so a data red and the failure red never stand for the same thing. Charts that are not about groups (turnout, totals, time) use press blue and graphite.
 - **Every series has a word.** Two or more series get a legend or direct labels; change uses a triangle and a number, never colour alone.
-- **Checked, not guessed.** Worst of the 28 ink pairs: 9.2 with red-green colour blindness (target 8) and 17.2 with full colour vision (floor 15); saffron and green are the closest pair.
+- **Checked, not guessed.** Worst of the 28 ink pairs: 9.2 with red-green colour blindness (target 8) and 17.2 with full colour vision (floor 15); saffron and green are the closest pair. A test recomputes these from the tokens (OKLab distance ×100; protan and deutan simulated by Machado, Oliveira and Fernandes 2009 at full severity, the lower counting) and fails if an ink moves onto another (`scripts/ink-separation.mjs`).
 - **Fails on purpose.** Yellow is too light, and maroon, indigo and violet too dark, for the validator's lightness band; yellow, sky, saffron and green sit under 3:1 on a light ground. They stay so real-world colours stay true. So every filled shape gets a paper outline, a label or a table row: nobody relies on the fill alone.
-- **Screens mark sub-groups, never new identities.** Each ink has a hatch (45° and 135°, 1.8px lines at a 4px pitch) and a dot screen (4px pitch, 1.25px dots). A screen shares the label and legend of its family, the two alliance hatches run in opposite directions, and marks under 12px use solids only. Screens do not separate inks on their own: averaged over a mark, a red hatch and a maroon hatch are almost the same to a colour-blind reader (0.6).
-- **Past eight groups, the rest fold into Other**, drawn in carbon dots (at least 14.3 from every solid). No ninth ink is generated.
-- **Margin (sequential):** carbon at five densities, `#ADA699` to `#3E3A35`, each step with its word.
-- **Swing (diverging):** teal `#0B6A6E`, through grey `#D8D3C8`, to umber `#704014`. The poles are 11.9 apart with red-green colour blindness and the inner steps 10.9; each step carries its word and the sides carry triangles.
+- **Screens mark sub-groups, never new identities.** Each ink has a hatch (45° and 135°, 1.8px lines at a 4px pitch), a cross (both hatches) and a dot screen (4px pitch, dots of 1.25px radius); the `pattern` tokens hold these values. A screen shares the label and legend of its family, the two alliance hatches run in opposite directions, and marks under 12px use solids only. Screens do not separate inks on their own: averaged over a mark, a red hatch and a maroon hatch are almost the same to a colour-blind reader (0.6).
+- **Past eight groups, the rest fold into Other**, drawn in carbon dots of 1px radius at a 4px pitch on raised paper (at least 14.3 from every solid, with full colour vision and red-green colour blindness, averaged over the mark; tested). No ninth ink is generated.
+- **Margin (sequential):** carbon at five densities, `#ADA699`, `#918A7E`, `#756F65`, `#5A554D`, `#3E3A35` (`data.margin.1` to `5`, roles `margin-1` to `5`), each step with its word.
+- **Swing (diverging):** teal `#0B6A6E`, `#5FB0B3`, grey `#D8D3C8`, `#D39A62`, umber `#704014` (`data.swing.1` to `5`, roles `swing-1` to `5`). The poles are 11.9 apart with red-green colour blindness and the inner steps 10.9; each step carries its word and the sides carry triangles.
 - Neither ramp shares a hue with the inks, and neither appears on the same map as group fills.
+
+Label inks on the data fills (WCAG 2.x, gated by `npm run contrast` as `data:` pairs; a test checks every row below has its pair, and that every fill role in every shipped theme has a gated label ink):
+
+| Pair | Ratio | Use |
+|---|---|---|
+| carbon on saffron | 5.04 | Slot 1 |
+| carbon on sky | 6.39 | Slot 2 |
+| raised on red | 6.51 | Slot 3 |
+| carbon on green | 5.07 | Slot 4 |
+| carbon on yellow | 10.29 | Slot 5 |
+| raised on maroon | 12.23 | Slot 6 |
+| raised on indigo | 10.93 | Slot 7 |
+| raised on violet | 8.80 | Slot 8 |
+| carbon on margin 1 | 6.96 | Margin step 1 |
+| carbon on margin 2 | 4.92 | Margin step 2 |
+| raised on margin 3 | 4.57 | Margin step 3 |
+| raised on margin 4 | 6.78 | Margin step 4 |
+| raised on margin 5 | 10.35 | Margin step 5 |
+| raised on swing 1 | 5.84 | Swing step 1 |
+| carbon on swing 2 | 6.68 | Swing step 2 |
+| carbon on swing 3 | 11.27 | Swing step 3 |
+| carbon on swing 4 | 6.86 | Swing step 4 |
+| raised on swing 5 | 7.92 | Swing step 5 |
 
 ### 14.4 Type
 
@@ -1023,14 +1046,14 @@ The same shape as Bands, plus the shared data layer:
 | Tier | Group | Holds | Output |
 |---|---|---|---|
 | Primitive | `gazette` | Lilac, raised, sunk, carbon, graphite, dim, press blue, and rani and aqua for the split fountain (built, #260) | `--rt-gazette-*`, like `band` |
-| Primitive | `data` | The eight inks, five margin steps, five swing steps; shared by all three themes | `--rt-data-ink-saffron`, `--rt-data-margin-1` |
-| Primitive | `pattern` | Hatch (45° and 135°, 1.8px line, 4px pitch), dots (4px pitch, 1.25px), cross | Dimensions and angles, drawn by the `PatternDefs` SVG component |
+| Primitive | `data` | The eight inks, five margin steps, five swing steps; shared by all three themes (built, #261) | `--rt-data-ink-saffron`, `--rt-data-margin-1` |
+| Primitive | `pattern` | Hatch (45° and 135°, 1.8px line, 4px pitch), dots (4px pitch, 1.25px radius), the 1px carbon dots of Other, cross (built, #261) | Dimensions and angles, drawn by the `PatternDefs` SVG component (#267) |
 | Primitive | `ground` | `gazette` (the page) and `split-fountain` (the hero) (built, #262) | `data-rt-ground="gazette"`, `"split-fountain"` in `grounds.css` |
 | Semantic | `color.gazette` | The usual roles: surfaces, text, links, borders, rules, fills, shadows, focus, state (built, #260) | `[data-theme="gazette"]`, the same `--rt-color-*` names |
-| Semantic | `color.*.data` | Slots 1 to 8 with their label inks, margin 1 to 5 and swing 1 to 5, each with its label ink, in every theme | `--rt-color-data-cat-1`, `--rt-color-data-on-cat-1` |
+| Semantic | `color.*.data` | Slots 1 to 8 with their label inks, margin 1 to 5 and swing 1 to 5, each with its label ink, in the light, Bands and Gazette role sets (built, #261) | `--rt-color-data-cat-1`, `--rt-color-data-on-cat-1` |
 
-- **Contrast gate:** pairs prefixed `gazette:` in `contrast-pairs.json`: the chrome pairs of the 14.1 table (gated, #260), and the label ink on every ink and ramp step to come with the data layer (#261).
-- **Checks:** `check-css-vars.mjs`'s no-green check skips the `--rt-gazette-*` primitives and the `[data-theme="gazette"]` block, as #192 did for Bands (#260); the data inks get the same scope, and the eight-ink colour-blind check becomes a test (#261).
+- **Contrast gate:** the chrome pairs of the 14.1 table, prefixed `gazette:` (#260), and the label ink on every ink and ramp step, prefixed `data:` (#261), in `contrast-pairs.json`.
+- **Checks:** `check-css-vars.mjs`'s no-green check skips the `--rt-gazette-*` primitives and the `[data-theme="gazette"]` block, as #192 did for Bands (#260); the data inks (`--rt-data-*`) get the same scope, since they carry data and never status, and the eight-ink colour-blind check is a test (#261).
 - **Hatches** are SVG patterns, because component CSS bans linear gradients (`check-react-dist.mjs`); dots may stay CSS radial gradients, like the dither.
 - **Browser floor** (Chrome 111, Safari 16.4, Firefox 128): no `text-wrap: balance` for headlines, no `light-dark()`. Component CSS stays in the `riso-tape.components` layer.
 - **Fonts:** the font build ships Latin subsets only today; Gazette needs the Indian script files too (14.4).

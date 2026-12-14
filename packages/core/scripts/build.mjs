@@ -95,6 +95,8 @@ const GROUP_TITLES = {
   overprint: "Overprint (theme-independent primitives)",
   band: "Bands primitives (DESIGN.md 13.1)",
   gazette: "Gazette primitives (DESIGN.md 14.1)",
+  data: "Data inks and ramps, shared by every theme (DESIGN.md 14.3)",
+  pattern: "Screens for data sub-groups (DESIGN.md 14.3)",
 };
 
 function tokensCss({ dictionary }) {

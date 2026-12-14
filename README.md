@@ -48,7 +48,7 @@ The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, B
 
 ## Use it today
 
-The tokens ship now: **693 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **825 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
@@ -124,7 +124,7 @@ Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on
 <html lang="en" data-theme="bands">
 ```
 
-Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate and grounds are built on `dev`; the shared data inks, the components' Gazette looks and the data components are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
+Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds and the shared data inks are built on `dev`; the components' Gazette looks and the data components are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
 
 Grounds are per section, from `grounds.css`: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. Cards and fields on a ground carry `data-rt-ground-label` so they keep paper and navy. Overprint's grounds are listed in `DESIGN.md` 2.11, Bands' (Aurora and the rest) in 13.2:
 
