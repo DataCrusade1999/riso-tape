@@ -15,7 +15,8 @@
 //                do not ask it to review again
 //   running      CodeRabbit is still working: its check on the head is pending, or its walkthrough
 //                comment says "Currently processing" (it posts no check or review until it finishes)
-//   quota        CodeRabbit posted a rate-limit notice and has not reviewed the head
+//   quota        CodeRabbit posted a rate-limit or "Review failed" notice (a used-up trial quota
+//                fails that way) and has not reviewed the head
 //   none         CodeRabbit has not reviewed any commit of this PR: comment "@coderabbitai review" once
 //   stale        the head moved while the script ran: run it again
 // Findings follow, one block each: open threads with the comment id to reply to,
@@ -111,7 +112,7 @@ else if (check && ["PENDING", "QUEUED", "IN_PROGRESS"].includes(check.state)) st
 // The first review can run for minutes with no check yet; the walkthrough comment says so meanwhile.
 else if (comments.some((c) => /^>\s*Currently processing new changes in this PR/m.test(c.body))) state = "running";
 else if (reviewedHead) state = threads.length || bodyFindings.length ? "done-found" : "done-clean";
-else if (comments.some((c) => /rate limit/i.test(c.body))) state = "quota";
+else if (comments.some((c) => /rate limit|Review failed/i.test(c.body))) state = "quota";
 // Reviewed an earlier commit only: later pushes are not re-reviewed, by design.
 else if (reviews.length || cleanUpTo.length) state = threads.length ? "done-found" : "earlier";
 else state = "none";
