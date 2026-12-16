@@ -1,9 +1,9 @@
-<a href="https://ashutosh-pandey.is-a.dev/"><img src="docs/readme/hero.png" alt="riso-tape in its default Overprint theme: blue and fluorescent pink ink on cool paper, like a two-colour risograph" width="100%"></a>
+<a href="https://riso-tape.ashutosh-pandey.is-a.dev/"><img src="docs/readme/hero.png" alt="riso-tape in its default Overprint theme: blue and fluorescent pink ink on cool paper, like a two-colour risograph" width="100%"></a>
 
 <p align="center">
-  <a href="https://ashutosh-pandey.is-a.dev/"><b>Docs</b></a> ·
-  <a href="https://ashutosh-pandey.is-a.dev/playground/"><b>Live playground</b></a> ·
-  <a href="https://ashutosh-pandey.is-a.dev/type/"><b>Type specimen</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/"><b>Docs</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><b>Live playground</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><b>Type specimen</b></a> ·
   <a href="DESIGN.md"><b>The spec</b></a>
 </p>
 
@@ -200,11 +200,11 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.
 
-<a href="https://ashutosh-pandey.is-a.dev/type/"><img src="docs/readme/type.png" alt="Type specimen: display faces such as Sixtyfour, Shrikhand, Tilt Warp, Tilt Prism, Danfo and Bungee Shade, each printed in blue over a misregistered pink ghost" width="100%"></a>
+<a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><img src="docs/readme/type.png" alt="Type specimen: display faces such as Sixtyfour, Shrikhand, Tilt Warp, Tilt Prism, Danfo and Bungee Shade, each printed in blue over a misregistered pink ghost" width="100%"></a>
 
 **Alive, but cheap.** On desktop, one shared WebGL canvas renders the print look in a shader: Bayer dither, multiply overprint and misregistration, with no post-processing pass. Phones and touch devices never download it and get static SVG fallbacks.
 
-<a href="https://ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
+<a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
 
 **Signed and verifiable.** Every [GitHub release](https://github.com/DataCrusade1999/riso-tape/releases) carries the tarball with a Sigstore build-provenance attestation, and every release from v0.1.1 on is immutable. Check the latest yourself:
 
@@ -218,7 +218,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | | Status |
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
-| Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://ashutosh-pandey.is-a.dev/playground/) |
+| Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog. On `dev`, in the next release: Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
 | Bands, the second theme: tokens, grounds and component styles | Built on `dev`; ships in the next release ([#191](https://github.com/DataCrusade1999/riso-tape/issues/191)) |
