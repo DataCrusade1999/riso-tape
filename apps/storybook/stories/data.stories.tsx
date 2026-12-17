@@ -13,43 +13,46 @@ const cell: CSSProperties = { padding: "var(--rt-space-8) var(--rt-space-12)", t
 /** Every slot, solid and under each screen, and Other: what each swatch looks like at 16px. */
 function SwatchTable(): JSX.Element {
   return (
-    <table style={{ ...text, borderCollapse: "collapse" }}>
-      <caption style={{ textAlign: "start", fontWeight: 800, fontSize: 18, paddingBlockEnd: "var(--rt-space-8)" }}>Data inks and their screens</caption>
-      <thead>
-        <tr>
-          <th scope="col" style={cell}>
-            Slot
-          </th>
-          {SCREENS.map((s) => (
-            <th key={s ?? "solid"} scope="col" style={cell}>
-              {s ?? "solid"}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {SLOTS.map((slot) => (
-          <tr key={slot}>
-            <th scope="row" style={cell}>
-              {slot}, {INKS[slot - 1]}
+    // Wider than a phone, so it scrolls in its own region (DESIGN.md 3.14), not the page.
+    <div role="region" aria-label="Data inks and their screens" tabIndex={0} style={{ overflowX: "auto" }}>
+      <table style={{ ...text, borderCollapse: "collapse" }}>
+        <caption style={{ textAlign: "start", fontWeight: 800, fontSize: 18, paddingBlockEnd: "var(--rt-space-8)" }}>Data inks and their screens</caption>
+        <thead>
+          <tr>
+            <th scope="col" style={cell}>
+              Slot
             </th>
             {SCREENS.map((s) => (
-              <td key={s ?? "solid"} style={cell} data-testid={`swatch-${slot}-${s ?? "solid"}`}>
-                <Swatch slot={slot} screen={s} />
-              </td>
+              <th key={s ?? "solid"} scope="col" style={cell}>
+                {s ?? "solid"}
+              </th>
             ))}
           </tr>
-        ))}
-        <tr>
-          <th scope="row" style={cell}>
-            Other
-          </th>
-          <td style={cell} colSpan={SCREENS.length}>
-            <Swatch slot="other" />
-          </td>
-        </tr>
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {SLOTS.map((slot) => (
+            <tr key={slot}>
+              <th scope="row" style={cell}>
+                {slot}, {INKS[slot - 1]}
+              </th>
+              {SCREENS.map((s) => (
+                <td key={s ?? "solid"} style={cell} data-testid={`swatch-${slot}-${s ?? "solid"}`}>
+                  <Swatch slot={slot} screen={s} />
+                </td>
+              ))}
+            </tr>
+          ))}
+          <tr>
+            <th scope="row" style={cell}>
+              Other
+            </th>
+            <td style={cell} colSpan={SCREENS.length}>
+              <Swatch slot="other" />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -68,9 +71,9 @@ const SEATS = [240, 37, 99, 47, 22, 29, 69];
 function ScreenedBar(): JSX.Element {
   // A block per group, 2px apart, each its own SVG so the screens keep their 4px pitch at any width.
   return (
-    <figure style={{ ...text, margin: 0, display: "grid", gap: "var(--rt-space-12)", maxInlineSize: 760 }}>
+    <figure style={{ ...text, margin: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--rt-space-12)", maxInlineSize: 760 }}>
       <PatternDefs prefix="story" />
-      <div style={{ display: "flex", gap: 2 }} aria-hidden="true">
+      <div style={{ display: "flex", gap: 2, minInlineSize: 0 }} aria-hidden="true">
         {GROUPS.map((g, i) => (
           <svg key={String(g.label)} style={{ flex: `${SEATS[i]} 1 0`, minInlineSize: 0, blockSize: 40, display: "block" }}>
             <rect width="100%" height="100%" style={{ fill: screenFill(g.slot, g.screen, "story") }} />
