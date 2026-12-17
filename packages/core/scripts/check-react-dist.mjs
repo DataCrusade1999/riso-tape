@@ -128,7 +128,8 @@ export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   for (let i = 1; i < sections.length; i += 2) {
     const [name, text] = [sections[i], sections[i + 1]];
     if (/\b(animation|transition)(-[\w-]+)?\s*:/.test(text.replace(/animation\s*:\s*none/g, "").replace(/transition\s*:\s*none/g, ""))) {
-      if (!/prefers-reduced-motion\s*:\s*reduce/.test(text)) errors.push(`${name}: animates without a prefers-reduced-motion block`);
+      // Either form: a reduce block that stops the motion, or a no-preference block that holds it.
+      if (!/prefers-reduced-motion\s*:\s*(reduce|no-preference)/.test(text)) errors.push(`${name}: animates without a prefers-reduced-motion block`);
       if (!/\[data-reduce-motion="true"\]/.test(text)) errors.push(`${name}: animates without a [data-reduce-motion="true"] rule`);
     }
   }

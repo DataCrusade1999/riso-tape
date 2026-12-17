@@ -9,6 +9,8 @@
     block-size: auto;
     aspect-ratio: 520 / 330;
     overflow: visible;
+    /* Its own width decides the ghost (below), not the viewport's (#235). */
+    container-type: inline-size;
   }
 
   .rt-cassette__shell {
@@ -101,7 +103,17 @@
     --_reel: var(--rt-motion-duration-reel-hover);
   }
 
-  /* On phones the name renders under 40px, where no misregistration ghost is allowed. */
+  /* Narrower than 520px the name renders under 40px, where no misregistration ghost is allowed
+     (DESIGN.md 2.6). The query reads the cassette's own width, so a small cassette in a narrow
+     column on a wide screen loses it too; the outer <svg> is the size container. The viewport
+     rule stays for a browser that does not take an <svg> as a container. "not (min-width)" also
+     catches a fractional width such as 519.5px, which "max-width: 519px" would miss. */
+  @container not (min-width: 520px) {
+    .rt-cassette__ghost {
+      display: none;
+    }
+  }
+
   @media (max-width: 600px) {
     .rt-cassette__ghost {
       display: none;
