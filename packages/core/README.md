@@ -2,7 +2,7 @@
 
 The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module, plus optional three.js building blocks. Tokens are built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
 
-Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
+Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
 ## What it outputs
 

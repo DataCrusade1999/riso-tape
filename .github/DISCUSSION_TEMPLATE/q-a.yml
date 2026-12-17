@@ -2,7 +2,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [docs site](https://ashutosh-pandey.is-a.dev/) and the [package README](https://github.com/DataCrusade1999/riso-tape/tree/dev/packages/core#readme) answer the common setup questions. When your question is answered, mark the reply that solved it.
+        The [docs site](https://riso-tape.ashutosh-pandey.is-a.dev/) and the [package README](https://github.com/DataCrusade1999/riso-tape/tree/dev/packages/core#readme) answer the common setup questions. When your question is answered, mark the reply that solved it.
   - type: textarea
     id: question
     attributes:
