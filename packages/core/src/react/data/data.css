@@ -39,4 +39,16 @@
     align-items: center;
     gap: var(--rt-space-8);
   }
+
+  /* Forced colours: the inks are the key to the chart, so they stay; the border turns CanvasText. */
+  @media (forced-colors: active) {
+    .rt-swatch,
+    .rt-pattern-defs {
+      forced-color-adjust: none;
+    }
+
+    .rt-swatch__chip {
+      stroke: CanvasText;
+    }
+  }
 }

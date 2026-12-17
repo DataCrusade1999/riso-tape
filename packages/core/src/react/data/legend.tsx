@@ -20,7 +20,8 @@ export interface LegendProps extends Omit<ComponentProps<"ul">, "children"> {
 /**
  * The key to a chart's groups (DESIGN.md 14.3, board G6): a swatch and a word per series, in a
  * row that wraps. Use one whenever a chart has two or more series and does not label them
- * directly. A plain list; name it (aria-label) when the page has more than one. Server-safe.
+ * directly. A plain list; name it (aria-label) when the page has more than one. Server-safe
+ * (its swatches are client components).
  */
 export function Legend({ items, className, ...rest }: LegendProps): JSX.Element {
   return (

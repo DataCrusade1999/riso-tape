@@ -84,10 +84,17 @@ function ScreenedBar(): JSX.Element {
   );
 }
 
-const meta = preview.meta({ title: "Components/Data primitives", parameters: { layout: "padded" } });
+const meta = preview.meta({ title: "Components/Data primitives", component: Legend, parameters: { layout: "padded" } });
 
-/** Eight slots, four screens and Other. The inks are the same in every theme; the border follows it. */
-export const Swatches = meta.story({ render: () => <SwatchTable /> });
+/** Every swatch (eight slots, solid and under four screens, and Other) and a legend. The inks are the same in every theme; the border follows it. */
+export const States = meta.story({
+  render: () => (
+    <div style={{ display: "grid", gap: "var(--rt-space-32)" }}>
+      <Legend items={GROUPS} aria-label="Groups" />
+      <SwatchTable />
+    </div>
+  ),
+});
 
 /** A swatch and a word per series, in a row that wraps. Allies take their family's ink as a hatch. */
 export const LegendRow = meta.story({ name: "Legend", render: () => <Legend items={GROUPS} aria-label="Groups" /> });

@@ -1,3 +1,4 @@
+"use client";
 import { type ComponentProps, type JSX, useId } from "react";
 import { cx } from "../internal/cx";
 import { type DataScreen, type DataSlot, ScreenPattern, screenFill } from "./screens";
@@ -13,7 +14,7 @@ export interface SwatchProps extends Omit<ComponentProps<"svg">, "children" | "s
  * A data ink as a 16px key (DESIGN.md 14.3, board G6): a 14px square with a 2px radius and a 1px
  * border in the theme's strong border ink, filled solid, screened or with Other's dots. Its screen
  * is drawn inside it, so it needs no PatternDefs. Decorative: always pair it with the group's word,
- * as Legend does. Server-safe.
+ * as Legend does. Client: the screen's id comes from useId, so two swatches never share one.
  */
 export function Swatch({ slot, screen, className, ...rest }: SwatchProps): JSX.Element {
   // useId's characters are not all safe in url(#…); its letters and digits are unique enough.

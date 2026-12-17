@@ -80,7 +80,8 @@ export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, 
 export { deriveChartStatus } from "./chart/derive-chart-status";
 export { type ChartPoint, LiveChart, type LiveChartProps } from "./chart/live-chart";
 
-// Data primitives (Gazette, DESIGN.md 14.3, board G6), server-safe; the inks work in every theme.
+// Data primitives (Gazette, DESIGN.md 14.3, board G6); the inks work in every theme. Legend,
+// PatternDefs and screenFill are server-safe; Swatch is client (useId).
 export { Legend, type LegendItem, type LegendProps } from "./data/legend";
 export { PatternDefs, type PatternDefsProps } from "./data/pattern-defs";
 export { type DataScreen, type DataSlot, screenFill } from "./data/screens";
