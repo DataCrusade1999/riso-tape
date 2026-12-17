@@ -1,0 +1,107 @@
+/* Chart motion for Gazette (DESIGN.md 14.6, board G9, #264): marks build once, the first time a
+   chart is on screen, and tween when its data changes. Everywhere else, and under reduced motion,
+   nothing here applies and every mark shows its final state at once.
+
+   The chart root spreads useBuildOnce (internal/use-build-once.ts), which sets data-rt-build:
+   "wait" holds the marks at their start, "run" plays them, "done" skips the build but keeps the
+   tween. Server HTML has no data-rt-build, so it is the final chart. Each mark carries
+   data-rt-motion:
+   - grow-x, grow-y: a bar grows from its baseline (left, or bottom) over grow, ease-out, delayed
+     by --_order times stagger.step for at most stagger.max-items;
+   - fill: a unit of a grid appears at --_at (0 to 1) of the way through fill, left to right;
+   - draw: a line draws over draw, ease-out; the path needs pathLength="1".
+   A change of data moves flex-grow, sizes, the inline start and transform over tween. */
+@layer riso-tape.components {
+  [data-rt-motion] {
+    --_order: 0;
+    --_at: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :where([data-theme="gazette"]) [data-rt-build] [data-rt-motion] {
+      transition-property: flex-grow, inline-size, block-size, inset-inline-start, transform;
+      transition-duration: var(--rt-motion-duration-tween);
+      transition-timing-function: var(--rt-motion-easing-standard);
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="wait"] [data-rt-motion],
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion] {
+      animation-fill-mode: backwards;
+      animation-play-state: paused;
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion] {
+      animation-play-state: running;
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="wait"] [data-rt-motion^="grow"],
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion^="grow"] {
+      transform-box: fill-box;
+      animation-duration: var(--rt-motion-duration-grow);
+      animation-timing-function: var(--rt-motion-easing-out);
+      animation-delay: calc(min(var(--_order), var(--rt-motion-stagger-max-items)) * var(--rt-motion-stagger-step));
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="wait"] [data-rt-motion="grow-x"],
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion="grow-x"] {
+      transform-origin: left center;
+      animation-name: rt-data-grow-x;
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="wait"] [data-rt-motion="grow-y"],
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion="grow-y"] {
+      transform-origin: center bottom;
+      animation-name: rt-data-grow-y;
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="wait"] [data-rt-motion="fill"],
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion="fill"] {
+      animation-name: rt-data-fill;
+      animation-duration: var(--rt-motion-duration-state);
+      animation-timing-function: var(--rt-motion-easing-linear);
+      animation-delay: calc(var(--_at) * (var(--rt-motion-duration-fill) - var(--rt-motion-duration-state)));
+    }
+
+    :where([data-theme="gazette"]) [data-rt-build="wait"] [data-rt-motion="draw"],
+    :where([data-theme="gazette"]) [data-rt-build="run"] [data-rt-motion="draw"] {
+      animation-name: rt-data-draw;
+      animation-duration: var(--rt-motion-duration-draw);
+      animation-timing-function: var(--rt-motion-easing-out);
+    }
+  }
+
+  [data-reduce-motion="true"] [data-rt-build] [data-rt-motion] {
+    animation: none;
+    transition: none;
+  }
+}
+
+@keyframes rt-data-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes rt-data-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes rt-data-fill {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rt-data-draw {
+  from {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}

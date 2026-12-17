@@ -80,6 +80,12 @@ export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, 
 export { deriveChartStatus } from "./chart/derive-chart-status";
 export { type ChartPoint, LiveChart, type LiveChartProps } from "./chart/live-chart";
 
+// Data primitives (Gazette, DESIGN.md 14.3, board G6), server-safe; the inks work in every theme.
+export { Legend, type LegendItem, type LegendProps } from "./data/legend";
+export { PatternDefs, type PatternDefsProps } from "./data/pattern-defs";
+export { type DataScreen, type DataSlot, screenFill } from "./data/screens";
+export { Swatch, type SwatchProps } from "./data/swatch";
+
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";
 export { Measure, type MeasureProps } from "./layout/measure";
