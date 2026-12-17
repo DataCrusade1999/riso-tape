@@ -2,8 +2,9 @@
 // Reports the CodeRabbit review state of a PR for its current head commit.
 // Usage: node .claude/skills/merge-pr/scripts/coderabbit-review.mjs <pr-number>
 //
-// CodeRabbit reviews a PR once, when it opens (.coderabbit.yaml turns off re-reviews of later
-// pushes), and posts a "CodeRabbit" check while it works. Most findings are inline review threads; some (architecture
+// CodeRabbit reviews a PR only when asked ("@coderabbitai review"): with fewer than 10 stars the
+// free open-source plan gives this repository no automatic reviews, and .coderabbit.yaml turns off
+// re-reviews of later pushes. It posts a "CodeRabbit" check while it works. Most findings are inline review threads; some (architecture
 // findings) appear only in the review body, with no thread.
 //
 // First line is one of:
@@ -17,6 +18,7 @@
 //                comment says "Currently processing" (it posts no check or review until it finishes)
 //   quota        CodeRabbit posted a rate-limit notice and has not reviewed the head
 //   none         CodeRabbit has not reviewed any commit of this PR: comment "@coderabbitai review" once
+//                (a following "auto-review off" line means its fewer-than-10-stars notice is there)
 //   stale        the head moved while the script ran: run it again
 // Findings follow, one block each: open threads with the comment id to reply to,
 // then body-only findings with their severity and the review they came from.
@@ -119,6 +121,9 @@ else state = "none";
 const last = reviews.at(-1)?.commit_id ?? cleanUpTo.at(-1);
 console.log(state);
 console.log(`head ${head.slice(0, 12)}, last reviewed ${last ? last.slice(0, 12) : "never"}, check ${check?.state ?? "none"}`);
+if (state === "none" && comments.some((c) => /does not receive automatic reviews/i.test(c.body))) {
+  console.log('auto-review off (fewer than 10 stars): CodeRabbit still applies; ask with "@coderabbitai review"');
+}
 for (const t of threads) {
   const c = t.comments.nodes[0];
   const title = c.body.match(/\*\*([^*\n]{8,200})\*\*\s*\n/g)?.at(-1)?.replace(/\*\*/g, "").trim() ?? "";
