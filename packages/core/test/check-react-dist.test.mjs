@@ -132,4 +132,11 @@ describe("checkBuiltCss", () => {
     const both = `${only}[data-reduce-motion="true"] .a { transition: none; }\n`;
     expect(checkBuiltCss(both)).toEqual([]);
   });
+
+  test("motion that only exists inside a no-preference block counts as the media query form", () => {
+    const gated = '/* a/a.css */\n@media (prefers-reduced-motion: no-preference) { .a { transition: translate 110ms; } }\n[data-reduce-motion="true"] .a { transition: none; }\n';
+    expect(checkBuiltCss(gated)).toEqual([]);
+    const bare = "/* a/a.css */\n.a { transition: translate 110ms; }\n[data-reduce-motion=\"true\"] .a { transition: none; }\n";
+    expect(checkBuiltCss(bare)).toEqual(["a/a.css: animates without a prefers-reduced-motion block"]);
+  });
 });
