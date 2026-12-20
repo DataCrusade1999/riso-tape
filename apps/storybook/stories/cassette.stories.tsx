@@ -38,3 +38,5 @@ export const BandsAlt = meta.story({ globals: { theme: "bands", ground: "aurora"
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Cassette name="Mixtape" /> });
 /** Gazette, opt-in `variant="alt"`: a sunk-paper shell in a carbon frame, a carbon window, press-blue tape. */
 export const GazetteAlt = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Cassette name="Mixtape" variant="alt" /> });
+/** Gazette, no tape: "No tape" in carbon on the raised window. */
+export const GazetteEmpty = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Cassette name="Mixtape" state="empty" /> });

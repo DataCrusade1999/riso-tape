@@ -15,7 +15,7 @@ const SKIP = [
   /--sticker$/,
   /^examples-bands-showcase--/,
   /^components-calltoaction--(?!gazette)/,
-  /^components-cassette--/,
+  /^components-cassette--(?!gazette)/,
   /^foundations-/,
 ];
 
