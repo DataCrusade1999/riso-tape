@@ -26,9 +26,10 @@ a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
 </style>
 </helmet>
 <div style="min-height: 1600px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif">
+<span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; font-stretch: 100%; line-height: 1; vertical-align: middle; position: absolute; top: 0; right: 0; z-index: 60; border-radius: 0 0 0 6px">Picked</span>
   <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px) 64px; display: flex; flex-direction: column; gap: 48px">
     <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 20px 0 0">
-      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; font-size: 22px; color: #1d2340; text-decoration: none">Ashutosh Pandey</a>
+      <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; font-size: 22px; color: #1d2340; text-decoration: none">Your Name</a>
       <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
         <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Projects</a>
         <a href="#" style="min-height: 44px; display: inline-flex; align-items: center; text-decoration-thickness: 3px; text-underline-offset: 6px">Blog</a>
@@ -51,14 +52,14 @@ a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
           <div class="dk" aria-hidden="true" style="position: absolute; right: 24px; bottom: 36px; width: 130px; height: 130px; border-radius: 50%; border: 6px solid #0078bf; box-sizing: border-box; mix-blend-mode: multiply"></div>
           <div class="dk" aria-hidden="true" style="position: absolute; right: 54px; bottom: 66px; width: 90px; height: 90px; border-radius: 50%; background: #ff48b0; mix-blend-mode: multiply"></div>
           <h1 style="position: relative; margin: 0; display: grid; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: clamp(48px, 5.6vw, 76px); line-height: 0.88">
-            <span aria-hidden="true" style="grid-area: 1 / 1; color: #ff48b0; transform: translate(7px, 5px)">Ashutosh<br>Pandey</span>
-            <span style="grid-area: 1 / 1; color: #0078bf; mix-blend-mode: multiply">Ashutosh<br>Pandey</span>
+            <span aria-hidden="true" style="grid-area: 1 / 1; color: #ff48b0; transform: translate(7px, 5px)">Your<br>Name</span>
+            <span style="grid-area: 1 / 1; color: #0078bf; mix-blend-mode: multiply">Your<br>Name</span>
           </h1>
           <p style="position: relative; margin: 0; font-weight: 700; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; max-width: 230px">QA engineer, growing into DevOps.</p>
         </div>
 
         <div class="sp" style="background-color: #0078bf; background-image: radial-gradient(rgba(29,35,64,0.2) 1px, transparent 1.4px); background-size: 6px 6px">
-          <span style="font-weight: 800; font-size: 28px; font-stretch: 75%; color: #f1f2ee; white-space: nowrap">Ashutosh Pandey [YEAR]</span>
+          <span style="font-weight: 800; font-size: 28px; font-stretch: 75%; color: #f1f2ee; white-space: nowrap">Your Name [YEAR]</span>
         </div>
 
         <div class="bk" style="box-sizing: border-box; padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; gap: 28px">
@@ -97,7 +98,7 @@ a:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
     </section>
 
     <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 3px solid #0078bf">
-      <span style="font-weight: 800; font-size: 20px">Ashutosh Pandey</span>
+      <span style="font-weight: 800; font-size: 20px">Your Name</span>
       <nav style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 18px">
         <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">Resume</a>
         <a href="#" style="min-height: 44px; display: inline-flex; align-items: center">GitHub</a>
@@ -121,9 +122,9 @@ class Component extends DCLogic {
     ];
     const posts = [{}, {}];
     const envs = [
-      { host: 'dev.ashutosh-pandey.com', sep: 'display:flex' },
-      { host: 'stage.ashutosh-pandey.com', sep: 'display:flex' },
-      { host: 'ashutosh-pandey.com', sep: 'display:none' }
+      { host: 'dev.example.com', sep: 'display:flex' },
+      { host: 'stage.example.com', sep: 'display:flex' },
+      { host: 'example.com', sep: 'display:none' }
     ];
     const ln = (pos, w, h) => ({ style: 'position:absolute;background:#1d2340;width:' + w + 'px;height:' + h + 'px;' + pos });
     const marks = [

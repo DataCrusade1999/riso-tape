@@ -38,12 +38,12 @@ function ButtonStates(): JSX.Element {
           </Button>
         ))}
       </div>
+      {/* Straight in a flex row: the reason must still sit under the button (#177). */}
       <div style={row}>
-        <div>
-          <Button aria-disabled disabledReason="Fill in the address first" data-testid="disabled-reason">
-            Send
-          </Button>
-        </div>
+        <Button aria-disabled disabledReason="Fill in the address first" data-testid="disabled-reason">
+          Send
+        </Button>
+        <Button>Cancel</Button>
       </div>
       <h2 style={heading}>Loading</h2>
       <div style={row}>
@@ -83,6 +83,13 @@ const meta = preview.meta({ title: "Components/Button", component: Button, param
 
 export const States = meta.story({ render: () => <ButtonStates /> });
 export const WidthHold = meta.story({ render: () => <WidthHoldDemo /> });
+
+/** Bands on Aurora (board B21): the loading bar is the band fill along the whole bottom edge. */
+export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <ButtonStates /> });
+
+/** Gazette on lilac (board G5): carbon primary with the press-blue shadow, raised secondary, and
+ * destructive on the red fill with a carbon triangle before the word. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <ButtonStates /> });
 export const Playground = meta.story({
   args: { children: "Save", variant: "secondary", loading: false, loadingLabel: "Saving" },
 });

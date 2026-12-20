@@ -1,0 +1,42 @@
+// Navigation (plan 3.21, batch 10): exactly one "Primary" navigation at each width.
+import { expect, test } from "@playwright/test";
+import { expectNoAxeViolations, openStory } from "./helpers";
+
+const SITE = "components-navigation--site";
+
+for (const [width, which] of [
+  [1280, "header"],
+  [390, "bottom bar"],
+] as const) {
+  test(`${SITE}: one Primary nav at ${width}px (the ${which})`, async ({ page }) => {
+    await openStory(page, SITE, { width });
+    const navs = page.getByRole("navigation", { name: "Primary" });
+    await expect(navs, `story "${SITE}" at ${width}px`).toHaveCount(1);
+    const inBar = await navs.evaluate((el) => el.classList.contains("rt-bottom-bar"));
+    expect(inBar).toBe(which === "bottom bar");
+  });
+}
+
+test(`${SITE}: the skip link is the first tab stop and shows on focus`, async ({ page }) => {
+  await openStory(page, SITE, { width: 1280 });
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  const top = await skip.evaluate((el) => el.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+});
+
+test(`${SITE}: bottom bar slots are at least 64px wide and tall`, async ({ page }) => {
+  await openStory(page, SITE, { width: 390 });
+  const boxes = await page.locator(".rt-bottom-bar__slot").evaluateAll((els) => els.map((e) => e.getBoundingClientRect()));
+  expect(boxes.length).toBe(5);
+  for (const b of boxes) {
+    expect(b.width).toBeGreaterThanOrEqual(64);
+    expect(b.height).toBeGreaterThanOrEqual(64);
+  }
+});
+
+test(`${SITE}: axe with colour contrast on`, async ({ page }) => {
+  await openStory(page, SITE, { width: 1280 });
+  await expectNoAxeViolations(page, SITE);
+});

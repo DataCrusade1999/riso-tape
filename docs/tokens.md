@@ -8,8 +8,8 @@ A token's path in `tokens.json` gives every output name. Path segments are lower
 
 | Output | Rule | `ink.blue` | `color.light.text.primary` |
 |---|---|---|---|
-| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*` and `color.dark.*` drop the theme segment and share one name: light sets it in `:root`, dark overrides it in `[data-theme="dark"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
-| Tailwind v4 (`dist/css/theme.css`) | Only these groups are mapped, always as `var(--rt-*)`: `ink`, `paper`, `night`, `overprint` and the light roles as `--color-*`; `font.family` as `--font-*`; `typography.desktop` as `--text-*`; `radius`, `shadow`, `motion.easing` as `--radius-*`, `--shadow-*`, `--ease-*`; `breakpoint` as literal `--breakpoint-*`. No `--spacing-*`: Tailwind keeps its 4px base | `bg-ink-blue` | `text-text-primary` |
+| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*`, `color.dark.*`, `color.bands.*` and `color.gazette.*` drop the theme segment and share one name: light sets it in `:root`, dark, bands and gazette override it in `[data-theme="dark"]`, `[data-theme="bands"]` and `[data-theme="gazette"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
+| Tailwind v4 (`dist/css/theme.css`) | Only these groups are mapped, always as `var(--rt-*)`: `ink`, `paper`, `night`, `overprint`, `band`, `gazette` and the light roles as `--color-*`; `font.family` as `--font-*`; `typography.desktop` as `--text-*`; `radius`, `shadow`, `motion.easing` as `--radius-*`, `--shadow-*`, `--ease-*`; `breakpoint` as literal `--breakpoint-*`. No `--spacing-*`: Tailwind keeps its 4px base | `bg-ink-blue` | `text-text-primary` |
 | JS (`dist/tokens.js`) | The same path, nested, with resolved values | `tokens.ink.blue` | `tokens.color.light.text.primary` |
 
 A `typography` token is the one exception to one-path-one-variable: it emits five, with longhand suffixes (`typography.desktop.h1` gives `--rt-typography-desktop-h1-font-family`, `-font-size`, `-font-weight`, `-letter-spacing` and `-line-height`).
@@ -22,7 +22,7 @@ Every top-level group belongs to exactly one tier. `test/build.test.mjs` checks 
 
 | Tier | Groups | What it means |
 |---|---|---|
-| Primitive | `ink`, `paper`, `night`, `overprint`, `ground`, `dither`, `misreg`, `font`, `display-face`, `space`, `radius`, `border`, `breakpoint`, `three` | Raw values named by what they are (a colour, a step, a face). No knowledge of where they are used. |
+| Primitive | `ink`, `paper`, `night`, `overprint`, `band`, `gazette`, `data`, `pattern`, `ground`, `dither`, `misreg`, `font`, `display-face`, `space`, `radius`, `border`, `breakpoint`, `three` | Raw values named by what they are (a colour, a step, a face). No knowledge of where they are used. |
 | Semantic | `color`, `focus`, `shadow`, `motion`, `typography`, `layout`, `target`, `z` | Named by purpose (text, border, hover, dialog). Usually aliases of primitives. Themes swap at this tier. |
 | Component | `component` | Values one component needs that no semantic token covers. Alias a semantic token where one fits. |
 
@@ -56,6 +56,6 @@ These are **not breaking** (a `fix` or `feat` commit): a new value for an existi
 ## Deprecating a token
 
 1. Add DTCG `$deprecated` to the token with a message that names the replacement: `"$deprecated": "Use color.light.text.primary."` (token paths keep the theme segment; only the CSS variable drops it). The build keeps emitting a deprecated token, so nothing breaks yet, and marks it: a `/* Deprecated: ... */` comment above its variable in `tokens.css`, an `@deprecated` JSDoc tag on its key in `tokens.d.ts` (editors strike it through), and a warning in the build log. `$deprecated` on a group applies to every token under it; a token's own value, `false` included, overrides it. A live token that aliases a deprecated one fails the build, so repoint it first.
-2. Point the old token at the new one as an alias where the values match, so the two cannot drift. Not for `typography` or `shadow` tokens: the build cannot alias a whole composite token yet, so copy the value there.
+2. Point the old token at the new one as an alias where the values match, so the two cannot drift. This works for `typography` and `shadow` tokens too: a whole-token alias emits `var()` references to the target (one per longhand for typography).
 3. Keep it for at least one minor release. Release notes list commit subjects only, so the subject carries the news: `feat(tokens): deprecate ink.old in favour of ink.new`.
 4. Remove it in the next major release with a `!` commit whose subject is the migration note: `feat(tokens)!: remove ink.old (use ink.new)`. Put what to search for (`--rt-...`, the Tailwind utility, the JS path) in the PR description.

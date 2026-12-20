@@ -1,0 +1,65 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./data.stories";
+
+<Meta of={Stories} />
+
+# Data primitives: Legend, Swatch and PatternDefs
+
+The key to a chart's groups and the SVG screens its marks are filled with (`DESIGN.md` 14.3, board G6). The eight data inks are one layer shared by every theme, so these work under Overprint, Bands and Gazette alike.
+
+<Canvas of={Stories.States} />
+
+## When to use
+
+- `Legend` whenever a chart has two or more series and does not label each one directly. One entry per series: a swatch and its word.
+- `Swatch` beside a group's name anywhere else: a table row, a tooltip, a summary line. It is decorative, so the name must be in text next to it.
+- `PatternDefs` once per page or per chart that fills SVG marks with screens. Fill each mark with `style={{ fill: screenFill(slot, screen, prefix) }}`; `screenFill(slot)` alone gives the solid ink.
+- Screens mark a sub-group of an ink's family (an ally, say), never a new identity: `hatch` (45°) and `hatch-back` (135°) for two alliances, `cross` and `dots` for more. Past eight groups, the rest fold into `slot="other"`: carbon dots on raised paper.
+
+<Canvas of={Stories.Patterns} />
+
+## When not to use
+
+- Not for status. Inks never carry status or text: Live, Down and Stale are `StatusBadge`.
+- Not for a chart with one series, or one whose bars carry their own labels; the words on the marks are the key.
+- Not for charts that are not about groups (turnout, totals, time): those use press blue and graphite, not the inks.
+
+## Common mistakes
+
+- A swatch with no word beside it. Colour never stands alone.
+- Cycling the slots or skipping one. Slots are used in order, 1 to 8, and the app decides which group gets which slot.
+- A screen on a mark under 12px. Screens need room to read: small marks take the solid ink.
+- Two `PatternDefs` with the same `prefix` on one page: the ids collide. Give each its own.
+
+## Props
+
+<Controls of={Stories.States} />
+
+`Swatch`: `slot` (1 to 8, or `"other"`), `screen` (`"hatch"`, `"hatch-back"`, `"cross"` or `"dots"`), and any SVG attribute. `PatternDefs`: `prefix` (default `"rt-screen"`). `screenFill(slot, screen?, prefix?)` returns the CSS fill.
+
+## States
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | yes | A 14px square on a 16px key, 2px radius, a 1px border in the theme's strong border ink |
+| Hover | not a state | Nothing is interactive |
+| Active | not a state | Nothing is interactive |
+| Focus | not a state | Nothing takes focus |
+| Disabled | not a state | |
+| Loading | not a state | The chart that holds the legend shows its own loading |
+| Error | not a state | The chart shows its own error |
+| Empty | not a state | A legend with no items renders an empty list; leave it out instead |
+
+## Keyboard
+
+None: nothing here takes focus.
+
+## Accessibility
+
+- Role and name: `Legend` is a `ul`, one `li` per series; name it with `aria-label` when the page has more than one. `Swatch` and `PatternDefs` are `aria-hidden` SVGs.
+- Reduced motion: nothing moves.
+- Forced colours: the swatches keep their inks (they are the key to the chart), with a `CanvasText` border; the words follow the system colours.
+
+## Server or client
+
+`Legend`, `PatternDefs` and `screenFill` are server-safe: no directive, usable from a Server Component. `Swatch` is a client component (`"use client"`): it draws its own screen with an id from `useId`, so two swatches never share a pattern id. A Server Component can still render it, and `Legend` does.

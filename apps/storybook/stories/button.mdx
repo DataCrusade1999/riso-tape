@@ -17,6 +17,12 @@ An action on the page: submit a form, open a confirm, pause a stream. It is a `<
 - `deep` only where the live board uses it (Pause, Resume, Copy hostname).
 - `loading` with `loadingLabel` (the in-progress verb, "Saving") while the action runs. The loader is the ink bar; `loader="steps"` and `loader="reels"` are the opt-in looks from board B12.
 
+## In Bands
+
+Under `data-theme="bands"` the default `bar` loader is the band fill: the five bands run along the whole bottom edge, a still 62% fill under reduced motion (`DESIGN.md` 13.4, board B21). `steps` and `reels` stay opt-in. For the one main step of a launch page, use `CallToAction`.
+
+<Canvas of={Stories.Bands} />
+
 ## When not to use
 
 - Navigation to another page: use `Link`. Use `Button asChild` around an `<a>` only when a link must look like an action ("Continue").

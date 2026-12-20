@@ -274,10 +274,13 @@ const Rows = memo(function Rows({ entries, fresh }: { entries: LogEntry[]; fresh
 function Row({ entry, fresh }: { entry: LogEntry; fresh: boolean }): JSX.Element {
   const [open, setOpen] = useState(false);
   const hydrated = useHydrated();
+  // An invalid date would throw in toISOString and take the whole log down, so the row shows a dash instead.
+  const at = new Date(entry.at);
+  const valid = !Number.isNaN(at.getTime());
   return (
     <li className="rt-log__row" data-new={fresh ? "" : undefined} data-open={open ? "" : undefined}>
-      <time className="rt-log__time" dateTime={new Date(entry.at).toISOString()}>
-        {hydrated ? clock(entry.at) : ""}
+      <time className="rt-log__time" dateTime={valid ? at.toISOString() : undefined}>
+        {hydrated ? (valid ? clock(at) : "--:--:--") : ""}
       </time>
       <span className="rt-log__source">{entry.source}</span>
       <span className="rt-log__domain">{entry.domain}</span>

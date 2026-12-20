@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B16. Shard bands, new palette</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-underline-offset:3px}a:hover{text-decoration-thickness:3px}
+@keyframes sheen{from{background-position:160% 0}to{background-position:-60% 0}}
+.sh{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:sheen 4.5s linear infinite}
+.box{position:relative;overflow:hidden;isolation:isolate;border:2px solid #1d2340;border-radius:6px;box-shadow:5px 5px 0 #1d2340;background:#f1f2ee}
+.up{position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #1d2340;border-radius:4px;background:#1d2340;color:#f1f2ee;font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;text-decoration:none;box-shadow:4px 4px 0 #CA1551}
+.btn:focus-visible{outline:3px solid #345995;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.sh{animation:none !important}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2060px; box-sizing: border-box; padding: 56px 64px 64px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 960px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Shard bands, new palette</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">Your five colours cut as shard bands. At full strength, magenta and Nile blue are too dark for navy text, so words there sit on a paper label; the tinted cut takes navy everywhere. Two colours clash with rules recorded today, listed at the bottom.</p>
+  </header>
+
+  <section aria-label="Palette" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{swatches}}" as="s" hint-placeholder-count="5">
+      <div class="box" style="display: flex; flex-direction: column">
+        <div style="height: 96px; border-bottom: 2px solid #1d2340; background: {{s.hex}}"></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px">
+          <span style="font-weight: 800; font-size: 18px">{{s.name}}</span>
+          <span style="font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 15px">{{s.hex}}</span>
+          <span style="font-size: 15px; line-height: 1.4">{{s.text}}</span>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">Six cuts</h2>
+    <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px">
+      <sc-for list="{{cuts}}" as="f" hint-placeholder-count="6">
+        <li class="box" style="display: flex; flex-direction: column">
+          <div style="{{f.swatch}}">
+            <span aria-hidden="true" class="sh"></span>
+            <div class="up" style="{{f.label}}">
+              <span style="font-weight: 800; font-stretch: 75%; font-size: 44px; line-height: 1">Side A, live</span>
+              <span style="font-size: 17px; line-height: 1.45">Blocked 37% of queries in the last hour.</span>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 22px 20px">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+              <span style="display: flex; align-items: center; gap: 10px"><span style="font-weight: 800; font-size: 20px">{{f.name}}</span><sc-if value="{{f.picked}}"><span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px">Picked</span></sc-if></span>
+              <span style="font-weight: 700; font-size: 15px">{{f.contrast}}</span>
+            </div>
+            <p style="margin: 0; font-size: 16px; line-height: 1.45">{{f.use}}</p>
+          </div>
+        </li>
+      </sc-for>
+    </ul>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">On a hero</h2>
+    <div class="box" style="min-height: 300px; padding: 48px 56px; display: flex; align-items: center; background: linear-gradient(118deg,#03CEA4 0 14%,#EAC435 14% 22%,#FB4D3D 22% 40%,#CA1551 40% 47%,#345995 47% 63%,#EAC435 63% 70%,#03CEA4 70% 86%,#FB4D3D 86%)">
+      <span aria-hidden="true" class="sh"></span>
+      <div class="up" style="display: flex; flex-direction: column; gap: 16px; max-width: 620px; padding: 28px 32px; background: #f1f2ee; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+        <h3 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 80px; line-height: .95">Side B is out</h3>
+        <p style="margin: 0; font-size: 20px; line-height: 1.45">Full-strength bands behind a paper label. The label keeps navy at 13.66:1 whatever band sits under it.</p>
+        <div style="display: flex; align-items: center; gap: 24px">
+          <a href="#" class="btn">Play side B</a>
+          <a href="#" style="color: #345995; font-weight: 700; font-size: 17px">Liner notes</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="box" style="display: flex; flex-direction: column; gap: 12px; padding: 24px 28px; border-style: dashed">
+    <h2 class="up" style="margin: 0; font-weight: 800; font-size: 24px">Clashes with today's rules</h2>
+    <ul class="up" style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.45">
+      <li><strong>Neon teal reads as green</strong>, and riso-tape has no green, so OK can't be confused with a colour. Using it means lifting that rule or keeping teal away from status.</li>
+      <li><strong>Coral-red is the failure colour's territory</strong>: red is only for failures and destructive actions. As decoration it would blur that, so Down and errors would need a different cue.</li>
+      <li><strong>Magenta and Nile blue would replace pink and federal blue</strong> as the two inks: a re-brand of the system, not a ground, if you take them past a section.</li>
+    </ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const swatches = [
+      { name: 'Neon teal', hex: '#03CEA4', text: 'Navy 7.59. Reads green.' },
+      { name: 'Coral-red', hex: '#FB4D3D', text: 'Navy 4.56: body text only just.' },
+      { name: 'Gold-yellow', hex: '#EAC435', text: 'Navy 9.11.' },
+      { name: 'Electric magenta', hex: '#CA1551', text: 'Navy fails (2.73); paper 5.00.' },
+      { name: 'Nile blue', hex: '#345995', text: 'Navy fails (2.20); paper 6.21.' }
+    ];
+    const base = 'position:relative;overflow:hidden;isolation:isolate;min-height:210px;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid #1d2340;';
+    const bare = 'display:flex;flex-direction:column;gap:8px';
+    const label = 'display:flex;flex-direction:column;gap:8px;padding:14px 16px;background:#f1f2ee;border:2px solid #1d2340;border-radius:4px';
+    const bands = (c, deg) => 'linear-gradient(' + (deg || 118) + 'deg,' + c[0] + ' 0 14%,' + c[1] + ' 14% 22%,' + c[2] + ' 22% 40%,' + c[3] + ' 40% 47%,' + c[4] + ' 47% 63%,' + c[1] + ' 63% 70%,' + c[0] + ' 70% 86%,' + c[2] + ' 86%)';
+    const C = (name, bg, fg, onLabel, contrast, use) => ({ name, contrast, use, swatch: base + 'color:' + fg + ';background:' + bg, label: onLabel ? label : bare });
+    const full = ['#03CEA4', '#EAC435', '#FB4D3D', '#CA1551', '#345995'];
+    const tint = ['#aae7d8', '#efe4b7', '#f4c0b9', '#e5b0bf', '#b8c4d3'];
+    const cuts = [
+      C('Full bands', bands(full), '#1d2340', true, 'Navy 13.66 on the label', 'All five at full strength. Loudest; words always on a paper label.'),
+      C('Tinted bands', bands(tint), '#1d2340', false, 'Navy 8.26+', 'Each colour 70% toward paper. Text sits straight on it, so it works as a section ground.'),
+      C('Sunset', bands(['#EAC435', '#FB4D3D', '#EAC435', '#CA1551', '#FB4D3D']), '#1d2340', true, 'Navy 13.66 on the label', 'Gold, coral and magenta only: warm, no teal, no blue.'),
+      C('Lagoon', bands(['#03CEA4', '#345995', '#aae7d8', '#345995', '#03CEA4']), '#1d2340', true, 'Navy 13.66 on the label', 'Teal and Nile blue only: cool. Teal is the colour that reads green.'),
+      C('Nile night', 'linear-gradient(118deg,#345995 0 62%,#03CEA4 62% 66%,#EAC435 66% 72%,#FB4D3D 72% 80%,#CA1551 80% 86%,#345995 86%)', '#f1f2ee', false, 'Paper 6.21 on the blue', 'Nile blue ground, the bands only as a stripe on the right. Text on the blue part.'),
+      C('Band rule', 'linear-gradient(#f1f2ee,#f1f2ee) padding-box,' + bands(full, 90) + ' border-box;border-top:16px solid transparent', '#1d2340', false, 'Navy 13.66', 'Paper card, the bands as a 16px rule along the top only. The quietest use.')
+    ];
+    const picked = ['Full bands', 'Nile night', 'Band rule'];
+    cuts.forEach(c => { c.picked = picked.includes(c.name); });
+    return { swatches, cuts };
+  }
+}
+</script>
+</body>
+</html>

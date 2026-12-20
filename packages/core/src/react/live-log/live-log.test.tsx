@@ -30,6 +30,15 @@ describe("LiveLog", () => {
     expect(r!.querySelector(".rt-log__mark")?.getAttribute("aria-hidden")).toBe("true");
   });
 
+  test("an invalid timestamp shows a dash row instead of throwing", () => {
+    const entries = [{ ...make(1)[0]!, id: "bad", at: Number.NaN }, ...make(2)];
+    render(<LiveLog label="Queries" entries={entries} />);
+    const time = rows()[0]!.querySelector(".rt-log__time")!;
+    expect(time.textContent).toBe("--:--:--");
+    expect(time.hasAttribute("datetime")).toBe(false);
+    expect(rows()[1]!.querySelector(".rt-log__time")?.getAttribute("datetime")).toMatch(/^\d{4}-/);
+  });
+
   test("100 entries arriving within one tick give one DOM update", async () => {
     const { advance } = useFakeTimers();
     let entries = make(5);

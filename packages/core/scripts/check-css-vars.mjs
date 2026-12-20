@@ -6,7 +6,10 @@
 //   and in a max-width condition may also be one of those minus 1px;
 // - pink never carries text (DESIGN.md 1 rule 2): no color, -webkit-text-fill-color or caret-color whose
 //   var() chain reaches --rt-ink-pink or --rt-ink-pink-tint (fills, shadows and underlines stay allowed);
-// - there is no green (DESIGN.md 2.1): no colour token with a green hue (#150).
+// - there is no green in Overprint (DESIGN.md 2.1): no colour token with a green hue (#150). Bands
+//   (DESIGN.md 13.3) uses teal for OK and Gazette (DESIGN.md 14.5) has its own palette, so their
+//   primitives (--rt-band-*, --rt-gazette-*) and their [data-theme] blocks are out of scope, as are the
+//   shared data inks (--rt-data-*, DESIGN.md 14.3), which carry data, never status.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,7 +43,9 @@ function reachesPink(value, maps, seen = new Set()) {
 }
 
 function hsl(hex) {
-  const n = hex.length === 4 ? [...hex.slice(1)].map((c) => parseInt(c + c, 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  // #rgb and #rgba use one digit per channel, #rrggbb and #rrggbbaa two; alpha is ignored.
+  const short = hex.length === 4 || hex.length === 5;
+  const n = short ? [...hex.slice(1, 4)].map((c) => parseInt(c + c, 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const [r, g, b] = n.map((v) => v / 255);
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
@@ -52,10 +57,14 @@ function hsl(hex) {
   return { h: (h + 360) % 360, s, l };
 }
 
-/** Colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
+const THEME_BLOCK = /\[data-theme=["']?(?:bands|gazette)["']?\]\s*\{[^}]*\}/g;
+const isThemeToken = (name) => ["--rt-band-", "--rt-gazette-", "--rt-data-"].some((p) => name.startsWith(p));
+
+/** Overprint colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */
 export function greenTokens(tokenCss) {
   const out = [];
-  for (const [, name, hex] of stripComments(tokenCss).matchAll(/(--[\w-]+)\s*:\s*(#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b)/g)) {
+  for (const [, name, hex] of stripComments(tokenCss).replace(THEME_BLOCK, "").matchAll(/(--[\w-]+)\s*:\s*(#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b)/g)) {
+    if (isThemeToken(name)) continue;
     const { h, s, l } = hsl(hex);
     if (h >= 90 && h <= 160 && s >= 0.15 && l < 0.95) out.push(`${name}: ${hex} is green (hue ${Math.round(h)}°); DESIGN.md 2.1 has no green`);
   }

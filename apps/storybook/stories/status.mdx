@@ -19,6 +19,14 @@ import * as Stories from "./status.stories";
 
 <Canvas of={Stories.Live} />
 
+## In Bands
+
+Under `data-theme="bands"` (`DESIGN.md` 13.4, board B21) Live is a teal fill with a navy word and a tick, Down is coral with a navy word and a square, Paused and Cached are Nile outlines, Stale a dotted navy outline; badges are pills. `LiveStatusBadge` with `heartbeat` keeps its beating dot, navy on the teal. `sticker` tilts a badge with a hard shadow, for launch and onboarding pages, not dashboards. It never moves.
+
+<Canvas of={Stories.Bands} />
+
+<Canvas of={Stories.Sticker} />
+
 ## When not to use
 
 - Don't use `LiveStatusBadge` with `announce` for a badge that never changes: a static `StatusBadge` has no role.

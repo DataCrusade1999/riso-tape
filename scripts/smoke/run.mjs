@@ -31,6 +31,10 @@ const run = (cmd, args) => {
   execFileSync(cmd, args, { cwd: dir, stdio: "inherit", shell: process.platform === "win32" });
 };
 
+// Each app's own package-lock.json pins the app's graph (#174): npm ci installs exactly that,
+// then the tarball is added on top. The package's own dependency ranges (radix-ui) still
+// resolve fresh, as they do for a consumer, so the smoke sees what a new install gets.
+run("npm", ["ci", "--no-audit", "--no-fund"]);
 run("npm", ["install", "--no-audit", "--no-fund", tarball]);
 run("npm", ["run", "build"]);
 run("npx", ["tsc", "--noEmit"]);

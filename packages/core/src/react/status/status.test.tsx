@@ -1,6 +1,6 @@
 // StatusBadge, LiveStatusBadge, deriveStatus, Chip, FilterChip and Heartbeat (plan 3.7, 3.8,
 // 3.17; batch 4).
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { StrictMode } from "react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -49,6 +49,20 @@ describe("StatusBadge", () => {
     expect(new Set(shapes).size).toBe(STATUSES.length);
   });
 
+  test("Live carries both the dot and the Bands tick, the CSS shows one per theme", () => {
+    const { container } = render(<StatusBadge status="live" />);
+    expect(container.querySelector(".rt-glyph-dot")).not.toBeNull();
+    expect(container.querySelector(".rt-glyph-tick")).not.toBeNull();
+  });
+
+  test("sticker sets data-sticker, off by default", async () => {
+    const { container, rerender } = render(<StatusBadge status="down" />);
+    expect(container.querySelector(".rt-status")!.hasAttribute("data-sticker")).toBe(false);
+    rerender(<StatusBadge status="down" sticker />);
+    expect(container.querySelector(".rt-status")!.hasAttribute("data-sticker")).toBe(true);
+    await expectNoA11yViolations(container);
+  });
+
   test("label replaces the word (Stale with its age); size chip", () => {
     const { container } = render(<StatusBadge status="stale" label="Stale, 3 min" size="chip" />);
     const badge = container.querySelector(".rt-status")!;
@@ -91,6 +105,19 @@ describe("LiveStatusBadge", () => {
     expect(region.textContent).toBe("Live");
   });
 
+  test("announce: changing announceEveryMs while a word waits still speaks it", async () => {
+    const { advance } = useFakeTimers();
+    const { rerender } = render(<LiveStatusBadge status="live" announce announceEveryMs={10_000} />);
+    const region = screen.getByRole("status");
+    rerender(<LiveStatusBadge status="stale" announce announceEveryMs={10_000} />);
+    await advance(0);
+    rerender(<LiveStatusBadge status="down" announce announceEveryMs={10_000} />);
+    await advance(1000);
+    rerender(<LiveStatusBadge status="down" announce announceEveryMs={5000} />);
+    await advance(4000);
+    expect(region.textContent).toBe("Down");
+  });
+
   test("announce stays silent on mount under StrictMode's replayed effects", async () => {
     const { advance } = useFakeTimers();
     render(
@@ -129,6 +156,21 @@ describe("LiveStatusBadge", () => {
     await advance(500);
     rerender(<LiveStatusBadge status="live" heartbeat reportKey={4} />);
     expect(dot().getAttribute("data-beat")).toBe("b");
+  });
+
+  test("heartbeat: the beat clears once its animation ends, so nothing can replay it", async () => {
+    const { advance } = useFakeTimers();
+    const { container, rerender } = render(<LiveStatusBadge status="live" heartbeat reportKey={1} />);
+    const dot = () => container.querySelector(".rt-beat-dot")!;
+    rerender(<LiveStatusBadge status="live" heartbeat reportKey={2} />);
+    expect(dot().getAttribute("data-beat")).toBe("a");
+    act(() => {
+      dot().dispatchEvent(new Event("animationend"));
+    });
+    expect(dot().hasAttribute("data-beat")).toBe(false);
+    await advance(600);
+    rerender(<LiveStatusBadge status="live" heartbeat reportKey={3} />);
+    expect(dot().getAttribute("data-beat")).toBe("a");
   });
 
   test("heartbeat applies to Live only", () => {

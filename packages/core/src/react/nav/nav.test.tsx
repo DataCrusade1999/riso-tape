@@ -1,0 +1,130 @@
+// SkipLink, SiteHeader, Footer and BottomBar (plan 3.21, batch 10).
+import { act, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { ComponentProps } from "react";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { expectNoA11yViolations } from "../../../test/react/axe";
+import { expectCleanHydration } from "../../../test/react/ssr";
+import { BottomBar } from "./bottom-bar";
+import { Footer } from "./footer";
+import type { NavItem } from "./nav-item";
+import { SiteHeader } from "./site-header";
+import { SkipLink } from "./skip-link";
+
+const ITEMS: [NavItem, NavItem, NavItem] = [
+  { label: "Home", href: "/", current: true },
+  { label: "Tools", href: "/tools" },
+  { label: "Writing", href: "/writing" },
+];
+
+describe("SkipLink", () => {
+  test("links to the target with a default label", async () => {
+    const { container } = render(
+      <>
+        <SkipLink targetId="main" />
+        <main id="main">Body</main>
+      </>,
+    );
+    const link = screen.getByRole("link", { name: "Skip to content" });
+    expect(link.getAttribute("href")).toBe("#main");
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("SiteHeader", () => {
+  test("a banner with one Primary nav, the current page marked, and the search node", async () => {
+    const { container } = render(<SiteHeader wordmark="Your Name" wordmarkHref="/" items={ITEMS} search={<button type="button">Search</button>} />);
+    expect(screen.getByRole("banner")).toBeTruthy();
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    expect(nav.querySelectorAll("a")).toHaveLength(3);
+    expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("link", { name: "Tools" }).hasAttribute("aria-current")).toBe(false);
+    expect(screen.getByRole("button", { name: "Search" })).toBeTruthy();
+    await expectNoA11yViolations(container);
+  });
+
+  test("linkComponent renders every link", () => {
+    const Custom = (props: ComponentProps<"a">) => <a data-custom="" {...props} />;
+    const { container } = render(<SiteHeader wordmark="W" wordmarkHref="/" items={ITEMS} linkComponent={Custom} />);
+    expect(container.querySelectorAll("a[data-custom]")).toHaveLength(4);
+  });
+
+  test("hydrates cleanly", async () => {
+    const { unmount } = await expectCleanHydration(<SiteHeader wordmark="W" wordmarkHref="/" items={ITEMS} />);
+    unmount();
+  });
+});
+
+describe("Footer", () => {
+  test("contentinfo with links; external ones get rel and the glyph", async () => {
+    const { container } = render(
+      <Footer
+        wordmark="Your Name"
+        links={[
+          { label: "Source", href: "https://example.com", external: true },
+          { label: "Writing", href: "/writing" },
+        ]}
+        note="MIT licence"
+      />,
+    );
+    expect(screen.getByRole("contentinfo")).toBeTruthy();
+    const ext = screen.getByRole("link", { name: "Source" });
+    expect(ext.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(ext.querySelector("svg[aria-hidden='true']")).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Writing" }).hasAttribute("rel")).toBe(false);
+    expect(screen.getByText("MIT licence")).toBeTruthy();
+    await expectNoA11yViolations(container);
+  });
+
+  test("hydrates cleanly", async () => {
+    const { unmount } = await expectCleanHydration(<Footer wordmark="W" links={[{ label: "A", href: "/a" }]} />);
+    unmount();
+  });
+});
+
+describe("BottomBar", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  test("a Primary nav of slots, current marked, search slot calls onOpen", async () => {
+    const onOpen = vi.fn();
+    const { container } = render(<BottomBar items={ITEMS} search={{ onOpen }} />);
+    expect(screen.getByRole("navigation", { name: "Primary" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe("page");
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(onOpen).toHaveBeenCalledOnce();
+    await expectNoA11yViolations(container);
+  });
+
+  test("marks body while mounted", () => {
+    const { unmount } = render(<BottomBar items={[ITEMS[0]]} />);
+    expect(document.body.getAttribute("data-bottom-bar")).toBe("true");
+    unmount();
+    expect(document.body.hasAttribute("data-bottom-bar")).toBe(false);
+  });
+
+  test("hides while the visual viewport shrinks by more than 150px (the keyboard)", () => {
+    const listeners: (() => void)[] = [];
+    const vv = { height: window.innerHeight, addEventListener: (_: string, f: () => void) => listeners.push(f), removeEventListener: () => {} };
+    vi.stubGlobal("visualViewport", vv);
+    render(<BottomBar items={[ITEMS[0]]} />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    expect(nav.hasAttribute("hidden")).toBe(false);
+    act(() => {
+      vv.height = window.innerHeight - 300;
+      for (const f of listeners) f();
+    });
+    expect(nav.hasAttribute("hidden")).toBe(true);
+    act(() => {
+      vv.height = window.innerHeight - 100;
+      for (const f of listeners) f();
+    });
+    expect(nav.hasAttribute("hidden")).toBe(false);
+  });
+
+  test("hydrates cleanly", async () => {
+    const { unmount } = await expectCleanHydration(<BottomBar items={[ITEMS[0], ITEMS[1]]} />);
+    unmount();
+  });
+});

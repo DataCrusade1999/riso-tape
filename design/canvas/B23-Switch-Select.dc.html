@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B23. Switch and Select list</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap">
+<style>
+body{margin:0;background:#f1f2ee}
+button:focus-visible{outline:3px solid #1d2340;outline-offset:4px}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 2080px; box-sizing: border-box; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 56px">
+
+  <span style="display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 14px; line-height: 1; position: absolute; top: 0; right: 0; z-index: 60; border-radius: 0 0 0 6px">Picked</span>
+  <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; border-bottom: 3px solid #0078bf; padding-bottom: 20px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-variation-settings: 'opsz' 96; font-size: 72px; line-height: 0.9">Switch and Select list</h1>
+    <p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.5">The two form controls Tool screens need (#96). On and off must differ by more than colour, so every switch shows a word or a glyph. Picked (2026-12-12): switch C, square with the word beside; list B, the navy row; the native picker on phones. The others ship as opt-ins.</p>
+  </header>
+
+  <section aria-labelledby="h-switch">
+    <h2 id="h-switch" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Switch: three looks, every state</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">Track 64 by 32, a 44 px hit area with the label. Focus is the one 3 px navy ring at a 4 px offset. Disabled is dashed and dim (5.6:1), as on buttons.</p>
+    <div style="display: grid; grid-template-columns: 260px repeat(5, 1fr); gap: 28px 20px; align-items: center">
+      <span></span>
+      <span style="font-size: 16px; font-weight: 700; color: #00558a">Off</span>
+      <span style="font-size: 16px; font-weight: 700; color: #00558a">On</span>
+      <span style="font-size: 16px; font-weight: 700; color: #00558a">Focus, on</span>
+      <span style="font-size: 16px; font-weight: 700; color: #00558a">Disabled, off</span>
+      <span style="font-size: 16px; font-weight: 700; color: #00558a">Disabled, on</span>
+
+      <span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px">A. Word in the track</strong><span style="font-size: 14px; color: #00558a; line-height: 1.4">On and Off written inside, navy when on.</span></span>
+      <span style="display: inline-flex; align-items: center; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #f1f2ee; padding: 0 4px; gap: 4px"><span style="width: 22px; height: 22px; border-radius: 50%; background: #1d2340"></span><span style="font-size: 13px; font-weight: 800">Off</span></span>
+      <span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #1d2340; color: #f1f2ee; padding: 0 4px; gap: 6px"><span style="font-size: 13px; font-weight: 800">On</span><span style="width: 22px; height: 22px; border-radius: 50%; background: #f1f2ee"></span></span>
+      <span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #1d2340; color: #f1f2ee; padding: 0 4px; gap: 6px; outline: 3px solid #1d2340; outline-offset: 4px"><span style="font-size: 13px; font-weight: 800">On</span><span style="width: 22px; height: 22px; border-radius: 50%; background: #f1f2ee"></span></span>
+      <span style="display: inline-flex; align-items: center; width: 64px; height: 32px; box-sizing: border-box; border: 2px dashed #5a6075; border-radius: 16px; background: #f1f2ee; color: #5a6075; padding: 0 4px; gap: 4px"><span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5a6075"></span><span style="font-size: 13px; font-weight: 800">Off</span></span>
+      <span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px dashed #5a6075; border-radius: 16px; background: #e6e8e2; color: #5a6075; padding: 0 4px; gap: 6px"><span style="font-size: 13px; font-weight: 800">On</span><span style="width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5a6075; background: #5a6075"></span></span>
+
+      <span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px">B. Glyph in the knob</strong><span style="font-size: 14px; color: #00558a; line-height: 1.4">A dash when off, a check when on; blue track, pink shadow when on.</span></span>
+      <span style="display: inline-flex; align-items: center; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #e6e8e2; padding: 0 3px"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #1d2340; background: #f1f2ee; display: grid; place-items: center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5h6" stroke="#1d2340" stroke-width="2.5"/></svg></span></span>
+      <span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #0078bf; padding: 0 3px; box-shadow: 3px 3px 0 #ff48b0"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #1d2340; background: #f1f2ee; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span></span>
+      <span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #0078bf; padding: 0 3px; box-shadow: 3px 3px 0 #ff48b0; outline: 3px solid #1d2340; outline-offset: 4px"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #1d2340; background: #f1f2ee; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span></span>
+      <span style="display: inline-flex; align-items: center; width: 64px; height: 32px; box-sizing: border-box; border: 2px dashed #5a6075; border-radius: 16px; background: #f1f2ee; padding: 0 3px"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5a6075; display: grid; place-items: center"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5h6" stroke="#5a6075" stroke-width="2.5"/></svg></span></span>
+      <span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px dashed #5a6075; border-radius: 16px; background: #e6e8e2; padding: 0 3px"><span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5a6075; background: #f1f2ee; display: grid; place-items: center"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#5a6075" stroke-width="2.5"/></svg></span></span>
+
+      <span style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 20px"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; background: #1d2340; color: #f1f2ee; font-weight: 800; font-size: 14px; border-radius: 6px; vertical-align: middle">Picked</span>C. Square, word beside</strong><span style="font-size: 14px; color: #00558a; line-height: 1.4">Printed-form corners; the state word sits next to the track.</span></span>
+      <span style="display: inline-flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; width: 56px; height: 28px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 4px; background: #f1f2ee; padding: 0 3px"><span style="width: 20px; height: 20px; border-radius: 2px; background: #1d2340"></span></span><span style="font-size: 16px; font-weight: 700">Off</span></span>
+      <span style="display: inline-flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 56px; height: 28px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 4px; background: #1d2340; padding: 0 3px; box-shadow: 3px 3px 0 #ff48b0"><span style="width: 20px; height: 20px; border-radius: 2px; background: #f1f2ee"></span></span><span style="font-size: 16px; font-weight: 800">On</span></span>
+      <span style="display: inline-flex; gap: 10px; align-items: center"><span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 56px; height: 28px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 4px; background: #1d2340; padding: 0 3px; box-shadow: 3px 3px 0 #ff48b0; outline: 3px solid #1d2340; outline-offset: 4px"><span style="width: 20px; height: 20px; border-radius: 2px; background: #f1f2ee"></span></span><span style="font-size: 16px; font-weight: 800">On</span></span>
+      <span style="display: inline-flex; gap: 10px; align-items: center; color: #5a6075"><span style="display: inline-flex; align-items: center; width: 56px; height: 28px; box-sizing: border-box; border: 2px dashed #5a6075; border-radius: 4px; padding: 0 3px"><span style="width: 20px; height: 20px; box-sizing: border-box; border-radius: 2px; border: 2px solid #5a6075"></span></span><span style="font-size: 16px; font-weight: 700">Off</span></span>
+      <span style="display: inline-flex; gap: 10px; align-items: center; color: #5a6075"><span style="display: inline-flex; align-items: center; justify-content: flex-end; width: 56px; height: 28px; box-sizing: border-box; border: 2px dashed #5a6075; border-radius: 4px; background: #e6e8e2; padding: 0 3px"><span style="width: 20px; height: 20px; border-radius: 2px; background: #5a6075"></span></span><span style="font-size: 16px; font-weight: 700">On</span></span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border: 2px solid #1d2340; border-radius: 6px">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 700">Autoplay next loop</span><span style="font-size: 14px; color: #00558a">Starts the next loop when one ends.</span></span>
+        <button type="button" role="switch" aria-checked="true" aria-label="Autoplay next loop" style="flex: none; display: inline-flex; align-items: center; justify-content: flex-end; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #1d2340; color: #f1f2ee; padding: 0 4px; gap: 6px; font: 800 13px 'Bricolage Grotesque', sans-serif; cursor: pointer"><span>On</span><span style="width: 22px; height: 22px; border-radius: 50%; background: #f1f2ee"></span></button>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px; border: 2px solid #1d2340; border-radius: 6px">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 700">Show cached copies</span><span style="font-size: 14px; color: #00558a">Saved copies when a source is down.</span></span>
+        <button type="button" role="switch" aria-checked="false" aria-label="Show cached copies" style="flex: none; display: inline-flex; align-items: center; width: 64px; height: 32px; box-sizing: border-box; border: 2px solid #1d2340; border-radius: 16px; background: #f1f2ee; color: #1d2340; padding: 0 4px; gap: 4px; font: 800 13px 'Bricolage Grotesque', sans-serif; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #1d2340"></span><span>Off</span></button>
+      </div>
+      <p style="margin: 0; font-size: 16px; line-height: 1.5">In a settings row (drawn with A): label and help on the left, switch on the right, the whole row is the hit area. A switch acts at once; it never waits for a Save button.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-select">
+    <h2 id="h-select" style="margin: 0 0 8px; font-weight: 800; font-size: 32px; font-stretch: 75%">Select list, desktop</h2>
+    <p style="margin: 0 0 24px; font-size: 16px; color: #00558a">A button that opens a list under it (Radix Select). Arrow keys move, typing jumps, Enter picks, Escape closes. Two looks for the row under the pointer or keys.</p>
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; align-items: start; margin-bottom: 40px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 700">Rest</span>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 700">Hover</span>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 3px 3px 0 #0078bf; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 700">Focus</span>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; outline: 3px solid #1d2340; outline-offset: 4px; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 700">Disabled</span>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px dashed #5a6075; border-radius: 6px; background: #f1f2ee; color: #5a6075; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="#5a6075" stroke-width="2.5"/></svg></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 16px; font-weight: 700">Error</span>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; color: #00558a; font-size: 16px; font-weight: 700">Pick a range<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span>
+        <span style="display: inline-flex; gap: 6px; align-items: center; align-self: flex-start; padding: 2px 10px; border-radius: 6px; background: #f56a76; font-size: 14px; font-weight: 700"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 15 14.5H1z" fill="#1d2340"/></svg>Choose a range first.</span></div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: start">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <strong style="font-size: 20px">A. Pink tint and a navy bar</strong>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span>
+        <div style="display: flex; flex-direction: column; padding: 6px 0; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 4px 4px 0 #0078bf">
+          <span style="padding: 6px 14px 4px; font-size: 14px; font-weight: 700; color: #00558a">Recent</span>
+          <span style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; font-size: 16px">Last hour</span>
+          <span style="display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 14px; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span>
+          <span style="display: flex; align-items: center; min-height: 40px; padding: 0 14px 0 8px; font-size: 16px; background: #ffd6ec; border-left: 6px solid #1d2340">Last 7 days</span>
+          <span style="display: flex; align-items: center; min-height: 40px; padding: 0 14px; font-size: 16px">Last 30 days</span>
+          <span style="display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 14px; font-size: 16px; color: #5a6075; text-decoration: line-through">Custom range<span style="font-size: 14px; text-decoration: none">Not available</span></span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #00558a; line-height: 1.4">Matches the CommandBar row. The picked row has a check; the active row a pink tint and a 6 px navy bar, so it never relies on the pink.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <strong style="font-size: 20px"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; background: #1d2340; color: #f1f2ee; font-weight: 800; font-size: 14px; border-radius: 6px; vertical-align: middle">Picked</span>B. Navy row</strong>
+        <span style="display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 9l4-4 4 4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span>
+        <div style="display: flex; flex-direction: column; padding: 6px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; box-shadow: 4px 4px 0 #0078bf">
+          <span style="padding: 6px 8px 4px; font-size: 14px; font-weight: 700; color: #00558a">Recent</span>
+          <span style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; font-size: 16px">Last hour</span>
+          <span style="display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 8px; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span>
+          <span style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; font-size: 16px; background: #1d2340; color: #f1f2ee; border-radius: 4px">Last 7 days</span>
+          <span style="display: flex; align-items: center; min-height: 40px; padding: 0 8px; font-size: 16px">Last 30 days</span>
+          <span style="display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 8px; font-size: 16px; color: #5a6075; text-decoration: line-through">Custom range<span style="font-size: 14px; text-decoration: none">Not available</span></span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #00558a; line-height: 1.4">The active row turns navy with paper text, like the Done toast. Strongest in forced colours and on dim screens.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <strong style="font-size: 20px"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; background: #1d2340; color: #f1f2ee; font-weight: 800; font-size: 14px; border-radius: 6px; vertical-align: middle">Picked</span>Phone: the phone's own picker</strong>
+        <div aria-hidden="true" style="position: relative; height: 420px; border: 2px solid #1d2340; border-radius: 28px; background: #e6e8e2; padding: 56px 16px 0">
+          <span style="display: block; margin-bottom: 6px; font-size: 15px; font-weight: 700">Range</span>
+          <span style="display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 12px 0 14px; border: 2px solid #1d2340; border-radius: 6px; background: #f1f2ee; outline: 3px solid #1d2340; outline-offset: 4px; font-size: 16px; font-weight: 700">Today<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="#1d2340" stroke-width="2.5"/></svg></span>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 190px; border-top: 2px solid #5a6075; border-radius: 0 0 26px 26px; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #5a6075; font-family: system-ui, sans-serif">
+            <span style="font-size: 15px">Last hour</span>
+            <span style="font-size: 18px; color: #1d2340; font-weight: 600">Today</span>
+            <span style="font-size: 15px">Last 7 days</span>
+            <span style="font-size: 13px">Drawn by the phone, not by us</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #00558a; line-height: 1.4">Under 768 px a native select: we style only the trigger, 48 px tall; the phone draws its own wheel or sheet, which people already know and which works with every screen reader.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

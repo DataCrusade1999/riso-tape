@@ -1,0 +1,45 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./states.stories";
+
+<Meta of={Stories} />
+
+# Counter, EmptyState, ErrorState and OfflineBar
+
+Plan 3.17 and 3.20.
+
+## Counter
+
+<Canvas of={Stories.Counters} />
+
+- Put counters in a `CounterGroup` (a `dl`): each counter is a `dt` label and a `dd` value.
+- Changed digits roll over 300ms in clipped columns (transform only). Reserve the width with `widthCh` so nothing shifts as the number grows.
+- Zero is a value; `null` shows an en dash with the `reason` as visible text.
+- A delta is text ("+12 in the last minute"), never a colour alone.
+- Not a live region: a counter that changes every second would talk over everything. Announce what matters elsewhere.
+- `variant="readout"` uses Sixtyfour at the data sizes, static (the animated readout is not built).
+
+<Canvas of={Stories.Readouts} />
+
+## EmptyState
+
+<Canvas of={Stories.Empty} />
+
+Say what is missing, one sentence on why, and one primary action. Don't use it for an error.
+
+## ErrorState
+
+<Canvas of={Stories.Error} />
+
+- Plain words that blame no one, then what to do: Try again, a link home, and an error code with Copy details.
+- It focuses its heading once on mount (`focusOnMount`), so a screen reader reads it; the heading keeps its heading role.
+- `variant="not-found"` uses the same layout without red.
+
+<Canvas of={Stories.NotFound} />
+
+Not built yet: the phone "Details" sheet for the code (waits for Dialog) and the opt-in display-face splash.
+
+## OfflineBar
+
+<Canvas of={Stories.Offline} />
+
+A persistent sunk-paper bar, a status region. On phones it sits above the BottomBar, never under it.

@@ -1,0 +1,40 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./cta.stories";
+
+<Meta of={Stories} />
+
+# CallToAction
+
+The big button for the one main step of a launch or onboarding page (`DESIGN.md` 13.4, boards B18 and B19). It lifts on hover and presses into a two-layer hard shadow, coral then teal in Bands. Client component.
+
+<Canvas of={Stories.Bands} />
+
+## When to use
+
+- One per screen, for the step the page exists for: "Start free", "Get the kit". Use `Button` for everything else.
+- `look`: `lift` (default); opt-in `nudge` (three nudges after it appears), `sheen` (a light sheen crosses three times, and on hover), `slide` (the bands slide in under the label on hover), `arrow`, `cycle` (the shadow colours cycle while hovered) and `split` (label and arrow tip).
+- `sticker`: a short word on a gold pill on the top corner, tilted 9 degrees; it wiggles twice on hover.
+- `tone="magenta"` for a second colour on a page that already uses ultraviolet.
+- `asChild` to render a link (`a` or a router link) with the look.
+
+## States (B19)
+
+`state="loading"` presses the button in, swaps the label for `loadingLabel` and fills a band bar along the bottom edge. Pass `progress` (0 to 100) when you know it: the bar fills to it and the percentage shows. Without it the bands run. Clicks are ignored while it loads. `done` shows `doneLabel` with a tick; `failed` turns coral with `failedLabel` and a triangle. Each change is announced through a polite status region.
+
+<Canvas of={Stories.Loading} />
+
+Under reduced motion nothing moves: no lift, press, wiggle or sweep, and an unknown bar is a still 62% fill.
+
+## When not to use
+
+- Don't put two on one screen, or use one inside a form row or a toolbar.
+- Don't put text on the bands or the sticker other than its one short word.
+- Don't rely on the colour for the result: done has a tick and a word, failed a triangle and a word.
+
+## In Overprint
+
+It takes the theme's roles: ultraviolet becomes the primary fill, the shadow is blue then pink, the bar is blue and pink. No green.
+
+<Canvas of={Stories.Overprint} />
+
+<Controls />

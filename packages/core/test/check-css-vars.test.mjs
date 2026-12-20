@@ -15,6 +15,16 @@ const tokenCss = `:root {
 const groundsCss = `:root { --rt-ground-blend: multiply; }`;
 const run = (files) => checkCssVars({ files, tokenCss, groundsCss });
 
+describe("greenTokens with alpha hex (#155)", () => {
+  test("8- and 4-digit greens are caught; alpha is ignored", () => {
+    const css = ":root { --rt-ink-a: #00ff0080; --rt-ink-b: #0f08; --rt-ink-c: #ff48b0cc; }";
+    const found = greenTokens(css);
+    expect(found).toHaveLength(2);
+    expect(found[0]).toMatch(/--rt-ink-a/);
+    expect(found[1]).toMatch(/--rt-ink-b/);
+  });
+});
+
 describe("checkCssVars", () => {
   test("passes tokens, grounds variables, the consumer input and declared privates", () => {
     expect(
@@ -103,6 +113,24 @@ describe("there is no green", () => {
   test("passes the riso inks, greys and near-whites", () => {
     expect(greenTokens(tokenCss)).toEqual([]);
     expect(greenTokens(":root { --a: #0078bf; --b: #f56a76; --c: #f1f2ee; --d: #91c1db; --e: #5a6075; }")).toEqual([]);
+  });
+
+  test("leaves Bands alone: its primitives and its theme block may be green", () => {
+    const green = "#2e9e4f";
+    expect(greenTokens(`:root { --rt-band-teal: #03cea4; --rt-band-ok: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="bands"] { --rt-color-state-ok: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="bands"] { --a: #fff; }\n:root { --rt-ink-ok: ${green}; }`)).toHaveLength(1);
+  });
+
+  test("leaves the shared data inks alone: they carry data, never status", () => {
+    expect(greenTokens(":root { --rt-data-ink-green: #519d5e; }")).toEqual([]);
+  });
+
+  test("leaves Gazette alone: its primitives and its theme block are its own palette", () => {
+    const green = "#2e9e4f";
+    expect(greenTokens(`:root { --rt-gazette-green: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="gazette"] { --rt-color-state-ok: ${green}; }`)).toEqual([]);
+    expect(greenTokens(`[data-theme="gazette"] { --a: #fff; }\n:root { --rt-ink-ok: ${green}; }`)).toHaveLength(1);
   });
 
   test("fails checkCssVars when tokens.css has a green token", () => {

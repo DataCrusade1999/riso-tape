@@ -162,6 +162,17 @@
     mix-blend-mode: multiply;
   }
 
+  /* Gazette (DESIGN.md 14.5): no pink, so the blocked mark is a press-blue square with a carbon
+     square inside, flat; the empty and loading dither is graphite. */
+  :where([data-theme="gazette"]) .rt-log__mark {
+    background-color: var(--rt-color-state-live);
+  }
+
+  :where([data-theme="gazette"]) .rt-log__mark::after {
+    background-color: var(--rt-color-border-strong);
+    mix-blend-mode: normal;
+  }
+
   .rt-log__empty,
   .rt-log__skeleton {
     box-sizing: border-box;
@@ -173,6 +184,11 @@
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
     font-size: 18px;
     font-weight: 700;
+  }
+
+  :where([data-theme="gazette"]) .rt-log__empty,
+  :where([data-theme="gazette"]) .rt-log__skeleton {
+    background-image: radial-gradient(var(--rt-color-border-row) 1px, transparent 1.5px);
   }
 
   .rt-log__empty {

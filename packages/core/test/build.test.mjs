@@ -8,7 +8,7 @@ import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
 import { FACES } from "../scripts/build-fonts.mjs";
-import { cssValue, isDark, leaves, loadTokens, resolveValue, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
+import { cssValue, isDark, leaves, loadTokens, resolveValue, themeOf, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 const dist = (p) => join(PKG, "dist", p);
@@ -29,6 +29,8 @@ const declsOf = (selector) => {
 };
 const light = declsOf(":root");
 const dark = declsOf('[data-theme="dark"]');
+const bands = declsOf('[data-theme="bands"]');
+const gazette = declsOf('[data-theme="gazette"]');
 
 const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
 const namesFor = ({ path, type }) =>
@@ -106,16 +108,27 @@ describe("css/tokens.css", () => {
     expect(tokensCssRoot.nodes.length).toBeGreaterThan(0);
   });
 
-  it("declares every token, light ones in :root and dark roles in [data-theme=dark]", () => {
+  it("declares every token, light ones in :root and dark, bands and gazette roles in their [data-theme] blocks", () => {
     for (const t of all) {
-      const target = isDark(t.path) ? dark : light;
+      const target = { dark, bands, gazette }[themeOf(t.path)] ?? light;
       for (const name of namesFor(t)) expect(target.has(name), `${t.path.join(".")} -> ${name}`).toBe(true);
     }
   });
 
   it("declares nothing that is not a token", () => {
     const expected = new Set(all.flatMap(namesFor));
-    for (const name of [...light.keys(), ...dark.keys()]) expect(expected.has(name), name).toBe(true);
+    for (const name of [...light.keys(), ...dark.keys(), ...bands.keys(), ...gazette.keys()]) expect(expected.has(name), name).toBe(true);
+  });
+
+  it("gives bands exactly the light roles, under the same names", () => {
+    const lightRoles = all.filter((t) => themeOf(t.path) === "light").map((t) => varName(t.path)).sort();
+    expect([...bands.keys()].sort()).toEqual(lightRoles);
+  });
+
+  it("gives gazette exactly the light roles, under the same names, from the gazette, ground, ink and data tokens", () => {
+    const lightRoles = all.filter((t) => themeOf(t.path) === "light").map((t) => varName(t.path)).sort();
+    expect([...gazette.keys()].sort()).toEqual(lightRoles);
+    for (const [name, value] of gazette) expect(value, name).toMatch(/^var\(--rt-(gazette|ground-gazette|ink|data)-/);
   });
 
   it("gives dark roles the same names as the light roles they override", () => {
@@ -188,6 +201,46 @@ describe("css/grounds.css", () => {
     expect(r.selectors).toContain('[data-rt-ground="paper"]');
     for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
     for (const d of r.nodes) if (d.prop !== "--rt-ground-blend") expect(d.value).toMatch(/^var\(--rt-ground-paper-/);
+  });
+
+  it("draws each Bands ground's pattern from band and ink tokens only, one size and position per layer", () => {
+    const bandsGrounds = grounds.filter((n) => tree.ground[n].surface.$extensions?.["riso-tape"]?.theme === "bands");
+    expect(bandsGrounds).toEqual(["aurora", "lilac-pop", "tangerine", "ultraviolet", "holo", "stripes"]);
+    for (const name of bandsGrounds) {
+      const decls = new Map(rule(`[data-rt-ground="${name}"]`).nodes.filter((n) => n.type === "decl").map((d) => [d.prop, d.value]));
+      const image = decls.get("background-image");
+      expect(image, name).toMatch(/gradient\(/);
+      expect(image, name).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+      for (const [, v] of image.matchAll(/var\((--[\w-]+)\)/g)) expect(v, `${name}: ${v}`).toMatch(/^--rt-(band|ink|paper)-/);
+      const layers = image.split(/,\s*(?=(?:repeating-)?(?:radial|linear)-gradient)/).length;
+      for (const prop of ["background-size", "background-position"]) {
+        if (decls.has(prop)) expect(decls.get(prop).split(/,\s*/), `${name} ${prop}`).toHaveLength(layers);
+      }
+    }
+  });
+
+  it("draws the split fountain from gazette tokens only, mixed in OKLab", () => {
+    const gazetteGrounds = grounds.filter((n) => tree.ground[n].surface.$extensions?.["riso-tape"]?.theme === "gazette");
+    expect(gazetteGrounds).toEqual(["gazette", "split-fountain"]);
+    const image = rule('[data-rt-ground="split-fountain"]').nodes.find((d) => d.prop === "background-image").value;
+    expect(image).toMatch(/^linear-gradient\(in oklab /);
+    expect(image).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+    for (const [, v] of image.matchAll(/var\((--[\w-]+)\)/g)) expect(v).toMatch(/^--rt-gazette-/);
+  });
+
+  it("sets the page colour in one token: the Gazette page role follows the gazette ground", () => {
+    expect(tree.color.gazette.surface.page.$value).toBe("{ground.gazette.surface}");
+    expect(resolveValue(tree, "color.gazette.surface.page")).toBe(resolveValue(tree, "ground.gazette.surface"));
+  });
+
+  it("under Gazette, points the default ground and every label at the Gazette roles, not paper and navy", () => {
+    const r = rule('[data-theme="gazette"]');
+    expect(r?.selectors).toEqual(['[data-theme="gazette"]', '[data-theme="gazette"] [data-rt-ground-label]']);
+    for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
+    for (const d of r.nodes.filter((n) => n.type === "decl" && n.prop !== "--rt-ground-blend")) {
+      const [, target] = d.value.match(/^var\((--rt-color-[\w-]+)\)$/) ?? [];
+      expect(gazette.get(target), `${d.prop}: ${d.value}`).toMatch(/^var\(--rt-gazette-/);
+    }
   });
 
   it("gives every ground in the tokens a selector that sets all its roles", () => {
@@ -357,6 +410,43 @@ describe("contrast check", () => {
     for (const [, a, b, ratio] of dark.matchAll(/(?:^|[.,:]\s+)(?:Night )?(\w+) on (?:screened )?(\w+) (\d+\.\d+)/g)) {
       expect(pairs.some((p) => p.spec === Number(ratio)), `dark ${a} on ${b} ${ratio}`).toBe(true);
     }
+  });
+
+  it("covers every row of the DESIGN.md 13.1 Bands table, with the printed ratios", () => {
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    const section = md.slice(md.indexOf("### 13.1 Palette"), md.indexOf("### 13.2"));
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const byId = new Map(pairs.map((p) => [p.id, p]));
+    let rows = 0;
+    for (const line of section.split("\n")) {
+      const cells = line.split("|").map((c) => c.trim());
+      if (cells.length < 4 || !/^\d+\.\d+$/.test(cells[2])) continue;
+      rows++;
+      const pair = byId.get(`bands: ${cells[1]}`);
+      expect(pair, `no pair for Bands row "${cells[1]}"`).toBeDefined();
+      expect(pair.theme).toBe("bands");
+      expect(pair.spec, cells[1]).toBe(Number(cells[2]));
+    }
+    expect(rows).toBe(pairs.filter((p) => p.theme === "bands").length);
+  });
+
+  it("covers every row of the DESIGN.md 14.1 Gazette table, with the printed ratios", () => {
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    const section = md.slice(md.indexOf("### 14.1 Palette"), md.indexOf("### 14.2"));
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const byId = new Map(pairs.map((p) => [p.id, p]));
+    let rows = 0;
+    for (const line of section.split("\n")) {
+      const cells = line.split("|").map((c) => c.trim());
+      if (cells.length < 4 || !/^\d+\.\d+$/.test(cells[2])) continue;
+      rows++;
+      const pair = byId.get(`gazette: ${cells[1]}`);
+      expect(pair, `no pair for Gazette row "${cells[1]}"`).toBeDefined();
+      expect(pair.theme).toBe("gazette");
+      expect(pair.spec, cells[1]).toBe(Number(cells[2]));
+      expect(Boolean(pair.banned), cells[1]).toBe(/^Banned/.test(cells[3]));
+    }
+    expect(rows).toBe(pairs.filter((p) => p.theme === "gazette").length);
   });
 
   it("fails a deliberately bad pair", () => {

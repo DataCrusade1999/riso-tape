@@ -3,24 +3,44 @@
 A copy of the boards riso-tape's decisions came from. The live canvas is the source:
 <https://claude.ai/artifact/NwHc4uespBLtZJzDcTULXx> (private to the owner).
 
-The `.dc.html` files are the canvas's board files and `canvas.json` its layout. They render only inside the canvas, so open the link to see them. Keep this copy so the boards are versioned with the code and readable offline.
+The `.dc.html` files are the canvas's board files and `canvas.json` its layout. They render only inside the canvas, so open the link to see them. Keep this copy so the boards are versioned with the code and readable offline. The canvas is public through this folder: boards carry no personal names, domains, emails or initials (placeholders such as "Your Name" and `example.com` stand in).
 
-| Board | What it decided |
-|---|---|
-| Main, Tokens, Components, Tools | The site as it was (rejected) |
-| DirA to DirE | Five directions; B ("Side A, side B") won |
-| B1 Liner, B2 Tracklist | Direction B layouts |
-| B3 Inks | The ink pairs and contrast |
-| B4 Components | Buttons, fields, chips, cards, the desktop type scale |
-| B5 Tool screen, B5L Live DNS | The DNS tool screen and its live panel |
-| B6 Cassette 3D | The 3D cassette hero |
-| B7 Type lab | The spooky and funky display faces, and the "mixed" rules |
-| B8 Type specimen | Review board for the docs `/type/` page (proposed) |
-| B9a–c Grounds | Grounds: all of them ship as opt-in options, paper stays the default; section rhythm is a pattern (DESIGN.md 2.11) |
-| B10 Buttons | Ghost (dotted hover default; sunk fill and underline opt-in), danger, quiet danger |
-| B11 Status | Cached (dashed deep, stacked discs); Down in red on B4 and B5L |
-| B12 Loading | Button loading: ink bar by default; stepping squares and reels opt-in |
+riso-tape has three themes, **Overprint**, **Bands** (`DESIGN.md` 13) and **Gazette** (`DESIGN.md` 14). Since 2026-12-13 the canvas has one page per theme (owner's call; it replaces the paired Overprint and Bands rows):
+
+- **Cover**: one intro screen per theme, and the type boards all three share.
+- **Overprint**, **Bands** and **Gazette**: each theme's settled boards, in rows: at its best (the S showcase boards), colour, components and screens; Bands adds its grounds.
+- **Experiments**: what was tried, is still in review, or was replaced by a later board, in one band per theme.
+
+The Gazette boards (G1 to G10) and the data-site boards (D1, E0, E1, E1m, E1s) show real-world data, so they stay on the private canvas and are not in this copy; the Gazette intro stays with them for now. This folder's `canvas.json` is the live layout with those boards taken out, and with the canvas notes that describe them (the Gazette decisions note, the Gazette experiments note, and the private-board lines of the two other Experiments notes) left out too.
+
+Board file names keep their original names (for example `Intro-Riso`, `S1-Riso-Reading`): the theme was called Riso until 2026-12-12 and was renamed Overprint so it stands apart from the package name. The `Piece-*` files are small frameless notes placed on the replaced B11 and B12 Bands twins, on the Experiments page, not boards.
+
+Each frame is named `Theme · Name (board) — status`. The status is **Picked** (the owner decided; the board may also carry a navy "Picked" badge on the chosen variant) or **In review**. The boards of the rejected site and the five early directions were deleted from the canvas on 2026-12-12, and the Ballot boards on 2026-12-13; the first two sets stay in this folder's git history.
+
+| Page | Row | Boards | What it decided |
+|---|---|---|---|
+| Cover | | Intro-Riso, Intro-Bands (the Gazette intro is private) | What each theme is |
+| | Shared type | B7 Type lab, B8 Specimen (in review) | Display faces and the "mixed" rules, for every theme |
+| Overprint | At its best | S1 Reading, S2 Ops, S3 Print | Long reading, calm dashboards under load and printed matter (Picked) |
+| | Colour | B3 Inks | Ink pairs |
+| | | B9a Grounds, B9b Rhythm, B9c Screened | Overprint grounds ship as opt-in options (`DESIGN.md` 2.11); section rhythm and screened grounds |
+| | | B14 Holo foil, B15 Duo prism | Foil on real parts and Shard bands picked (Overprint add-ons) |
+| | Components | B4 Overview, B10 Buttons, B11 Status, B12 Loading | Overprint components |
+| | | B22 Toast, error with Retry | Picked (2026-12-12, #98): error toast B (paper with a red head), A and C opt-in; the Retry row as drawn (error, Retrying with the bar, Done); desktop top right, newest on top, at most three; phones bottom, full width |
+| | | B23 Switch and Select list | Picked (2026-12-12, #95): Switch C (square with the word beside), A and B opt-in; Select list B (navy active row), A opt-in; phones use the native picker with only the trigger styled |
+| | Screens | B1 Liner, B2 Tracklist, B5 DNS tool, B5L Live DNS, B6 Cassette | The Overprint screens |
+| Bands | At its best | S4 Launch, S5 First run, S6 Moments | Launches, onboarding and celebration, drops, toasts and friendly errors (Picked) |
+| | Colour | B16 Palette and six cuts, B17 Bands pushed further, B3 twin | Full bands, Nile night and Band rule picked; every B17 variant picked, used by context; the B3 twin works out every Bands text pair |
+| | Components | B21 Components on Aurora | Picked (2026-12-12): option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins. Status is teal OK, coral failure |
+| | | B18 Call-to-action buttons, B19 Call-to-action loading | Lift and press with an optional sticker; progress fill with the sticker waiting |
+| | | B22 and B23 twins | The Bands error toast (a panel with a coral head), the sticker-knob switch and the ultraviolet active row |
+| | Screens | B1, B2, B5, B5L and B6 twins | Bands screens use the Aurora mesh ground |
+| | Grounds | B20 Aurora, Lilac pop, Tangerine, Ultraviolet, Holo sheen, Full-band stripes | Aurora mesh picked; the other five stay opt-in |
+| Gazette | | G1 theme, G5 to G9 components, data primitives, tables, geography and motion | Private, not in this copy (`DESIGN.md` 14) |
+| Experiments | Overprint | B13 Loud grounds (in review), D1 and E1 (private) | Loud grounds not part of the system yet (`DESIGN.md` 2.12) |
+| | Bands | B10 to B12 twins (replaced by B21), B4, B9b, B9c, B14 and B15 twins | Plain recolours, in review or not picked |
+| | Gazette | G2, G3, G4, G10, E0 (private) | Not in this copy |
 
 ## Review loop
 
-Visual changes are drawn on the canvas first, as a new or changed board, and the owner gives an opinion there. Once a board is agreed, the spec (`DESIGN.md`), the tokens and the code follow, and the copy here is refreshed in the same PR. There is one canvas: new experiments go on it as new boards, never on a separate canvas.
+Visual changes are drawn on the canvas first, as a new or changed board, and the owner gives an opinion there. Once a board is agreed, the spec (`DESIGN.md`), the tokens and the code follow, and the copy here is refreshed in the same PR. There is one canvas. Settled boards go on their theme's page; experiments go on the Experiments page, in their theme's band, and move to the theme's page once the owner picks them.

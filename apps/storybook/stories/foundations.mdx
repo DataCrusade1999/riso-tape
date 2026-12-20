@@ -1,0 +1,28 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Foundations/Introduction" />
+
+# Foundations
+
+riso-tape has two themes. **Overprint** (the default) looks like a two-colour risograph print on tape-label stock: blue and fluorescent pink ink on cool paper, dither dots, hard offset shadows. **Bands** is the loud one: five colours on an Aurora ground, paper panels with stacked hard shadows. Set Bands with `data-theme="bands"` on `<html>` (the Theme toolbar above does this here).
+
+The Tokens pages that follow are generated from the built package (`@datacrusade1999/riso-tape/tokens`) and from the contrast gate's own pairs file, so they cannot drift from what ships. Each links to its section of [DESIGN.md](https://github.com/DataCrusade1999/riso-tape/blob/dev/DESIGN.md), the spec.
+
+## Principles (DESIGN.md 1)
+
+1. Two inks and one text ink: blue and pink print on paper; navy and deep blue carry text.
+2. Pink never carries readable text and never carries information alone; it always has a second cue.
+3. Overprint is a real operation: `mix-blend-mode: multiply`.
+4. Hard offset shadows, 2px borders, 6px radius. No blur, no gradient washes.
+5. Desktop and mobile share tokens; they differ in density, target size and layout.
+6. Every moving thing has a reduced-motion state.
+7. Radix supplies behaviour and ARIA; the visuals are ours. WCAG 2.2 AA is the floor.
+
+Bands keeps 3 and 5 to 7, the word-and-shape status rule and hard shadows, and replaces the rest ([DESIGN.md 13](https://github.com/DataCrusade1999/riso-tape/blob/dev/DESIGN.md#13-bands-theme-owner-2026-12-12-boards-b16-to-b20-s4-to-s6)): teal is OK and coral is failure, each a fill with a navy word and a shape.
+
+## Theming and grounds
+
+- **Theme:** `data-theme="bands"` on `<html>`, or on any element to theme just that part. Components read only the role variables (`--rt-color-*`), so they recolour.
+- **Grounds:** `data-rt-ground="<name>"` on a section, from `css/grounds.css`: Overprint's washes and screens, Bands' Aurora and the rest. Cards and fields on a ground carry `data-rt-ground-label` to keep paper and navy text. See Tokens / Grounds.
+- **Custom grounds:** `custom-light` and `custom-dark` take a site's own flat colour ([DESIGN.md 2.11](https://github.com/DataCrusade1999/riso-tape/blob/dev/DESIGN.md#211-grounds-owner-direction-2026-12-08-boards-b9ac)).
+- **Dark (Night stock)** is in the tokens but not shipped yet.

@@ -24,13 +24,12 @@ npm run lint       # oxlint
 
 Each slot contains an inline SVG riso drawing (`src/fallbacks/`). It shows while the chunk loads, and stays when:
 
-- `(max-width: 767px)` or `(pointer: coarse)` matches: the 3D chunk is never requested.
-- WebGL 2 is unavailable (`hasWebGL()` in `src/capability.ts`).
+- The package's gate, `canRender3D()` from `./three/support` (`DESIGN.md` 4.1), fails: under 900px, a coarse pointer or no hover, reduced motion, Save-Data, under 4 GB of memory or 4 cores where reported, or no WebGL 2. The 3D chunk is then never requested. It is checked once after first paint; the media half (900px, fine pointer, hover) stays live, so a window resized under 900px goes back to the SVGs.
 - The chunk fails to load, WebGL creation throws, or the context is lost (`ThreeBoundary` and a `webglcontextlost` listener).
 
 Other behaviour:
 
-- `prefers-reduced-motion: reduce`: `frameloop="demand"`, one still frame, redrawn only on scroll and resize. No tilt or spin. SVG spin and the pulse dot are off too.
+- `prefers-reduced-motion: reduce` at load: the SVG fallbacks, with their spin and the pulse dot off. Turned on after 3D has loaded: `frameloop="demand"`, one still frame, redrawn only on scroll and resize, no tilt or spin.
 - Tab hidden: `frameloop="never"`.
 - `dpr={[1, 1.5]}`, no tone mapping (`flat`).
 - drei's HTML `View` tracks its own div and computes the pointer relative to it, so each View is portalled into its slot and fills it. Tilt and hover work over the hero art, not over the whole page.

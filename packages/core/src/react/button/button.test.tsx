@@ -72,6 +72,24 @@ describe("Button", () => {
     expect(button.hasAttribute("disabled")).toBe(false);
   });
 
+  test("the native disabled prop maps to aria-disabled, with the reason line", async () => {
+    const user = userEvent.setup();
+    const onClick = vi.fn();
+    render(
+      <Button disabled disabledReason="Fill in the address first" onClick={onClick}>
+        Send
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Send" });
+    expect(button.hasAttribute("disabled")).toBe(false);
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    expect(screen.getByText("Fill in the address first")).toBeTruthy();
+    await user.tab();
+    expect(document.activeElement).toBe(button);
+    await user.click(button);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   test("disabledReason renders a helper line linked by aria-describedby, only when disabled", () => {
     const { rerender } = render(
       <Button aria-disabled disabledReason="Fill in the address first" aria-describedby="other">
@@ -85,6 +103,36 @@ describe("Button", () => {
     rerender(<Button disabledReason="Fill in the address first">Send</Button>);
     expect(screen.getByRole("button").hasAttribute("aria-describedby")).toBe(false);
     expect(screen.queryByText("Fill in the address first")).toBeNull();
+  });
+
+  test("disabledReason: the button and reason share a column wrapper, and enabling keeps focus", () => {
+    const { container, rerender } = render(
+      <Button aria-disabled disabledReason="Fill in the address first">
+        Send
+      </Button>,
+    );
+    const stack = container.querySelector(".rt-button-stack")!;
+    expect(stack.querySelector("button")).not.toBeNull();
+    expect(stack.querySelector(".rt-button__reason")).not.toBeNull();
+    const button = screen.getByRole("button");
+    button.focus();
+    rerender(<Button disabledReason="Fill in the address first">Send</Button>);
+    expect(screen.getByRole("button")).toBe(button);
+    expect(document.activeElement).toBe(button);
+  });
+
+  test("a reason passed only while disabled: the button is not remounted, focus stays", () => {
+    const { container, rerender } = render(
+      <Button aria-disabled disabledReason="Fill in the address first">
+        Send
+      </Button>,
+    );
+    const button = screen.getByRole("button");
+    button.focus();
+    rerender(<Button>Send</Button>);
+    expect(screen.getByRole("button")).toBe(button);
+    expect(document.activeElement).toBe(button);
+    expect(container.querySelector(".rt-button-stack")!.hasAttribute("data-reason")).toBe(false);
   });
 
   test("loading: aria-busy, the label swaps, the status region fills, and clicks are ignored", async () => {
@@ -173,6 +221,29 @@ describe("Button", () => {
     );
     await user.click(screen.getByRole("link"));
     expect(childCapture).toHaveBeenCalledTimes(1);
+  });
+
+  test("a disabled asChild link stops a middle-click (auxclick) from opening it", () => {
+    const childAux = vi.fn();
+    const { rerender } = render(
+      <Button asChild aria-disabled>
+        <a href="/next" onAuxClick={childAux}>Continue</a>
+      </Button>,
+    );
+    const middle = () => {
+      const event = new MouseEvent("auxclick", { bubbles: true, cancelable: true, button: 1 });
+      screen.getByRole("link").dispatchEvent(event);
+      return event;
+    };
+    expect(middle().defaultPrevented).toBe(true);
+    expect(childAux).not.toHaveBeenCalled();
+    rerender(
+      <Button asChild>
+        <a href="/next" onAuxClick={childAux}>Continue</a>
+      </Button>,
+    );
+    expect(middle().defaultPrevented).toBe(false);
+    expect(childAux).toHaveBeenCalledTimes(1);
   });
 
   test("a disabled asChild link stops Enter before the child's onKeyDown", async () => {

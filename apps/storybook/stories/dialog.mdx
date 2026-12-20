@@ -1,0 +1,34 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./dialog.stories";
+
+<Meta of={Stories} />
+
+# Dialog and ConfirmDialog
+
+Plan 3.12. Paper with a 2px navy border and an 8px blue offset shadow, over a navy scrim with a dither layer. At 600px and below the same content is a bottom sheet with a dither handle and stacked buttons.
+
+<Canvas of={Stories.Default} />
+
+## When to use
+
+- `Dialog` for a short form or information that needs the user's attention before going on. Use `size="form"` (640px) for forms.
+- `ConfirmDialog` before a destructive or hard-to-undo action. The title names the action and its object ("Delete 3 loops?"), the body says the consequence and whether it can be undone, and the button is the verb, never OK or Yes.
+- `typedConfirm` for the worst ones: the user types the name first.
+
+## When not to use
+
+- Not for a message that needs no decision: use a Toast or an inline status.
+- Not for long content: link to a page.
+
+<Canvas of={Stories.Confirm} />
+<Canvas of={Stories.TypedConfirm} />
+<Canvas of={Stories.ConfirmFails} />
+
+## Accessibility
+
+- Radix labels the dialog by its visible title and describes it by the description; focus is trapped and returns to the trigger; Esc closes (in ConfirmDialog, Esc cancels, and does nothing while the confirm runs).
+- ConfirmDialog starts focus on Cancel, or on the typed-confirm field. The verb is `aria-disabled` (so it stays focusable) until the typed value matches exactly (trimmed, case-sensitive); then "Matches" appears in a status region with a tick. Enter in the field confirms.
+- While `onConfirm` runs, the verb shows its loading state and the dialog stays open; if it rejects, an error block (red fill, navy word, a triangle) appears and is announced.
+- Button DOM order matches what you see: Cancel then the verb on desktop; on phones the verb comes first, nearest the thumb, in both the DOM and the stack.
+- Reduced motion: an opacity cut, no scale, no slide.
+- Screen reader pass: not yet recorded.

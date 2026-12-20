@@ -1,18 +1,17 @@
 "use client";
 import { Slot } from "radix-ui";
 import {
-  cloneElement,
   type ComponentProps,
-  isValidElement,
   type JSX,
   type KeyboardEvent,
   type MouseEvent,
-  type ReactElement,
   type ReactNode,
   useEffect,
   useId,
 } from "react";
+import { BandStrip } from "../internal/band-strip";
 import { cx } from "../internal/cx";
+import { withoutActivation } from "../internal/without-activation";
 
 export type ButtonVariant = "primary" | "secondary" | "deep" | "ghost" | "danger" | "quiet-danger";
 
@@ -56,7 +55,7 @@ const isTrue = (v: unknown): boolean => v === true || v === "true";
 
 /**
  * Button (DESIGN.md 3.2, plan 3.2). Disabled is `aria-disabled`, not the `disabled`
- * attribute, so it stays focusable and can say why; its clicks are swallowed and a submit
+ * attribute (a `disabled` prop is mapped to it), so it stays focusable and can say why; its clicks are swallowed and a submit
  * button does not submit. Client component (Radix Slot and event handling).
  */
 export function Button(props: ButtonProps): JSX.Element {
@@ -76,9 +75,11 @@ export function Button(props: ButtonProps): JSX.Element {
     onClick,
     onKeyDown,
     "aria-describedby": describedBy,
+    // The native attribute would make the button inert and unfocusable; it maps to the designed aria-disabled state.
+    disabled: nativeDisabled,
     ...rest
   } = props;
-  const disabled = isTrue(rest["aria-disabled"]);
+  const disabled = isTrue(rest["aria-disabled"]) || nativeDisabled === true;
   const reasonId = useId();
   const showReason = disabled && Boolean(disabledReason);
 
@@ -108,6 +109,7 @@ export function Button(props: ButtonProps): JSX.Element {
 
   const shared = {
     ...rest,
+    "aria-disabled": disabled || undefined,
     className: cx("rt-button", className),
     "data-variant": variant,
     "data-ghost-hover": variant === "ghost" && ghostHover && ghostHover !== "border" ? ghostHover : undefined,
@@ -122,6 +124,11 @@ export function Button(props: ButtonProps): JSX.Element {
       event.preventDefault();
       event.stopPropagation();
     } : rest.onClickCapture,
+    // A middle-click fires auxclick, not click: a disabled or busy asChild link must not open in a new tab either.
+    onAuxClickCapture: swallow ? (event: MouseEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      event.stopPropagation();
+    } : rest.onAuxClickCapture,
     // Likewise Enter on a disabled or busy asChild link: stopped before the child's onKeyDown.
     onKeyDownCapture:
       swallow && asChild
@@ -140,9 +147,18 @@ export function Button(props: ButtonProps): JSX.Element {
       {disabledReason}
     </span>
   ) : null;
+  // The button and its reason share a wrapper, so the reason stays under the button even when
+  // the parent is a flex row (#177). The wrapper is always rendered (display: contents, so
+  // layout-neutral, until a reason shows): adding or removing the reason never remounts the
+  // button, which would drop focus.
+  const stack = (content: JSX.Element): JSX.Element => (
+    <span className="rt-button-stack" data-reason={showReason ? "" : undefined} data-full-phone={fullWidthOnPhone ? "" : undefined}>
+      {content}
+    </span>
+  );
 
   if (asChild) {
-    return (
+    return stack(
       <>
         <Slot.Root {...shared}>
           {icon ? (
@@ -153,11 +169,11 @@ export function Button(props: ButtonProps): JSX.Element {
           <Slot.Slottable>{swallow ? withoutActivation(children) : children}</Slot.Slottable>
         </Slot.Root>
         {reason}
-      </>
+      </>,
     );
   }
 
-  return (
+  return stack(
     <>
       <button {...shared} type={type ?? "button"}>
         {loader === "reels" ? <ReelHub active={loading} /> : null}
@@ -183,7 +199,12 @@ export function Button(props: ButtonProps): JSX.Element {
             <span />
           </span>
         ) : null}
-        {loading && loader === "bar" ? <span className="rt-button__bar" aria-hidden="true" /> : null}
+        {loading && loader === "bar" ? (
+          <span className="rt-button__bar" aria-hidden="true">
+            {/* Shown only under Bands (button.css): the band-fill bar. */}
+            <BandStrip run />
+          </span>
+        ) : null}
       </button>
       {/* Outside the button: a button's children are presentational, and a name change on a
           focused button is not reliably announced. Always present, so the change is spoken. */}
@@ -191,19 +212,8 @@ export function Button(props: ButtonProps): JSX.Element {
         {loading ? (loadingLabel ?? "Loading") : ""}
       </span>
       {reason}
-    </>
+    </>,
   );
-}
-
-const ACTIVATION = ["onClick", "onClickCapture", "onKeyDown", "onKeyDownCapture", "onPointerDown", "onPointerDownCapture", "onPointerUp", "onPointerUpCapture", "onMouseDown", "onMouseDownCapture", "onMouseUp", "onMouseUpCapture"];
-
-// While disabled or busy, an asChild child loses its own activation handlers: Slot would
-// otherwise run them (capture and bubble) before Button's guards on the same element.
-function withoutActivation(children: ReactNode): ReactNode {
-  if (!isValidElement(children)) return children;
-  const props = children.props as Record<string, unknown>;
-  if (!ACTIVATION.some((k) => props[k] !== undefined)) return children;
-  return cloneElement(children as ReactElement<Record<string, unknown>>, Object.fromEntries(ACTIVATION.map((k) => [k, undefined])));
 }
 
 // Rendered whenever the loader is chosen, hidden until loading, so the width never changes.

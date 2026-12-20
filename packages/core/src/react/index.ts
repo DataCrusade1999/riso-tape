@@ -10,6 +10,12 @@ export { type FieldCommon, TextField, type TextFieldProps } from "./field/text-f
 export { TextArea, type TextAreaProps } from "./field/text-area";
 export { focusFirstInvalid } from "./field/focus-first-invalid";
 
+// Form controls (batch 6, plan 3.5, board B23), client.
+export { Checkbox, type CheckboxProps } from "./control/checkbox";
+export { type RadioGroupProps, RadioGroup, type RadioOption } from "./control/radio-group";
+export { Select, type SelectOption, type SelectProps } from "./control/select";
+export { Switch, type SwitchLook, type SwitchProps } from "./control/switch";
+
 // Status, chips and heartbeat (batch 4). StatusBadge, Chip and deriveStatus are server-safe;
 // LiveStatusBadge, FilterChip and Heartbeat are client.
 export { STATUS_WORDS, type Status, StatusBadge, type StatusBadgeProps } from "./status/status-badge";
@@ -28,6 +34,58 @@ export { Heartbeat, type HeartbeatProps, type HeartbeatStatus } from "./heartbea
 
 // LiveLog (batch 5), client.
 export { type LiveLogProps, LiveLog, type LogEntry, type LogResult } from "./live-log/live-log";
+
+// Panel (Bands, board B21), server-safe.
+export { Panel, type PanelProps } from "./panel/panel";
+
+// Navigation (batch 10, plan 3.21): SkipLink, SiteHeader and Footer are server-safe; BottomBar is client.
+export { BottomBar, type BottomBarProps } from "./nav/bottom-bar";
+export { Footer, type FooterLink, type FooterProps } from "./nav/footer";
+export type { NavItem } from "./nav/nav-item";
+export { SiteHeader, type SiteHeaderProps } from "./nav/site-header";
+export { SkipLink, type SkipLinkProps } from "./nav/skip-link";
+// Dialog and ConfirmDialog (batch 8, plan 3.12), client components on Radix.
+export { ConfirmDialog, type ConfirmDialogProps } from "./dialog/confirm-dialog";
+export { Dialog, DialogClose, DialogContent, type DialogContentProps, DialogTrigger } from "./dialog/dialog";
+export { type ToastApi, type ToastKind, type ToastOptions, ToastProvider, type ToastProviderProps, type ToastUndo, useToast } from "./toast/toast";
+// Feedback primitives (batch 7, plan 3.18 and 3.19): Skeleton is server-safe, the rest are client components.
+export { ProgressBar, type ProgressBarProps } from "./feedback/progress-bar";
+export { Skeleton, type SkeletonProps } from "./feedback/skeleton-block";
+export { SkeletonRegion, type SkeletonRegionProps } from "./feedback/skeleton";
+export { Tooltip, type TooltipProps, TooltipProvider } from "./feedback/tooltip";
+// Counter and the empty, error and offline states (batch 7, plan 3.17 and 3.20). ErrorState is client; the rest are server-safe.
+export { Counter, CounterGroup, type CounterProps } from "./counter/counter";
+export { EmptyState, type EmptyStateProps } from "./states/empty-state";
+export { ErrorState, type ErrorStateProps } from "./states/error-state";
+export { OfflineBar, type OfflineBarProps } from "./states/offline-bar";
+
+// ToolCard and Tracklist (batch 11, plan 3.9 and 3.10), server-safe.
+export { ToolCard, type ToolCardProps } from "./tool-card/tool-card";
+export { Tracklist, type TracklistProps, TracklistRow, type TracklistRowProps } from "./tracklist/tracklist";
+
+// The 2D SVG cassette (batch 11, plan 3.22), server-safe.
+export { Cassette, type CassetteProps } from "./cassette/cassette";
+// CallToAction (Bands, boards B18 and B19), client.
+export { CallToAction, type CallToActionLook, type CallToActionProps, type CallToActionState } from "./cta/call-to-action";
+
+// CommandBar (batch 8, plan 3.13), client components on Radix Dialog and cmdk.
+export { CommandBar, CommandBarButton, type CommandBarButtonProps, type CommandBarProps, type CommandItem } from "./command/command-bar";
+export { useCommandHotkey } from "./command/use-command-hotkey";
+
+// Table primitives (server-safe) and DataTable (client), batch 9, plan 3.14.
+export { type Column, DataTable, type DataTableProps, type TableSort } from "./table/data-table";
+export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table/table";
+
+// LiveChart (batch 9, plan 3.15), client; deriveChartStatus is pure.
+export { deriveChartStatus } from "./chart/derive-chart-status";
+export { type ChartPoint, LiveChart, type LiveChartProps } from "./chart/live-chart";
+
+// Data primitives (Gazette, DESIGN.md 14.3, board G6); the inks work in every theme. Legend,
+// PatternDefs and screenFill are server-safe; Swatch is client (useId).
+export { Legend, type LegendItem, type LegendProps } from "./data/legend";
+export { PatternDefs, type PatternDefsProps } from "./data/pattern-defs";
+export { type DataScreen, type DataSlot, screenFill } from "./data/screens";
+export { Swatch, type SwatchProps } from "./data/swatch";
 
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";

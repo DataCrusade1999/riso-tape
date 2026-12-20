@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B19. Loading states for the picked button</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+.cta{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid #1d2340;border-radius:4px;background:#1d2340;color:#f1f2ee;font:700 18px 'Bricolage Grotesque','Trebuchet MS',sans-serif;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 #FB4D3D,8px 8px 0 #03CEA4;white-space:nowrap}
+.cta:focus-visible{outline:3px solid #345995;outline-offset:6px}
+.press{transform:translate(8px,8px);box-shadow:none}
+.busy{transform:translate(8px,8px);box-shadow:none;cursor:progress}
+.stick{position:absolute;top:-16px;right:-22px;display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:2px solid #1d2340;border-radius:999px;background:#EAC435;color:#1d2340;font:800 14px 'Bricolage Grotesque','Trebuchet MS',sans-serif;transform:rotate(8deg)}
+.ico{width:20px;height:20px;flex:none}
+
+/* 1 held, band runs */
+@keyframes bandrun{from{background-position:0 0}to{background-position:200px 0}}
+.run::after{content:'';position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#03CEA4,#EAC435,#FB4D3D,#CA1551,#345995,#03CEA4) 0 0 / 200px 100% repeat-x;animation:bandrun .9s linear infinite}
+
+/* 2 breathing shadow */
+@keyframes breathe{from{transform:translate(8px,8px);box-shadow:0 0 0 #FB4D3D,0 0 0 #03CEA4}to{transform:translate(3px,3px);box-shadow:3px 3px 0 #FB4D3D,6px 6px 0 #03CEA4}}
+.breathe{cursor:progress;animation:breathe .9s ease-in-out infinite alternate}
+
+/* 3 colour chase */
+@keyframes chase{0%{box-shadow:5px 5px 0 #03CEA4}20%{box-shadow:5px 5px 0 #EAC435}40%{box-shadow:5px 5px 0 #FB4D3D}60%{box-shadow:5px 5px 0 #CA1551}80%{box-shadow:5px 5px 0 #345995}}
+.chase{transform:translate(3px,3px);cursor:progress;animation:chase 1.5s steps(1) infinite}
+
+/* 4 band sweep */
+@keyframes sweep{from{left:-45%}to{left:100%}}
+.sweep{overflow:hidden}
+.sweep::after{content:'';position:absolute;bottom:0;left:-45%;width:45%;height:7px;background:linear-gradient(90deg,#03CEA4,#EAC435,#FB4D3D,#CA1551,#345995);animation:sweep 1.3s ease-in-out infinite}
+
+/* 5 progress fill */
+.fill{overflow:visible}
+.fill::after{content:'';position:absolute;left:0;bottom:0;height:7px;width:62%;background:linear-gradient(90deg,#03CEA4,#EAC435,#FB4D3D,#CA1551,#345995) 0 0 / 161% 100%}
+
+/* 6 stepping squares */
+@keyframes sq{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-4px)}}
+.sqs{display:inline-flex;gap:5px}
+.sqs span{width:9px;height:9px;border:1.5px solid #f1f2ee;animation:sq 1s ease-in-out infinite}
+.sqs span:nth-child(1){background:#03CEA4}
+.sqs span:nth-child(2){background:#EAC435;animation-delay:.15s}
+.sqs span:nth-child(3){background:#FB4D3D;animation-delay:.3s}
+
+/* 7 reels */
+@keyframes spin{to{transform:rotate(360deg)}}
+.reels{display:inline-flex;gap:6px}
+.reel{width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:3px solid #FB4D3D;background:conic-gradient(#f1f2ee 0 20deg,transparent 20deg 120deg,#f1f2ee 120deg 140deg,transparent 140deg 240deg,#f1f2ee 240deg 260deg,transparent 260deg);animation:spin 1.4s linear infinite}
+.reel + .reel{border-color:#03CEA4;animation-duration:1s}
+
+/* 8 sticker waits */
+@keyframes wob{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+.wob .stick{animation:wob .8s ease-in-out infinite}
+
+/* combo: progress fill with the sticker waiting */
+@property --p{syntax:'<integer>';inherits:true;initial-value:0}
+@keyframes pnum{0%{--p:0}85%,100%{--p:100}}
+@keyframes pbar{0%{width:0}85%,100%{width:100%}}
+.combo{overflow:visible}
+.combo::after{content:'';position:absolute;left:0;bottom:0;height:7px;width:0;border-radius:0 0 2px 2px;background:linear-gradient(90deg,#03CEA4,#EAC435,#FB4D3D,#CA1551,#345995) 0 0 / 240px 100% no-repeat;animation:pbar 5s ease-in-out infinite}
+.pct{display:inline-block;min-width:46px;text-align:right;font-variant-numeric:tabular-nums;counter-reset:p var(--p);animation:pnum 5s ease-in-out infinite}
+.pct::after{content:counter(p) "%"}
+
+/* outcomes */
+.done{box-shadow:4px 4px 0 #FB4D3D,8px 8px 0 #03CEA4}
+.fail{background:#f56a76;color:#1d2340;box-shadow:4px 4px 0 #1d2340}
+
+@media (prefers-reduced-motion: reduce){
+  .cta,.cta::after,.cta *{animation:none !important}
+  .run::after{background-position:0 0}
+  .sweep::after{left:0;width:100%}
+  .breathe{transform:translate(8px,8px);box-shadow:none}
+  .sqs span{opacity:1}
+  .pct{--p:62}
+  .combo::after{width:62%}
+}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1800px; box-sizing: border-box; padding: 56px 64px 72px; background: #f1f2ee; color: #1d2340; font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 1000px">
+    <h1 style="margin: 0; font-weight: 800; font-stretch: 75%; font-size: 64px; line-height: 1">Loading, for the picked button</h1>
+    <p style="margin: 0; font-size: 19px; line-height: 1.5">What lift-and-press with the sticker does after the click. Eight loading looks, then the whole run from rest to done or failed. The label always says what is happening, the button is marked busy for screen readers, and under reduced motion every look holds still.</p>
+  </header>
+
+  <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px">
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta busy run" aria-busy="true" aria-disabled="true">Starting…</button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Held, band runs</span><p style="margin: 0; font-size: 15px; line-height: 1.45">Stays pressed into the paper; the blended band from B18 runs along the bottom. Ties the click to the wait.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta breathe" aria-busy="true" aria-disabled="true">Starting…</button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Breathing shadow</span><p style="margin: 0; font-size: 15px; line-height: 1.45">The button rises a little and sinks again, the coral and teal shadow coming and going with it.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta chase" aria-busy="true" aria-disabled="true">Starting…</button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Colour chase</span><p style="margin: 0; font-size: 15px; line-height: 1.45">One shadow stepping through all five colours. Busy without moving the button.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta busy sweep" aria-busy="true" aria-disabled="true">Starting…</button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Band sweep</span><p style="margin: 0; font-size: 15px; line-height: 1.45">A short blended band sweeps across the bottom edge, over and over. The classic indeterminate bar.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta busy fill" aria-busy="true" aria-disabled="true">Uploading 62%</button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Progress fill</span><p style="margin: 0; font-size: 15px; line-height: 1.45">When the wait has a known length: the band fills to the real percentage, and the label says the number.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta busy" aria-busy="true" aria-disabled="true">Starting <span class="sqs" aria-hidden="true"><span></span><span></span><span></span></span></button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Stepping squares</span><p style="margin: 0; font-size: 15px; line-height: 1.45">B12's stepping squares, now teal, gold and coral, hopping after the label.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta busy" aria-busy="true" aria-disabled="true"><span class="reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span>Starting…</button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Reels</span><p style="margin: 0; font-size: 15px; line-height: 1.45">The one rotating loader the system allows: two tape reels, coral and teal rims.</p></div>
+    </li>
+    <li style="display: flex; flex-direction: column; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; min-height: 150px; border-bottom: 2px dashed #1d2340"><button type="button" class="cta busy run wob" aria-busy="true" aria-disabled="true">Starting…<span class="stick" aria-hidden="true">Hold on</span></button></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 20px 20px"><span style="font-weight: 800; font-size: 19px">Sticker waits</span><p style="margin: 0; font-size: 15px; line-height: 1.45">The sticker turns to "Hold on" and rocks while the band runs. Only when the button had a sticker.</p></div>
+    </li>
+  </ul>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 28px">Combined: progress fill with the sticker waiting <span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 4px; background: #1d2340; color: #f1f2ee; font-weight: 700; font-size: 15px">Picked</span></h2>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 56px; min-height: 190px; padding: 32px; border-right: 2px dashed #1d2340">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
+          <button type="button" class="cta busy combo wob" aria-busy="true" aria-disabled="true">Uploading <span class="pct"></span><span class="stick" aria-hidden="true">Hold on</span></button>
+          <span style="font-size: 14px; font-weight: 700">Live</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px">
+          <span class="cta busy fill" aria-hidden="true">Uploading 62%<span class="stick">Hold on</span></span>
+          <span style="font-size: 14px; font-weight: 700">Still, at 62%</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 28px 32px">
+        <p style="margin: 0; font-size: 17px; line-height: 1.5">The button stays pressed in. The blended band fills along the bottom to the real percentage and the label counts with it, while the sticker turns to "Hold on" and rocks. The number and the bar always agree, so the colour is never the only sign of progress.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.5">Built, the button carries <code>role="progressbar"</code> semantics through <code>aria-valuenow</code>. Under reduced motion the sticker stops rocking and the bar moves only when the number does.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 20px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 28px">The whole run</h2>
+    <ol style="margin: 0; padding: 36px 40px 28px; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; border: 2px solid #1d2340; border-radius: 6px; box-shadow: 5px 5px 0 #1d2340">
+      <li style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+        <span class="cta" aria-hidden="true">Get started<span class="stick">Free</span></span>
+        <span style="font-size: 15px; line-height: 1.45"><strong>1. Rest.</strong> Coral and teal shadow, the gold sticker.</span>
+      </li>
+      <li style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+        <span class="cta press" aria-hidden="true">Get started<span class="stick">Free</span></span>
+        <span style="font-size: 15px; line-height: 1.45"><strong>2. Pressed.</strong> Pushed flat into the paper.</span>
+      </li>
+      <li style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+        <span class="cta busy fill wob" aria-hidden="true">Uploading 62%<span class="stick">Hold on</span></span>
+        <span style="font-size: 15px; line-height: 1.45"><strong>3. Loading.</strong> Stays down, the band fills with the number, the sticker rocks.</span>
+      </li>
+      <li style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+        <span class="cta done" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>You're in</span>
+        <span style="font-size: 15px; line-height: 1.45"><strong>4a. Done.</strong> Springs back up with a tick and a new word. No green.</span>
+      </li>
+      <li style="display: flex; flex-direction: column; align-items: flex-start; gap: 22px">
+        <span class="cta fail" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M12 3L22 20H2z"></path><path d="M12 10v4M12 17h.01" stroke-linecap="round"></path></svg>Try again</span>
+        <span style="font-size: 15px; line-height: 1.45"><strong>4b. Failed.</strong> The failure red as a fill, navy words, the danger triangle.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px; padding: 22px 28px; border: 2px dashed #1d2340; border-radius: 6px">
+    <h2 style="margin: 0; font-weight: 800; font-size: 22px">How it behaves</h2>
+    <ul style="margin: 0; padding-left: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; font-size: 16px; line-height: 1.45">
+      <li>While loading the button is <code>aria-busy</code> and <code>aria-disabled</code>; a second click does nothing.</li>
+      <li>The label change ("Starting…", "You're in", "Try again") is announced through a polite live region.</li>
+      <li>Under reduced motion the band sits still at full width, the squares stay lit and the reels stop.</li>
+      <li>Loading loops until the work ends; it is the one motion allowed to run past five seconds.</li>
+    </ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

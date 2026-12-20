@@ -80,6 +80,33 @@
     --_shadow-hover: none;
   }
 
+  /* Gazette (DESIGN.md 14.1, board G5): the colours come from the roles (primary carbon with a
+     press-blue shadow, secondary raised paper with a carbon border and shadow); the loaders leave
+     pink for press blue, raised paper or carbon, whichever reads on the fill; destructive gains a
+     carbon triangle before its word. */
+  :where([data-theme="gazette"]) .rt-button {
+    --_loader: var(--rt-color-shadow-primary);
+  }
+
+  :where([data-theme="gazette"]) .rt-button[data-variant="primary"],
+  :where([data-theme="gazette"]) .rt-button[data-variant="deep"] {
+    --_loader: var(--rt-color-fill-on-primary);
+  }
+
+  :where([data-theme="gazette"]) .rt-button[data-variant="danger"],
+  :where([data-theme="gazette"]) .rt-button[data-variant="quiet-danger"] {
+    --_loader: var(--rt-color-state-on-danger);
+  }
+
+  :where([data-theme="gazette"]) .rt-button[data-variant="danger"]::before {
+    content: "";
+    inline-size: var(--rt-space-12);
+    block-size: 11px;
+    flex: none;
+    background-color: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
   .rt-button:focus-visible {
     outline: var(--_ring);
     outline-offset: var(--rt-focus-offset-button);
@@ -132,6 +159,11 @@
     cursor: not-allowed;
   }
 
+  /* Gazette (G5): a dotted border, so a disabled button reads apart from the solid live ones. */
+  :where([data-theme="gazette"]) .rt-button[aria-disabled="true"] {
+    border-style: var(--rt-border-style-dotted);
+  }
+
   .rt-button[aria-disabled="true"][data-variant="ghost"] {
     --_bg: transparent;
   }
@@ -182,6 +214,23 @@
     animation: rt-button-bar 1100ms var(--rt-motion-easing-linear) infinite;
   }
 
+  /* Bands (DESIGN.md 13.4, board B21): the bar is the band fill, the five bands running along the
+     whole bottom edge; a still 62% fill under reduced motion. */
+  .rt-button__bar > .rt-band-strip {
+    display: none;
+  }
+
+  :where([data-theme="bands"]) .rt-button__bar {
+    inline-size: 100%;
+    overflow: hidden;
+    background-color: transparent;
+    animation: none;
+  }
+
+  :where([data-theme="bands"]) .rt-button__bar > .rt-band-strip {
+    display: flex;
+  }
+
   /* Loader: three 6px squares after the label, filling in over 900ms. */
   .rt-button__steps {
     display: inline-flex;
@@ -222,6 +271,16 @@
     animation: none;
   }
 
+  .rt-button-stack {
+    display: contents;
+  }
+
+  .rt-button-stack[data-reason] {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .rt-button__reason {
     display: block;
     margin-block-start: var(--rt-space-8);
@@ -231,6 +290,11 @@
   }
 
   @media (max-width: 600px) {
+    .rt-button-stack[data-reason][data-full-phone] {
+      display: flex;
+      align-items: stretch;
+    }
+
     .rt-button[data-full-phone] {
       inline-size: 100%;
     }
@@ -250,6 +314,11 @@
     .rt-button__steps > span {
       background-color: CanvasText;
     }
+
+    :where([data-theme="gazette"]) .rt-button[data-variant="danger"]::before {
+      forced-color-adjust: none;
+      background-color: ButtonText;
+    }
   }
 
   /* Reduced motion: state changes are instant, offsets stay, and each loader shows one still frame. */
@@ -267,6 +336,10 @@
     .rt-button__steps > span {
       opacity: 1;
     }
+
+    :where([data-theme="bands"]) .rt-button__bar {
+      inline-size: 62%;
+    }
   }
 
   [data-reduce-motion="true"] .rt-button {
@@ -281,6 +354,11 @@
 
   [data-reduce-motion="true"] .rt-button__steps > span {
     opacity: 1;
+  }
+
+  :where([data-theme="bands"]) [data-reduce-motion="true"] .rt-button__bar,
+  :where([data-theme="bands"][data-reduce-motion="true"]) .rt-button__bar {
+    inline-size: 62%;
   }
 }
 

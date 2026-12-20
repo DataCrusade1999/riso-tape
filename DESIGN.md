@@ -2,19 +2,23 @@
 
 Status: specification, version 0.1. Code is not yet written. Tokens are in `tokens/tokens.json`.
 
+riso-tape has three themes. **Overprint** (owner, 2026-12-12; called Riso on the canvas until it was renamed the same day, to keep it apart from the package name), the original, is what sections 1 to 12 describe. **Bands**, a louder five-colour theme (2026-12-12), is section 13. **Gazette**, a theme for dense civic data with eight shared data inks (2026-12-13), is section 14. Sections 13 and 14 each list every place their theme departs from the Overprint rules. Type, spacing, layout, motion, accessibility and the component inventory are shared. The Overprint theme is not the same thing as the `overprint` ground (2.11) or the `overprint.*` inks (2.1): those are parts of it. Where a rule below says "Overprint", Bands follows section 13 and Gazette section 14 instead.
+
 Source of truth for the look is the canvas boards: B6 cassette, B4 components, B5L live DNS, B2 tracklist, B1 liner, B3 inks, B7 type lab. Where two drafts disagreed, the value that appears on a board won. Section 12 lists every resolved conflict.
 
 Provenance. A value is one of three kinds:
 
 - Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes, and from 2026-12-09 the ghost, danger and quiet danger buttons, the button loading looks, the Stale and Cached badges and the red Down status on B10 to B12).
 - Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
-- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), switch, select list, error toast, typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
+- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
 
 Treat proposed values as drafts to confirm on a board before the component ships.
 
 ## 1. Purpose and principles
 
 riso-tape is the visual and interaction system behind ashutosh-pandey.com, built to be reused by other projects. It looks like a two-colour risograph print on tape-label stock: blue and fluorescent pink ink on cool paper, dither dots, hard offset shadows, slightly misregistered type.
+
+These principles are Overprint's. Bands keeps 3 and 5 to 7, the word-and-shape status rule, hard offset shadows and no blur, and replaces the rest as section 13 sets out.
 
 1. Two inks and one text ink. Blue `#0078BF` and pink `#FF48B0` print on paper `#F1F2EE`. Navy `#1D2340` and deep blue `#00558A` carry text.
 2. Pink never carries readable text and never carries information alone. It is 2.74:1 on paper. It is a fill, a shadow, a ghost, the current-page underline and a hover underline, always with a second cue (shape, word, weight or navy border).
@@ -66,7 +70,7 @@ Semantic roles (light / dark):
 | `focus.ring` | navy | paper |
 | `selected.row` | pink-tint, navy text, 6px left bar in navy (paper in dark) | same |
 
-There is no green. OK is a solid chip with the word ("On", "Up", "Live"). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dashed border, Stale a dotted outline.
+In Overprint there is no green. OK is a solid chip with the word ("On", "Up", "Live"). Bands uses neon teal for OK (13.3). Status always has a word and a shape: Down has a square, danger a triangle, Cached a dashed border, Stale a dotted outline.
 
 ### 2.2 Dark theme (Night stock)
 
@@ -288,6 +292,8 @@ Gaps and section gaps grow with width. Vertical rhythm inside a group does not c
 
 ### 2.11 Grounds (owner direction 2026-12-08, boards B9a–c)
 
+These are Overprint's grounds. Bands has its own (13.2).
+
 Cool paper is riso-tape's own ground and the default everywhere. Every other ground is an option a site may pick per section; nothing requires them. They come from `css/grounds.css`: put `data-rt-ground="<name>"` on a section and it gets that ground's surface plus the colours for text, links, strong borders and the focus ring, and hard offset shadows sitting directly on it (`--rt-ground-text`, `--rt-ground-link`, `--rt-ground-border`, `--rt-ground-shadow`, and `--rt-ground-blend` for overprints). Cards, fields, chips and labels sitting on a ground carry `data-rt-ground-label`: it gives them a paper surface and resets every role to the paper set, so their own text and links stay navy and deep. Without it they would inherit the ground's inks (sky links on paper, for instance, are 1.72:1). Plain links (an `a` with no class) take the ground's link ink automatically; a link the site styles with its own class sets `color: var(--rt-ground-link)` itself, since a design system cannot tell a site's text-link classes from its button classes.
 
 | Ground | Surface | Text, links | Use and limits |
@@ -310,6 +316,16 @@ Night stock is not a ground: it is the dark theme (2.2), still unshipped.
 **Your own ground.** A site may use any flat colour: set `--rt-ground-surface` on the section and add `data-rt-ground="custom-light"` (paper inks: navy text, deep links, blue shadows) or `data-rt-ground="custom-dark"` (overprint inks: paper text, sky links, pink shadows, `screen`). The site checks its own colour reaches 4.5:1 with that ink set; the contrast gate only covers riso-tape's grounds. No green, even here.
 
 **Section rhythm (B9b).** A page may change ground from section to section, for example: hero on paper, a band of cards on `wash-blue`, a live strip on `pink`, an inverse list on `overprint`, one headline on `blue`, the footer on `sunk`. Rules: the hero and long reading stay on paper; no two neighbouring sections share a non-paper ground; at most one `pink` and one `blue` section per page; a section's ground runs the full width, edge to edge.
+
+### 2.12 Overprint add-ons (owner, 2026-12-12, boards B13 to B15)
+
+Opt-in finishes a site may put on a Overprint page. None is the default, and none carries text on its own: text sits on a paper label or a navy fill on top of it.
+
+- **Holo foil (B14).** A pastel holographic sheen used on real parts: a hero band, a foil-edge card, a sticker, a foil-on-hover button, a J-card spine. Picked: the applied set ("foil on real parts").
+- **Duo prism (B15).** Prism shards cut from the two Overprint inks and their tints. Picked: **Shard bands**, the shards laid as diagonal bands. Fine shards, double prism, overprint crystal and night prism stay opt-in. Navy on the lightest shard tints is 8.9 or better; text still sits on a label.
+- **Loud grounds (B13).** Glitter, foil and coloured-stock grounds with twinkling specks. An experiment, not part of the system (owner, 2026-12-13, #279).
+
+Foil and prism are the one sanctioned exception to "no gradient washes" in Overprint: they are hard-stop or sheen finishes on named parts, never a page wash behind text. Their sparkle moves only on hover, and not at all under reduced motion.
 
 ## 3. Components
 
@@ -373,9 +389,11 @@ Label above in 18px 700 (never floating), field, helper line (16px deep). Field 
 
 ### 3.5 Select, checkbox, radio, switch
 
-Select trigger looks like the input with a chevron. List: paper, 2px navy, `6px 6px` navy shadow (proposed), 44px items, highlighted item in the command-row style. Phones use the native picker.
+Select (board B23, Picked 2026-12-12): the trigger looks like the input with a chevron, 16px 700, placeholder in deep blue; hover adds a `3px 3px` blue shadow. Desktop opens a Radix list under it: paper, 2px navy, `4px 4px` blue shadow, 6px inset, 40px rows, an optional group heading in 14px 700 deep blue, a check on the picked row, a disabled row struck through with "Not available" beside it. The active row (pointer or keys), look B by default: navy fill with paper text, strongest in forced colours and on dim screens. Opt-in A: the selected-row tint and a 6px navy bar, so it never relies on the tint. Phones (a coarse pointer, or 600px and under) get the phone's own picker; only the trigger is styled, 48px tall.
 
-Checkbox 24px square (4px radius), radio 24px circle with a 12px dot, both navy when on. Switch (proposed) 52 by 32 track, 22px thumb, with "On" or "Off" text beside it. Each sits in a 44px (48 coarse) row and the label is clickable. Switch is for settings that apply immediately; checkbox is for choices applied on submit. Switch L shows a 12px dither in the thumb and flips only after success. Disabled is dashed dim. Error is a 3px border plus the shared error block under the group.
+Checkbox 24px square (4px radius), radio 24px circle with a 12px dot, both navy when on. Each sits in a 44px (48 coarse) row and the label is clickable. Switch is for settings that apply immediately, never waiting for a Save button; checkbox is for choices applied on submit. Disabled is dashed dim. Error is a 3px border plus the shared error block under the group.
+
+Switch (board B23, Picked 2026-12-12): on and off differ by more than colour, so every switch shows a word or a glyph. Default, look C: a square 56 by 28 track (4px radius, 2px navy border) with a 20px square knob (2px radius); off is paper with a navy knob on the left, on is navy with a paper knob on the right and a `3px 3px` pink shadow; the state word ("Off", "On") sits beside the track, 16px, 700 off and 800 on. Opt-in A: a 64 by 32 pill with the word inside (13px 800) and a 22px round knob, navy when on. Opt-in B: a 64 by 32 pill with a 24px round knob holding a dash (off) or a check (on); the track is sunk paper off and blue on, with a `3px 3px` pink shadow. Focus is the 3px navy ring at a 4px offset. Disabled: dashed dim border, an outlined knob off, a sunk track and dim knob on. In a settings row the label and helper sit on the left and the switch on the right. L shows a 12px dither in the knob, sets `aria-busy` and flips only after success. Reduced motion: the knob jumps, no slide.
 
 ### 3.6 Chip, badge, status
 
@@ -405,21 +423,21 @@ J-card: folded layout with a front panel (name and tagline over pink disc and ri
 
 Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping causes no layout shift:
 
-- 2D CSS build, the default and the only build on phones. Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles). The 2D build is its front face with no tilt. Pink shell, 2px navy border, 16px radius; label window with misregistered name and a blue band; tape window 296 by 88 with 3px navy border; two 56px reel hubs with navy spokes; blue multiply trapezoid; four screws. Scales 0.85 (601 to 899px), 0.6 (600px and below), 0.5 (400px and below). From 900px it follows its column, `clamp(0.85, column / 520, 1.46)` (proposed, section 2.10). Reels turn at 7s idle and 1.2s on hover (B6); focus of the cassette's link doing the same is proposed. E and M show "No tape".
+- 2D build, the default and the only build on phones: the `Cassette` component, one inline SVG (shipped in #102). Board B6 draws the cassette with CSS 3D transforms (perspective 1400px, two 28px-deep faces, four edge faces, three camera angles); the 2D build is its front face with no tilt, drawn on a `0 0 520 330` viewBox. Pink shell, 2px navy border, 16px radius; four paper screws with a navy slot; a paper label window (440 by 76, 6px radius, 2px navy border) with a 15px blue band along its foot and the name centred in it; tape window 296 by 88 with a 3px navy border and a 10px radius; two 56px paper reel hubs with three navy spoke lines crossing at the axle; a blue multiply trapezoid with a 2px navy border. The name is SVG text, 40 units at 800, in the page's display face (`--rt-display-font`, falling back to the text face), navy, with a pink multiply ghost under it offset by `misreg.md` (4 by 3 units). Size: fluid, `inline-size: 100%` of its column with the 520:330 ratio, at least 260px and at most `layout.cassette-max` (760px); every part scales with it, ghost offset included. There are no stepped scales: a column of 0.85, 0.6 or 0.5 times 520 gives the old sizes. Reels: idle turns in 7s, `reels="live"` in 2.4s, `reels="off"` stops; hover or keyboard focus of an ancestor marked `data-cassette-link` turns them in 1.2s (B6); reduced motion stops them. E and M (`state="empty"`) show "No tape" (28 units, 800, navy) in the tape window and no reels. It is decorative by default (`aria-hidden`, not focusable, the page says the name in text); `decorative={false}` gives `role="img"` with a `<title>`. Server-safe. The ghost follows 2.6: none while the name renders under 40px, which is whenever the cassette is narrower than 520px (`component.cassette.ghost-stack-breakpoint`). The SVG is its own size container, so a container query hides the ghost by the cassette's width, in a narrow column on a wide screen too (#235); a viewport of 600px and under also hides it, for a browser that does not take an `<svg>` as a container.
 - 3D build, desktop only, section 4.
 
 ### 3.9 Toast
 
-Radix Toast. Bottom right, 24px inset, 360px max, 3 stacked, `F8` to focus, swipe right to dismiss. Phone: full width minus 24px above the bottom bar, swipe down.
+Radix Toast (board B22 and its Bands twin, Picked 2026-12-12). Desktop: top right, 24px inset, 400px wide, newest on top, at most 3 (overflow drops the oldest that is not an error), `F8` to focus, swipe right to dismiss. Phone: bottom, full width less 16px each side, above the bottom bar and the home indicator, swipe down. Every toast has a visible Close button (44px).
 
 | Kind | Look | Behaviour |
 |---|---|---|
-| Working | Paper, 2px navy, `4px 4px` blue; "Working" and a 12px dither bar | No auto-dismiss, `role="status"` |
-| Done | Navy fill, paper text, `4px 4px` pink | 6s, pauses on hover, focus and window blur |
+| Working | Paper, 2px navy, `4px 4px` blue; the title and a 12px bar (Bands: the band fill) | Stays until it resolves; announced politely |
+| Done | Navy fill, paper text, `4px 4px` pink (Bands: teal fill, navy word, a tick) | 5s, paused while hovered, focused or the window is in the background |
 | Undo | Done plus an Undo button (44px min, 2px paper border, pink underline) | 8s; runs the inverse and shows "Undone" for 3s |
-| Error | Red fill, navy text, 2px navy border, `4px 4px` navy, Retry | Until dismissed, `role="alert"` |
+| Error | Look B (default): paper with a red head strip holding a triangle and "Failed", the sentence, the reason and a Retry button, `4px 4px` blue (Bands: a panel with a coral head and the two-layer shadow, Retry the ultraviolet primary). Opt-in A: the whole toast red with a navy shadow (Bands: coral). Opt-in C: Overprint navy like Done with a red "Failed" chip and red shadow; Bands a paper toast with a tilted coral "Failed" sticker | Never times out; leaves on Retry or Close; announced assertively without taking focus |
 
-Working turns into Done in place under one toast id: the bar collapses in 80ms, the surface changes in 140ms, and the live region announces once ("Done. Loop saved."). Never stack both.
+Retry turns the same toast into Working ("Retrying", with the bar), then Done, or back to the error if it fails again. Working turns into Done in place under one toast id: the surface changes in 140ms and the live region announces once ("Done. Loop saved."). Never stack both. Radix renders every toast with `role="status"` and announces foreground toasts (errors) assertively and background toasts politely; that is the behaviour `role="alert"` stood for here. Reduced motion: toasts appear in place, no slide or tilt, and the Working bar is still.
 
 ### 3.10 Dialog, confirm, typed confirm
 
@@ -445,7 +463,7 @@ Phone bottom bar: fixed, paper, 3px blue top rule, 64px plus safe area, 5 equal 
 
 ### 3.13 Table
 
-Native `<table>` with `<caption>` and `<th scope>`. Head has a 3px blue bottom rule, weight 800. Rows have 2px dotted blue separators, numbers right-aligned and tabular, ids and hosts in 14px mono. Inked variant (dashboards): blue head with 20% navy dots, paper 20px 800 text (see open question 10), 2px navy outer border. Sortable header is a button with `aria-sort`. L is 5 skeleton rows at real widths; E is one full-width row with the error block and Retry; M is a dot field saying what is missing and the next action. Selected row is pink-tint with a 6px navy bar.
+Native `<table>` with `<caption>` and `<th scope>`. Head has a 3px blue bottom rule, weight 800. Rows have 2px dotted blue separators, numbers right-aligned and tabular, ids and hosts in 14px mono. Inked variant (dashboards): blue head with 20% navy dots, paper 20px 800 text (section 11, item 10), 2px navy outer border. Sortable header is a button with `aria-sort`. L is 5 skeleton rows at real widths; E is one full-width row with the error block and Retry; M is a dot field saying what is missing and the next action. Selected row is pink-tint with a 6px navy bar.
 
 Phone (600px and below): each row is a stacked record (2px border, 12px padding, 18px 800 title, label and value pairs in a `dl`; low-priority columns move to "More"). Wide tabular tables scroll inside a `tabindex="0"` region with a sticky first column and a dither-dot edge, not a gradient.
 
@@ -510,7 +528,7 @@ riso-tape ships the building blocks, not the objects (decided 2026-12-10): the `
 
 | Place | Object | Behaviour | Fallback, and on phones |
 |---|---|---|---|
-| Home hero | Cassette | Idle tilt (10s, 5 degrees X, 9 degrees Y, board B6), reels at 7s, pointer parallax up to 6 degrees (proposed), three camera presets (three-quarter, front, edge, board B6) | 2D CSS cassette at the same size, no tilt |
+| Home hero | Cassette | Idle tilt (10s, 5 degrees X, 9 degrees Y, board B6), reels at 7s, pointer parallax up to 6 degrees, three camera presets (three-quarter, front, edge, board B6) | 2D SVG cassette (3.8) at the same size, no tilt |
 | Loaders | Reels | 1.2s spin replaces spinners on tool runs | The 48px SVG reel pair from B5L, same spin, stopped under reduced motion |
 | Tool cards | Small object per tool on hover or focus | Rises and turns for 220ms | Card is static; the lift and shadow of 2.8 still apply |
 | Live dashboards | Reel or tape counter driven by query rate | Speed tracks rate, stops on Paused, mirrors the HTML stats | The B5L SVG reels at 2.4s, hidden on phones (the heartbeat and counters carry the state) |
@@ -522,7 +540,7 @@ Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Ove
 
 Budget (targets; only the chunk size is measured): 200 KB gzip for three, R3F and drei in one lazy chunk (the playground measures 199 KB; most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
 
-Loading: the server renders the 2D CSS build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
+Loading: the server renders the 2D SVG build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
 
 Accessibility: the canvas is `aria-hidden`, not focusable, `pointer-events: none` (the hero reads pointer position from `window`). Any meaning (names, counts, status) is in HTML next to it. Nothing is only possible in 3D; keyboard users get the same hover speed-up through focus on the cassette's link. Reduced motion renders one still frame or the static build. Hidden tab pauses the loop.
 
@@ -567,6 +585,8 @@ Motion is short and mechanical. Nothing bounces. Transform, opacity and box-shad
 Live data rhythm: tick 500ms on desktop, 1000ms on phones, 5000ms under reduced motion, 30000ms under data saver. One DOM update per tick, never per event. Older rows move without animating so only one thing moves at a time. At most one pulse per 500ms per indicator; extra events only change the number. Streams keep the last 12 rows (8 on phones). The word for state is always shown: "Live", "Paused", "Offline", "Reconnecting".
 
 Page and section transitions are plain cuts. Entrances: content is present on load; only the hero object and new live rows animate. No scroll-triggered reveals. Lists stagger 40ms per item for at most 6 items.
+
+Gazette lifts two of these rules, for charts only: bars, dots and lines build once, the first time a chart is on screen, and tween when its data changes (14.6).
 
 Reduced motion (`prefers-reduced-motion: reduce`, or a "Pause live updates" setting that applies regardless): transitions are instant, spin, tilt, pulse and slide are removed, the heartbeat fills solid for 900ms, feeds batch every 5s without flashing, readouts freeze on one frame, 3D falls back to static, page transitions are cuts.
 
@@ -618,20 +638,20 @@ Do:
 
 Don't (every item below is banned):
 
-- Cream or warm paper. The ground is cool `#F1F2EE`.
-- A near-black ground with one accent colour. Dark theme is Night stock, a deep overprint blue with both inks in play.
-- Teal.
+- Cream or warm paper in Overprint. The ground is cool `#F1F2EE`. (Bands and Gazette have their own grounds, 13.2 and 14.2.)
+- A near-black ground with one accent colour (every theme). Dark theme is Night stock, a deep overprint blue with both inks in play.
+- Teal in Overprint. (Bands uses neon teal `#03CEA4` for OK and decoration, 13.3; Gazette's swing ramp has a teal pole, 14.3.)
 - Instrument Serif, IBM Plex, Space Grotesk, Inter, JetBrains Mono.
-- A masthead over a 2px rule with hairline rows.
+- A masthead over a 2px rule with hairline rows (every theme; kept for Gazette by the owner, 2026-12-13).
 - Tracked all-caps labels.
 - Middle-dot meta strings.
 - A "->" or arrow glyph appended to link text.
 - Numbering (01, 02, 03) on any list without a real order, including the home tracklist.
-- Gradient washes as decoration.
+- Gradient washes as decoration, outside the sanctioned finishes: Overprint's holo foil and duo prism (2.12), Bands' Aurora mesh, holo sheen and band stripes (13.2), and Gazette's split fountain on grounds (14.2).
 - Emoji.
 - A generic SaaS card kit.
 - Chakra.
-- Pink text, red text on paper, or pink as the only indicator.
+- In Overprint: pink text, red text on paper, or pink as the only indicator. In Bands: coral or teal text on paper, coral for anything but failure and decoration, or any colour as the only indicator. In Gazette: a data ink as text or as a status, pink text, or any colour as the only indicator.
 - Blur shadows, glow, bounce easing.
 - A third display face on a page, or a display face for body text, buttons, labels or navigation.
 - 3D that carries information not present in HTML, or 3D on phones.
@@ -640,7 +660,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 553 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `color.light` and `color.dark` (semantic roles), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 830 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -658,7 +678,7 @@ riso-tape is a public design system: anyone may use it, and ashutosh-pandey.com 
 - When unsure, build it in the app first and move it here once a second place needs it. Making a component generic later is cheaper than untangling one that was made generic too early.
 - Site-shaped work may live here as **examples**, to show people what the system can build: the playground's DNS, live panel, the cassette hero, the tools grid, and other screens drawn from ashutosh-pandey.com and its tools. Examples run on fake, seeded data and are never part of an npm package. They are assembled only from the public components and tokens, the way any consumer would, so each one doubles as proof that the components are enough. When an example needs something the components lack, the gap is fixed in a component, not patched in the example. The production versions of these pages are still built in `supreme-enigma`.
 
-## 11. Open questions
+## 11. Decisions and defaults
 
 Decided 2026-12-07:
 
@@ -670,33 +690,60 @@ Decided 2026-12-07:
 6. Page and section transitions are plain cuts. The tape wipe is removed.
 7. Layout uses the screen width. The 1280px container is replaced by a fluid page margin, a 12-column grid, breakpoints at 1440, 1680 and 1920, and a 2200px content ceiling for ultra-wide screens only. Prose keeps a 60 to 68ch column with a related column beside it. Lists of equal items become grids whose last row stretches. Section 2.10 has the rules. The values are proposed.
 
-Still open. Each question states the spec's default, which is the current decision until changed:
+Decided 2026-12-12 (owner; every board marked Picked on the canvas):
 
-1. Link hover: navy colour change plus a pink underline, or a darker non-text pink? Default unless changed: navy plus pink underline, no darker pink.
-2. Federal blue text works only at 24px or 18.67px bold. Default unless changed: smaller blue text uses deep blue; no darker blue is added.
-3. Is Grenze Gotisch the default identity face? Default unless changed: yes, the site default, and each project may pick its own.
-4. Which display faces stay? Default unless changed: the context map in 2.6 as written.
-5. Rubik Wet Paint and Kablammo. Default unless changed: kept as opt-in and decorative, off on phones.
-6. Is a 20px Sixtyfour floor too strict for DNS counter tiles on a phone? Default unless changed: 20px static, 40px animated.
-7. Mobile body size. Default unless changed: 18px.
-8. Dark hard shadows are pink and sky. Default unless changed: kept as specced (dark is not shipped yet).
-9. Switch, Select list shadow and the Error toast have no canvas. Default unless changed: ship as specced, marked proposed, and draw boards when convenient.
-10. Inked table header is 20px 800 paper on blue (4.21:1, passes as large text). Default unless changed: accept.
-11. Phone command sheet. Default unless changed: input pinned at the bottom, results growing upward.
-12. Phone dialog button order. Default unless changed: action first, Cancel last, nearest the thumb.
-13. Bottom bar slots. Default unless changed: Projects, Blog, Tools, Resume plus Search.
-14. Select. Default unless changed: Radix list on desktop, native picker on phone.
-15. Dialog overlay. Default unless changed: navy 60% with a 6px dither layer.
-16. Toast. Default unless changed: Radix Toast directly, no wrapper.
-17. Tracklist and J-card name. Default unless changed: stay in the display face.
-18. Tool-card hover objects. Default unless changed: a small object per tool, as in 4.1.
-19. Live tick. Default unless changed: 500ms on desktop, 1000ms on phones.
-20. Hero pointer follow. Default unless changed: pointer parallax up to 6 degrees, plus idle tilt.
-21. Pull to refresh. Default unless changed: not used.
-22. Misregistration in the 3D pass. Default unless changed: 2px in screen space; the CSS cassette label keeps 4px 3px at 520px wide.
+1. riso-tape has two themes, Overprint and Bands (section 13). Overprint stays the default and the canonical spec; Bands is opt-in.
+2. Bands status: teal is OK, coral is failure, each always with a word and a shape. This lifts "no green" for Bands only.
+3. Bands screens use the Aurora mesh ground (B20); the other five B20 grounds ship as opt-in options.
+4. Bands call to action: lift and press with a two-layer coral and teal shadow, plus an optional sticker (B18). Bands loading: a progress fill with the sticker waiting (B19).
+5. Bands palette cuts: Full bands, Nile night and Band rule (B16), and every B17 variant, chosen by context.
+6. Overprint add-ons: holo foil on real parts (B14) and duo prism Shard bands (B15), opt-in (2.12).
+7. Where each theme fits (Showcase, S1 to S6): Overprint for long reading, calm dashboards under load and printed matter; Bands for launches, onboarding and celebration, drops, toasts and friendly errors.
+8. ~~The canvas compares the themes in paired rows by topic, with each theme's extras listed on the page; the strict one-to-one comparison was dropped in favour of showing each theme's strengths.~~ Replaced 2026-12-13 (item 9 below).
+
+Decided 2026-12-13 (owner; boards G1 and G5 to G9):
+
+1. riso-tape has a third theme, Gazette (section 14), for dense civic data. It is opt-in, like Bands. Ballot, an earlier data-theme proposal, is dropped.
+2. Everything on G1 and G5 to G9 is approved except the page ground. The page ground is lilac `#E6DDF8` for now; it may change, and the options are on G10.
+3. The split fountain is Gazette's gradient; a page with a gradient ground has no carbon banners.
+4. Motion: "chart bars do not animate" and "no scroll-triggered reveals" are lifted for Gazette charts (14.6).
+5. 3D: both Gazette scenes stay, desktop only, with flat fallbacks (14.7).
+6. Rows: the hairline-rows ban (section 8) stays for every theme; Gazette tables keep 2px dotted rows.
+7. Density: no compact table density; Gazette tables keep riso-tape's row size.
+8. Data inks: one layer shared by all three themes (14.3), so Overprint and Bands pages can show the same groups.
+9. The canvas has a cover page, one page per theme, and an Experiments page grouped by theme for what was tried, is in review or was replaced.
+
+Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good with those", #279). These were the open questions; each keeps its number and is now decided on the default it stated:
+
+1. Link hover: navy colour change plus a pink underline; no darker non-text pink.
+2. Federal blue text only at 24px or 18.67px bold; smaller blue text uses deep blue, and no darker blue is added.
+3. Grenze Gotisch is the site's default identity face; each project may pick its own.
+4. Display faces: the context map in 2.6 as written. The type boards B7 and B8 stand as specced in 2.6.
+5. Rubik Wet Paint and Kablammo stay opt-in and decorative, off on phones.
+6. Sixtyfour floor: 20px static, 40px animated, DNS counter tiles on phones included.
+7. Mobile body size: 18px.
+8. Dark hard shadows are pink and sky, as specced (dark is still not shipped, #115).
+9. Switch, Select list and the error toast have boards (B23 and B22, Picked 2026-12-12); closed.
+10. The inked table header is 20px 800 paper on blue (4.21:1, passes as large text).
+11. Phone command sheet: input pinned at the bottom, results growing upward.
+12. Phone dialog button order: action first, Cancel last, nearest the thumb.
+13. Bottom bar slots: Projects, Blog, Tools, Resume plus Search.
+14. Select: Radix list on desktop, native picker on phones.
+15. Dialog overlay: navy 60% with a 6px dither layer.
+16. Toast: Radix Toast directly, no wrapper.
+17. The Tracklist and J-card name stay in the display face.
+18. Tool-card hover objects: a small object per tool, as in 4.1.
+19. Live tick: 500ms on desktop, 1000ms on phones.
+20. Hero pointer follow: pointer parallax up to 6 degrees, plus idle tilt.
+21. Pull to refresh is not used.
+22. Misregistration in the 3D pass: 2px in screen space; the 2D cassette label keeps 4px 3px at 520px wide.
 23. DTCG value forms. **Settled (#117, 2026-12-09):** colours, dimensions and durations use the 2025.10 object forms (`{ "colorSpace": "srgb", "components": [...], "hex": "#..." }`, `{ "value": 16, "unit": "px" }`); the build reads them through `cssValue` in `tokens-lib.mjs` and emits the same CSS, Tailwind theme and JS as before.
-24. Pause, Resume and Copy hostname buttons. Default unless changed: keep the Deep variant until B5L is redrawn.
-25. Proposed display minimums (Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56). Default unless changed: as listed, until confirmed against a board per face.
+24. Pause, Resume and Copy hostname keep the Deep variant until B5L is redrawn.
+25. Display minimums: Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56. Each is still to be confirmed against a board per face (#104).
+26. The Bands roles no board set stand: secondary text Nile, confirm shadow teal, selected row blush (13.1).
+27. Loud grounds (B13) stay an experiment, not part of the system (2.12).
+
+Nothing in this section is open any more. Questions that still need the owner have their own issues (labelled `needs decision`).
 
 ## 12. Resolved conflicts
 
@@ -724,3 +771,295 @@ Still open. Each question states the spec's default, which is the current decisi
 | Chart role | B5L `role="img"`; keyboard navigation needs a focusable group | `role="group"` with a summary label and an accessible table |
 | Status badge size | B4 chip 14px; B5L status chip 18px | Chip 14px for tags, badge 18px for status |
 | Dark row separator | Blue on the Night ground is 3.06:1 | Sky-mid for dotted rules, blue for 3px rules |
+
+## 13. Bands theme (owner, 2026-12-12, boards B16 to B20, S4 to S6)
+
+Bands is riso-tape's second theme: loud, warm and charming where Overprint is quiet and printed. It is built to be clicked: launches, onboarding, celebrations, drops, toasts and friendly errors (Showcase S4 to S6). Overprint stays the better choice for long reading, dense dashboards and print (S1 to S3). A site picks one theme per page, or uses Bands for marketing moments inside a Overprint product.
+
+Bands is in the tokens (#192): the `band` primitives and the `color.bands` roles, which `tokens.css` emits as `[data-theme="bands"]` under the same `--rt-color-*` names as Overprint's light roles. Its grounds are in `grounds.css` (#193); its status badges and the `Panel` are built (#194); the call to action and its loading are built (#195). The contrast table below is gated (`contrast-pairs.json`, ids prefixed `bands:`).
+
+### 13.1 Palette
+
+The five band inks, plus navy and paper from Overprint:
+
+| Colour | Hex | Role |
+|---|---|---|
+| Neon teal | `#03CEA4` | OK status (fill, navy word), bands, shadows |
+| Gold | `#EAC435` | Stickers, highlights, bands, shadows |
+| Coral | `#FB4D3D` | Failures and destructive actions (fill, navy word), bands, shadows |
+| Magenta | `#CA1551` | Bands, shadows, underlines; paper text on it only in fills |
+| Nile blue | `#345995` | Links and rules on paper, fills with paper text |
+| Navy | `#1D2340` | All body text, borders, primary outline |
+| Paper | `#F1F2EE` | Panels and cards |
+
+The Aurora ground adds bubblegum `#FF7AC6`, peach `#FFB38A`, tangerine `#FF9A3C`, lilac `#A78BFA`, pale lilac `#D9CCFF` and blush `#FFD1EC`, and Bands uses ultraviolet `#5B21B6` for the hero and primary buttons. The other B20 grounds use lilac-pop `#C3B1FF` and the holo pastels.
+
+Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below has a pair with this ratio):
+
+| Pair | Ratio | Use |
+|---|---|---|
+| navy on paper | 13.66 | All text on panels |
+| navy on teal | 7.59 | OK chips |
+| navy on gold | 9.11 | Stickers, countdown tiles |
+| navy on coral | 4.56 | Failure fills: 18px bold and up, or short words |
+| navy on bubblegum | 6.48 | Badges, count bubbles |
+| navy on tangerine | 7.27 | Tangerine ground, tags |
+| navy on lilac | 5.65 | The darkest Aurora blob (`#A78BFA`), so the Aurora floor |
+| navy on pale lilac | 10.27 | Aurora base |
+| navy on lilac pop | 8.09 | Lilac pop ground |
+| navy on blush | 11.40 | Selected row |
+| navy on holo lilac | 11.12 | Holo sheen ground, its darkest pastel (`#E5D4FF`) |
+| paper on ultraviolet | 7.99 | Hero, primary buttons |
+| paper on nile | 6.21 | Nile fills |
+| nile on paper | 6.21 | Links and secondary text on panels |
+| paper on magenta | 5.00 | Magenta fills only |
+| teal on nile night | 7.30 | Links on the Nile night cut (`#172843`) |
+| navy on magenta | 2.73 | Banned |
+| navy on nile | 2.20 | Banned |
+| paper on teal | 1.80 | Banned |
+
+Roles (`color.bands`, the same names as `color.light`): page, raised and sunk surfaces stay paper (content sits on panels; dim disabled text is only 4.17 on pale lilac); text navy, secondary Nile, disabled dim; links Nile, hover navy, magenta hover underline; borders navy, rules and row separators Nile; primary fill ultraviolet and secondary Nile, both with paper text; shadows bubblegum (primary), ultraviolet (secondary) and teal (confirm); selected row blush with an ultraviolet bar; state OK and Live teal, Down and danger coral (navy word), info ultraviolet; `overprint` ultraviolet. Secondary text, the confirm shadow and the selected-row colours were confirmed on B21 (owner, 2026-12-12).
+
+### 13.2 Grounds
+
+- **Aurora mesh** (B20, the default for Bands screens): soft radial blobs of bubblegum, peach, tangerine and lilac over pale lilac. Navy text sits on it directly (5.65 at worst); every block of content sits on a paper panel.
+- Opt-in grounds (B20): Lilac pop (lilac with a navy dot screen and band bursts in two corners), Tangerine, Ultraviolet (paper text on it), Holo sheen (pastel holographic gradient with glitter dots), Full-band stripes (the five bands as diagonal stripes; header and footer ride on paper strips so no text sits on a stripe).
+- Palette cuts (B16, B17): Full bands, Nile night and Band rule, with their variants (steep, tape stripes, registered, chevron; right stripe, bottom stripe, corner burst, pinstripes; frame, stacked shadow, segmented, heading underline), chosen by context.
+- Rejected for Bands screens (owner, 2026-12-12): a gold-tint ground ("simplistic"), Nile night as the page ground (reads as black), Nile blue, neon teal and magenta as page grounds.
+
+In code (#193) each is a `data-rt-ground` value in `css/grounds.css`, drawn from the band tokens: `aurora`, `lilac-pop`, `tangerine`, `ultraviolet`, `holo` and `stripes` (`stripes` is label-only: words go in a `[data-rt-ground-label]`). A Bands page sets `data-theme="bands"` on the root and `data-rt-ground="aurora"` on the page; Aurora is not applied by the theme on its own. Links on the light grounds are navy (Nile fails on lilac, 2.56); on Ultraviolet text, links and borders are paper. The band bursts in the corners of Lilac pop, Tangerine and Ultraviolet are decoration that fails under any text colour (ultraviolet under navy is 1.7:1), so nothing readable sits in those corners: inset the content or put it on a paper panel. The palette cuts (B16, B17) are not grounds and are not built.
+
+These grounds are the sanctioned gradients in Bands. Text never sits on a band stripe or on a gradient edge it has not been checked against; it sits on navy-safe colour or on a paper panel.
+
+### 13.3 Rules that differ from Overprint
+
+| Overprint rule | In Bands |
+|---|---|
+| Two inks, blue and pink | Five band inks plus the Aurora colours (13.1) |
+| Cool paper ground | Aurora mesh by default; paper is the panel colour |
+| No green | Neon teal is OK: a teal fill with a navy word and a tick |
+| Red only for failures | Coral only for failures and destructive actions when it carries words (fill, navy word, triangle or square). As a band, stripe or shadow layer it is decoration |
+| Pink never carries text | Magenta carries paper text only as a fill (5.00); bubblegum carries navy text (6.48). No colour is used as text on paper except navy and Nile blue |
+| No gradient washes | The Bands grounds in 13.2 are allowed, behind panels |
+| Single hard shadow | Stacked hard shadows, two layers: panels bubblegum then ultraviolet, calls to action coral then teal. Never more than two layers ("not trippy") |
+
+Unchanged in Bands: a word and a shape on every status (Down a square, danger a triangle, Cached dashed, Stale dotted), no blur or glow, display faces only at 40px and up, every animation with a reduced-motion form, the reels as the one rotating loader, no emoji, no middle-dot meta strings, no tracked all-caps labels, contrast 4.5:1 for text.
+
+### 13.4 Components
+
+- **Call to action (B18).** Lift and press: ultraviolet fill (or magenta), paper text, 3px navy border, shadow `4px 4px 0 coral, 8px 8px 0 teal`; hover lifts 2px and grows the shadow to 6 and 12; press moves 4px and drops the shadow. Optional **sticker**: a gold pill with navy text, tilted 9 degrees, that wiggles twice on hover (still under reduced motion). The other B18 looks (idle nudge, sheen, band slide with blended colours on hover, arrow, colour cycle, split) ship as opt-in.
+- **Loading (B19).** Progress fill with the sticker waiting: the button becomes a bar that fills with the bands while a percentage counts up and the sticker stays on its corner. Under reduced motion it shows a still 62% fill. The whole run: rest, pressed, loading, done ("You're in" with a tick), failed (coral fill, navy text, triangle).
+- **Panels.** Paper, 3px navy border, 10 to 14px radius, the two-layer bubblegum and ultraviolet shadow. Opt-in (B21): one ultraviolet layer for dense dashboards, navy for a panel nested in a panel.
+- **Buttons (B21).** Primary ultraviolet with paper text and a bubblegum shadow; secondary Nile with a navy shadow; outline navy; ghost a dotted Nile border; danger coral with a navy word and triangle; disabled dashed dim. Loading defaults to the **band-fill bar** (the five bands fill along the bottom edge; a still 62% under reduced motion); steps (teal, gold, coral squares) and the reels are opt-in.
+- **Fields and rows (B21).** Helper text Nile; an error is a coral shadow on the field and a coral label with a navy triangle, never coral text; selected row blush with an ultraviolet bar, rows ruled in dotted Nile.
+- **Switch (B23 Bands, Picked 2026-12-12).** Default, the sticker knob: a 68 by 34 track (10px radius, 3px navy border) with a 22px gold knob (6px radius, 2px navy border); on is ultraviolet with a `4px 4px` bubblegum shadow and the knob tilts -8 degrees as it slides; the word beside it as in Overprint. Opt-in A: the word in an ultraviolet pill with a bubblegum shadow. Opt-in B: the glyph knob on a Nile track with a navy shadow. Teal stays for OK status, so a switch never uses it. Reduced motion: no slide or tilt.
+- **Select (B23 Bands, Picked 2026-12-12).** The trigger takes a 3px navy border, a 10px radius and a bubblegum hover shadow; the list is a panel with the two-layer shadow; the active row is ultraviolet with paper text (7.99:1). Opt-in A: the blush tint and an ultraviolet bar.
+- **Status.** As Overprint's StatusBadge, recoloured: Live teal fill with navy word and tick, Down coral fill with navy word and square, Paused Nile outline, Stale dotted navy, Cached dashed Nile. Opt-in (B21): the sticker form, each badge tilted a few degrees with a hard shadow, for launch and onboarding pages, still under reduced motion. Chips: selected filter ultraviolet with paper word and tick, count bubble bubblegum.
+- **Moments (S5, S6).** Stepper of band segments, filter chips (selected: ultraviolet fill, paper text, tick), confetti in band colours (still under reduced motion), badge stickers, countdown tiles on gold, toasts with a coloured tab and a glyph (teal tick, coral triangle, ultraviolet info), a notification count on bubblegum.
+
+### 13.5 Tokens and code
+
+Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Grounds built (#193). Status badges and panels built (#194): `color.*.state.on-ok` is the word on the OK fill, `component.badge.live-*` and `down-*` alias the state roles so the theme sets them, `shadow.stacked` is the two-layer shadow, and `Panel` takes it under Bands. Built (#195): `CallToAction` with every B18 look (lift the default), the sticker and the B19 run (`state`, `progress`), and `Button`'s band-fill bar under Bands, all drawn as solid band segments (component CSS bans gradients). The Storybook theme switch is built (#196).
+
+## 14. Gazette theme (owner, 2026-12-13, boards G1 and G5 to G9)
+
+Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
+
+Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
+
+### 14.1 Palette and roles
+
+| Colour | Hex | Role |
+|---|---|---|
+| Lilac | `#E6DDF8` | The page ground, for now (14.2), and the highlighted row |
+| Raised | `#F7F5EF` | Panels, tables, map panels, cards; the label colour on the dark inks |
+| Sunk | `#E3DFD5` | Quiet bands, inset rows, row hover |
+| Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, and the inverse surface of small parts such as tooltips |
+| Graphite | `#4A463F` | Secondary text, source lines, dotted row rules |
+| Dim | `#645F56` | Disabled and placeholder text only |
+| Press blue | `#1E4E8C` | Links, always underlined; the focus ring; never a data colour |
+| Red | `#F56A76` | Failure fill with a carbon word and a triangle: riso-tape's own red (`ink.red`), lighter than any data red |
+| Pink | `#FF48B0` | The current-page underline, the misregistration ghost, the live dot beside its word (`ink.pink`). Never text, never a data mark |
+| Rani | `#FF6EC4` | The pink end of the split-fountain hero (14.2); grounds only |
+| Aqua | `#5FD3C8` | The aqua end of the split-fountain hero; grounds only |
+
+Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G5 to G9 are drawn on lilac.
+
+Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below has a `gazette:` pair with this ratio, and that the banned rows are not gated):
+
+| Pair | Ratio | Use |
+|---|---|---|
+| carbon on lilac | 12.86 | Text on the page |
+| graphite on lilac | 7.17 | Secondary text on the page |
+| dim on lilac | 4.85 | Disabled text on the page |
+| press blue on lilac | 6.36 | Links on the page |
+| carbon on raised | 15.42 | Text on panels, tables and cards |
+| graphite on raised | 8.60 | Secondary text and source lines on panels |
+| dim on raised | 5.81 | Disabled and placeholder text on panels |
+| press blue on raised | 7.63 | Links and the focus ring on panels |
+| carbon on sunk | 12.64 | Text in quiet bands, inset rows and row hover |
+| graphite on sunk | 7.05 | Secondary text in quiet bands |
+| dim on sunk | 4.76 | Disabled text: its floor |
+| press blue on sunk | 6.25 | Links in quiet bands |
+| raised on carbon | 15.42 | The primary fill, tooltips |
+| raised on graphite | 8.60 | The secondary fill (a default, below) |
+| carbon on red | 5.77 | Failure fills, with a triangle |
+| carbon on rani | 6.63 | Text and links on the split fountain: its lowest point, the pink end |
+| carbon on aqua | 9.32 | Text and links at the split fountain's aqua end |
+| graphite on rani | 3.70 | Banned: no secondary text on the split fountain |
+| press blue on rani | 3.28 | Banned: no press-blue links on the split fountain |
+| pink on lilac | 2.36 | Banned as text: the current-page underline, the ghost and the live dot only, each beside a word |
+
+Roles (`color.gazette`, `[data-theme="gazette"]`, the same names as `color.light`): the page is lilac (`surface.page` follows the `gazette` ground, so the page colour is set in one token) and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); the confirm shadow press blue (done toasts, the switched-on switch); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; the highlighted row lilac with a carbon bar; `state.live` press blue for live accents such as chart bars (the live dot itself stays pink); a selected filter fills carbon and gains a tick. Under Gazette, `grounds.css` also points the default ground and every `[data-rt-ground-label]` at raised paper with these inks, not Overprint's paper and navy.
+
+Defaults no board set, open for the owner's review (#260): link hover carbon with a carbon underline; the secondary fill graphite with raised text (Button's `deep` variant; its `secondary` variant is G5's raised paper with a carbon border, #265); `state.ok` a carbon fill with a raised word, as Overprint's navy OK chip (G5 draws Final as an outline chip with a carbon square); `overprint` carbon.
+
+Shadows mark what you can press or what floats: buttons, link cards, dialogs, toasts and the command bar keep riso-tape's 4px hard shadow: carbon by default, press blue under the carbon primary button; toasts carbon or press blue, never pink. Data is flat and framed: tables, maps and charts get a 2px carbon frame and no shadow.
+
+### 14.2 Grounds
+
+- **Page:** lilac `#E6DDF8` (owner, 2026-12-13: "for now"; it may change, and the options are board G10), `data-rt-ground="gazette"`. Content sits on raised paper panels. To change the page, point `ground.gazette.surface` at another colour: the Gazette `surface.page` role follows it.
+- **Hero:** the split fountain, `data-rt-ground="split-fountain"`, `linear-gradient(in oklab 120deg, #FF6EC4, #F7F5EF, #5FD3C8)`: rani pink to raised paper to aqua. On a page with a gradient ground there are no carbon banners: the header and the nameplate sit on the gradient. A call to action may sit on it. Text on it, sampled along the OKLab mix: carbon is lowest at the pink end, 6.63, so text and links on the fountain are carbon; graphite (3.70) and press blue (3.28) fail there, so no secondary text and no blue links on it (14.1).
+- **Gradients** go on grounds only, never on data marks.
+- **The ground rule:** a ground stays off every ink hue, and a dark band stays at least 12 (OKLab ×100) from every ink. Lilac is 6° of hue from the violet ink, and 2.8 from Bands' holo lilac `#E5D4FF`, so a Gazette page and a Bands page start from nearly the same ground; weigh both if the ground changes.
+
+### 14.3 Data inks (shared by all three themes)
+
+The eight inks are one data layer that every theme can use (owner, 2026-12-13), so an Overprint or a Bands page can show the same groups. riso-tape ships numbered slots, used in this fixed order and never cycled; which group gets which slot is the app's choice, so real-world colours stay recognisable.
+
+| Slot | Ink | Hex | Label ink on it |
+|---|---|---|---|
+| 1 | Saffron | `#EA630C` | carbon 5.04 |
+| 2 | Sky | `#37A8EC` | carbon 6.39 |
+| 3 | Red | `#A52836` | raised 6.51 |
+| 4 | Green | `#519D5E` | carbon 5.07 |
+| 5 | Yellow | `#E9C852` | carbon 10.29 |
+| 6 | Maroon | `#5B161A` | raised 12.23 |
+| 7 | Indigo | `#19356B` | raised 10.93 |
+| 8 | Violet | `#5D09B7` | raised 8.80 |
+
+The label inks are carbon and raised paper in every theme (owner, 2026-12-14): the data layer brings its own, so a label reads the same on an Overprint, Bands or Gazette page. Navy and paper would fail on margin steps 2 and 3 (4.49 and 4.43). Tokens: `data.ink.*` in slot order, used through the `color.*.data` roles (`--rt-color-data-cat-1` to `-8` and `--rt-color-data-on-cat-1` to `-8`) in the light, Bands and Gazette role sets; dark waits for its board (#115).
+
+- **Inks are for data.** They never carry text (values, labels and legends stay carbon, or the label ink on a fill), and they never carry status, so a data red and the failure red never stand for the same thing. Charts that are not about groups (turnout, totals, time) use press blue and graphite.
+- **Every series has a word.** Two or more series get a legend or direct labels; change uses a triangle and a number, never colour alone.
+- **Checked, not guessed.** Worst of the 28 ink pairs: 9.2 with red-green colour blindness (target 8) and 17.2 with full colour vision (floor 15); saffron and green are the closest pair. A test recomputes these from the tokens (OKLab distance ×100; protan and deutan simulated by Machado, Oliveira and Fernandes 2009 at full severity, the lower counting) and fails if an ink moves onto another (`scripts/ink-separation.mjs`).
+- **Fails on purpose.** Yellow is too light, and maroon, indigo and violet too dark, for the validator's lightness band; yellow, sky, saffron and green sit under 3:1 on a light ground. They stay so real-world colours stay true. So every filled shape gets a paper outline, a label or a table row: nobody relies on the fill alone.
+- **Screens mark sub-groups, never new identities.** Each ink has a hatch (45° and 135°, 1.8px lines at a 4px pitch), a cross (both hatches) and a dot screen (4px pitch, dots of 1.25px radius); the `pattern` tokens hold these values. A screen shares the label and legend of its family, the two alliance hatches run in opposite directions, and marks under 12px use solids only. Screens do not separate inks on their own: averaged over a mark, a red hatch and a maroon hatch are almost the same to a colour-blind reader (0.6).
+- **Past eight groups, the rest fold into Other**, drawn in carbon dots of 1px radius at a 4px pitch on raised paper (at least 14.3 from every solid, with full colour vision and red-green colour blindness, averaged over the mark; tested). No ninth ink is generated.
+- **Margin (sequential):** carbon at five densities, `#ADA699`, `#918A7E`, `#756F65`, `#5A554D`, `#3E3A35` (`data.margin.1` to `5`, roles `margin-1` to `5`), each step with its word.
+- **Swing (diverging):** teal `#0B6A6E`, `#5FB0B3`, grey `#D8D3C8`, `#D39A62`, umber `#704014` (`data.swing.1` to `5`, roles `swing-1` to `5`). The poles are 11.9 apart with red-green colour blindness and the inner steps 10.9; each step carries its word and the sides carry triangles.
+- Neither ramp shares a hue with the inks, and neither appears on the same map as group fills.
+
+Label inks on the data fills (WCAG 2.x, gated by `npm run contrast` as `data:` pairs; a test checks every row below has its pair, and that every fill role in every shipped theme has a gated label ink):
+
+| Pair | Ratio | Use |
+|---|---|---|
+| carbon on saffron | 5.04 | Slot 1 |
+| carbon on sky | 6.39 | Slot 2 |
+| raised on red | 6.51 | Slot 3 |
+| carbon on green | 5.07 | Slot 4 |
+| carbon on yellow | 10.29 | Slot 5 |
+| raised on maroon | 12.23 | Slot 6 |
+| raised on indigo | 10.93 | Slot 7 |
+| raised on violet | 8.80 | Slot 8 |
+| carbon on margin 1 | 6.96 | Margin step 1 |
+| carbon on margin 2 | 4.92 | Margin step 2 |
+| raised on margin 3 | 4.57 | Margin step 3 |
+| raised on margin 4 | 6.78 | Margin step 4 |
+| raised on margin 5 | 10.35 | Margin step 5 |
+| raised on swing 1 | 5.84 | Swing step 1 |
+| carbon on swing 2 | 6.68 | Swing step 2 |
+| carbon on swing 3 | 11.27 | Swing step 3 |
+| carbon on swing 4 | 6.86 | Swing step 4 |
+| raised on swing 5 | 7.92 | Swing step 5 |
+
+### 14.4 Type
+
+- No new faces for Latin text. Headlines stay Bricolage 800 condensed; names of people and places are Bricolage 700, never a display face.
+- **Nameplate:** Grenze Gotisch, at 40px and up, for the nameplate only.
+- **Indian scripts:** Anek, which covers nine Indian scripts with the same width axis as Bricolage, so condensed headings match across scripts (Anek Devanagari, Bangla, Tamil, Telugu, Gujarati and the rest), at 600 for names. Noto Nastaliq Urdu and Noto Sans Ol Chiki cover what Anek lacks. The stack is set per `lang`; digits stay Bricolage.
+- **Numbers** are tabular and lining, so columns line up; Indian digit grouping in every language (12,34,567), and lakh and crore spelled out in sentences.
+- **Metadata** (source, counted at, data version): Bricolage 16px in graphite; 14px only on chips and timestamps. No monospace except codes and IDs.
+
+### 14.5 Rules that differ from Overprint
+
+| Overprint rule | In Gazette |
+|---|---|
+| Two inks, blue and pink | Carbon chrome and press-blue links; eight data inks for data only (14.3) |
+| Cool paper ground | Lilac page for now, split-fountain hero, raised paper panels (14.2) |
+| No green | Green is a data ink; status never uses an ink |
+| Red only for failures | Failures keep the red fill with a carbon word and a triangle; the red data ink never carries status |
+| No teal | Teal is only the swing ramp's pole |
+| No gradient washes | The split fountain, on grounds only, never on data marks |
+| Hard offset shadows by role, panels included (2.8) | Data (tables, maps, charts) is flat and framed; only what you press or what floats casts the 4px hard shadow (carbon, or press blue under the carbon primary) |
+| Chart bars do not animate; no scroll-triggered reveals (5) | Lifted for charts only (14.6) |
+
+Unchanged in Gazette: a word and a shape on every status (Final, Provisional, Could not load, Stale), pink never carries text, no blur or glow, display faces only at 40px and up, every animation with a reduced-motion form, no emoji, no middle-dot meta strings, no tracked all-caps labels, 4.5:1 for text. The hairline-rows ban holds (section 8): tables keep 2px dotted rows. There is no compact table density: tables keep riso-tape's row size (owner, 2026-12-13).
+
+### 14.6 Motion
+
+Gazette lets data move, once: when a chart first appears, or when its data changes. Two section 5 rules are lifted for Gazette charts only (owner, 2026-12-13):
+
+- "Chart bars do not animate": bars, dots and lines build once, the first time the chart is on screen.
+- "No scroll-triggered reveals": only for charts, only once, and the numbers are in the HTML before they move.
+
+| Token | Value | Use |
+|---|---|---|
+| `grow` | 600ms ease-out, 40ms stagger | Bars grow from the baseline |
+| `digit-roll` | 300ms ease-out (section 5) | Numbers count |
+| `fill` | 900ms, left to right | Unit grids fill |
+| `draw` | 800ms ease-out | Lines draw |
+| `tween` | 400ms | Marks move to new values when the data set changes, instead of cutting |
+| `pulse`, `row-in` | 1.6s, 420ms (section 5) | Live dots and new rows |
+
+`grow`, `fill`, `draw` and `tween` are Gazette's (board G9), the `motion.duration` tokens of those names (#264); the stagger is section 5's `motion.stagger.step`, for at most `stagger.max-items` marks, and the others are section 5's too. Kept as they are: nothing bounces; page and section changes are plain cuts; the live tick (500ms on desktop, 1s on phones) and at most one pulse per 500ms.
+
+Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7).
+
+How it is built (#264): the server HTML is always the final chart, with every number in it. A chart's root takes an internal hook, `useBuildOnce`, which holds its marks at their start once it mounts off screen (`data-rt-build="wait"`) and plays them the first time it is on screen (`"run"`); a chart already on screen in the server HTML is not built again (`"done"`). Each mark names its motion: `data-rt-motion="grow-x"`, `"grow-y"`, `"fill"` (with `--_at`, 0 to 1, its place in the fill) or `"draw"` (a path with `pathLength="1"`), and `--_order` for the stagger. A change of data moves `flex-grow`, sizes, the inline start and `transform` over `tween`. All of it is in `styles/data-motion.css`, under `:where([data-theme="gazette"])` and `prefers-reduced-motion: no-preference`, and `data-reduce-motion="true"` turns it off: under every other theme, and under reduced motion, nothing moves. A test checks those scopes in the CSS, and the Storybook page "Foundations/Data motion" checks them in Chromium.
+
+### 14.7 3D
+
+Two three.js scenes restate the results on desktop (owner, 2026-12-13: both stay):
+
+- **The hemicycle:** every seat as a short disc on tiered rows, swaying on the `tilt` token (10s). A 6° sway and pointer parallax up to 6° are proposed.
+- **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` in 600ms (proposed). They are decorative: the table beside them is what people read.
+
+Inks are unlit and flat, never shaded, so one group's ink never drifts toward another's. Every number is also in the HTML beside the scene. The gate, the fallbacks and the budget are section 4.1's, unchanged: phones, no WebGL, reduced motion or a failed gate get a flat SVG of the same data in the same place, server-rendered at the same size, with the 3D cross-fading in over 180ms. Under 4.1 and 10.1 the scenes belong to the consuming app; riso-tape provides `RisoMaterial` and `canRender3D`. G9 draws them in CSS: they show the look, not the build.
+
+### 14.8 Components
+
+**riso-tape's components in Gazette (G5).** Same behaviour and names; Gazette changes the inks, the ground and the voice. Charts (ChartBar, LiveChart) use press blue and graphite, since the inks are for groups. Cards lift on hover by the 2.8 rule. Errors say what happened, on the red fill with carbon text; empty states say what to do next. Phones open their own picker for Select and tick every second, as elsewhere.
+
+Built (#265): the roles recolour every component, and the rules that differ sit in each component's CSS under `:where([data-theme="gazette"])`, as Bands' do. Destructive buttons gain a carbon triangle, disabled ones a dotted border; Panel is flat in a 2px carbon frame, its links and text in the Gazette inks; toasts, dialogs, the command bar and the open Select cast the 4px carbon shadow (Done and the carbon badge error press blue); tooltips are carbon with raised text; LiveChart bars are press blue with the share graphite; tables are framed in 2px carbon, with the 3px carbon head rule, 2px dotted graphite rows and the lilac highlighted row; empty states and the offline bar are dashed carbon. Pink is left only on the live dot, its beat ring and the current-page marks. Where G5 draws nothing, these follow 14.1 and 14.5: the loaders (press blue, raised paper or carbon, by fill), the call to action (one 4px press-blue layer; the band strip press blue and raised paper), the field error bar (carbon), the tracklist hover bar (lilac), the ToolCard header dither (graphite over press blue) and LiveLog's blocked mark (carbon in press blue). Chips, the Live badge and Final keep the `state.ok` and primary-fill defaults (carbon fills), where G5 draws outlines. Link keeps its focus ring in the ground's border ink (carbon), so it holds on the split fountain. `playwright/gazette.spec.ts` opens every story under Gazette at 1440 and 390px: axe with contrast on, no sideways scroll on phones, and no Overprint ink or stray pink painted by any riso-tape part.
+
+**Tables (G7).** The DataTable gains a sticky header, column groups, a totals row, a bar inside a cell, Download and Cite slots and the Indian number formats (14.4), with stacked records on phones. Rows stay 2px dotted at riso-tape's row size.
+
+**New components (G6, G8).** Candidates, each checked against 10.1 (props in, no fetching, no names or site copy) before it is built:
+
+- Data primitives: Legend and Swatch, ShareBar (with a majority line), CompareBar (two data sets side by side), DeltaBar (gains and losses), UnitGrid (waffle and hemicycle), RampKey (margin and swing), SmallMultiples, TimeSeries (crosshair and tooltip), and PatternDefs, the SVG screens (14.9).
+- Geography and time: SegmentedControl, ShapeMap (flat 2D, shapes passed in, no bundled geography), SourceLine and the no-data mark.
+- Likely app-side, built in the consuming app first: a seat search, a candidate card, a winners timeline, an election picker, and the geography trail unless it generalises into a plain breadcrumb.
+
+Every component is drawn with its loading, empty, error and no-data states.
+
+**Built (#267, G6).** `Swatch`: a 16px key, a 14px square with a 2px radius and a 1px border in the theme's strong border ink, filled with a slot's ink solid or under a screen, or with Other's dots; it draws its own screen, needs no PatternDefs, and is decorative (the word beside it names the group). `Legend`: a list of swatches and words, 15px, in a row that wraps (8px by 16px gaps). `PatternDefs`: one hidden, zero-size SVG with, for each slot, a hatch at 45°, a back hatch at 135°, a cross and a dot screen, and Other, each on raised paper; marks take `screenFill(slot, screen, prefix)` as their `style.fill`. The screens' numbers come from the `pattern` tokens (a test ties them), their inks from `color.*.data`, and their paper and Other's dots from the Gazette raised and carbon primitives, the data layer's own paper and ink in every theme (14.3). Legend and PatternDefs are server-safe; Swatch is a client component, for the `useId` behind its screen's id. All three work in every theme.
+
+### 14.9 Tokens and code (#257)
+
+The same shape as Bands, plus the shared data layer:
+
+| Tier | Group | Holds | Output |
+|---|---|---|---|
+| Primitive | `gazette` | Lilac, raised, sunk, carbon, graphite, dim, press blue, and rani and aqua for the split fountain (built, #260) | `--rt-gazette-*`, like `band` |
+| Primitive | `data` | The eight inks, five margin steps, five swing steps; shared by all three themes (built, #261) | `--rt-data-ink-saffron`, `--rt-data-margin-1` |
+| Primitive | `pattern` | Hatch (45° and 135°, 1.8px line, 4px pitch), dots (4px pitch, 1.25px radius), the 1px carbon dots of Other, cross (built, #261) | Dimensions and angles, drawn by the `PatternDefs` and `Swatch` SVG components (built, #267) |
+| Primitive | `ground` | `gazette` (the page) and `split-fountain` (the hero) (built, #262) | `data-rt-ground="gazette"`, `"split-fountain"` in `grounds.css` |
+| Semantic | `color.gazette` | The usual roles: surfaces, text, links, borders, rules, fills, shadows, focus, state (built, #260) | `[data-theme="gazette"]`, the same `--rt-color-*` names |
+| Semantic | `color.*.data` | Slots 1 to 8 with their label inks, margin 1 to 5 and swing 1 to 5, each with its label ink, in the light, Bands and Gazette role sets (built, #261) | `--rt-color-data-cat-1`, `--rt-color-data-on-cat-1` |
+
+- **Contrast gate:** the chrome pairs of the 14.1 table, prefixed `gazette:` (#260), and the label ink on every ink and ramp step, prefixed `data:` (#261), in `contrast-pairs.json`.
+- **Checks:** `check-css-vars.mjs`'s no-green check skips the `--rt-gazette-*` primitives and the `[data-theme="gazette"]` block, as #192 did for Bands (#260); the data inks (`--rt-data-*`) get the same scope, since they carry data and never status, and the eight-ink colour-blind check is a test (#261).
+- **Hatches** are SVG patterns, because component CSS bans linear gradients (`check-react-dist.mjs`); dots may stay CSS radial gradients, like the dither.
+- **Browser floor** (Chrome 111, Safari 16.4, Firefox 128): no `text-wrap: balance` for headlines, no `light-dark()`. Component CSS stays in the `riso-tape.components` layer.
+- **Fonts:** the font build ships Latin subsets only today; Gazette needs the Indian script files too (14.4).

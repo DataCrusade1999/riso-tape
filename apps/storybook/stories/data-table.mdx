@@ -1,0 +1,29 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./data-table.stories";
+
+<Meta of={Stories} />
+
+# DataTable
+
+Plan 3.14. A native table: a required caption, a 3px blue rule under the head, dotted blue rows, numbers end-aligned in tabular figures, ids and hosts in mono. `Table`, `TableCaption`, `TableHead`, `TableBody`, `TableRow`, `TableHeaderCell` and `TableCell` are the server-safe pieces it is built from.
+
+<Canvas of={Stories.Default} />
+
+## When to use
+
+- Records with the same fields that people compare across rows. For a handful of facts, use a `dl` or Counters.
+- Sorting is controlled: pass `sort` and `onSortChange`, sort the rows yourself.
+- `state` swaps the body for five skeleton rows (loading), an error row with Try again, or an empty row with what is missing and the next action. The head stays.
+
+## Phones
+
+At 600px and below each row is a stacked record: the `titleColumnId` cell as its title, then label and value pairs; `priority: "low"` columns sit under "More". Both forms are rendered and CSS shows one, so nothing swaps on hydration. Over 100 rows, or with `stack={false}`, the table scrolls sideways in a focusable region named by the caption, with a sticky first column.
+
+<Canvas of={Stories.Scroll} />
+
+## Accessibility
+
+- The caption names the table; column headers have `scope="col"`, the first cell of each row is a row header.
+- A sortable header holds a button; `aria-sort` is on the `th`, and the button's text ends with the next direction ("sort descending"), hidden visually.
+- A selected row is pink with a navy bar and starts with hidden "Selected" text: the colour is never the only cue.
+- Loading sets `aria-busy`; the skeleton rows are hidden from assistive tech.

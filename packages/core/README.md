@@ -2,7 +2,7 @@
 
 The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module, plus optional three.js building blocks. Tokens are built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
 
-Docs and live playground: <https://ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
+Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
 ## What it outputs
 
@@ -78,7 +78,7 @@ declare module "@react-three/fiber" {
 <mesh><torusGeometry /><risoMaterial ink="#ff48b0" multiply offset={[3, -2]} /></mesh>
 ```
 
-three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests before a release. That catches API and type breaks, not shader breaks: the tests run without WebGL, so nothing compiles the GLSL yet. The playground builds with its own lockfile's three, which can differ from the version the tests used.
+three changes its API in minor versions, so the peer range has no ceiling (one would fail installs on newer three). Each three update reaches this repo as a Dependabot bump of the dev dependency and runs through the tests before a release. That catches API and type breaks, not shader breaks: the tests run without WebGL, so nothing compiles the GLSL yet. The playground builds with its own lockfile, and CI fails when its three differs from the version the tests used, so a bump reaches a real scene too.
 
 Notes on the Tailwind mapping:
 

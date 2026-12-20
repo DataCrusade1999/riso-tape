@@ -61,16 +61,23 @@ export function resolveValue(tree, dotted, seen = []) {
   return m ? resolveValue(tree, m[1], [...seen, dotted]) : cssValue(value);
 }
 
+/** Role sets under `color`: light is :root, the others override it in [data-theme="<name>"]. */
+export const THEMES = ["light", "dark", "bands", "gazette"];
+
+/** The theme a token path belongs to: a THEMES name for a role, undefined for everything else. */
+export const themeOf = (path) => (path[0] === "color" && THEMES.includes(path[1]) ? path[1] : undefined);
+
 /**
- * CSS variable name for a token path. color.light.* and color.dark.* share one name
- * (the theme segment is dropped) so [data-theme="dark"] can override what :root sets.
+ * CSS variable name for a token path. color.light.*, color.dark.*, color.bands.* and color.gazette.*
+ * share one name (the theme segment is dropped) so [data-theme="dark"], [data-theme="bands"] and
+ * [data-theme="gazette"] can override what :root sets.
  */
 export function varName(path) {
-  const p = path[0] === "color" && (path[1] === "light" || path[1] === "dark") ? [path[0], ...path.slice(2)] : path;
+  const p = themeOf(path) ? [path[0], ...path.slice(2)] : path;
   return PREFIX + p.join("-");
 }
 
-export const isDark = (path) => path[0] === "color" && path[1] === "dark";
+export const isDark = (path) => themeOf(path) === "dark";
 
 /**
  * Deprecated tokens (DTCG $deprecated) as a Map of dotted path to message. A group's
