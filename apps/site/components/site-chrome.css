@@ -1,0 +1,273 @@
+/* The showcase's own frame, on --rt-* variables only. The header's two groups live here because
+   SiteHeader holds one list; the theme tabs move to SegmentedControl when #270 ships. */
+.site-header .rt-site-header__box {
+  gap: var(--rt-space-8) var(--rt-space-24);
+}
+
+.site-themes {
+  display: flex;
+  align-items: center;
+  gap: var(--rt-space-12);
+  margin-inline-end: auto;
+}
+
+.site-themes__label {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.site-seg {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  border-radius: var(--rt-component-button-radius);
+  background-color: var(--rt-color-surface-raised);
+}
+
+.site-seg li + li {
+  border-inline-start: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+}
+
+.site-seg a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rt-space-8);
+  min-block-size: 44px;
+  padding-inline: var(--rt-space-16);
+  color: var(--rt-color-text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-seg a svg {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+}
+
+.site-seg a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.site-seg a:focus-visible {
+  outline: var(--rt-focus-width) solid var(--rt-color-focus-ring);
+  outline-offset: -4px;
+}
+
+.site-seg a[aria-current="page"] {
+  background-color: var(--rt-color-fill-primary);
+  color: var(--rt-color-fill-on-primary);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-links {
+  padding-inline-start: var(--rt-space-32);
+  border-inline-start: var(--rt-border-width-strong) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+}
+
+.site-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-8) var(--rt-space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+}
+
+/* Hero */
+.site-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-32);
+  align-items: center;
+  padding-block: var(--rt-space-32) var(--rt-space-40);
+}
+
+.site-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-24);
+  min-inline-size: 0;
+}
+
+.site-hero__title {
+  display: grid;
+  margin: 0;
+  font-family: var(--rt-font-family-text);
+  font-size: clamp(48px, 13vw, 128px);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.site-hero__title > span {
+  grid-area: 1 / 1;
+}
+
+.site-hero__ghost {
+  color: var(--rt-color-overprint);
+  mix-blend-mode: multiply;
+  transform: translate(0.05em, 0.03em);
+}
+
+/* The Gazette board has no misregistered ghost, and its title is Grenze Gotisch at full width. */
+:where([data-theme="gazette"]) .site-hero__ghost {
+  display: none;
+}
+
+:where([data-theme="gazette"]) .site-hero__title {
+  font-family: var(--rt-font-family-grenze-gotisch);
+  font-stretch: 100%;
+}
+
+.site-hero__lead {
+  margin: 0;
+  max-inline-size: 34ch;
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.45;
+}
+
+.site-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-4) var(--rt-space-24);
+  font-size: 18px;
+}
+
+.site-hero__cassette {
+  inline-size: 100%;
+  max-inline-size: 600px;
+  block-size: auto;
+  justify-self: center;
+}
+
+@media (min-width: 1200px) {
+  .site-hero {
+    grid-template-columns: minmax(0, 1fr) 600px;
+    gap: var(--rt-space-64);
+    padding-block: var(--rt-space-64) var(--rt-space-72);
+  }
+}
+
+/* Getting started */
+.site-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-32);
+  padding-block: var(--rt-space-48);
+  border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
+}
+
+.site-steps h2 {
+  margin: 0;
+  font-family: var(--rt-font-family-text);
+  font-size: clamp(40px, 6vw, 56px);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.site-sub {
+  margin: var(--rt-space-8) 0 0;
+  max-inline-size: 68ch;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.site-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-step {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--rt-space-16) var(--rt-space-24);
+  align-items: start;
+}
+
+.site-step > :last-child {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+
+.site-step__num {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  border-radius: var(--rt-component-button-radius);
+  background-color: var(--rt-color-fill-primary);
+  color: var(--rt-color-fill-on-primary);
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.site-step h3 {
+  margin: var(--rt-space-4) 0 var(--rt-space-4);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.site-step p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+@media (min-width: 1200px) {
+  .site-step {
+    grid-template-columns: 56px 380px minmax(0, 1fr);
+  }
+
+  .site-step > :last-child {
+    grid-column: auto;
+  }
+}
+
+/* Phone: the header stacks (wordmark, full-width tabs, link row); there is no bottom bar. */
+@media (max-width: 899px) {
+  .site-header .rt-site-header__box {
+    padding-block: var(--rt-space-8);
+  }
+
+  .site-themes {
+    inline-size: 100%;
+    margin-inline-end: 0;
+  }
+
+  .site-seg {
+    flex: 1 1 auto;
+  }
+
+  .site-seg li {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .site-seg a {
+    inline-size: 100%;
+    padding-inline: var(--rt-space-8);
+    font-size: 16px;
+  }
+
+  .site-links {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}

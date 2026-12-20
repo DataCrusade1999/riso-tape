@@ -21,7 +21,7 @@ const PAGES = [
   { path: "type/index.html" },
   { path: "grounds/index.html" },
 ];
-const FILES = ["tokens.css", "grounds.css"];
+const FILES = ["tokens.css", "grounds.css", "favicon-overprint.svg", "favicon-bands.svg", "favicon-gazette.svg"];
 
 const problems = [];
 for (const path of [...PAGES.map((p) => p.path), ...FILES]) {
@@ -32,6 +32,17 @@ for (const { path, theme } of PAGES) {
   const htmlTag = /<html\b[^>]*>/i.exec(readFileSync(join(root, path), "utf8"))?.[0] ?? "";
   const found = /\bdata-theme="([^"]*)"/.exec(htmlTag)?.[1] ?? null;
   if (found !== theme) problems.push(`${path}: <html> data-theme is ${found ?? "absent"}, expected ${theme ?? "absent"}`);
+}
+
+// Each theme page links its own favicon.
+for (const { path, theme } of PAGES) {
+  if (theme === undefined || !existsSync(join(root, path))) continue;
+  const want = `/favicon-${theme ?? "overprint"}.svg`;
+  const hrefs = [...readFileSync(join(root, path), "utf8").matchAll(/<link\b[^>]*>/gi)]
+    .map((m) => m[0])
+    .filter((tag) => /\brel="(?:shortcut )?icon"/i.test(tag))
+    .map((tag) => /\bhref="([^"]*)"/.exec(tag)?.[1]);
+  if (!hrefs.includes(want)) problems.push(`${path}: no <link rel="icon"> to ${want} (found ${hrefs.join(", ") || "none"})`);
 }
 
 if (problems.length) {

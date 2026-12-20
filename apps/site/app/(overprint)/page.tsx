@@ -1,11 +1,5 @@
-import { Page, Section } from "@datacrusade1999/riso-tape/react";
+import { SiteChrome } from "../../components/site-chrome";
 
 export default function OverprintPage() {
-  return (
-    <Page as="main">
-      <Section gap={false} aria-labelledby="h">
-        <h1 id="h">Overprint</h1>
-      </Section>
-    </Page>
-  );
+  return <SiteChrome theme="overprint" />;
 }

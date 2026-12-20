@@ -1,0 +1,57 @@
+import { expect, test } from "@playwright/test";
+
+const PAGES = ["/", "/bands/", "/gazette/"];
+
+for (const path of PAGES) {
+  test.describe(path, () => {
+    test("has no sideways scroll at 390px, and the header stacks", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      await expect(page.getByRole("navigation", { name: "Theme" })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+      // The three tabs fit inside the viewport as one group, each a full-height touch target.
+      const tabs = await page.getByRole("navigation", { name: "Theme" }).getByRole("link").all();
+      expect(tabs).toHaveLength(3);
+      for (const tab of tabs) {
+        const box = await tab.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.x).toBeGreaterThanOrEqual(0);
+        expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+        expect(box!.height).toBeGreaterThanOrEqual(44);
+      }
+
+      // Wordmark, tab group and link row sit in three rows, one under the other.
+      const y = async (loc: ReturnType<typeof page.locator>) => (await loc.first().boundingBox())!.y;
+      const wordmark = await y(page.locator(".rt-site-header__wordmark"));
+      const themes = await y(page.getByRole("navigation", { name: "Theme" }));
+      const links = await y(page.getByRole("navigation", { name: "Primary" }));
+      expect(themes).toBeGreaterThan(wordmark);
+      expect(links).toBeGreaterThan(themes);
+
+      // No phone bottom bar.
+      await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
+    });
+
+    // The control: with motion allowed the Cassette's reels turn, so the next test can fail.
+    test("animates the cassette reels when motion is allowed", async ({ browser }) => {
+      const context = await browser.newContext({ reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(path);
+      await page.waitForLoadState("load");
+      const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
+      expect(running).toBeGreaterThan(0);
+      await context.close();
+    });
+
+    test("runs no animation under reduced motion", async ({ browser }) => {
+      const context = await browser.newContext({ reducedMotion: "reduce" });
+      const page = await context.newPage();
+      await page.goto(path);
+      await page.waitForLoadState("load");
+      const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
+      expect(running).toBe(0);
+      await context.close();
+    });
+  });
+}
