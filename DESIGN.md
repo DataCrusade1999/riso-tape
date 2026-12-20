@@ -363,6 +363,7 @@ Shared rules:
 | Live log | `Toggle` | |
 | Counter, heartbeat, page states, skeleton | none | |
 | Loading bar | `Progress` | Indeterminate |
+| Code block, copy button | none | `<pre>` in a focusable region; the copy button is a plain `<button>` (3.19) |
 
 ### 3.2 Button
 
@@ -507,6 +508,26 @@ Footer (B5L, B6): 3px blue rule above, 24px top padding. Wordmark 20px 800 at th
 Progress bar: Radix Progress, 12px high, 2px blue border, 6px radius (B4 working bar). Indeterminate fills with blue 1.4px dots on a 6px grid drifting 600ms. Determinate fills with blue plus 5px dither at 0.35 (B7) and prints the percent next to it as text. Reduced motion: the drift stops and the bar shows a static dither.
 
 Tooltip (proposed): Radix Tooltip. Paper, 2px navy border, 6px radius, `4px 4px` navy shadow, 16px 700 navy text, padding 6px 12px, 240px maximum width, delay 300ms, closes on Esc. It opens on focus as well as hover. It never holds information that is only there: phones show the same value in a readout row instead (no hover on touch).
+
+### 3.19 Code block and copy button
+
+`CodeBlock` shows a snippet the reader can copy in one press; `CopyButton` is usable alone and is the block's end cap (issue #306, boards W3, owner's pick 2026-12-20). Props in, no fetching, no syntax highlighting.
+
+**Option 1, the label bar (default in every theme).** An 8px ink strip across the top (Overprint blue; Bands the five band inks as solid segments; Gazette none, the carbon frame and the rule under the caption instead), a caption bar (text face 700), and the code in a sunk well in `--rt-font-family-mono` at the `text.code` style (16px, 1.4), 14px at 600px and under as a component-local size. Long lines scroll sideways; the well is a focusable region named by the caption (`overflow-wrap` is forced to normal, which overrides Gazette's phone `anywhere` on `text.code`). With no caption the block is one row: the code with the copy button at its end (an install command).
+
+**Option 2, the inked plate (`variant="alt"`, opt-in).** A solid plate in the darkest ink (navy, navy, carbon) holding the code in paper, a paper caption tab on its top edge and an outlined paper copy button in the top-right corner. Overprint casts the 5px panel shadow (blue), Bands the two-layer bubblegum and ultraviolet shadow, Gazette none.
+
+**CopyButton.** A 2px-framed cap, 44px high (48px coarse); in the block it keeps only a rule on the inline-start side. Words and shapes: Copy (two squares), Copied (a tick), Select (a dashed square). All three words sit in one grid cell, so the width never changes.
+
+| State | Look |
+|---|---|
+| Rest | Raised paper, text-primary word, border-strong frame |
+| Hover | A 5px foot bar slides up (Overprint pink, always with the underlined word as the second cue; Bands magenta; Gazette press blue) and the word is underlined |
+| Focus | A 3px ring in the border ink, drawn inside the cap |
+| Copied | `state-ok` fill, `state-on-ok` word and a tick (Overprint navy and paper, Bands teal and navy, Gazette carbon and raised paper), announced politely, back after 2s; in the plate, a paper fill with a plate-ink word |
+| Select | No clipboard API, or a refused write: a dashed border, a dashed square and the word "Select"; pressing it selects the code so the reader can press Ctrl+C or Cmd+C |
+
+Contrast uses existing pairs only: text on the sunk well (navy on paper sunk, carbon on Gazette sunk), paper on navy and raised on carbon (the plate), navy on teal (Bands Copied). Reduced motion removes the bar's slide.
 
 ## 4. Platform
 
@@ -673,7 +694,7 @@ Tokens compile to CSS variables (light and dark under `[data-theme]` and `prefer
 riso-tape is a public design system: anyone may use it, and ashutosh-pandey.com is only its first consumer. A component belongs here only if a second project could use it unchanged, passing in its own data.
 
 - Components take everything through props. They never fetch data, never call an API, never name a product, a person or a site, and hold no copy beyond generic state labels (Live, Paused, Down, Stale, Cached, and the like).
-- Generic, so they belong here: Button, fields, Chip, StatusBadge, Table, Toast, Dialog, CommandBar, LiveChart, LiveLog, Counter, Heartbeat, Skeleton, and the 2D cassette (the system's visual identity). The 3D cassette and other three.js objects belong to the app: riso-tape provides the material and the gate they are built from (4.1). ToolCard, Tracklist, SiteHeader, BottomBar and Footer belong too, as long as their titles, links and items arrive as props.
+- Generic, so they belong here: Button, fields, Chip, StatusBadge, Table, Toast, Dialog, CommandBar, LiveChart, LiveLog, Counter, Heartbeat, Skeleton, CodeBlock, CopyButton, and the 2D cassette (the system's visual identity). The 3D cassette and other three.js objects belong to the app: riso-tape provides the material and the gate they are built from (4.1). ToolCard, Tracklist, SiteHeader, BottomBar and Footer belong too, as long as their titles, links and items arrive as props.
 - Site-specific, so they belong in the consuming app: a page that assembles these parts (the DNS dashboard: which counters, which chart, what "blocked" means), lists of real tools or links, hero copy, and anything that knows an app's API or data shapes. For ashutosh-pandey.com that app is `supreme-enigma`.
 - When unsure, build it in the app first and move it here once a second place needs it. Making a component generic later is cheaper than untangling one that was made generic too early.
 - Site-shaped work may live here as **examples**, to show people what the system can build: the playground's DNS, live panel, the cassette hero, the tools grid, and other screens drawn from ashutosh-pandey.com and its tools. Examples run on fake, seeded data and are never part of an npm package. They are assembled only from the public components and tokens, the way any consumer would, so each one doubles as proof that the components are enough. When an example needs something the components lack, the gap is fixed in a component, not patched in the example. The production versions of these pages are still built in `supreme-enigma`.

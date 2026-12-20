@@ -102,3 +102,7 @@ export {
   type TrackMin,
 } from "./layout/spans";
 export { WrapList, WrapListItem, type WrapListItemProps, type WrapListProps } from "./layout/wrap-list";
+
+// CodeBlock and CopyButton (issue #306, boards W3), client.
+export { CodeBlock, type CodeBlockProps } from "./code/code-block";
+export { CopyButton, type CopyButtonProps } from "./code/copy-button";

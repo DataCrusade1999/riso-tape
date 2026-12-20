@@ -37,6 +37,7 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | Screens | B1, B2, B5, B5L and B6 twins | Bands screens use the Aurora mesh ground |
 | | Grounds | B20 Aurora, Lilac pop, Tangerine, Ultraviolet, Holo sheen, Full-band stripes | Aurora mesh picked; the other five stay opt-in |
 | Gazette | | G1 theme, G5 to G9 components, data primitives, tables, geography and motion | Private, not in this copy (`DESIGN.md` 14) |
+| Showcase site | One row on each theme page | W1 and W1m (the page at 1440 and on a phone), W2 Cassette colourings (Bands, Gazette), W3 CodeBlock (all three) | The showcase site, one theme per route (2026-12-20). Picked: theme tabs set apart from the Docs links, no phone bottom bar; cassette defaults ultraviolet shell with gold outlines (Bands) and carbon shell (Gazette), the others opt-in (#304); CodeBlock option 1, label bar, in every theme, option 2 opt-in (#306). These Gazette boards show no real-world data, so they are in this copy |
 | Experiments | Overprint | B13 Loud grounds (in review), D1 and E1 (private) | Loud grounds not part of the system yet (`DESIGN.md` 2.12) |
 | | Bands | B10 to B12 twins (replaced by B21), B4, B9b, B9c, B14 and B15 twins | Plain recolours, in review or not picked |
 | | Gazette | G2, G3, G4, G10, E0 (private) | Not in this copy |
