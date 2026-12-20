@@ -96,6 +96,11 @@ describe("Select, phone", () => {
     expect(screen.getByRole("combobox", { name: "A" }).tagName).toBe("SELECT");
     expect(screen.getByRole("combobox", { name: "B" }).tagName).toBe("BUTTON");
   });
+
+  test('a controlled value of "" with no placeholder keeps the native select empty', () => {
+    render(<Select label="Range" options={OPTIONS} value="" onValueChange={() => {}} native />);
+    expect((screen.getByRole("combobox", { name: "Range" }) as HTMLSelectElement).value).toBe("");
+  });
 });
 
 describe("Select, both", () => {

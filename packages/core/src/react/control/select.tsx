@@ -174,7 +174,7 @@ export function Select({
               aria-busy={loading || undefined}
               aria-describedby={ids.describedBy}
             >
-              {placeholder !== undefined || value === undefined ? (
+              {placeholder !== undefined || !value ? (
                 <option value="" disabled>
                   {placeholder ?? ""}
                 </option>
