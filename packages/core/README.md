@@ -67,7 +67,7 @@ Overprint is the default. Put `data-theme="bands"` or `data-theme="gazette"` on 
 </section>
 ```
 
-`data-rt-ground-label` keeps cards and fields on paper. Gazette's data components and charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
+`data-rt-ground-label` keeps cards and fields on paper. Gazette's first data components (`Legend`, `Swatch`, `PatternDefs`) ship; its charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
 
 ### Optional 3D
 
