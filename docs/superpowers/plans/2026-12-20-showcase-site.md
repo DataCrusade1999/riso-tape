@@ -28,7 +28,7 @@
 - A visitor opening `/` with no query sees the showcase, not a redirect to Storybook. Test: Task 2, redirect test asserts no rule matches a bare `/`.
 - A phone at 390px sees no horizontal scroll and the theme tabs wrap. Test: Task 3, Playwright check at 390px.
 - A visitor with reduced motion sees no animation in the hero or screens. Test: Task 3, Playwright with `reducedMotion: "reduce"` asserts no running animations.
-- The copy buttons work without clipboard permission (fall back to selecting the text). Test: Task 3, `CopyCommand` test with `navigator.clipboard` undefined.
+- The copy buttons work without clipboard permission (fall back to selecting the text). Test: riso-tape's `CopyButton` tests (#306); Task 3 checks the install `CodeBlock` renders a copy button.
 
 ---
 
@@ -69,19 +69,18 @@
 ### Task 3: Shared chrome: header, hero, getting started, footer
 
 **Files:**
-- Create: `apps/site/components/site-chrome.tsx`, `apps/site/components/copy-command.tsx`, `apps/site/components/getting-started.tsx`, `apps/site/components/site-chrome.css`
+- Create: `apps/site/components/site-chrome.tsx`, `apps/site/components/getting-started.tsx`, `apps/site/components/site-chrome.css`
 - Create: `apps/site/components/*.test.tsx` (jsdom), `apps/site/e2e/site.spec.ts` (Playwright against `_site` served statically, run in CI)
 - Modify: the three route pages to use the chrome
 
 **Interfaces:**
 - Consumes: `ThemeLayout` (Task 2).
-- Produces: `SiteChrome({ theme, children }: { theme: Theme; children: ReactNode })`, built on riso-tape's `SiteHeader`, `Footer`, `Page`, `Section`, `Cassette`: header with tabs `Overprint` → `/`, `Bands` → `/bands/`, `Gazette` → `/gazette/` (current one `aria-current="page"`), links `Docs` → `https://github.com/DataCrusade1999/riso-tape#use-it-today`, `Storybook` → `/storybook/`, `GitHub` → `https://github.com/DataCrusade1999/riso-tape`; hero; `children` (the screen); `GettingStarted`; footer with the package version from `@datacrusade1999/riso-tape/package.json` and "MIT".
-- Produces: `CopyCommand({ text }: { text: string })`: a button that copies `text`; with no clipboard API it selects the text instead.
-- Produces: `GettingStarted({ theme }: { theme: Theme })`: three steps (install, CSS imports in the README's order, a `Button` example) plus, for Bands and Gazette, the `data-theme` line.
+- Produces: `SiteChrome({ theme, children }: { theme: Theme; children: ReactNode })`, built on riso-tape's `SiteHeader`, `Footer`, `Page`, `Section`, `Cassette`: header in two groups set apart by a dotted rule (canvas W1/W1m, owner 2026-12-20): a "Theme" label and a segmented group of tabs `Overprint` → `/`, `Bands` → `/bands/`, `Gazette` → `/gazette/` (the current one filled, with a tick and `aria-current="page"`, so it is marked by more than colour; built in the site on `--rt-*` variables until SegmentedControl #270 ships), then plain links `Docs` → `https://github.com/DataCrusade1999/riso-tape#use-it-today`, `Storybook` → `/storybook/`, `GitHub` → `https://github.com/DataCrusade1999/riso-tape`; at 390px the header stacks (wordmark, full-width tab group, link row) and there is no phone bottom bar; hero with `Cassette` (each theme's default colouring, #304) and the install command as a caption-less `CodeBlock` (#306); `children` (the screen); `GettingStarted`; footer with the package version from `@datacrusade1999/riso-tape/package.json` and "MIT".
+- Produces: `GettingStarted({ theme }: { theme: Theme })`: three steps (install, CSS imports in the README's order, a `Button` example), each a `CodeBlock` with a caption plus, for Bands and Gazette, the `data-theme` line.
 
-- [ ] **Step 1: Failing tests:** `SiteChrome` marks the current tab with `aria-current="page"` and only that one; `CopyCommand` calls `navigator.clipboard.writeText("npm install @datacrusade1999/riso-tape")` on click, and with `navigator.clipboard` undefined selects the command text instead of throwing; `GettingStarted theme="bands"` shows `data-theme="bands"`, `theme="overprint"` shows no `data-theme` line; axe has no violations for each (`expectNoA11yViolations` pattern from `packages/core/test/react/axe.ts`, copied or reimplemented in the site, not imported across packages).
+- [ ] **Step 1: Failing tests:** `SiteChrome` marks the current tab with `aria-current="page"` and only that one; the hero's install `CodeBlock` shows `npm install @datacrusade1999/riso-tape` and a copy button; the tab group is a separate labelled group from the Docs, Storybook and GitHub links; `GettingStarted theme="bands"` shows `data-theme="bands"`, `theme="overprint"` shows no `data-theme` line; axe has no violations for each (`expectNoA11yViolations` pattern from `packages/core/test/react/axe.ts`, copied or reimplemented in the site, not imported across packages).
 - [ ] **Step 2:** Run `npx vitest run` in `apps/site`; expect FAIL.
-- [ ] **Step 3:** Implement the three components.
+- [ ] **Step 3:** Implement the two components.
 - [ ] **Step 4:** Run the tests; expect PASS.
 - [ ] **Step 5: Playwright checks** (`apps/site/e2e/site.spec.ts`, against `_site`): at 390px no horizontal scroll on `/`, `/bands/`, `/gazette/` (`document.documentElement.scrollWidth <= 390`) and the tabs wrap; with `reducedMotion: "reduce"`, `document.getAnimations().filter(a => a.playState === "running").length === 0` after load. Wire the spec into CI next to the Storybook story checks.
 - [ ] **Step 6:** Commit, PR, check the Vercel preview at 1120, 1440, 1920 and 390 px against the approved board, merge through `/merge-pr`.
@@ -94,7 +93,7 @@
 
 **Interfaces:**
 - Consumes: `SiteChrome` (Task 3).
-- Produces: `ScreenCode({ source }: { source: string })`: a "See the code" disclosure (`<details>`), the source in a `<pre>`, and a `CopyCommand` for it. Each screen page imports its screen's own file as raw text and passes it, so the code shown is the code running.
+- Produces: `ScreenCode({ source }: { source: string })`: a "See the code" disclosure (`<details>`), the source in a `CodeBlock` captioned with the file name (its copy button copies the source). Each screen page imports its screen's own file as raw text and passes it, so the code shown is the code running.
 - Produces: `OverprintDashboard()`: a service dashboard on fake data with `StatusBadge`/`LiveStatusBadge`, `LiveChart`, `LiveLog`, `Panel`, `Grid`.
 
 - [ ] **Step 1: Failing tests:** `OverprintDashboard` renders at least one status with both a word and a shape (the badge's text and its shape element); `ScreenCode` is closed by default and shows the given source when opened; the `/` page's code block contains `from "@datacrusade1999/riso-tape/react"`.
