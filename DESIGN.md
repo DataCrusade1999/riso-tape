@@ -810,6 +810,8 @@ Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below h
 | navy on blush | 11.40 | Selected row |
 | navy on holo lilac | 11.12 | Holo sheen ground, its darkest pastel (`#E5D4FF`) |
 | paper on ultraviolet | 7.99 | Hero, primary buttons |
+| gold on ultraviolet | 5.32 | Non-text: the cassette's strokes on its ultraviolet shell |
+| ultraviolet on bubblegum | 3.79 | Non-text: the cassette's ultraviolet tape on its bubblegum shell |
 | paper on nile | 6.21 | Nile fills |
 | nile on paper | 6.21 | Links and secondary text on panels |
 | paper on magenta | 5.00 | Magenta fills only |
