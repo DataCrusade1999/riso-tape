@@ -1,0 +1,41 @@
+// Checks the assembled public site (#302): node scripts/check-site.mjs <siteDir>
+// Exits 1 with one message per missing or wrong item.
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+const dir = process.argv[2];
+if (!dir) {
+  console.error("usage: node scripts/check-site.mjs <siteDir>");
+  process.exit(2);
+}
+const root = resolve(dir);
+
+// Pages that must exist; `theme` is the data-theme the <html> tag must carry (null: none).
+const PAGES = [
+  { path: "index.html", theme: null },
+  { path: "bands/index.html", theme: "bands" },
+  { path: "gazette/index.html", theme: "gazette" },
+  { path: "storybook/index.html" },
+  { path: "storybook/iframe.html" },
+  { path: "playground/index.html" },
+  { path: "type/index.html" },
+  { path: "grounds/index.html" },
+];
+const FILES = ["tokens.css", "grounds.css"];
+
+const problems = [];
+for (const path of [...PAGES.map((p) => p.path), ...FILES]) {
+  if (!existsSync(join(root, path))) problems.push(`missing ${path}`);
+}
+for (const { path, theme } of PAGES) {
+  if (theme === undefined || !existsSync(join(root, path))) continue;
+  const htmlTag = /<html\b[^>]*>/i.exec(readFileSync(join(root, path), "utf8"))?.[0] ?? "";
+  const found = /\bdata-theme="([^"]*)"/.exec(htmlTag)?.[1] ?? null;
+  if (found !== theme) problems.push(`${path}: <html> data-theme is ${found ?? "absent"}, expected ${theme ?? "absent"}`);
+}
+
+if (problems.length) {
+  for (const p of problems) console.error(`check-site: ${p}`);
+  process.exit(1);
+}
+console.log(`check-site: ${PAGES.length + FILES.length} items ok in ${dir}`);
