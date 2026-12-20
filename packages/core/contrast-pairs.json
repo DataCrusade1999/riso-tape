@@ -602,6 +602,24 @@
     "use": "Hero, primary buttons"
   },
   {
+    "id": "bands: gold on ultraviolet",
+    "theme": "bands",
+    "fg": "band.gold",
+    "bg": "band.ultraviolet",
+    "spec": 5.32,
+    "min": 3,
+    "use": "Non-text: the cassette's strokes on its ultraviolet shell"
+  },
+  {
+    "id": "bands: ultraviolet on bubblegum",
+    "theme": "bands",
+    "fg": "band.ultraviolet",
+    "bg": "band.bubblegum",
+    "spec": 3.79,
+    "min": 3,
+    "use": "Non-text: the cassette's ultraviolet tape on its bubblegum shell"
+  },
+  {
     "id": "bands: paper on nile",
     "theme": "bands",
     "fg": "paper.base",

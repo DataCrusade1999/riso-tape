@@ -29,3 +29,12 @@ export const Scales = meta.story({
     </div>
   ),
 });
+
+/** Bands (DESIGN.md 13.1): an ultraviolet shell, bubblegum band and ghost, gold tape, gold strokes on the shell. */
+export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Cassette name="Mixtape" /> });
+/** Bands, opt-in `variant="alt"`: a bubblegum shell, ultraviolet band and tape, navy strokes. */
+export const BandsAlt = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Cassette name="Mixtape" variant="alt" /> });
+/** Gazette (DESIGN.md 14.1): a carbon shell, press-blue band and ghost, raised-paper label and window, sunk-paper tape. */
+export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Cassette name="Mixtape" /> });
+/** Gazette, opt-in `variant="alt"`: a sunk-paper shell in a carbon frame, a carbon window, press-blue tape. */
+export const GazetteAlt = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Cassette name="Mixtape" variant="alt" /> });
