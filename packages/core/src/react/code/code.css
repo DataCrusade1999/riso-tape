@@ -212,6 +212,7 @@
     border-style: var(--rt-border-style-dashed);
   }
 
+  .rt-code[data-variant="alt"] .rt-code__well:focus-visible,
   .rt-code[data-variant="alt"] .rt-copy__button:focus-visible {
     outline-color: var(--_plate-fg);
   }

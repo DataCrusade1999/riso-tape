@@ -86,6 +86,55 @@ describe("CopyButton", () => {
     expect(window.getSelection()?.toString()).toBe("echo hi");
   });
 
+  test("Select with nothing to select says so, not Selected", () => {
+    render(<CopyButton text="x" />);
+    fireEvent.click(screen.getByRole("button", { name: "Select" }));
+    expect(status().textContent).toContain("by hand");
+    expect(status().textContent).not.toContain("Selected");
+  });
+
+  test("a second press of Select changes the message, so it is announced again", () => {
+    const target = createRef<HTMLElement>();
+    render(
+      <>
+        <code ref={target}>x</code>
+        <CopyButton text="x" selectRef={target} />
+      </>,
+    );
+    const button = screen.getByRole("button", { name: "Select" });
+    fireEvent.click(button);
+    const first = status().textContent;
+    fireEvent.click(button);
+    expect(status().textContent).not.toBe(first);
+    expect(status().textContent?.replace("\u200b", "")).toBe(first?.replace("\u200b", ""));
+  });
+
+  test("unmounting during Copied, or before the write resolves, leaves no timer, update or callback", async () => {
+    let resolve!: () => void;
+    stubClipboard(() => new Promise<void>((r) => (resolve = r)));
+    const { advance } = useFakeTimers();
+    const onCopied = vi.fn();
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { unmount } = render(<CopyButton text="x" onCopied={onCopied} />);
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+    unmount();
+    await act(async () => resolve());
+    expect(onCopied).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+
+    stubClipboard(async () => {});
+    const second = render(<CopyButton text="x" />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+    });
+    expect(vi.getTimerCount()).toBe(1);
+    second.unmount();
+    expect(vi.getTimerCount()).toBe(0);
+    await advance(5_000);
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+  });
+
   test("custom words", () => {
     stubClipboard(async () => {});
     render(<CopyButton text="x" label="Copiar" copiedLabel="Copiado" selectLabel="Elegir" />);

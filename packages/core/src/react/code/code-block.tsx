@@ -24,7 +24,7 @@ export function CodeBlock({ code, caption, variant = "default", className, ...re
   const well = useRef<HTMLPreElement>(null);
   const copy = <CopyButton text={code} selectRef={well} aria-describedby={caption ? captionId : undefined} />;
   const pre = (
-    <pre ref={well} className="rt-code__well" tabIndex={0} role="region" {...(caption ? { "aria-labelledby": captionId } : { "aria-label": "Code" })}>
+    <pre ref={well} className="rt-code__well" tabIndex={0} {...(caption ? { role: "region", "aria-labelledby": captionId } : {})}>
       <code>{code}</code>
     </pre>
   );

@@ -27,13 +27,14 @@ describe("CodeBlock", () => {
     await expectNoA11yViolations(container);
   });
 
-  test("no caption: one row, the copy button at the end of the code, a plain Code region", async () => {
+  test("no caption: one row, the copy button at the end of the code, a focusable well with no region role", async () => {
     withClipboard();
     const { container } = render(<CodeBlock code="npm i @example/riso-tape" />);
     expect(container.querySelector(".rt-code__bar")).toBeNull();
     expect(container.querySelector(".rt-code")?.hasAttribute("data-bare")).toBe(true);
     expect(container.querySelector(".rt-code__row")?.lastElementChild?.className).toBe("rt-copy");
-    expect(screen.getByRole("region", { name: "Code" })).toBeTruthy();
+    expect(screen.queryByRole("region")).toBeNull();
+    expect((container.querySelector(".rt-code__well") as HTMLElement).tabIndex).toBe(0);
     await expectNoA11yViolations(container);
   });
 

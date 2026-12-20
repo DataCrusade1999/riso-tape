@@ -23,13 +23,14 @@ type State = "idle" | "copied" | "select";
 
 const canCopy = (): boolean => typeof navigator !== "undefined" && typeof navigator.clipboard?.writeText === "function";
 
-function selectContents(el: Element): void {
+function selectContents(el: Element | null | undefined): boolean {
   const selection = window.getSelection();
-  if (!selection) return;
+  if (!el || !selection || !el.textContent) return false;
   const range = document.createRange();
   range.selectNodeContents(el);
   selection.removeAllRanges();
   selection.addRange(range);
+  return true;
 }
 
 /**
@@ -53,16 +54,24 @@ export function CopyButton({
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const mounted = useRef(true);
+  const flip = useRef(false);
 
   // After hydration, so server and client markup match: no clipboard means Select from the start.
   useEffect(() => {
+    mounted.current = true;
     if (!canCopy()) setState("select");
-    return () => clearTimeout(timer.current);
+    return () => {
+      mounted.current = false;
+      clearTimeout(timer.current);
+    };
   }, []);
 
   const select = () => {
-    if (selectRef?.current) selectContents(selectRef.current);
-    setMessage("Selected. Press Ctrl+C or Cmd+C to copy.");
+    // Say so only when something was selected; a trailing zero-width space on every other press makes a repeat a change, so it is spoken again.
+    flip.current = !flip.current;
+    const text = selectContents(selectRef?.current) ? "Selected. Press Ctrl+C or Cmd+C to copy." : "Select the text by hand, then copy it.";
+    setMessage(flip.current ? text : `${text}\u200b`);
   };
 
   const handleClick = () => {
@@ -78,6 +87,8 @@ export function CopyButton({
     clearTimeout(timer.current);
     navigator.clipboard.writeText(text).then(
       () => {
+        if (!mounted.current) return;
+        clearTimeout(timer.current);
         setState("copied");
         setMessage(copiedLabel);
         onCopied?.(text);
@@ -87,6 +98,7 @@ export function CopyButton({
         }, resetAfter);
       },
       () => {
+        if (!mounted.current) return;
         setState("select");
         select();
       },
