@@ -1,6 +1,6 @@
 # @datacrusade1999/riso-tape
 
-The riso-tape design tokens as CSS variables, a Tailwind v4 theme and a typed JS module, plus optional three.js building blocks. Tokens are built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
+The riso-tape design system: tokens as CSS variables, a Tailwind v4 theme and a typed JS module, section grounds, React components, and optional three.js building blocks. Three themes share them: Overprint (the default), Bands and Gazette. Tokens are built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
 
 Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
@@ -8,9 +8,12 @@ Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questio
 
 | Import | What it is |
 |---|---|
-| `@datacrusade1999/riso-tape/css/tokens.css` | Every token as a `--rt-*` variable. `:root` holds the light theme and the theme-independent tokens. `[data-theme="dark"]` overrides the semantic colour roles (dark is specified, not shipped). Aliases stay `var(--rt-...)` references. |
+| `@datacrusade1999/riso-tape/css/tokens.css` | Every token as a `--rt-*` variable. `:root` holds Overprint and the theme-independent tokens, among them the eight shared data inks (`--rt-data-ink-*`). `[data-theme="bands"]` and `[data-theme="gazette"]` swap the colour roles; `[data-theme="dark"]` is specified but not yet shipped. Aliases stay `var(--rt-...)` references. |
 | `@datacrusade1999/riso-tape/css/theme.css` | A Tailwind v4 `@theme inline` block mapping tokens to `--color-*`, `--font-*`, `--text-*`, `--radius-*`, `--shadow-*` and `--ease-*`, each pointing at a `--rt-*` variable, plus a plain `@theme` block with literal `--breakpoint-*` values. |
 | `@datacrusade1999/riso-tape/css/fonts/<face>.css` | Self-hosted `@font-face` rules for one face (woff2, Latin and Latin Extended, `font-display: swap`), named as the tokens name it. Faces: `bricolage-grotesque` (opsz, wdth, wght), `sixtyfour` (BLED, SCAN), `grenze-gotisch` (wght), `climate-crisis` (YEAR), `tilt-warp` (XROT, YROT), and the static `tilt-prism`, `danfo`, `kablammo`, `jacquard-24`, `rubik-wet-paint`, `rubik-distressed`, `shrikhand`, `bungee-shade`. Files from Fontsource, each under the SIL Open Font License 1.1 (`dist/fonts/*.LICENSE.txt`). |
+| `@datacrusade1999/riso-tape/css/grounds.css` | Opt-in grounds per section: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. |
+| `@datacrusade1999/riso-tape/react` | React 19 components (Radix for behaviour only), typed. They import no CSS. `react` and `react-dom` are optional peer dependencies. |
+| `@datacrusade1999/riso-tape/react/styles.css` | All component CSS in one file, inside a `riso-tape` cascade layer, so your own unlayered CSS wins. |
 | `@datacrusade1999/riso-tape/tokens` | ESM module with `tokens`, a nested object of resolved values, and its `.d.ts`. |
 | `@datacrusade1999/riso-tape/tokens.json` | The source file, copied unchanged. |
 | `@datacrusade1999/riso-tape/three` | Optional three.js building blocks: `RisoMaterial` (the riso print look as a material for any geometry) and `canRender3D`. Needs `three` (optional peer dependency, tested against 0.187). |
@@ -37,6 +40,34 @@ import { tokens } from "@datacrusade1999/riso-tape/tokens";
 tokens.ink.blue;                    // "#0078bf"
 tokens.color.light.text.primary;    // "#1d2340"
 ```
+
+### React components
+
+Load the stylesheet once, after the tokens (and after `grounds.css` if you use grounds), then import components:
+
+```css
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
+@import "@datacrusade1999/riso-tape/react/styles.css";
+```
+
+```tsx
+import { Button, Page, Section } from "@datacrusade1999/riso-tape/react";
+```
+
+With Tailwind v4, Next.js or Vite, see the [setup guides in the repo README](https://github.com/DataCrusade1999/riso-tape#use-it-today). Every component has a docs page at <https://riso-tape.ashutosh-pandey.is-a.dev/>.
+
+### Themes and grounds
+
+Overprint is the default. Put `data-theme="bands"` or `data-theme="gazette"` on `<html>`, or on one element to theme just that part; every component recolours. Grounds are per section:
+
+```html
+<section data-rt-ground="aurora">
+  <div data-rt-ground-label>…</div>
+</section>
+```
+
+`data-rt-ground-label` keeps cards and fields on paper. Gazette's first data components (`Legend`, `Swatch`, `PatternDefs`) ship; its charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
 
 ### Optional 3D
 

@@ -38,13 +38,13 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 <tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A lilac page, a split-fountain hero, raised paper</td></tr>
 <tr><td><b>Colour</b></td><td>Blue and fluorescent pink ink</td><td>Teal, gold, coral, magenta and Nile blue bands</td><td>Carbon and press blue; eight inks for data only</td></tr>
 <tr><td><b>Avoid for</b></td><td>Loud marketing moments</td><td>Pages read for hours, dense dashboards, print</td><td>Long prose and marketing</td></tr>
-<tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code> (colours and grounds built on <code>dev</code>)</td></tr>
-<tr><td><b>Status</b></td><td>Shipped</td><td>Built, in the next release</td><td>Designed, being built (<a href="https://github.com/DataCrusade1999/riso-tape/issues/257">#257</a>)</td></tr>
+<tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code></td></tr>
+<tr><td><b>Status</b></td><td>Shipped</td><td>Shipped</td><td>Colours, grounds and data inks shipped; charts being built (<a href="https://github.com/DataCrusade1999/riso-tape/issues/257">#257</a>)</td></tr>
 </table>
 
-**One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks will be shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
+**One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks are shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
 
-The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. Overprint ships today; Bands is built on `dev` and ships in the next release.
+The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. Overprint and Bands ship today; Gazette's colours, grounds and data inks ship, and its charts are being built.
 
 ## Use it today
 
@@ -124,7 +124,7 @@ Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on
 <html lang="en" data-theme="bands">
 ```
 
-Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion and the first data components (`Legend`, `Swatch`, `PatternDefs`) are built on `dev`; the charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
+Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion and the first data components (`Legend`, `Swatch`, `PatternDefs`) have shipped; the charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
 
 Grounds are per section, from `grounds.css`: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. Cards and fields on a ground carry `data-rt-ground-label` so they keep paper and navy. Overprint's grounds are listed in `DESIGN.md` 2.11, Bands' (Aurora and the rest) in 13.2:
 
@@ -219,10 +219,10 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
-| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog. On `dev`, in the next release: Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, EmptyState, Skeleton and more. Each has a Storybook docs page |
+| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
-| Bands, the second theme: tokens, grounds and component styles | Built on `dev`; ships in the next release ([#191](https://github.com/DataCrusade1999/riso-tape/issues/191)) |
-| Gazette, the third theme: chrome, shared data inks, data components and motion | Designed; being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)) |
+| Bands, the second theme: tokens, grounds and component styles | Shipped; the last items are tracked in [#191](https://github.com/DataCrusade1999/riso-tape/issues/191) |
+| Gazette, the third theme: chrome, shared data inks, data components and motion | Chrome, data inks, grounds and motion shipped; data components being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)) |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing
