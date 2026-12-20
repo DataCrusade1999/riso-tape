@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the public site, for GitHub Pages (.github/workflows/pages.yml) and Vercel alike:
+# Builds the public site, served by Vercel:
 # Storybook at the root as the docs, the type specimen and grounds pages from site/ at their old
 # URLs (/type/, /grounds/), and the playground under /playground/. Run from the repo root after
 # `npm ci`. Output: _site/.
