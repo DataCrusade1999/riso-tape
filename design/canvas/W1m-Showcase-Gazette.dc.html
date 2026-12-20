@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Showcase site, phone, Gazette (W1m)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.ph{width:390px;color:var(--text);font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-variation-settings:'opsz' 14;line-height:1.4}
+code,pre,.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
+.note{padding:20px;background:var(--notebg);border-bottom:3px dashed var(--border);font-size:15px;line-height:1.45}
+.note b{display:block;font-size:18px;margin-bottom:4px}
+.note p{margin:0}
+.sh{display:flex;align-items:center;min-height:64px;padding:0 20px;border-bottom:3px solid var(--rule)}
+.wm{font-size:22px;font-weight:800;color:var(--text);text-decoration:none}
+.lk{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.hero .lk{color:var(--hlink)}
+.lk svg{width:14px;height:14px}
+.hero{display:flex;flex-direction:column;gap:20px;padding:32px 20px 40px}
+.h1{margin:0;display:grid;font-weight:800;font-stretch:75%;font-variation-settings:'opsz' 96;font-size:72px;line-height:.9}
+.h1>span{grid-area:1/1}
+.h1 .gh{color:#ff48b0;transform:translate(4px,3px);mix-blend-mode:multiply}
+.lead{margin:0;font-size:19px;line-height:1.45}
+.links{display:flex;flex-direction:column}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:var(--bw) solid var(--border);border-radius:var(--r);background:var(--b2);color:var(--b2fg);box-shadow:var(--b2sh);font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;white-space:nowrap}
+.btn.g{background:var(--raised);color:var(--text);box-shadow:none}
+.btn svg{width:18px;height:18px}
+.cass{display:block;width:350px;height:auto}
+.reel{transform-box:fill-box;transform-origin:center;animation:turn 2.4s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.reel{animation:none}}
+.sec{display:flex;flex-direction:column;gap:20px;padding:40px 20px;border-top:3px solid var(--rule)}
+.sec h2{margin:0;font-weight:800;font-stretch:75%;font-variation-settings:'opsz' 96;font-size:44px;line-height:1}
+.sub{margin:8px 0 0;font-size:17px;line-height:1.5}
+.panel{display:flex;flex-direction:column;gap:20px;padding:20px;border:var(--pbw) solid var(--border);border-radius:var(--r);background:var(--raised);box-shadow:var(--psh);color:var(--text)}
+.bdg{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:2px solid transparent;border-radius:6px;background:var(--raised);color:var(--text);font-size:16px;font-weight:800;white-space:nowrap}
+.bdg svg{width:.8em;height:.8em}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0}
+.ct dt{font-size:15px;font-weight:700;color:var(--sec)}
+.ct dd{margin:2px 0 0;font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-bottom:2px dotted var(--rowc,#0078bf);font-size:17px;font-weight:700}
+.ch-t{font-size:17px;font-weight:800}
+.ch-fr{padding:6px 6px 3px;border:2px solid var(--border);background:var(--raised)}
+.ch-pl{position:relative;height:180px;border-bottom:3px solid var(--border)}
+.ch-gr{position:absolute;left:0;right:0;top:25%;border-top:1px solid rgba(29,35,64,.25)}
+.ch-bars{position:absolute;inset:0;display:flex;align-items:flex-end}
+.ch-s{display:flex;align-items:flex-end;flex:1 1 0;height:100%;padding:0 1.5px}
+.ch-b{position:relative;width:100%;overflow:hidden;border-radius:2px 2px 0 0;background:var(--bar)}
+.ch-sh{position:absolute;left:0;right:0;bottom:0;background:#ff48b0;mix-blend-mode:multiply}
+.step{display:flex;flex-direction:column;gap:10px}
+.step-h{display:flex;align-items:center;gap:14px}
+.num{display:grid;place-items:center;flex:none;width:44px;height:44px;border:var(--bw) solid var(--border);border-radius:var(--r);background:var(--b1);color:var(--b1fg);font-size:22px;font-weight:800}
+.step h3{margin:0;font-size:20px;font-weight:800}
+.ft{padding:24px 20px 28px;border-top:3px solid var(--rule)}
+.ftw{font-size:26px;font-weight:800}
+.ftl{margin:8px 0 0;padding:0;list-style:none;font-size:18px}
+.ftl .lk{min-height:48px}
+.ftn{margin:8px 0 0;color:var(--fsec);font-size:15px}
+.bb{display:flex;border-top:3px solid var(--rule);background:var(--raised)}
+.bb a{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;color:var(--text);text-decoration:none;font-size:13px;font-weight:700}
+.bb a svg{width:22px;height:22px}
+.bb a[aria-current="page"]{font-weight:800}
+.bb a[aria-current="page"]::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:#ff48b0}
+.rows li{--rowc:#4a463f}
+.ch-gr{border-top-color:rgba(31,29,26,.25)}
+
+
+/* CodeBlock, CopyButton (W3) */
+.cmd{display:flex;align-items:stretch;max-width:640px;border:2px solid var(--border);border-radius:var(--r);background:var(--cb-well);color:var(--text);overflow:hidden}
+.cmd code{flex:1 1 auto;min-width:0;display:block;padding:14px 20px;font-size:16px;line-height:1.4;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;word-break:normal;scrollbar-width:thin}
+.cmd .cp{flex:none;border-width:0 0 0 2px;border-radius:0}
+.code{min-width:0;border:2px solid var(--border);border-radius:var(--r);background:var(--cb-well);overflow:hidden}
+.code-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 0 0 20px;background:var(--cb-bar);border-bottom:2px solid var(--border)}
+.code-h span{font-size:15px;font-weight:700;line-height:1.2}
+.code-h .cp{align-self:stretch;border-width:0 0 0 2px;border-radius:0}
+.strip{display:flex;height:8px;border-bottom:2px solid var(--border)}
+.strip i{flex:1 1 0}
+.code pre{margin:0;padding:16px 20px 20px;font-size:16px;line-height:1.5;white-space:pre;overflow:auto;overflow-wrap:normal;word-break:normal;color:var(--text);tab-size:2;scrollbar-width:thin}
+.code pre:focus-visible,.cmd code:focus-visible{outline:3px solid var(--border);outline-offset:-7px}
+.c{color:var(--cb-com);font-style:italic}
+.cp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:124px;margin:0;padding:0 16px;border:2px solid var(--border);border-radius:var(--r);background:var(--cb-bar);color:var(--text);box-shadow:none;font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;white-space:nowrap;cursor:pointer}
+.cp svg{width:18px;height:18px;flex:none}
+.cp:hover,.cp.h{box-shadow:inset 0 -5px 0 var(--cb-hov);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cp:focus-visible,.cp.f{outline:3px solid var(--border);outline-offset:2px}
+.cmd .cp:focus-visible,.code-h .cp:focus-visible,.cmd .cp.f,.code-h .cp.f{outline-offset:-7px}
+.cp.ok,.cp.ok:hover{background:var(--cb-okbg);color:var(--cb-okfg);box-shadow:none;text-decoration:none}
+.cp.fb{border-style:dashed}
+/* theme tabs (SegmentedControl, W1) */
+.th{display:flex;align-items:center;gap:12px}
+.th-l{font-size:16px;font-weight:700;color:var(--text)}
+.seg{display:flex;margin:0;padding:0;list-style:none;border:var(--bw) solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--raised)}
+.seg li+li{border-left:var(--bw) solid var(--border)}
+.seg a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;color:var(--text);font-size:18px;font-weight:600;text-decoration:none}
+.seg a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.seg a[aria-current="page"]{background:var(--b1);color:var(--b1fg);font-weight:800;text-decoration:none}
+.seg a svg{width:16px;height:16px;flex:none}
+.ln{padding-left:32px;border-left:2px dotted var(--rule)}
+
+.sh{display:block;min-height:0;padding:8px 20px 12px}
+.wm{display:flex;align-items:center;min-height:48px}
+.th{flex-direction:column;align-items:stretch;gap:4px;margin-top:2px}
+.seg{width:100%}
+.seg li{flex:1 1 0}
+.seg a{width:100%;padding:0 6px;gap:6px;font-size:15px;min-height:48px}
+.ln{margin-top:8px;padding:0;border-left:0}
+.nav{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none;font-size:17px}
+.cmd{flex-direction:column;max-width:none}
+.cmd code{padding:12px 14px;font-size:14px}
+.cmd .cp{width:100%;border-width:2px 0 0 0}
+.code-h{min-height:48px;padding-left:14px}
+.code-h span{font-size:14px}
+.code pre{padding:12px 14px 14px;font-size:14px}
+.cp{min-width:112px;padding:0 12px;font-size:15px}
+</style>
+</helmet>
+<div class="ph" style="--cb-bar:#f7f5ef;--cb-hov:#1e4e8c;--cb-okbg:#1f1d1a;--cb-okfg:#f7f5ef;--cb-com:#4a463f;--cb-well:#e3dfd5;--pl-bg:#1f1d1a;--pl-fg:#f7f5ef;--pl-sh:none;--text:#1f1d1a;--sec:#4a463f;--link:#1e4e8c;--hlink:#1f1d1a;--rule:#1f1d1a;--raised:#f7f5ef;--codebg:#f7f5ef;--border:#1f1d1a;--r:6px;--bw:2px;--b1:#1f1d1a;--b1fg:#f7f5ef;--b2:#f7f5ef;--b2fg:#1f1d1a;--b2sh:4px 4px 0 #1f1d1a;--pbw:2px;--psh:none;--bar:#1e4e8c;--notebg:#f7f5ef;--fsec:#4a463f;background:#e6ddf8">
+<div class="note"><b>Phone, /gazette/ at 390px</b><p>Proposal, in review. SiteHeader stacks below 900px: the wordmark, the theme tabs as their own full-width group (the current one filled, with a tick), then Docs, Storybook and GitHub as plain links. The BottomBar is dropped, because it mixed the two groups. The code boxes are the new CodeBlock with its CopyButton (W3). No 3D on phones: the 2D Cassette, without the name's ghost under 520px. See the code starts closed. The dashboard and results screens shrink to their phone forms.</p></div>
+<div style="background:linear-gradient(in oklab 120deg, #ff6ec4, #f7f5ef, #5fd3c8)"><header class="sh"><a class="wm" href="#">riso-tape</a><nav class="th" aria-label="Theme"><span class="th-l" id="thl">Theme</span><ul class="seg" aria-labelledby="thl"><li><a href="#">Overprint</a></li><li><a href="#">Bands</a></li><li><a href="#" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Gazette</a></li></ul></nav><nav class="ln" aria-label="Primary"><ul class="nav"><li><a class="lk" href="#">Docs</a></li><li><a class="lk" href="#">Storybook</a></li><li><a class="lk" href="#">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li></ul></nav></header>
+<section class="hero" aria-label="riso-tape"><h1 class="h1" style="font-family:'Grenze Gotisch',serif;font-stretch:100%;font-size:76px;line-height:.95"><span>riso-tape</span></h1><p class="lead">A design system that prints like a risograph: React components, tokens and grounds in three themes.</p><div class="cmd"><code tabindex="0">npm install @datacrusade1999/riso-tape</code><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="links"><a class="lk" href="#">Read the docs</a><a class="lk" href="#">Open Storybook</a></div><svg class="cass" viewBox="0 0 520 330" aria-hidden="true"><rect x="1" y="1" width="518" height="328" rx="16" fill="#ff48b0" stroke="#1d2340" stroke-width="2"/><g><circle cx="20" cy="20" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="16" y1="20" x2="24" y2="20" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><g><circle cx="500" cy="20" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="496" y1="20" x2="504" y2="20" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><g><circle cx="20" cy="310" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="16" y1="310" x2="24" y2="310" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><g><circle cx="500" cy="310" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="496" y1="310" x2="504" y2="310" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><rect x="40" y="26" width="440" height="76" rx="6" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><rect x="41" y="86" width="438" height="15" fill="#0078bf"/><text x="260" y="70" text-anchor="middle" fill="#1d2340" font-family="'Bricolage Grotesque',sans-serif" font-size="40" font-weight="800">riso-tape</text><rect x="112" y="130" width="296" height="88" rx="10" fill="#f1f2ee" stroke="#1d2340" stroke-width="3"/><g class="reel"><circle cx="170" cy="174" r="28" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="170" y1="150" x2="170" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(0 170 174)"/><line x1="170" y1="150" x2="170" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(60 170 174)"/><line x1="170" y1="150" x2="170" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(120 170 174)"/><circle cx="170" cy="174" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/></g><g class="reel"><circle cx="350" cy="174" r="28" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="350" y1="150" x2="350" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(0 350 174)"/><line x1="350" y1="150" x2="350" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(60 350 174)"/><line x1="350" y1="150" x2="350" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(120 350 174)"/><circle cx="350" cy="174" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/></g><polygon points="126,329 150,256 370,256 394,329" fill="#0078bf" stroke="#1d2340" stroke-width="2" style="mix-blend-mode:multiply"/></svg></section></div>
+<section class="sec" aria-labelledby="m-screen"><div><h2 id="m-screen">A results page, in Gazette</h2><p class="sub">Straight from the package, on made-up data.</p></div><div class="panel"><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><h3 style="margin:0;font-weight:800;font-stretch:75%;font-variation-settings:'opsz' 96;font-size:36px;line-height:1">Riverland Assembly, election night</h3><span class="bdg" style="background:#1f1d1a;color:#f7f5ef"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ff48b0" stroke="#1f1d1a" stroke-width="1.5"/></svg>Counting</span><span style="font-size:15px;color:#4a463f">A made-up place with made-up parties.</span></div><dl class="cg"><div class="ct"><dt>Seats declared</dt><dd>48 of 60</dd></div><div class="ct"><dt>Turnout</dt><dd>67.4%</dd></div></dl><div><div style="font-size:19px;font-weight:800;margin-bottom:4px">Seats by party</div><ul style="margin:0;padding:0 12px;list-style:none;border:2px solid #1f1d1a;background:#f7f5ef"><li style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:2px dotted #4a463f;font-size:16px"><span style="display:flex;align-items:center;gap:10px;font-weight:700"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="#ea630c" stroke="#1f1d1a"/></svg>Harbour Party</span><span style="font-variant-numeric:tabular-nums">19 won</span></li><li style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:2px dotted #4a463f;font-size:16px"><span style="display:flex;align-items:center;gap:10px;font-weight:700"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="#37a8ec" stroke="#1f1d1a"/></svg>Meadow League</span><span style="font-variant-numeric:tabular-nums">15 won</span></li><li style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:2px dotted #4a463f;font-size:16px"><span style="display:flex;align-items:center;gap:10px;font-weight:700"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="#a52836" stroke="#1f1d1a"/></svg>Lantern Front</span><span style="font-variant-numeric:tabular-nums">8 won</span></li><li style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:2px dotted #4a463f;font-size:16px"><span style="display:flex;align-items:center;gap:10px;font-weight:700"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1" y="1" width="14" height="14" rx="2" fill="#519d5e" stroke="#1f1d1a"/></svg>Orchard Union</span><span style="font-variant-numeric:tabular-nums">4 won</span></li><li style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;border-bottom:2px dotted #4a463f;font-size:16px"><span style="display:flex;align-items:center;gap:10px;font-weight:700"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><defs><pattern id="w1mo4" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#f7f5ef"/><circle cx="2" cy="2" r="1" fill="#1f1d1a"/></pattern></defs><rect x="1" y="1" width="14" height="14" rx="2" fill="url(#w1mo4)" stroke="#1f1d1a"/></svg>Others</span><span style="font-variant-numeric:tabular-nums">2 won</span></li></ul></div><figure style="margin:0;display:flex;flex-direction:column;gap:8px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px"><span class="ch-t">Votes counted per 10 minutes</span><span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px"><span style="width:14px;height:14px;background:#1e4e8c"></span>Votes</span></div><div class="ch-fr"><div class="ch-pl"><span class="ch-gr"></span><div class="ch-bars"><span class="ch-s"><span class="ch-b" style="height:66%"></span></span><span class="ch-s"><span class="ch-b" style="height:83%"></span></span><span class="ch-s"><span class="ch-b" style="height:52%"></span></span><span class="ch-s"><span class="ch-b" style="height:44%"></span></span><span class="ch-s"><span class="ch-b" style="height:53%"></span></span><span class="ch-s"><span class="ch-b" style="height:82%"></span></span><span class="ch-s"><span class="ch-b" style="height:50%"></span></span><span class="ch-s"><span class="ch-b" style="height:55%"></span></span><span class="ch-s"><span class="ch-b" style="height:79%"></span></span><span class="ch-s"><span class="ch-b" style="height:50%"></span></span><span class="ch-s"><span class="ch-b" style="height:62%"></span></span><span class="ch-s"><span class="ch-b" style="height:71%"></span></span><span class="ch-s"><span class="ch-b" style="height:74%"></span></span><span class="ch-s"><span class="ch-b" style="height:50%"></span></span><span class="ch-s"><span class="ch-b" style="height:36%"></span></span><span class="ch-s"><span class="ch-b" style="height:45%"></span></span><span class="ch-s"><span class="ch-b" style="height:46%"></span></span><span class="ch-s"><span class="ch-b" style="height:56%"></span></span><span class="ch-s"><span class="ch-b" style="height:41%"></span></span><span class="ch-s"><span class="ch-b" style="height:76%"></span></span><span class="ch-s"><span class="ch-b" style="height:40%"></span></span><span class="ch-s"><span class="ch-b" style="height:80%"></span></span><span class="ch-s"><span class="ch-b" style="height:41%"></span></span><span class="ch-s"><span class="ch-b" style="height:57%"></span></span></div></div></div><span style="font-size:15px">Newest, 23:40: 41,200 votes.</span><div><button type="button" class="btn g">Show as table</button></div></figure></div><div><button type="button" class="btn" aria-expanded="false">See the code<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div></section>
+<section class="sec" aria-labelledby="m-gs"><h2 id="m-gs">Get started in three steps</h2><div class="step"><div class="step-h"><span class="num" aria-hidden="true">1</span><h3>Install the package</h3></div><div class="code"><div class="code-h"><span class="mono">Terminal</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><pre tabindex="0">npm install @datacrusade1999/riso-tape</pre></div></div><div class="step"><div class="step-h"><span class="num" aria-hidden="true">2</span><h3>Import the CSS, in this order</h3></div><div class="code"><div class="code-h"><span class="mono">app.css</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><pre tabindex="0">@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css";
+@import "@datacrusade1999/riso-tape/react/styles.css";</pre></div></div><div class="step"><div class="step-h"><span class="num" aria-hidden="true">3</span><h3>Use a component</h3></div><div class="code"><div class="code-h"><span class="mono">ready.tsx</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><pre tabindex="0">import { StatusBadge } from "@datacrusade1999/riso-tape/react";
+
+&lt;StatusBadge status="live" /&gt;</pre></div></div><div class="step"><div class="step-h"><h3>Turn on Gazette</h3></div><div class="code"><div class="code-h"><span class="mono">index.html</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><pre tabindex="0">&lt;html lang="en" data-theme="gazette"&gt;
+  &lt;body data-rt-ground="gazette"&gt;</pre></div></div></section>
+<footer class="ft"><div class="ftw">riso-tape</div><ul class="ftl"><li><a class="lk" href="#">Docs</a></li><li><a class="lk" href="#">Storybook</a></li><li><a class="lk" href="#">Playground</a></li><li><a class="lk" href="#">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li><li><a class="lk" href="#">npm<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li></ul><p class="ftn">Version 0.5.0. MIT licence.</p></footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3830}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
