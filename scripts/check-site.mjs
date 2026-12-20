@@ -21,7 +21,7 @@ const PAGES = [
   { path: "type/index.html" },
   { path: "grounds/index.html" },
 ];
-const FILES = ["tokens.css", "grounds.css"];
+const FILES = ["tokens.css", "grounds.css", "favicon-overprint.svg", "favicon-bands.svg", "favicon-gazette.svg"];
 
 const problems = [];
 for (const path of [...PAGES.map((p) => p.path), ...FILES]) {

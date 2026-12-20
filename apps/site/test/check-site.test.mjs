@@ -19,6 +19,9 @@ const FILES = {
   "grounds/index.html": html(),
   "tokens.css": "",
   "grounds.css": "",
+  "favicon-overprint.svg": "",
+  "favicon-bands.svg": "",
+  "favicon-gazette.svg": "",
 };
 
 const dirs = [];
