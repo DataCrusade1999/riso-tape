@@ -53,8 +53,9 @@ function Header({ theme }: { theme: SiteTheme }) {
         <nav className="site-links" aria-label="Primary">
           <ul>
             <li>
-              <a className="rt-link" data-nav="" href={DOCS}>
+              <a className="rt-link" data-nav="" href={DOCS} rel="noopener noreferrer">
                 Docs
+                {EXTERNAL_GLYPH}
               </a>
             </li>
             <li>

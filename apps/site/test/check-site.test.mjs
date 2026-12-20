@@ -7,7 +7,8 @@ import { afterEach, describe, expect, it } from "vitest";
 
 const SCRIPT = fileURLToPath(new URL("../../../scripts/check-site.mjs", import.meta.url));
 
-const html = (theme) => `<!doctype html><html lang="en"${theme ? ` data-theme="${theme}"` : ""}><body></body></html>`;
+const html = (theme, icon = theme ?? "overprint") =>
+  `<!doctype html><html lang="en"${theme ? ` data-theme="${theme}"` : ""}><head><link rel="icon" href="/favicon-${icon}.svg" type="image/svg+xml"></head><body></body></html>`;
 const FILES = {
   "index.html": html(),
   "bands/index.html": html("bands"),
@@ -55,6 +56,16 @@ describe("check-site", () => {
     const res = run(tree({ "index.html": html("bands") }));
     expect(res.status).toBe(1);
     expect(res.stderr).toContain("index.html");
+  });
+
+  it.each([
+    ["index.html", null, "overprint"],
+    ["bands/index.html", "bands", "bands"],
+    ["gazette/index.html", "gazette", "gazette"],
+  ])("fails when %s links the wrong favicon", (path, theme) => {
+    const res = run(tree({ [path]: html(theme, "other") }));
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain(`${path}: no <link rel="icon">`);
   });
 
   it("fails when /bands/ has the wrong data-theme", () => {

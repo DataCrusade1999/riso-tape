@@ -33,6 +33,17 @@ for (const path of PAGES) {
       await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
     });
 
+    // The control: with motion allowed the Cassette's reels turn, so the next test can fail.
+    test("animates the cassette reels when motion is allowed", async ({ browser }) => {
+      const context = await browser.newContext({ reducedMotion: "no-preference" });
+      const page = await context.newPage();
+      await page.goto(path);
+      await page.waitForLoadState("load");
+      const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
+      expect(running).toBeGreaterThan(0);
+      await context.close();
+    });
+
     test("runs no animation under reduced motion", async ({ browser }) => {
       const context = await browser.newContext({ reducedMotion: "reduce" });
       const page = await context.newPage();

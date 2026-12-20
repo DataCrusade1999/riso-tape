@@ -34,7 +34,10 @@ describe("SiteChrome", () => {
     expect(themes).not.toBe(links);
     expect(themes.contains(links) || links.contains(themes)).toBe(false);
     expect(within(links).getAllByRole("link").map((a) => a.textContent)).toEqual(["Docs", "Storybook", "GitHub"]);
-    expect(within(links).getByRole("link", { name: "Docs" })).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape#use-it-today");
+    const docs = within(links).getByRole("link", { name: "Docs" });
+    expect(docs).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape#use-it-today");
+    expect(docs).toHaveAttribute("rel", "noopener noreferrer");
+    expect(docs.querySelector("svg")).not.toBeNull();
     expect(within(links).getByRole("link", { name: "Storybook" })).toHaveAttribute("href", "/storybook/");
     expect(within(links).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape");
   });
@@ -72,6 +75,14 @@ describe("GettingStarted", () => {
       expect(screen.getByText(`<html lang="en" data-theme="${theme}">`)).toBeInTheDocument();
       unmount();
     }
+  });
+
+  it.each(THEMES)("heading does not promise a step count the list lacks (%s)", (theme) => {
+    render(<GettingStarted theme={theme} />);
+    const heading = screen.getByRole("heading", { level: 2 });
+    const count = screen.getAllByRole("listitem").length;
+    expect(count).toBe(theme === "overprint" ? 3 : 4);
+    expect(heading.textContent).not.toMatch(/\b(three|four|\d+)\b/i);
   });
 
   it("shows no theme attribute for Overprint", () => {

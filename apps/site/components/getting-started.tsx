@@ -42,7 +42,7 @@ export function GettingStarted({ theme }: { theme: SiteTheme }) {
   return (
     <section className="site-steps" aria-labelledby="get-started">
       <div>
-        <h2 id="get-started">Get started in three steps</h2>
+        <h2 id="get-started">Get started</h2>
         <p className="site-sub">Each block copies as it is. React 19 for the components; the CSS works without React.</p>
       </div>
       <ol className="site-steps__list">

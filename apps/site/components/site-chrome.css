@@ -120,6 +120,16 @@
   transform: translate(0.05em, 0.03em);
 }
 
+/* The Gazette board has no misregistered ghost, and its title is Grenze Gotisch at full width. */
+:where([data-theme="gazette"]) .site-hero__ghost {
+  display: none;
+}
+
+:where([data-theme="gazette"]) .site-hero__title {
+  font-family: var(--rt-font-family-grenze-gotisch);
+  font-stretch: 100%;
+}
+
 .site-hero__lead {
   margin: 0;
   max-inline-size: 34ch;

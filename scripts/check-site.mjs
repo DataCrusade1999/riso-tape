@@ -34,6 +34,17 @@ for (const { path, theme } of PAGES) {
   if (found !== theme) problems.push(`${path}: <html> data-theme is ${found ?? "absent"}, expected ${theme ?? "absent"}`);
 }
 
+// Each theme page links its own favicon.
+for (const { path, theme } of PAGES) {
+  if (theme === undefined || !existsSync(join(root, path))) continue;
+  const want = `/favicon-${theme ?? "overprint"}.svg`;
+  const hrefs = [...readFileSync(join(root, path), "utf8").matchAll(/<link\b[^>]*>/gi)]
+    .map((m) => m[0])
+    .filter((tag) => /\brel="(?:shortcut )?icon"/i.test(tag))
+    .map((tag) => /\bhref="([^"]*)"/.exec(tag)?.[1]);
+  if (!hrefs.includes(want)) problems.push(`${path}: no <link rel="icon"> to ${want} (found ${hrefs.join(", ") || "none"})`);
+}
+
 if (problems.length) {
   for (const p of problems) console.error(`check-site: ${p}`);
   process.exit(1);
