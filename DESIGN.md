@@ -89,6 +89,18 @@ What changes besides the roles:
 - **Error block:** framed in 2px paper, as sunk melts into the page; the pink bar stays.
 - **Cassette:** the same pink shell; `variant="alt"` is a night shell edged in paper with pink tape.
 
+**Other backgrounds (opt-in, board N3).** `data-rt-night` beside `data-theme="dark"` changes the three paper colours and nothing else; the inks stay. Black card and Charcoal pass section 8's ban because both inks stay in play.
+
+| `data-rt-night` | Page | Panel | Well | paper on panel | sky on panel | night dim on page | blue on well | pink on panel | red on panel |
+|---|---|---|---|---|---|---|---|---|---|
+| `navy-ink` | `#161B31` | `#212845` | `#0F1323` | 12.84 | 7.46 | 5.63 | 3.90 | 4.68 | 4.96 |
+| `black-card` | `#0F1116` | `#1A1D25` | `#090A0E` | 14.98 | 8.71 | 6.26 | 4.18 | 5.46 | 5.78 |
+| `charcoal` | `#1C1B1D` | `#29272A` | `#131214` | 13.17 | 7.66 | 5.69 | 3.95 | 4.80 | 5.08 |
+| `deep-blue` | `#062438` | `#0B334D` | `#04192A` | 11.71 | 6.81 | 5.28 | 3.77 | 4.27 | 4.52 |
+| `plum` | `#25142C` | `#351E3F` | `#1A0D20` | 13.26 | 7.70 | 5.73 | 3.96 | 4.83 | 5.11 |
+
+**Other button looks (opt-in, boards N4 and N5)**, for the whole page or section, on the same element: `data-rt-night-deep="deep"` (the light theme's deep fill, paper words, a sky edge and shadow) or `"sky"` (the default without its paper edge); `data-rt-night-danger="red"` (a dark red fill `#9C2138`, paper words 6.95:1, a red edge and shadow) or `"coral"` (a red fill, navy words, a paper shadow). Neither filled look draws the red square.
+
 ### 2.3 Contrast (checked, WCAG 2.x luminance formula)
 
 Text needs 4.5:1, or 3:1 at 24px and up (18.67px at weight 700). Non-text needs 3:1.
@@ -695,7 +707,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 922 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 957 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -750,15 +762,15 @@ Decided 2026-12-13 (owner; boards G1 and G5 to G9):
 
 Decided 2026-12-22 (owner; boards N1 to N5, #115, #116):
 
-1. The dark theme ships on Night stock, the deep overprint blue. The five other backgrounds on N3 (Navy ink, Black card, Charcoal, Deep blue, Plum) follow as opt-ins (#330).
-2. Its Deploy and Delete buttons are look C on N4: a sky fill with a paper edge and a blue shadow, and an outline in red with a red square. Looks A and B follow as opt-ins (#330).
+1. The dark theme ships on Night stock, the deep overprint blue. The five other backgrounds on N3 (Navy ink, Black card, Charcoal, Deep blue, Plum) are opt-ins (#330).
+2. Its Deploy and Delete buttons are look C on N4: a sky fill with a paper edge and a blue shadow, and an outline in red with a red square. Looks A and B are opt-ins (#330).
 3. From N2: the pink panel shadow, the pink cassette and the flat pink hover bar are the defaults; the sky shadow, the night cassette and the tint bar are opt-in.
 4. It turns on only where a site asks for it. Following the device is the site's choice, from a script (`docs/tokens.md`).
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
-1. Bands goes dark on Aurora night and Gazette on night lilac. The other backgrounds on N6 (Ultraviolet night, Berry, Violet blue) and N7 (Mulberry, Deep teal, Carbon) follow as opt-ins (#336).
-2. In dark Gazette, data in the eight inks sits on a light paper sheet; the outlined form on dark follows as an opt-in (#336).
+1. Bands goes dark on Aurora night and Gazette on night lilac. The other backgrounds on N6 (Ultraviolet night, Berry, Violet blue) and N7 (Mulberry, Deep teal, Carbon) are opt-ins (#336).
+2. In dark Gazette, data in the eight inks sits on a light paper sheet; the outlined form on dark is an opt-in (14.10, #336).
 3. They are asked for with a second attribute, `data-scheme="dark"`, not a new theme name, so everything a site or a component keys on `data-theme="bands"` or `"gazette"` still holds. Overprint keeps `data-theme="dark"`, which shipped first. (Claude's call, open to change before the next release.)
 
 Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good with those", #279). These were the open questions; each keeps its number and is now decided on the default it stated:
@@ -941,6 +953,16 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 | paper on the magenta row bar | 5.00 | Tracklist row under the pointer |
 | paper on ultraviolet | 7.99 | Ghost buttons |
 | lilac on ultraviolet | 3.30 | Non-text: a ghost button's edge |
+
+**Other backgrounds (opt-in, board N6).** `data-rt-night` beside `data-scheme="dark"`. Each is a flat page: the Aurora glows belong to Aurora night, so leave `data-rt-ground="aurora"` off.
+
+| `data-rt-night` | Page | Panel | Well | paper on panel | pale lilac on panel | gold on panel | night dim on panel | lilac on panel | coral on panel |
+|---|---|---|---|---|---|---|---|---|---|
+| `ultraviolet` | `#2E0F6B` | `#43198F` | `#1F0A4A` | 10.53 | 7.91 | 7.01 | 5.45 | 4.35 | 3.51 |
+| `berry` | `#4A0D3F` | `#661A58` | `#330829` | 10.08 | 7.57 | 6.71 | 5.22 | 4.16 | 3.36 |
+| `violet-blue` | `#1D1670` | `#2C2394` | `#13104A` | 10.52 | 7.90 | 7.01 | 5.45 | 4.35 | 3.51 |
+
+**Other ghost buttons (opt-in):** `data-rt-night-ghost="dots"` on the same element keeps only the dotted edge, `"fill"` only the ultraviolet fill. Both turn to a solid lilac edge under the pointer.
 
 ## 14. Gazette theme (owner, 2026-12-13, boards G1 and G5 to G9)
 
@@ -1152,7 +1174,7 @@ The same shape as Bands, plus the shared data layer:
 `data-theme="gazette" data-scheme="dark"`, on `<html>` or on any section. The lilac page turns to night lilac `#30234F`, panels to `#40316A`, wells (charts, fields, code) to `#231939`; carbon and raised paper change places. `data-rt-ground="gazette"` turns with it. It is on only where a site asks for it, and `data-theme="gazette"` on its own turns a section of a dark page back.
 
 - **One blue, lifted:** links, the focus ring and secondary fills are light press blue `#A9CDF8`; the live series is `#6EA3E8`, with its second series in raised paper.
-- **Data sits on a light sheet.** Maroon, indigo and violet are under 2:1 on any dark colour, so a chart, map or share in the eight data inks (14.3) keeps its light paper: give its panel `data-theme="gazette"`, and its inks, labels and outlines are exactly the light ones. Printing them on the dark panel in a raised-paper outline is the opt-in form (#336).
+- **Data sits on a light sheet.** Maroon, indigo and violet are under 2:1 on any dark colour, so a chart, map or share in the eight data inks (14.3) keeps its light paper: give its panel `data-theme="gazette"`, and its inks, labels and outlines are exactly the light ones. Printing them on the dark panel is the opt-in form (board N7, #336): every shape takes an outline in `--rt-color-border-strong`, which is raised paper there (10.33:1), because the darkest inks have no edge of their own. `Swatch` and `Legend` have it already.
 - **Buttons:** primary is raised paper with a carbon word and a blue shadow; Deploy is light press blue with a paper edge; Delete is an outline with a red edge, shadow and triangle.
 - **Selected row:** lilac with a carbon word and a press-blue bar.
 - Panels stay flat and framed (14.5), and pink stays on the live dot and the current-page marks.
@@ -1170,3 +1192,11 @@ The same shape as Bands, plus the shared data layer:
 | live blue on the night well | 6.35 | Non-text: the live data series |
 | red on the night panel | 3.86 | Non-text: the edge and mark of a destructive button |
 | red on night | 4.87 | Non-text: the same edge on the page |
+
+**Other backgrounds (opt-in, board N7).** `data-rt-night` beside `data-scheme="dark"`. Deep teal has a lighter dim (`#AEBBB7`), as the theme's own is 3.80:1 on its panel, and it leans towards the teal end of the swing scale (14.3), so not under a swing map.
+
+| `data-rt-night` | Page | Panel | Well | raised paper on panel | sunk paper on panel | light press blue on panel | night dim on panel | live blue on panel | red on panel |
+|---|---|---|---|---|---|---|---|---|---|
+| `mulberry` | `#4B1240` | `#611F54` | `#360C2E` | 10.51 | 8.61 | 6.97 | 4.68 | 4.40 | 3.93 |
+| `deep-teal` | `#0C3B3A` | `#144F4D` | `#082B2A` | 8.54 | 7.00 | 5.66 | 4.70 | 3.58 | 3.20 |
+| `carbon` | `#1F1D1A` | `#2E2B27` | `#161412` | 12.92 | 10.58 | 8.57 | 5.75 | 5.41 | 4.83 |

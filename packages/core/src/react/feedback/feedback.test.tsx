@@ -136,12 +136,14 @@ describe("Tooltip", () => {
   const tip = () => document.querySelector(".rt-tooltip");
 
   test("takes the theme of the section its trigger is in, and follows it", async () => {
-    const { rerender } = render(inSection({ "data-theme": "gazette", "data-scheme": "dark" }));
+    const { rerender } = render(inSection({ "data-theme": "gazette", "data-scheme": "dark", "data-rt-night": "carbon" }));
     await userEvent.tab();
     await screen.findByRole("tooltip");
     expect(themeOf(tip())).toEqual(["gazette", "dark"]);
+    expect(tip()?.getAttribute("data-rt-night")).toBe("carbon");
     rerender(inSection({ "data-theme": "bands" }));
     expect(themeOf(tip())).toEqual(["bands", null]);
+    expect(tip()?.hasAttribute("data-rt-night")).toBe(false);
     rerender(inSection({}));
     expect(themeOf(tip())).toEqual([null, null]);
   });

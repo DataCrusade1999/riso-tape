@@ -48,6 +48,24 @@ Every theme has a dark form. It covers native controls and scrollbars too, and n
 
 Both attributes go on the same element. A section inside a dark page goes light again with the light column's attributes; `data-scheme` is not inherited by an inner `data-theme`. The page grounds `data-rt-ground="aurora"` and `"gazette"` have night forms and turn by themselves.
 
+### Other dark backgrounds and button looks
+
+Each dark form has a default background and a few others. Ask for one with `data-rt-night` on the element that has the dark theme:
+
+```html
+<html data-theme="bands" data-scheme="dark" data-rt-night="berry">
+```
+
+| Theme | `data-rt-night` | Buttons |
+|---|---|---|
+| Overprint (`DESIGN.md` 2.2) | `navy-ink`, `black-card`, `charcoal`, `deep-blue`, `plum` | `data-rt-night-deep="deep"` or `"sky"`, `data-rt-night-danger="red"` or `"coral"` |
+| Bands (13.6) | `ultraviolet`, `berry`, `violet-blue` (without `data-rt-ground="aurora"`) | `data-rt-night-ghost="dots"` or `"fill"` |
+| Gazette (14.10) | `mulberry`, `deep-teal`, `carbon` | |
+
+Every pair of colours on them is in the contrast gate. A dark section of the same theme further down keeps the page's background; the button attributes are not inherited by an inner `data-theme`. Storybook shows them all under Tokens, Night options.
+
+### Following the device
+
 To follow the device, put this in `<head>`, before the styles, so the page does not flash. For Overprint:
 
 ```html

@@ -37,6 +37,11 @@ const NIGHT = { "bands-dark": '[data-theme="bands"]:where([data-scheme="dark"])'
 const bandsDark = declsOf(NIGHT["bands-dark"]);
 const gazetteDark = declsOf(NIGHT["gazette-dark"]);
 
+/** The other dark backgrounds, one entry each (data-rt-night). */
+const nightOptions = [["dark", "night", tree.night], ["bands-dark", "band.night", tree.band.night], ["gazette-dark", "gazette.night", tree.gazette.night]].flatMap(
+  ([theme, prim, night]) => Object.entries(night.option ?? {}).filter(([k]) => !k.startsWith("$")).map(([name, node]) => ({ theme, prim, name, node })),
+);
+
 const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
 const namesFor = ({ path, type }) =>
   type === "typography" ? TYPOGRAPHY_LONGHANDS.map((l) => `${varName(path)}-${l}`) : [varName(path)];
@@ -158,6 +163,25 @@ describe("css/tokens.css", () => {
     const scheme = (sel) => tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === sel).nodes.find((n) => n.prop === "color-scheme")?.value;
     expect(scheme(NIGHT[`${theme}-dark`])).toBe("dark");
     expect(scheme(`[data-theme="${theme}"]`)).toBe("light");
+  });
+
+  it("turns a dark form to another background with data-rt-night, and what follows its colours too", () => {
+    expect(nightOptions.map((o) => `${o.theme}: ${o.name}`)).toEqual([
+      ...["navy-ink", "black-card", "charcoal", "deep-blue", "plum"].map((n) => `dark: ${n}`),
+      ...["ultraviolet", "berry", "violet-blue"].map((n) => `bands-dark: ${n}`),
+      ...["mulberry", "deep-teal", "carbon"].map((n) => `gazette-dark: ${n}`),
+    ]);
+    for (const { theme, prim, name, node } of nightOptions) {
+      const css = prim.replace(".", "-");
+      const set = declsOf(`${NIGHT[theme] ?? '[data-theme="dark"]'}:where([data-rt-night="${name}"])`);
+      const leavesOf = Object.keys(node).filter((k) => !k.startsWith("$"));
+      expect(leavesOf.slice(0, 3)).toEqual(["ground", "raised", "sunk"]);
+      for (const leaf of leavesOf) expect(set.get(`--rt-${css}-${leaf}`), `${name} ${leaf}`).toBe(`var(--rt-${css}-option-${name}-${leaf})`);
+      // var() resolves on :root, so a token that points at one of them stands here again.
+      for (const [token, value] of light)
+        if (leavesOf.some((leaf) => value === `var(--rt-${css}-${leaf})`)) expect(set.get(token), `${name} ${token}`).toBe(value);
+    }
+    expect(declsOf(`${NIGHT["gazette-dark"]}:where([data-rt-night="mulberry"])`).has("--rt-ground-gazette-night-surface")).toBe(true);
   });
 
   it("gives a light section inside a dark page the light roles back", () => {
@@ -593,6 +617,28 @@ describe("contrast check", () => {
       expect(glows.length).toBe(theme === "bands-dark" ? 3 : 0);
       for (const w of WORDS)
         for (const s of ["ground", "raised", "sunk", ...glows]) expect(has(theme, role(theme, w), `${prim}.night.${s}`), `${theme}: ${role(theme, w)} on ${s}`).toBe(true);
+    }
+  });
+
+  // Lighter surfaces are harder on light words, so the panel stands for all three. Overprint's dim
+  // never sits on a panel (2.3), in its default background either.
+  it("gates the inks on every other dark background, and prints them in DESIGN.md", () => {
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    for (const { theme, prim, name, node } of nightOptions) {
+      const hex = (leaf) => node[leaf].$value.hex;
+      const luma = (leaf) => node[leaf].$value.components.reduce((sum, c, i) => sum + [0.2126, 0.7152, 0.0722][i] * c ** 2.2, 0);
+      expect(luma("raised"), name).toBeGreaterThan(luma("ground"));
+      expect(luma("ground"), name).toBeGreaterThan(luma("sunk"));
+      const own = pairs.filter((p) => typeof p.bg === "string" && p.bg.startsWith(`${prim}.option.${name}.`));
+      for (const word of [["text", "primary"], ["text", "secondary"], ["text", "disabled"], ["link", "default"]]) {
+        const role = tree.color[theme][word[0]][word[1]].$value.slice(1, -1);
+        const fg = role === `${prim}.dim` && node.dim ? `${prim}.option.${name}.dim` : role;
+        const bg = `${prim}.option.${name}.${role === "night.dim" ? "ground" : "raised"}`;
+        expect(own.some((p) => p.fg === fg && p.bg === bg && !p.banned && p.min >= 4.5), `${name}: ${fg} on ${bg}`).toBe(true);
+      }
+      const row = ["ground", "raised", "sunk"].map((l) => `\`${hex(l).toUpperCase()}\``).concat(own.map((p) => p.spec.toFixed(2)));
+      expect(md, name).toContain(`| \`${name}\` | ${row.join(" | ")} |`);
     }
   });
 

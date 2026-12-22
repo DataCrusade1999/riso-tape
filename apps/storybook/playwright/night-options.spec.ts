@@ -1,0 +1,52 @@
+// The opt-in dark backgrounds and button looks (#330, #336; DESIGN.md 2.2, 13.6, 14.10).
+import { expect, type Page, test } from "@playwright/test";
+import { expectNoAxeViolations, openStory } from "./helpers";
+import { rgb } from "./theme-sweep";
+
+const css = (hex: string) => `rgb(${rgb(hex)})`;
+const style = (page: Page, selector: string, property: string) => page.locator(selector).evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
+
+const NIGHTS = {
+  overprint: { "navy-ink": ["#161b31", "#212845"], "black-card": ["#0f1116", "#1a1d25"], charcoal: ["#1c1b1d", "#29272a"], "deep-blue": ["#062438", "#0b334d"], plum: ["#25142c", "#351e3f"] },
+  bands: { ultraviolet: ["#2e0f6b", "#43198f"], berry: ["#4a0d3f", "#661a58"], "violet-blue": ["#1d1670", "#2c2394"] },
+  gazette: { mulberry: ["#4b1240", "#611f54"], "deep-teal": ["#0c3b3a", "#144f4d"], carbon: ["#1f1d1a", "#2e2b27"] },
+};
+
+for (const [theme, nights] of Object.entries(NIGHTS))
+  test(`${theme}'s other dark backgrounds reach the page and its panels, and every word reads`, async ({ page }) => {
+    const id = `tokens-night-options--${theme}-backgrounds`;
+    await openStory(page, id, { width: 1440 });
+    for (const [name, [ground, raised]] of Object.entries(nights)) {
+      expect(await style(page, `[data-testid="${name}"]`, "background-color"), name).toBe(css(ground as string));
+      expect(await style(page, `[data-testid="${name}"] .rt-panel`, "background-color"), name).toBe(css(raised as string));
+    }
+    await expectNoAxeViolations(page, id);
+  });
+
+test("the other deep and destructive looks", async ({ page }) => {
+  await openStory(page, "tokens-night-options--overprint-buttons", { width: 1440 });
+  const look = async (name: string, variant: string) => {
+    const button = `[data-testid="${name}"] .rt-button[data-variant="${variant}"]`;
+    return [await style(page, button, "background-color"), await style(page, button, "color"), await style(page, button, "border-top-color"), (await style(page, button, "box-shadow")).replace(/\) .*/, ")")];
+  };
+  const [paper, navy, sky, red] = ["#f1f2ee", "#1d2340", "#91c1db", "#f56a76"].map(css);
+  expect(await look("data-rt-night-deep deep", "deep")).toEqual([css("#00558a"), paper, sky, sky]);
+  expect(await look("data-rt-night-deep sky", "deep")).toEqual([sky, navy, sky, css("#0078bf")]);
+  expect(await look("data-rt-night-danger red", "danger")).toEqual([css("#9c2138"), paper, red, red]);
+  expect(await look("data-rt-night-danger coral", "danger")).toEqual([red, navy, red, paper]);
+  await expectNoAxeViolations(page, "tokens-night-options--overprint-buttons");
+});
+
+test("the other ghost looks: dots alone, fill alone, both solid under the pointer", async ({ page }) => {
+  await openStory(page, "tokens-night-options--bands-ghosts", { width: 1440 });
+  const ghost = (look: string) => `[data-testid="data-rt-night-ghost ${look}"] .rt-button[data-variant="ghost"]`;
+  expect(await style(page, ghost("dots"), "background-color")).toBe("rgba(0, 0, 0, 0)");
+  expect(await style(page, ghost("dots"), "border-top-color")).toBe(css("#a78bfa"));
+  expect(await style(page, ghost("fill"), "background-color")).toBe(css("#5b21b6"));
+  expect(await style(page, ghost("fill"), "border-top-color")).toBe("rgba(0, 0, 0, 0)");
+  for (const look of ["dots", "fill"]) {
+    await page.locator(ghost(look)).hover();
+    expect(await style(page, ghost(look), "border-top-style"), look).toBe("solid");
+    await expect.poll(() => style(page, ghost(look), "border-top-color"), look).toBe(css("#a78bfa"));
+  }
+});

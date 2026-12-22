@@ -46,8 +46,8 @@
   }
 
   .rt-button[data-variant="deep"] {
-    --_bg: var(--rt-color-fill-secondary);
-    --_fg: var(--rt-color-fill-on-secondary);
+    --_bg: var(--_deep-fill, var(--rt-color-fill-secondary));
+    --_fg: var(--_deep-word, var(--rt-color-fill-on-secondary));
     --_border: var(--_deep-edge, var(--rt-color-fill-secondary));
     --_shadow-rest: 4px 4px 0 0 var(--_deep-shadow, var(--rt-color-shadow-secondary));
     --_shadow-hover: 6px 6px 0 0 var(--_deep-shadow, var(--rt-color-shadow-secondary));
@@ -59,8 +59,8 @@
     --_bg: var(--_danger-fill, var(--rt-color-state-danger));
     --_fg: var(--_danger-word, var(--rt-color-state-on-danger));
     --_border: var(--_danger-edge, var(--rt-color-border-strong));
-    --_shadow-rest: 4px 4px 0 0 var(--_danger-edge, var(--rt-color-shadow-secondary));
-    --_shadow-hover: 6px 6px 0 0 var(--_danger-edge, var(--rt-color-shadow-secondary));
+    --_shadow-rest: 4px 4px 0 0 var(--_danger-shadow, var(--_danger-edge, var(--rt-color-shadow-secondary)));
+    --_shadow-hover: 6px 6px 0 0 var(--_danger-shadow, var(--_danger-edge, var(--rt-color-shadow-secondary)));
     --_loader: var(--_loader-ink, var(--rt-color-state-on-danger));
   }
 

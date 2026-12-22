@@ -35,6 +35,8 @@
     /* Buttons: loader ink, the shadow under a primary fill, the deep button, the destructive one. */
     --_loader-ink: initial;
     --_primary-shadow: initial;
+    --_deep-fill: initial;
+    --_deep-word: initial;
     --_deep-edge: initial;
     --_deep-shadow: initial;
     --_overlay-shadow: initial;
@@ -45,6 +47,7 @@
     --_danger-fill: initial;
     --_danger-word: initial;
     --_danger-edge: initial;
+    --_danger-shadow: initial;
     --_danger-mark: initial;
     --_danger-mark-edge: initial;
     --_danger-mark-off: initial;
@@ -163,6 +166,42 @@
     --_deep-shadow: var(--rt-gazette-night-edge);
     --_cassette-shell: var(--rt-gazette-night-raised);
     --_cassette-edge: var(--rt-gazette-raised);
+  }
+
+  /* The button looks that were drawn and not picked (boards N4 and N5; 13.6), asked for on the element
+     that holds the theme. "deep": the light theme's deep fill in a sky edge. "sky": no paper edge. */
+  [data-theme="dark"][data-rt-night-deep="deep"] {
+    --_deep-fill: var(--rt-ink-deep);
+    --_deep-word: var(--rt-paper-base);
+    --_deep-edge: var(--rt-ink-sky);
+    --_deep-shadow: var(--rt-ink-sky);
+  }
+
+  [data-theme="dark"][data-rt-night-deep="sky"] {
+    --_deep-edge: var(--rt-ink-sky);
+  }
+
+  /* Destructive, filled. "red": dark red in a red edge. "coral": the light theme's red, no edge, on a
+     paper shadow. */
+  [data-theme="dark"][data-rt-night-danger="red"] {
+    --_danger-fill: var(--rt-night-red);
+    --_danger-mark: initial;
+  }
+
+  [data-theme="dark"][data-rt-night-danger="coral"] {
+    --_danger-fill: var(--rt-color-state-danger);
+    --_danger-word: var(--rt-color-state-on-danger);
+    --_danger-shadow: var(--rt-paper-base);
+    --_danger-mark: initial;
+  }
+
+  /* Ghost buttons in dark Bands: only the dotted edge, or only the fill. */
+  [data-theme="bands"][data-scheme="dark"][data-rt-night-ghost="dots"] {
+    --_ghost-fill: transparent;
+  }
+
+  [data-theme="bands"][data-scheme="dark"][data-rt-night-ghost="fill"] {
+    --_ghost-edge: transparent;
   }
 
   @media (pointer: coarse), (max-width: 600px) {
