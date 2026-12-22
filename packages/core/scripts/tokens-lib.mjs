@@ -67,8 +67,8 @@ export const THEMES = ["light", "dark", "bands", "bands-dark", "gazette", "gazet
 /** Where a dark form applies. Overprint's is a theme of its own name; the others add a scheme to theirs. */
 export const DARK_SCOPES = {
   dark: '[data-theme="dark"]',
-  "bands-dark": '[data-theme="bands"][data-scheme="dark"]',
-  "gazette-dark": '[data-theme="gazette"][data-scheme="dark"]',
+  "bands-dark": '[data-theme="bands"]:where([data-scheme="dark"])',
+  "gazette-dark": '[data-theme="gazette"]:where([data-scheme="dark"])',
 };
 
 /** The theme a token path belongs to: a THEMES name for a role, undefined for everything else. */

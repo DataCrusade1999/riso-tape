@@ -33,7 +33,7 @@ const light = declsOf(":root");
 const dark = declsOf('[data-theme="dark"]');
 const bands = declsOf('[data-theme="bands"]');
 const gazette = declsOf('[data-theme="gazette"]');
-const NIGHT = { "bands-dark": '[data-theme="bands"][data-scheme="dark"]', "gazette-dark": '[data-theme="gazette"][data-scheme="dark"]' };
+const NIGHT = { "bands-dark": '[data-theme="bands"]:where([data-scheme="dark"])', "gazette-dark": '[data-theme="gazette"]:where([data-scheme="dark"])' };
 const bandsDark = declsOf(NIGHT["bands-dark"]);
 const gazetteDark = declsOf(NIGHT["gazette-dark"]);
 
@@ -358,7 +358,7 @@ describe("css/grounds.css", () => {
 
   it.each(['[data-theme="dark"]', ...Object.values(NIGHT)])("under %s, points the default ground and every label at the dark roles, printed with screen", (scope) => {
     // A label in a section with another theme inside the dark one keeps that theme's paper.
-    const self = scope.replace('[data-scheme="dark"]', ':where([data-scheme="dark"])');
+    const self = scope;
     const label = `${scope} [data-rt-ground-label]:not(:where(${scope} [data-theme]:not(${scope}) *))`;
     const r = rule(label);
     // The theme's own selector weighs one attribute, so a data-rt-ground on the same element wins.

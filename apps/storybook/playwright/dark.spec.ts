@@ -155,6 +155,12 @@ test.describe("Dark Bands rules (DESIGN.md 13.6)", () => {
     expect(await style(page, ghost, "border-top-style")).toBe("dotted");
     await page.locator(ghost).hover();
     expect(await style(page, ghost, "border-top-style")).toBe("solid");
+    await openStory(page, "components-button--states", { width: 1440, globals: "theme:bands-dark" });
+    for (const look of ["ghost-border", "ghost-fill", "ghost-underline"]) {
+      const button = `[data-testid="${look}"]`;
+      await page.locator(button).hover();
+      expect(await style(page, button, "border-top-style"), look).toBe("solid");
+    }
     for (const theme of ["bands", "dark", "gazette-dark", "gazette"]) {
       await openStory(page, `components-button--${theme}`, { width: 1440 });
       expect(await style(page, ghost, "background-color"), theme).toBe("rgba(0, 0, 0, 0)");
