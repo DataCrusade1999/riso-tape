@@ -35,9 +35,12 @@ test("bars keep to one scale beside long numbers", async ({ page }) => {
     const widths = (selector: string) => page.locator(selector).evaluateAll((all) => all.map((b) => b.getBoundingClientRect().width));
     const [a, b, c, d] = await widths(".rt-compare__bar");
     for (const [got, share] of [[b!, 0.5], [c!, 0.25], [d!, 0.75]] as const) expect(got / a!).toBeCloseTo(share, 1);
-    const [up, half, down] = await widths(".rt-delta .rt-ink");
-    expect(half! / up!).toBeCloseTo(0.5, 1);
-    expect(down! / up!).toBeCloseTo(0.75, 1);
+    const deltas = await widths(".rt-delta .rt-ink");
+    for (const [up, half, down] of [deltas.slice(0, 3), deltas.slice(3)]) {
+      expect(up!).toBeGreaterThan(60);
+      expect(half! / up!).toBeCloseTo(0.5, 1);
+      expect(down! / up!).toBeCloseTo(0.75, 1);
+    }
     // And no number runs out of its row.
     expect(await page.locator(".rt-compare__line, .rt-delta__end").evaluateAll((all) => all.filter((l) => l.scrollWidth > l.clientWidth).length)).toBe(0);
   }

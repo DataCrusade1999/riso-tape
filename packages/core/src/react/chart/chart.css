@@ -65,13 +65,20 @@
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
+    box-sizing: content-box;
+    /* The plot's 520px, its baseline and the axis line under it. */
+    max-block-size: calc(520px + var(--rt-component-chart-baseline) + var(--rt-space-4) + 1.2 * 14px);
+  }
+
+  /* Alone in a GridItem, which the grid stretches, the chart takes the item's height. */
+  .rt-grid__item > .rt-chart[data-height="fill"]:only-child {
+    block-size: 100%;
   }
 
   .rt-chart[data-height="fill"] .rt-chart__plot {
     flex: 1 1 auto;
     block-size: auto;
     min-block-size: 240px;
-    max-block-size: 520px;
   }
 
   .rt-chart__grid {
@@ -236,6 +243,7 @@
     color: var(--rt-color-text-secondary);
     font-size: 14px;
     font-weight: 700;
+    line-height: 1.2;
   }
 
   .rt-chart__readout {

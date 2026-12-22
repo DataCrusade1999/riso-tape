@@ -9,10 +9,10 @@ export const INK = {
   navy: '#1d2340',
 } as const
 
-/** Create a RisoMaterial once per component and dispose it on unmount. The playground keeps its 2px dither cell; the package default is 6px. */
+/** Create a RisoMaterial once per component and dispose it on unmount. */
 export function useRiso(params: RisoMaterialParameters): RisoMaterial {
   // Params are static per call site, so they are read once.
-  const [mat] = useState(() => new RisoMaterial({ dot: 2, ...params }))
+  const [mat] = useState(() => new RisoMaterial(params))
   useEffect(() => () => mat.dispose(), [mat])
   return mat
 }

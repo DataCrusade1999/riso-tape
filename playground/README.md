@@ -1,50 +1,64 @@
-# riso-tape prototype
+# riso-tape playground
 
-Desktop-first prototype of direction B ("riso-tape") for ashutosh-pandey.com. Visual source: `B6-Cassette3D` (hero) and `B5L-LiveDNS` (DNS panel). Layout follows `DESIGN.md` 2.10; the DNS panel follows 3.14 to 3.16.
+Two pages built from the package's public components, the way a consumer would build them, with desktop 3D on top:
+
+- **`index.html`** (Overprint): a cassette hero, the tools grid and a live DNS panel. Visual source: boards B6 and B5L. The panel follows `DESIGN.md` 3.14 to 3.16.
+- **`gazette.html`** (Gazette): election results drawn flat and in 3D, a hemicycle and region towers (`DESIGN.md` 14.7). Every name and number is made up.
+
+Layout follows `DESIGN.md` 2.10. `src/styles.css` holds layout only: anything that looks like a component belongs in the package.
 
 ## Run
 
+The playground imports the package's build, so build that first, from the repo root:
+
 ```
-npm install
-npm run dev        # http://localhost:5173
+npm ci && npm run build -w packages/core
+cd playground && npm ci
+npm run dev        # http://localhost:5173 and http://localhost:5173/gazette.html
 npm run build      # tsc + vite build, prints the chunk sizes
 npm run lint       # oxlint
+npm run preview    # serves the build on http://localhost:4173
+npm run measure    # what the 3D costs, against a running preview; needs a real GPU
 ```
 
-## What is being tested
+## Layout of the code
 
-1. **One shared WebGL context.** A single fixed full-viewport canvas with drei `<View.Port />`. It is created by `src/three/Root.tsx` with R3F's `createRoot` and `extend` (only the three classes used are registered), not `<Canvas>`, which would pull in all of three. Two drei `<View>`s (hero cassette, DNS reels) are portalled into their HTML slots and follow them while scrolling.
-2. **Riso look without postprocessing.** `RisoMaterial` comes from the core package's `./three` export (`src/three/RisoMaterial.ts` wraps it in a hook); it is a `ShaderMaterial`: lighting only decides how many Bayer 8x8 dither dots print (screen-space, 2 css px cells scaled by dpr; the package default is 6). Overprint uses `MultiplyBlending` with `premultipliedAlpha`; each View clears to the paper colour so multiply lands on paper. Misregistration shifts a plate in clip space in the vertex shader. The pink shell prints solid (first plate on paper); pink tape discs and the blue plates multiply over it.
-3. **Code split.** `src/App.tsx` loads `src/three/Scene.tsx` with `React.lazy`, after first paint, only when the checks below pass.
-4. **Interaction.** Cassette tilts idly and follows the pointer (lerped, max 12 degrees) while the pointer is over it; hovering speeds the reels with eased acceleration. The DNS reels follow simulated queries per second from `src/sim.ts`. The supply pack shrinks and the take-up pack grows, ping-ponging smoothly rather than snapping back. Pause/Resume is a real button and eases the reels to a stop.
+| File | What it holds |
+| --- | --- |
+| `src/App.tsx`, `src/DnsPanel.tsx` | The Overprint page and its panel: Panel, Heartbeat, Counter, LiveChart, LiveLog, DataTable with CellBar, Grid |
+| `src/sim.ts` | The panel's simulated DNS queries. A tick every 500 ms on desktop, 1 s on phones, 5 s under reduced motion. LiveLog's Pause stops everything |
+| `src/gazette/` | The Gazette page and its made-up data |
+| `src/scene3d.ts` | When a page may show 3D, and which slots have drawn |
+| `src/three/Stage.tsx` | The page's one canvas, and `SlotView`, which draws a scene into an HTML slot |
+| `src/three/Scene.tsx`, `GazetteScene.tsx` | Each page's scene, loaded lazily |
+| `src/three/{Cassette,Reels,House,Towers}.tsx` | The objects. Example code: the package ships building blocks, not objects |
 
-5. **Live DNS panel.** `src/DnsPanel.tsx`, driven by `src/sim.ts`: a pure, seeded `step(state, cfg)` that ticks every 500 ms on desktop, 1000 ms on phones and 5 s under reduced motion. It shows a counter strip with heartbeat and status badge; a streaming chart (blocked share as pink overprint, arrow-key readout, table view) beside the live log, 7:5 from 1120px; top blocked domains; and per-device and per-query-type breakdowns. A Stale banner shows after 10 s paused. The data is simulated and labelled as such.
+## How the 3D works
 
-## Fallbacks
+1. **One shared WebGL context.** A fixed, full-viewport canvas with drei's `<View.Port />`, created by `src/three/Root.tsx` with R3F's `createRoot` and `extend` (only the three classes used are registered), not `<Canvas>`, which would pull in all of three. Each slot is a drei `<View>` portalled into its HTML element, so it follows the page.
+2. **Riso look without postprocessing.** `RisoMaterial` comes from the package's `./three` export (`src/three/RisoMaterial.ts` wraps it in a hook). Lighting only decides how many Bayer 8x8 dots print, in cells of 2 CSS px. Overprint multiplies over the paper, and misregistration shifts a plate in clip space.
+3. **It runs only when seen.** The loop stops when every slot is more than 200px off-screen, and when the tab is hidden.
+4. **Motion.** The cassette tilts idly and follows the pointer over it; the reels follow the simulated queries a second. The hemicycle sways 6° and the towers rise in 600ms.
 
-Each slot contains an inline SVG riso drawing (`src/fallbacks/`). It shows while the chunk loads, and stays when:
+## Flat versions
 
-- The package's gate, `canRender3D()` from `./three/support` (`DESIGN.md` 4.1), fails: under 900px, a coarse pointer or no hover, reduced motion, Save-Data, under 4 GB of memory or 4 cores where reported, or no WebGL 2. The 3D chunk is then never requested. It is checked once after first paint; the media half (900px, fine pointer, hover) stays live, so a window resized under 900px goes back to the SVGs.
-- The chunk fails to load, WebGL creation throws, or the context is lost (`ThreeBoundary` and a `webglcontextlost` listener).
+Each slot holds the flat version of its scene: the package's `Cassette`, `src/fallbacks/ReelsFallback.tsx`, `UnitGrid`, and a list of bars. It shows while the 3D loads, and stays when:
 
-Other behaviour:
+- `canRender3D()` from `./three/support` (`DESIGN.md` 4.1) says no: under 900px, a coarse pointer or no hover, reduced motion, Save-Data, under 4 GB of memory or 4 cores where reported, or no WebGL 2. The 3D code is then never requested. It is checked once after first paint; the media half stays live, so a window resized under 900px goes back to the flat version.
+- The code fails to load, WebGL creation throws, or the context is lost (`ThreeBoundary` and a `webglcontextlost` listener).
 
-- `prefers-reduced-motion: reduce` at load: the SVG fallbacks, with their spin and the pulse dot off. Turned on after 3D has loaded: `frameloop="demand"`, one still frame, redrawn only on scroll and resize, no tilt or spin.
-- Tab hidden: `frameloop="never"`.
-- `dpr={[1, 1.5]}`, no tone mapping (`flat`).
-- drei's HTML `View` tracks its own div and computes the pointer relative to it, so each View is portalled into its slot and fills it. Tilt and hover work over the hero art, not over the whole page.
+Reduced motion turned on after 3D has loaded leaves one still frame, redrawn only on scroll and resize.
 
-## Measured bundle (`npm run build`)
+## Measured size (`npm run build`, 2026-12-23, gzip)
 
-| Chunk | Size | Gzip |
+| | `index.html` | `gazette.html` |
 | --- | --- | --- |
-| Main (`index-*.js`: React, app, DNS panel, SVG fallbacks) | 242.8 kB | 76.3 kB |
-| 3D (`Scene-*.js`: three, R3F, drei `View`, scene) | 744.1 kB | 198.9 kB |
-| CSS | 13.2 kB | 3.7 kB |
+| JavaScript before any 3D (React, the package, the page) | 122.8 kB | 114.4 kB |
+| Lazy 3D code (three, R3F, drei's `View`, the scene) | 198.4 kB | 197.3 kB |
 
-Measured 2026-12-08. The main chunk contains no three/R3F/drei code. The 3D chunk's budget is 200 kB gzip; most of what is left is three's `WebGLRenderer`. Vite's 500 kB warning refers to this lazy chunk.
+The CSS is 33 kB, the package's whole stylesheet and tokens. The 3D budget is 200 kB for each page, checked in CI by `scripts/check-scene-budget.mjs`. Vite's 500 kB warning refers to this lazy chunk. Frame times, draw calls and memory are in `DESIGN.md` 4.1.
 
 ## Known limits
 
-- Checked in headless Chromium (software WebGL): desktop render and hover change, reduced motion renders a still frame, a 390px touch viewport never requests the 3D chunk. The WebGL-failure path was not forced in a browser.
+- Tilt and hover work over each 3D slot, not over the whole page (drei's `View` reads the pointer relative to its own element).
 - The page links are placeholders (`#`).

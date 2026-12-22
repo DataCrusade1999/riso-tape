@@ -1,0 +1,34 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./indian-scripts.stories";
+
+<Meta of={Stories} />
+
+# Indian scripts
+
+Faces for eleven scripts (`DESIGN.md` 14.4): Anek for nine of them, Noto Nastaliq Urdu for Urdu and Noto Sans Ol Chiki for Santali. They work in every theme.
+
+<Canvas of={Stories.Faces} />
+
+## How to use
+
+Import the file for each script your pages show, beside Bricolage Grotesque:
+
+```css
+@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+@import "@datacrusade1999/riso-tape/css/fonts/anek-devanagari.css";
+```
+
+That is all: every face is already in `--rt-font-family-text`, after Bricolage. Latin letters and digits stay Bricolage, and a browser fetches a script's file only when the page has text in it.
+
+- **Set `lang`** on `<html>`, and on any text in another language: `<span lang="ta">`. Screen readers need it, and some languages that share a script shape letters differently.
+- On a page in one of its languages, a script's face comes first among the scripts. Some marks, such as the danda (।), belong to several, so the page would otherwise fetch a second face for them.
+
+## Which file
+
+- `anek-<script>.css` has weights 100 to 800 at normal width. Start here.
+- `anek-<script>-wdth.css` adds the width axis, so headings condense as Bricolage's do. It is about three times larger. Import one of the two, not both.
+
+## Common mistakes
+
+- Setting Urdu at the line height of the rest. Nastaliq hangs from the upper right: give it about 2.2, and `dir="rtl"`.
+- Setting an Indian script in a display face. None of them covers one, so the text would fall back to a system font. Names and headings take the text face, at 600 or 800.

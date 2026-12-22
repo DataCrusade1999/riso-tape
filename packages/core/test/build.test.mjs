@@ -7,7 +7,7 @@ import postcss from "postcss";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
-import { FACES } from "../scripts/build-fonts.mjs";
+import { FACES, SCRIPTS } from "../scripts/build-fonts.mjs";
 import { checkCssVars } from "../scripts/check-css-vars.mjs";
 import { cssValue, isDark, leaves, loadTokens, resolveValue, themeOf, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
@@ -87,22 +87,50 @@ describe("build output", () => {
   });
 });
 
+const SCRIPT_FAMILIES = Object.values(SCRIPTS).map(([, , family]) => family);
+
 describe("css/fonts", () => {
   it("ships one self-hosted face for every web font the tokens name", () => {
-    const named = new Set(
-      all.filter((t) => t.path[0] === "font" && t.path[1] === "family").map((t) => t.token.$value[0]).filter((f) => !/^ui-|monospace|sans-serif/.test(f)),
-    );
-    expect(new Set(Object.values(FACES).map(([, , family]) => family))).toEqual(named);
+    const families = all.filter((t) => t.path[0] === "font" && t.path[1] === "family").map((t) => t.token.$value);
+    const named = new Set([
+      ...families.map((stack) => stack[0]).filter((f) => !/^ui-|monospace|sans-serif/.test(f)),
+      ...families.flat().filter((f) => /^(Anek|Noto) /.test(f)),
+    ]);
+    expect(new Set(Object.values({ ...FACES, ...SCRIPTS }).map(([, , family]) => family))).toEqual(named);
+  });
+
+  // DESIGN.md 14.4 (#263): a script's file holds that script and nothing Latin, so digits stay Bricolage.
+  it("ships each Indian script alone, and puts its face first on a page in its languages", () => {
+    for (const [slug, [, , family, subset, langs]] of Object.entries(SCRIPTS)) {
+      const nodes = postcss.parse(read(`css/fonts/${slug}.css`)).nodes;
+      const faces = nodes.filter((n) => n.name === "font-face");
+      expect(faces, slug).toHaveLength(1);
+      const decl = (prop) => faces[0].nodes.find((d) => d.prop === prop)?.value;
+      expect(decl("src"), slug).toContain(`-${subset}-`);
+      expect(decl("unicode-range"), slug).not.toMatch(/U\+00/);
+      const rule = nodes.find((n) => n.type === "rule");
+      expect(rule.selector, slug).toBe(langs.length > 1 ? `:root:is(${langs.map((l) => `:lang(${l})`).join(", ")})` : `:root:lang(${langs[0]})`);
+      const stack = rule.nodes[0].value;
+      expect(stack.startsWith(`"Bricolage Grotesque", "${family}", `), slug).toBe(true);
+      for (const other of SCRIPT_FAMILIES) expect(stack.split(`"${other}"`), `${slug} ${other}`).toHaveLength(2);
+    }
+  });
+
+  it("offers the width axis of an Anek face as a file of its own", () => {
+    for (const slug of Object.keys(SCRIPTS).filter((s) => s.startsWith("anek-") && !s.endsWith("-wdth"))) {
+      expect(read(`css/fonts/${slug}.css`), slug).not.toContain("font-stretch");
+      expect(read(`css/fonts/${slug}-wdth.css`), slug).toContain("font-stretch: 75% 125%");
+    }
   });
 
   it("points every @font-face at a woff2 file that exists, with font-display: swap", () => {
-    for (const slug of Object.keys(FACES)) {
+    for (const slug of Object.keys({ ...FACES, ...SCRIPTS })) {
       const css = read(`css/fonts/${slug}.css`);
       const faces = postcss.parse(css).nodes.filter((n) => n.type === "atrule" && n.name === "font-face");
       expect(faces.length, slug).toBeGreaterThan(0);
       for (const face of faces) {
         const decl = (prop) => face.nodes.find((d) => d.prop === prop)?.value;
-        expect(decl("font-family"), slug).toBe(`"${FACES[slug][2]}"`);
+        expect(decl("font-family"), slug).toBe(`"${{ ...FACES, ...SCRIPTS }[slug][2]}"`);
         expect(decl("font-display"), slug).toBe("swap");
         const url = decl("src").match(/url\(([^)]+)\)/)[1];
         expect(url, slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
@@ -209,7 +237,7 @@ describe("css/tokens.css", () => {
   });
 
   it("writes font stacks and easings as CSS", () => {
-    expect(light.get("--rt-font-family-text")).toBe('"Bricolage Grotesque", "Trebuchet MS", sans-serif');
+    expect(light.get("--rt-font-family-text")).toBe(["Bricolage Grotesque", ...new Set(SCRIPT_FAMILIES), "Trebuchet MS"].map((f) => `"${f}"`).join(", ") + ", sans-serif");
     expect(light.get("--rt-motion-easing-standard")).toBe("cubic-bezier(0.25, 0.1, 0.25, 1)");
   });
 });
@@ -498,7 +526,7 @@ describe("tokens module", () => {
     expect(tokens.color.light.text.primary).toBe("#1d2340");
     expect(tokens.color.dark.text.primary).toBe("#f1f2ee");
     expect(tokens.shadow.rest.color).toBe("#0078bf");
-    expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", "Trebuchet MS", "sans-serif"]);
+    expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", ...new Set(SCRIPT_FAMILIES), "Trebuchet MS", "sans-serif"]);
     for (const t of all) {
       if (t.type === "typography" || t.type === "shadow") continue; // composites hold aliases resolveValue does not follow
       let node = tokens;

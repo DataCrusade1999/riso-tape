@@ -144,7 +144,7 @@ A dither is `radial-gradient(<ink> r1, transparent r2)` on a square pitch. A sec
 |---|---|---|---|
 | `dither.micro` | 4px | 1.2 / 1.6 | Cassette tape strip |
 | `dither.fine` | 5px | 1.0 / 1.4 | Progress fills, footer bar |
-| `dither.base` | 6px | 1.3 / 1.7 | Default: hero ground, empty states, skeleton, shader cell |
+| `dither.base` | 6px | 1.3 / 1.7 | Default: hero ground, empty states, skeleton |
 | `dither.medium` | 7px | 1.6 / 2.0 | Large overprint discs |
 | `dither.coarse` | 8px | 2.0 / 2.5 | Pink dots in two-ink thumbnails (blue 1.4 / 1.8 at +4,+4) |
 | `dither.sparse` | 9px | 1.0 / 1.4 | Faint bands |
@@ -290,26 +290,26 @@ Owner direction: use the real estate the screen offers, leave no empty space, us
 | `3xl` | 1680 | 32px | 72px | |
 | `4xl` | 1920 | 32px | 72px | Page margin is at its cap from 1829 |
 
-Gaps and section gaps grow with width. Vertical rhythm inside a group does not change. Type does not stretch: body, labels and table text keep their sizes at every width. Display type may scale with `vw` up to a cap. The hero name in the split hero is `clamp(48px, 6.5vw, 112px)`; the `display` style (`clamp(52px, 8vw, 112px)`) and the landing name (`clamp(52px, 10vw, 150px)`) keep their own rules and are for pages where the name has the full row. The J-card name keeps `clamp(48px, 5.6vw, 76px)`. A tracklist name sizes to its cell, not the viewport: `clamp(40px, 10cqi, 64px)` with `container-type: inline-size` on the cell, so a name never wraps because the grid got narrower (the 40px floor is the display-face floor in 2.6).
+Gaps and section gaps grow with width. Vertical rhythm inside a group does not change. Type does not stretch: body, labels and table text keep their sizes at every width. Display type may scale with `vw` up to a cap. The hero name in the split hero is `clamp(48px, 6.5vw, 112px)`; the `display` style (`clamp(52px, 8vw, 112px)`) and the landing name (`clamp(52px, 10vw, 150px)`) keep their own rules and are for pages where the name has the full row. The J-card name keeps `clamp(48px, 5.6vw, 76px)`. A tracklist name sizes to its cell, not the viewport: `clamp(40px, 10cqi, 64px)` with `container-type: inline-size` on the cell, so a name never wraps because the grid got narrower (the 40px floor is the display-face floor in 2.6). A name too long for its row at 40px takes a second line; it never runs past the row (#124).
 
-**Grid.** A fluid 12-column grid from `md`, with named spans: `full` 12, `wide` 8, `main` 7, `side` 5, `rail` 4, `third` 4, `quarter` 3. A cell never goes below its track minimum (`layout.track-min`): counter 200px, card 340px, panel 360px, tool row 400px, log 440px, chart 480px, table 480px. A panel is never narrower than its content needs; if the grid cannot give it that, it takes the full row instead of shrinking. Lists of equal items use `flex-wrap` with `flex: 1 1 <track-min>`, so the last row stretches and no row ends in a hole. `repeat(auto-fit, minmax(<track-min>, 1fr))` is not used for these lists, because it keeps a short last row at track width and leaves a gap; it is used only where the item count is fixed and known to fill the row. A card that ends up spanning two or more tracks (a stretched last card, a featured card) switches to its horizontal form, image beside text, so it never shows a wide, mostly empty body.
+**Grid.** A fluid 12-column grid from `md`, with named spans: `full` 12, `wide` 8, `main` 7, `side` 5, `rail` 4, `third` 4, `quarter` 3. A cell never goes below its track minimum (`layout.track-min`): counter 200px, card 340px, panel 360px, tool row 400px, log 440px, chart 480px, table 480px. A panel is never narrower than its content needs; if the grid cannot give it that, it takes the full row instead of shrinking. The real components hold at these widths with nothing cut off: ToolCard keeps its one-line description down to 340px, LiveLog and LiveChart hold well under theirs, and DataTable scrolls inside its own box (#124). Lists of equal items use `flex-wrap` with `flex: 1 1 <track-min>`, so the last row stretches and no row ends in a hole. `repeat(auto-fit, minmax(<track-min>, 1fr))` is not used for these lists, because it keeps a short last row at track width and leaves a gap; it is used only where the item count is fixed and known to fill the row. A card that ends up spanning two or more tracks (a stretched last card, a featured card) switches to its horizontal form, image beside text, so it never shows a wide, mostly empty body.
 
 **Prose.** The reading measure is 60 to 68ch, a column inside a wider grid, never the page width. `ch` is the width of a zero, which is wider than an average letter, so 68ch is about 75 characters a line; this is the ceiling. At `lg` and up the space beside prose holds a related column: tool status, table of contents, margin notes, a live widget or the cassette. Prose never sits alone in a row at `lg` and up.
 
-**Page types.** Column counts below are computed with the page margin and gaps above, for a viewport with no scrollbar.
+**Page types.** Column counts below are for a viewport with no scrollbar. The widths were measured in Storybook's Layout/Compositions at every breakpoint and at 2328px (#124, 2026-12-23).
 
 | Page | md (900 to 1119) | lg and up |
 |---|---|---|
 | Home | Hero stacks: cassette over text. Tools in 2 columns (400px). Writing over the live panel | `lg`: hero cassette 6, text 6; writing 6, live panel 6. `xl` and up: cassette 5, text 7 (text holds the intro measure and a tool-status strip); writing 7, live panel 5, equal height. Tools: `flex-wrap` at 400px, 2 columns at 1120 and 1280, 3 at 1440 and 1680, 4 at 1920, 5 at the 2200px ceiling |
 | Tool dashboard | Counter strip. Chart over log, each full width (5 columns would give the log 339px, under its 440px minimum). Other panels `flex-wrap` at 360px | Counter strip (flex-wrap, tiles 200px or more and growing). `lg`: chart 6 beside log 6. `xl` and up: chart `main` 7 beside log `side` 5, same height (log 482px at 1280, 542 at 1440, 632 at 1680, 728 at 1920). The chart plot grows to fill the row height (240px minimum, 520px maximum), so the log's 12 fixed rows do not leave a hole under the chart. Remaining panels `flex-wrap` at 360px; a table panel has a 480px basis. Last row stretches |
 | Blog index | Cards `flex-wrap` at 340px: 2 columns | 2 columns at 1120, 3 at 1280 and 1440, 4 at 1680 and 1920, 6 at the ceiling. The newest card spans 2 tracks from `xl`; a lone last card stretches to the row in its horizontal form |
-| Blog post | Single column, table of contents collapsed above | `lg`: article (8 columns, 688px, capped at 68ch) beside a rail of 4 (contents, notes, related). `xl` and up: contents (220 to 320px), article (68ch, about 680px), notes column taking the rest (about 280px at 1280, 520px at 1680, 730px at 1920). The notes column holds margin notes, then figures that overflow from the article, then related posts as `flex-wrap` cards at 340px, so it is never empty on a post with no notes. Figures, code and tables may span the article and the notes column |
+| Blog post | Single column, table of contents collapsed above | `lg`: article (8 columns, 688px, capped at 68ch) beside a rail of 4 (contents, notes, related). `xl` and up: contents 3, article 6 (its text capped at 68ch), notes 3: 280, 583 and 280px at 1280, 314, 656 and 314 at 1440, 367, 765 and 367 at 1680, 424, 880 and 424 at 1920. The article is about 58ch at 1280 and reaches 60ch before 1440. The notes column holds margin notes, then figures that overflow from the article, then related posts as `flex-wrap` cards at 340px, so it is never empty on a post with no notes. Figures, code and tables may span the article and the notes column |
 | Resume | One column | Sticky rail of 3 (contact, skills, education; 245px at 1120) beside 9 of experience. Experience entries cap at 68ch. From 1440 they run in 2 balanced columns (997px at 1440, 1336 at 1920), 3 at the ceiling |
 | Forms and sign-in | One column | Form at most 560px (5 columns, 400px minimum) beside a status column of 7 columns that carries the cassette or tool status, as in the home hero. The pair fills the row |
 
 **Rules against empty space.**
 
-- At `lg` and up, no section's content may occupy less than about 60% of its row unless a reason is stated (a reading measure with a filled side column, a dialog, an empty state). The blog article is 688px of 1042 at 1120 (66%) and 680px of 1792 at 1920 (38%); at 1920 it passes only because the contents and notes columns are filled.
+- At `lg` and up, no section's content may occupy less than about 60% of its row unless a reason is stated (a reading measure with a filled side column, a dialog, an empty state). The blog article is 688px of 1042 at 1120 (66%); at 1920 its 68ch of text fills 38% of the row, which passes only because the contents and notes columns are filled.
 - A list of equal items is a grid, not a stack.
 - Compose side by side before stacking. Stack only when a side-by-side cell would fall under its track minimum.
 - Whitespace between groups stays. It is the section gap and it scales with width. Whitespace inside a group, such as a half-empty panel row, does not stay.
@@ -503,7 +503,7 @@ Phone (600px and below): each row is a stacked record (2px border, 12px padding,
 
 ### 3.14 Live chart
 
-2px navy frame, plot 240px high (on a dashboard at lg and up it grows to fill the row beside the log, up to 520px, proposed), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. When the caller names the share, the legend shows a second key for it and the readout, tooltips and table use that word (#315). 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
+2px navy frame, plot 240px high (with `height="fill"`, alone in a grid cell at lg and up, it grows to fill the row beside the log, up to 520px), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. When the caller names the share, the legend shows a second key for it and the readout, tooltips and table use that word (#315). 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
 
 A missing report is a gap, never zero and never interpolated: full-height ghost with a 2px dotted deep outline and 30% blue dither fill, shown as "No report" in the table view. A real zero is a 2px bar. Three gaps in a row set the Stale badge.
 
@@ -598,9 +598,23 @@ riso-tape ships the building blocks, not the objects (decided 2026-12-10): the `
 
 No 3D in forms, tables, the command bar or any text area.
 
-Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. One post pass: Bayer 4x4 ordered dither or 45 degree halftone, cell 6 CSS px times DPR, quantised to the ink palette. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
+Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. The dither is in the material, not a post pass: Bayer 8x8 ordered dots in cells of 2 CSS px times DPR (`dither.shader.cell`; owner, 2026-12-23, board B30: 2px reads as a tone and keeps spokes and edges clear). 6px, a bold pattern, is an opt-in through `dot`. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
 
-Budget (targets; only the chunk size is measured): 200 KB gzip for three, R3F and drei in one lazy chunk (the playground measures 199 KB; most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
+Budget, for each page: 200 KB gzip for three, R3F, drei and the scene, lazy-loaded (most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; under 5k triangles per mesh; 8 ms GPU and 4 ms JS per frame at 60 fps (medians; drop to 30 fps when missed for 2s); 10 MB of buffers and textures, beside the canvas's own frame; nothing drawn while every slot is off-screen or the tab is hidden; DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
+
+Measured (#123, 2026-12-23) in the playground on a laptop's integrated GPU (Intel UHD 630 with a Core i5-8300H, Windows 11, Chromium on Direct3D 11, 1440 by 900 at 1.5 device pixels, 5 s a slot):
+
+| | Cassette | Reels | Hemicycle and towers |
+|---|---|---|---|
+| Frames a second | 60 | 60 | 60 |
+| GPU ms a frame, median | 4.2 | 2.2 | 4.7 to 5.0 |
+| JS ms a frame, median | 1.0 | 0.8 | 0.5 |
+| Draw calls | 24 | 12 | 21 for both |
+| Triangles a frame | 3,888 | 1,112 | 4,832 for both |
+| Buffers and textures | 5.4 MB for the page | | 0.3 MB for the page |
+| Code, gzip | 198.4 KB for the page | | 197.3 KB for the page |
+
+Off-screen and in a hidden tab nothing is drawn. Phones and touch tablets never request the code. Loading blocks the main thread in tasks of 50 to 190 ms on that machine; that has no budget yet. Recheck with `npm run measure` in `playground/` while `npm run preview` runs: it wraps WebGL and `requestAnimationFrame` in the page, times the GPU with `EXT_disjoint_timer_query_webgl2`, and fails over budget. It needs a real GPU, so CI checks only the code size.
 
 Loading: the server renders the 2D SVG build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
 
@@ -781,6 +795,12 @@ Decided 2026-12-22 (owner; boards N1 to N5, #115, #116):
 2. Its Deploy and Delete buttons are look C on N4: a sky fill with a paper edge and a blue shadow, and an outline in red with a red square. Looks A and B are opt-ins (#330).
 3. From N2: the pink panel shadow, the pink cassette and the flat pink hover bar are the defaults; the sky shadow, the night cassette and the tint bar are opt-in.
 4. It turns on only where a site asks for it. Following the device is the site's choice, from a script (`docs/tokens.md`).
+
+Decided 2026-12-23 (owner):
+
+1. Dots on 3D objects are 2px (board B30, #275); 6px is an opt-in (4.1).
+2. The hemicycle sways 6° and follows the pointer up to 6°, and the region towers rise in 600ms (14.7, #271).
+3. A board gets a twin in another theme only when the component ships there and looks different (#280).
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
@@ -1100,6 +1120,8 @@ Label inks on the data fills (WCAG 2.x, gated by `npm run contrast` as `data:` p
 - **Numbers** are tabular and lining, so columns line up; Indian digit grouping in every language (12,34,567), and lakh and crore spelled out in sentences.
 - **Metadata** (source, counted at, data version): Bricolage 16px in graphite; 14px only on chips and timestamps. No monospace except codes and IDs.
 
+**Built (#263).** One CSS file per script under `css/fonts/`, holding only that script's letters, so Latin and digits stay Bricolage. Every face is in the text stack after Bricolage, in every theme, and a page fetches one only when it has text in it. On a page in a script's language (`lang` on `<html>`) that face comes first among them, because marks such as the danda belong to several scripts and would fetch a second face. Each Anek face has two files: `anek-<script>.css` with weights alone (32 to 258 KB) and `anek-<script>-wdth.css` with the width axis for condensed headings (76 to 726 KB). Noto Nastaliq Urdu is 239 KB, Noto Sans Ol Chiki 15 KB. Nastaliq needs a line height of about 2.2. The display faces cover no Indian script, so headings in one take the text face.
+
 ### 14.5 Rules that differ from Overprint
 
 | Overprint rule | In Gazette |
@@ -1141,10 +1163,12 @@ How it is built (#264): the server HTML is always the final chart, with every nu
 
 Two three.js scenes restate the results on desktop (owner, 2026-12-13: both stay):
 
-- **The hemicycle:** every seat as a short disc on tiered rows, swaying on the `tilt` token (10s). A 6° sway and pointer parallax up to 6° are proposed.
-- **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` in 600ms (proposed). They are decorative: the table beside them is what people read.
+- **The hemicycle:** every seat as a short disc on tiered rows, swaying on the `tilt` token (10s). It sways 6° and leans up to 6° towards the pointer.
+- **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` once in 600ms. They are decorative: the table beside them is what people read.
 
 Inks are unlit and flat, never shaded, so one group's ink never drifts toward another's. Every number is also in the HTML beside the scene. The gate, the fallbacks and the budget are section 4.1's, unchanged: phones, no WebGL, reduced motion or a failed gate get a flat SVG of the same data in the same place, server-rendered at the same size, with the 3D cross-fading in over 180ms. Under 4.1 and 10.1 the scenes belong to the consuming app; riso-tape provides `RisoMaterial` and `canRender3D`. G9 draws them in CSS: they show the look, not the build.
+
+Built (#271) as a playground example, `playground/gazette.html`, on made-up data: `UnitGrid` and a bar list are the flat versions, and tables hold every number. An ally is a ring, as in `UnitGrid`. The majority is a flat line laid over the tiers. The sway, the parallax and the rise are as the owner kept them (2026-12-23). `RisoMaterial` takes the data inks as they are.
 
 ### 14.8 Components
 
@@ -1170,7 +1194,7 @@ Every component is drawn with its loading, empty, error and no-data states.
 - **Frame:** a `figure` named by its title, then the chart, a note, and "Show as table", a `Disclosure` in its link look. Loading is a skeleton at the chart's height, an error sits over the last data, and a missing number is said, never drawn as zero.
 - **One tab stop** for ShareBar, TimeSeries and ShapeMap: arrows, Home and End move, Escape closes, Enter picks. Only what the keys reach is announced.
 - **Narrow form**, by the frame's own width (under 400px), not the screen's: ShareBar moves its labels into a key and its sides over the bar, TimeSeries thins its dates and names its lines in the key alone, ShapeMap gives its place to a ranked list.
-- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison.
+- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; a number that needs more goes under its bar.
 - **Not about groups:** `plain` and `plain-2` are the theme's own two chart inks (press blue and graphite in Gazette).
 - **Dark grounds:** every mark and key has a 1px edge in the theme's light ink, because the darkest inks come close to a dark panel.
 - **Geography:** ShapeMap takes SVG paths. It bundles no outlines.

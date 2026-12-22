@@ -34,6 +34,7 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | Components | B26 Title | Picked (2026-12-22, #313): A in every theme, B and C opt-in (`DESIGN.md` 2.5) |
 | | | B27 Steps and Disclosure | Picked (2026-12-22, #325): filled squares and the full-width row, the rest opt-in (`DESIGN.md` 3.20 and 3.21) |
 | | | B28 Sorting a table on a phone | Picked (2026-12-22, #234): one list, the other two opt-in (`DESIGN.md` 3.13) |
+| | | B30 Dot size on 3D objects | Picked (2026-12-23, #275): 2px, 6px opt-in (`DESIGN.md` 4.1) |
 | Bands | At its best | S4 Launch, S5 First run, S6 Moments | Launches, onboarding and celebration, drops, toasts and friendly errors (Picked) |
 | | Colour | B16 Palette and six cuts, B17 Bands pushed further, B3 twin | Full bands, Nile night and Band rule picked; every B17 variant picked, used by context; the B3 twin works out every Bands text pair |
 | | Components | B21 Components on Aurora | Picked (2026-12-12): option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins. Status is teal OK, coral failure |
@@ -53,4 +54,4 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 
 ## Review loop
 
-Visual changes are drawn on the canvas first, as a new or changed board, and the owner gives an opinion there. Once a board is agreed, the spec (`DESIGN.md`), the tokens and the code follow, and the copy here is refreshed in the same PR. There is one canvas. Settled boards go on their theme's page; experiments go on the Experiments page, in their theme's band, and move to the theme's page once the owner picks them.
+Visual changes are drawn on the canvas first, as a new or changed board, and the owner gives an opinion there. Once a board is agreed, the spec (`DESIGN.md`), the tokens and the code follow, and the copy here is refreshed in the same PR. There is one canvas. A board gets a twin in another theme only when the component ships there and looks different (owner, 2026-12-23, #280); otherwise one board, titled "All themes", stands for every theme. Settled boards go on their theme's page; experiments go on the Experiments page, in their theme's band, and move to the theme's page once the owner picks them.
