@@ -24,6 +24,10 @@ export interface Column<T> {
   label?: string;
   /** Skeleton width for the loading rows. Default "80%". */
   skeletonWidth?: number | string;
+  /** Neighbours with the same group share a header over theirs. */
+  group?: string;
+  /** Its cell in the totals row, which shows once any column has one. The first column's names the row. */
+  total?: ReactNode;
 }
 
 export interface TableSort {
@@ -47,6 +51,12 @@ export interface DataTableProps<T> {
   state?: "ready" | "loading" | "error" | "empty";
   error?: { message: ReactNode; onRetry: () => void; retryLabel?: string };
   empty?: { title: string; body?: ReactNode; action?: ReactNode };
+  /** Over the table and the records: Download, Cite, a filter. The app does the work. */
+  actions?: ReactNode;
+  /** The header stays in sight: at the top of the page, or of the scroll region when there is one. */
+  stickyHeader?: boolean;
+  /** Height of the scroll region (over 100 rows, or stack={false}); past it the rows scroll. */
+  maxHeight?: number | string;
   /** Stacked records at 600px and below (default true); false keeps the table in a scroll region. */
   stack?: boolean;
   /** The column whose cell is the title of a stacked record. Default: the first column. */
@@ -103,6 +113,9 @@ export function DataTable<T>({
   state = "ready",
   error,
   empty,
+  actions,
+  stickyHeader = false,
+  maxHeight,
   stack = true,
   titleColumnId,
   moreLabel = "More",
@@ -119,6 +132,17 @@ export function DataTable<T>({
   const titleCol = (columns.find((c) => c.id === titleColumnId) ?? columns[0]) as Column<T>;
   const span = columns.length;
   const align = (c: Column<T>) => c.align ?? (c.numeric ? "end" : "start");
+
+  // Runs of neighbours in one group; a column with no group is a run with no name.
+  const groups: { name?: string; span: number }[] = [];
+  for (const c of columns) {
+    const last = groups.at(-1);
+    if (last && last.name === c.group) last.span++;
+    else groups.push({ name: c.group, span: 1 });
+  }
+  const grouped = groups.some((g) => g.name);
+  const start = (i: number) => (i > 0 && columns[i]!.group !== columns[i - 1]!.group ? "" : undefined);
+  const totals = state === "ready" && columns.some((c) => c.total != null);
 
   const stateRow = (content: ReactNode, kind: string) => (
     <TableRow className="rt-table__state-row">
@@ -239,7 +263,7 @@ export function DataTable<T>({
                 {content}
               </th>
             ) : (
-              <TableCell key={c.id} align={align(c)} mono={c.mono}>
+              <TableCell key={c.id} align={align(c)} mono={c.mono} data-group-start={start(i)}>
                 {content}
               </TableCell>
             );
@@ -255,12 +279,25 @@ export function DataTable<T>({
         {caption}
       </TableCaption>
       <TableHead>
+        {grouped ? (
+          <tr className="rt-table__groups">
+            {groups.map((g, i) =>
+              g.name ? (
+                <TableHeaderCell key={i} scope="colgroup" colSpan={g.span} data-group-start={i ? "" : undefined}>
+                  {g.name}
+                </TableHeaderCell>
+              ) : (
+                <td key={i} className="rt-table__th" colSpan={g.span} data-group-start={i ? "" : undefined} />
+              ),
+            )}
+          </tr>
+        ) : null}
         <tr>
-          {columns.map((c) => {
+          {columns.map((c, i) => {
             const active = sort?.columnId === c.id ? sort.direction : undefined;
             const next: Direction = active ? flip(active) : "ascending";
             return (
-              <TableHeaderCell key={c.id} align={align(c)} aria-sort={c.sortable ? (active ?? "none") : undefined}>
+              <TableHeaderCell key={c.id} align={align(c)} data-group-start={start(i)} aria-sort={c.sortable ? (active ?? "none") : undefined}>
                 {c.sortable && onSortChange ? (
                   <button type="button" className="rt-table__sort" onClick={() => onSortChange({ columnId: c.id, direction: next })}>
                     {c.header}
@@ -278,16 +315,34 @@ export function DataTable<T>({
         </tr>
       </TableHead>
       <TableBody>{body}</TableBody>
+      {totals ? (
+        <tfoot>
+          <tr className="rt-table__totals">
+            {columns.map((c, i) =>
+              i === 0 && c.total != null ? (
+                <th key={c.id} scope="row" className="rt-table__td rt-table__rowhead" data-align={align(c)}>
+                  {c.total}
+                </th>
+              ) : (
+                <TableCell key={c.id} align={align(c)} mono={c.mono} data-group-start={start(i)}>
+                  {c.total}
+                </TableCell>
+              ),
+            )}
+          </tr>
+        </tfoot>
+      ) : null}
     </Table>
   );
 
   return (
-    <div className={className ? `rt-data-table ${className}` : "rt-data-table"} data-stacked={stacked ? "" : undefined} data-variant={variant}>
+    <div className={className ? `rt-data-table ${className}` : "rt-data-table"} data-stacked={stacked ? "" : undefined} data-sticky={stickyHeader ? "" : undefined} data-variant={variant}>
+      {actions ? <div className="rt-data-table__actions">{actions}</div> : null}
       {stacked ? (
         table
       ) : (
         // A wide table scrolls in its own region, focusable so keyboard users can scroll it.
-        <div className="rt-data-table__scroll" role="region" aria-labelledby={captionId} tabIndex={0}>
+        <div className="rt-data-table__scroll" role="region" aria-labelledby={captionId} tabIndex={0} style={maxHeight === undefined ? undefined : { maxBlockSize: maxHeight }}>
           {table}
         </div>
       )}
@@ -344,6 +399,21 @@ export function DataTable<T>({
                   </li>
                 );
               })}
+              {totals ? (
+                <li className="rt-data-table__record" data-total="">
+                  {columns[0]!.total != null ? <p className="rt-data-table__title">{columns[0]!.total}</p> : null}
+                  <dl className="rt-data-table__pairs">
+                    {columns
+                      .filter((c, i) => i > 0 && c.total != null)
+                      .map((c) => (
+                        <div key={c.id}>
+                          <dt>{textOf(c)}</dt>
+                          <dd data-numeric={c.numeric ? "" : undefined}>{c.total}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                </li>
+              ) : null}
             </ul>
           )}
         </div>

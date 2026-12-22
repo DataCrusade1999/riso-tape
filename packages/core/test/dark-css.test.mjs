@@ -33,7 +33,8 @@ describe("dark component CSS", () => {
   });
 
   it("reads every value of the table in some part, and reads one whose light form is the part's own with a fallback", () => {
-    const css = files.map((f) => readFileSync(join(SRC, f), "utf8")).join("\n");
+    // The charts' inks reach a mark as a style, so they are read there and not in a stylesheet.
+    const css = [...files, "data/screens.tsx"].map((f) => readFileSync(join(SRC, f), "utf8")).join("\n");
     for (const [name, value] of inks("[data-theme]")) {
       const reads = css.match(new RegExp(`var\\(${name}\\b(?!-)[,)]`, "g")) ?? [];
       expect(reads.length, name).toBeGreaterThan(0);

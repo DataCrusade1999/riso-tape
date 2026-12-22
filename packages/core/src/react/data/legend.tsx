@@ -1,13 +1,13 @@
 import type { ComponentProps, JSX, ReactNode } from "react";
 import { cx } from "../internal/cx";
-import type { DataScreen, DataSlot } from "./screens";
+import type { DataInk, DataScreen } from "./screens";
 import { Swatch } from "./swatch";
 
 export interface LegendItem {
   /** The group's word. Every series has one; colour never stands alone. */
   label: ReactNode;
-  /** Its ink slot, 1 to 8, or "other" for the groups folded past the eighth. */
-  slot: DataSlot | "other";
+  /** Its ink slot, 1 to 8, "other" for the groups folded past the eighth, or the chart's "plain" inks. */
+  slot: DataInk;
   /** A screen for a sub-group, which shares its family's ink (an ally, say). */
   screen?: DataScreen;
 }

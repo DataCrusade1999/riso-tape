@@ -80,6 +80,7 @@ export { CommandBar, CommandBarButton, type CommandBarButtonProps, type CommandB
 export { useCommandHotkey } from "./command/use-command-hotkey";
 
 // Table primitives (server-safe) and DataTable (client), batch 9, plan 3.14.
+export { CellBar, type CellBarProps } from "./table/cell-bar";
 export { type Column, DataTable, type DataTableProps, type TableSort } from "./table/data-table";
 export { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table/table";
 
@@ -91,8 +92,22 @@ export { type ChartPoint, LiveChart, type LiveChartProps } from "./chart/live-ch
 // PatternDefs and screenFill are server-safe; Swatch is client (useId).
 export { Legend, type LegendItem, type LegendProps } from "./data/legend";
 export { PatternDefs, type PatternDefsProps } from "./data/pattern-defs";
-export { type DataScreen, type DataSlot, screenFill } from "./data/screens";
+export { type DataInk, type DataScreen, type DataSlot, screenFill } from "./data/screens";
 export { Swatch, type SwatchProps } from "./data/swatch";
+
+// Data charts (DESIGN.md 14.8, boards G6 and G8): client components, each with its table and states.
+// RampKey, SourceLine and NoData are server-safe.
+export type { DataChartProps, DataMarker, DataSegment } from "./data/chart-figure";
+export { CompareBar, type CompareBarProps, type CompareBarRow } from "./data/compare-bar";
+export { DeltaBar, type DeltaBarProps, type DeltaBarRow } from "./data/delta-bar";
+export { NoData } from "./data/no-data";
+export { RampKey, type RampKeyProps, type RampSteps } from "./data/ramp-key";
+export { type MapShape, ShapeMap, type ShapeMapProps } from "./data/shape-map";
+export { ShareBar, type ShareBarProps, type ShareBarSegment } from "./data/share-bar";
+export { SmallMultiples, type SmallMultiplesProps, type SmallMultiplesRow } from "./data/small-multiples";
+export { SourceLine, type SourceLineProps } from "./data/source-line";
+export { TimeSeries, type TimeSeriesLine, type TimeSeriesPoint, type TimeSeriesProps } from "./data/time-series";
+export { UnitGrid, type UnitGridProps } from "./data/unit-grid";
 
 // Layout primitives (batch 1), server-safe.
 export { Grid, GridItem, type GridItemProps, type GridProps } from "./layout/grid";

@@ -1,0 +1,730 @@
+/* The data charts (DESIGN.md 14.8, boards G6 and G8). One frame, one key, then each chart. They are
+   read inside a panel, so they draw no frame or ground of their own. */
+@layer riso-tape.components {
+  .rt-data {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--rt-space-16);
+    inline-size: 100%;
+    margin: 0;
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .rt-data [role="group"]:focus-visible,
+  .rt-data__act:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-inline);
+  }
+
+  .rt-data__title {
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  .rt-data__note,
+  .rt-data small {
+    color: var(--rt-color-text-secondary);
+  }
+
+  .rt-data small {
+    display: block;
+    font-size: 14px;
+  }
+
+  .rt-data__error {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    padding: var(--rt-space-2) var(--rt-space-12);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    background-color: var(--rt-color-state-danger);
+    color: var(--rt-color-state-on-danger);
+    font-weight: 700;
+  }
+
+  .rt-data__error > svg {
+    flex: none;
+    inline-size: 16px;
+  }
+
+  .rt-data__act {
+    min-block-size: var(--_target);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--rt-color-link-default);
+    font: inherit;
+    font-weight: 700;
+    text-align: start;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .rt-data__error > .rt-data__act {
+    color: inherit;
+  }
+
+  .rt-no-data {
+    display: inline-block;
+    justify-self: start;
+    padding: var(--rt-space-4) var(--rt-space-12);
+    border: var(--rt-border-width-thin) dotted var(--rt-color-border-strong);
+    border-radius: var(--rt-radius-md);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .rt-data__none {
+    justify-self: stretch;
+    padding-block: var(--rt-space-12);
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .rt-source {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--rt-space-4) var(--rt-space-16);
+    padding-block-start: var(--rt-space-12);
+    border-block-start: var(--rt-border-width-thin) dotted var(--rt-color-border-row);
+    color: var(--rt-color-text-secondary);
+    font-family: var(--rt-font-family-text);
+    font-size: 16px;
+  }
+
+  .rt-source__text {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  /* A block of ink. On a dark ground every shape takes an outline (14.10): the darkest inks have no
+     edge of their own there. */
+  .rt-ink {
+    --_r: 1;
+    position: relative;
+    display: block;
+    overflow: hidden;
+    outline: 1px var(--rt-border-style-solid) var(--_ink-edge, transparent);
+    outline-offset: -1px;
+  }
+
+  .rt-ink > svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .rt-dot:not([data-ring]) {
+    stroke: var(--_ink-edge, transparent);
+  }
+
+  .rt-dot[data-ring] {
+    stroke-width: 3;
+  }
+
+  /* What a chart says over itself: at its point, on the side with more room. */
+  .rt-data__tip,
+  .rt-share__tip {
+    position: absolute;
+    inline-size: max-content;
+    pointer-events: none;
+  }
+
+  .rt-data__tip {
+    --_x: 0%;
+    --_y: 12px;
+    display: grid;
+    inset-block-start: min(var(--_y), 100% - 72px);
+    inset-inline-start: calc(var(--_x) + var(--rt-space-12));
+    max-inline-size: calc(50% - var(--rt-space-12));
+  }
+
+  .rt-data__tip[data-side="start"] {
+    inset-inline: auto calc(100% - var(--_x) + var(--rt-space-12));
+  }
+
+  /* The key: a legend, and in a narrow chart a list with the numbers. */
+  .rt-key b {
+    display: none;
+    margin-inline-start: auto;
+  }
+
+  .rt-key__marker::before {
+    content: "";
+    inline-size: 3px;
+    block-size: 16px;
+    background-color: var(--rt-color-border-strong);
+  }
+
+  .rt-key__step {
+    box-sizing: border-box;
+    inline-size: 16px;
+    block-size: 16px;
+    border: 1px dotted var(--rt-color-border-strong);
+  }
+
+  .rt-map__ranked {
+    display: none;
+  }
+
+  /* ShareBar */
+  .rt-share {
+    display: grid;
+    gap: var(--rt-space-8);
+  }
+
+  .rt-share > .rt-key {
+    margin-block-start: var(--rt-space-8);
+  }
+
+  .rt-share__sides,
+  .rt-share__bar,
+  .rt-multiples__bar {
+    display: flex;
+  }
+
+  .rt-share__side,
+  .rt-share__part {
+    box-sizing: border-box;
+    flex-basis: 0;
+    min-inline-size: 0;
+    padding-inline-end: 2px;
+    text-align: center;
+  }
+
+  .rt-share__side {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .rt-share__side[data-named]::after {
+    content: "";
+    display: block;
+    block-size: 8px;
+    margin-block-start: var(--rt-space-4);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-block-end: 0;
+  }
+
+  .rt-share__plot,
+  .rt-share__bar {
+    position: relative;
+  }
+
+  .rt-share__part > .rt-ink,
+  .rt-share__rest {
+    box-sizing: border-box;
+    block-size: 40px;
+  }
+
+  .rt-share__rest {
+    display: grid;
+    place-content: center;
+    overflow: hidden;
+    border: var(--rt-border-width-thin) dotted var(--rt-color-border-strong);
+  }
+
+  .rt-share__part[data-active] > :first-child {
+    outline: 3px var(--rt-border-style-solid) var(--rt-color-border-strong);
+    outline-offset: 1px;
+  }
+
+  .rt-share__label {
+    display: grid;
+    margin-block-start: var(--rt-space-8);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .rt-share__marker {
+    position: absolute;
+    inset-block-start: -6px;
+    inline-size: 3px;
+    block-size: 52px;
+    margin-inline-start: -1.5px;
+    outline: 1px var(--rt-border-style-solid) var(--rt-color-surface-raised);
+    background-color: var(--rt-color-border-strong);
+    pointer-events: none;
+  }
+
+  .rt-share__tip {
+    inset-block-end: calc(100% + var(--rt-space-8));
+  }
+
+  /* Rows with a name and bars: CompareBar and SmallMultiples */
+  .rt-data__rows,
+  .rt-delta,
+  .rt-ramp__steps {
+    display: grid;
+    gap: var(--rt-space-16);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-data__row {
+    display: grid;
+    grid-template-columns: 144px minmax(0, 1fr);
+    gap: var(--rt-space-4) var(--rt-space-16);
+    align-items: center;
+  }
+
+  .rt-compare__line {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    min-block-size: 20px;
+    font-size: 14px;
+  }
+
+  .rt-compare__line[data-set="after"] {
+    font-weight: 700;
+  }
+
+  .rt-compare__line > .rt-no-data {
+    margin-block-end: var(--rt-space-4);
+    padding-block: 0;
+  }
+
+  .rt-compare__bar {
+    box-sizing: border-box;
+    inline-size: calc((100% - 72px) * var(--_r));
+    min-inline-size: 4px;
+    block-size: 14px;
+  }
+
+  .rt-compare__bar[data-set="before"] {
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-compare__key {
+    font-weight: 700;
+  }
+
+  .rt-compare__key > ::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: 20px;
+    block-size: 12px;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-compare__key > [data-set="after"]::before {
+    background-color: var(--rt-color-border-strong);
+  }
+
+  .rt-multiples__bar {
+    gap: 2px;
+  }
+
+  .rt-multiples__bar > .rt-ink {
+    flex-basis: 0;
+    block-size: 24px;
+  }
+
+  /* DeltaBar: one zero line down the middle, the name on the side the bar is not. */
+  .rt-delta {
+    gap: 0;
+  }
+
+  .rt-delta > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    min-block-size: 30px;
+  }
+
+  .rt-delta > li::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(50% - 1.5px);
+    inline-size: 3px;
+    background-color: var(--rt-color-border-strong);
+  }
+
+  .rt-delta__name {
+    padding-inline: var(--rt-space-12);
+    text-align: end;
+  }
+
+  .rt-delta__end {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-4);
+    padding-inline-start: 1.5px;
+  }
+
+  .rt-delta [data-side="down"] > .rt-delta__name {
+    order: 1;
+    text-align: start;
+  }
+
+  .rt-delta [data-side="down"] > .rt-delta__end {
+    flex-direction: row-reverse;
+    padding-inline: 0 1.5px;
+  }
+
+  .rt-delta .rt-ink {
+    inline-size: calc((100% - 88px) * var(--_r));
+    min-inline-size: 3px;
+    block-size: 20px;
+    margin-inline-end: var(--rt-space-4);
+  }
+
+  .rt-delta [data-side="down"] > .rt-delta__end > .rt-ink {
+    margin-inline: var(--rt-space-4) 0;
+    transform-origin: right center;
+  }
+
+  .rt-delta__sign {
+    flex: none;
+    inline-size: 10px;
+  }
+
+  .rt-delta__value {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(.rt-delta [data-side="same"], .rt-delta [data-side="none"]) > .rt-delta__end {
+    padding-inline-start: var(--rt-space-8);
+  }
+
+  /* UnitGrid */
+  .rt-units {
+    display: grid;
+    gap: var(--rt-space-16);
+  }
+
+  .rt-units__plot {
+    inline-size: 100%;
+    max-inline-size: 640px;
+    margin-inline: auto;
+  }
+
+  .rt-units[data-shape="waffle"] > .rt-units__plot {
+    max-inline-size: 240px;
+    margin-inline: 0;
+  }
+
+  .rt-units__mark {
+    stroke: var(--_ink-edge, transparent);
+  }
+
+  .rt-units__mark[data-rest] {
+    fill: none;
+    stroke: var(--rt-color-text-secondary);
+    stroke-dasharray: 2 2;
+  }
+
+  .rt-units__marker {
+    stroke: var(--rt-color-border-strong);
+    stroke-width: 3;
+    stroke-dasharray: 6 5;
+  }
+
+  .rt-units__total {
+    fill: currentColor;
+    font-size: 56px;
+    font-weight: 800;
+  }
+
+  /* RampKey */
+  .rt-ramp {
+    display: grid;
+    gap: var(--rt-space-8);
+    color: var(--rt-color-text-primary);
+    font-family: var(--rt-font-family-text);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .rt-ramp__title {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .rt-ramp__steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .rt-ramp__steps > li {
+    min-block-size: 56px;
+    box-sizing: border-box;
+    padding: var(--rt-space-8);
+    outline: 1px var(--rt-border-style-solid) var(--_ink-edge, transparent);
+    outline-offset: -1px;
+  }
+
+  .rt-ramp svg {
+    display: block;
+    inline-size: 10px;
+    margin-block-end: var(--rt-space-4);
+  }
+
+  /* On a phone the words need the width, so the steps stack. */
+  @media (max-width: 600px) {
+    .rt-ramp__steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rt-ramp__steps > li {
+      display: flex;
+      align-items: center;
+      gap: var(--rt-space-8);
+      min-block-size: 0;
+    }
+
+    .rt-ramp svg {
+      margin: 0;
+    }
+  }
+
+  /* TimeSeries */
+  .rt-time {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 240px 24px;
+    gap: var(--rt-space-4) var(--rt-space-12);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rt-time__y,
+  .rt-time__ends {
+    display: grid;
+    grid-template-rows: 100%;
+    white-space: nowrap;
+  }
+
+  .rt-time__y {
+    color: var(--rt-color-text-secondary);
+    text-align: end;
+  }
+
+  .rt-time__y > span,
+  .rt-time__end {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: start;
+    translate: 0 -50%;
+  }
+
+  .rt-time__end {
+    font-weight: 700;
+  }
+
+  .rt-time__plot {
+    position: relative;
+    border-block-end: 3px var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-time__plot > span:not(.rt-tooltip, .rt-visually-hidden),
+  .rt-time__lines,
+  .rt-time__lines > svg,
+  .rt-time__dot,
+  .rt-time__x > span {
+    position: absolute;
+  }
+
+  .rt-time__lines,
+  .rt-time__lines > svg {
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .rt-time__grid,
+  .rt-time__marker {
+    inset-inline: 0;
+  }
+
+  .rt-time__grid {
+    border-block-end: 1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-color-border-strong) 25%, transparent);
+  }
+
+  .rt-time__marker {
+    border-block-end: var(--rt-border-width-thin) var(--rt-border-style-dashed) var(--rt-color-border-strong);
+    font-weight: 700;
+  }
+
+  .rt-time__cross {
+    inset-block: 0;
+    inline-size: 2px;
+    margin-inline-start: -1px;
+    background-color: var(--rt-color-border-strong);
+  }
+
+  .rt-time__line {
+    fill: none;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rt-time__dot {
+    box-sizing: border-box;
+    inline-size: 12px;
+    block-size: 12px;
+    border: 2px var(--rt-border-style-solid) var(--rt-color-surface-raised);
+    border-radius: var(--rt-radius-pill);
+    outline: 1px var(--rt-border-style-solid) var(--_ink-edge, transparent);
+    translate: -50% 50%;
+  }
+
+  .rt-time__dot[data-active] {
+    border-color: var(--rt-color-border-strong);
+    scale: 1.25;
+  }
+
+  .rt-time__x {
+    position: relative;
+    grid-column: 2;
+    color: var(--rt-color-text-secondary);
+  }
+
+  .rt-time__x > span {
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+
+  /* ShapeMap */
+  .rt-map {
+    position: relative;
+  }
+
+  .rt-map > svg {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .rt-map path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rt-map__shape {
+    stroke: var(--_ink-edge, var(--rt-color-surface-raised));
+  }
+
+  .rt-map__shape[data-empty] {
+    fill: transparent;
+    stroke: var(--rt-color-text-secondary);
+    stroke-width: 2;
+    stroke-dasharray: 2 3;
+  }
+
+  .rt-map[data-pick] .rt-map__shape {
+    cursor: pointer;
+  }
+
+  .rt-map__selected,
+  .rt-map__active {
+    fill: none;
+    stroke: var(--rt-color-border-strong);
+    stroke-width: 4;
+    pointer-events: none;
+  }
+
+  .rt-map__selected > :first-child {
+    stroke: var(--rt-color-surface-raised);
+    stroke-width: 9;
+  }
+
+  @container (min-width: 600px) {
+    .rt-units[data-shape="waffle"] {
+      grid-template-columns: 240px minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  /* A phone, or a box as narrow as one. */
+  @container (max-width: 399px) {
+    .rt-key {
+      display: grid;
+      gap: 0;
+      font-size: 16px;
+    }
+
+    .rt-key > li {
+      padding-block: var(--rt-space-8);
+    }
+
+    .rt-key > li + li {
+      border-block-start: var(--rt-border-width-thin) dotted var(--rt-color-border-row);
+    }
+
+    .rt-key b {
+      display: block;
+    }
+
+    .rt-map,
+    .rt-share__label,
+    .rt-share__side:not([data-named]),
+    .rt-share__side[data-named]::after,
+    .rt-time__ends,
+    .rt-time__x > [data-wide] {
+      display: none;
+    }
+
+    /* The sides become the summary over the bar. */
+    .rt-share__sides {
+      flex-wrap: wrap;
+      gap: var(--rt-space-24);
+    }
+
+    .rt-share__side {
+      max-inline-size: max-content;
+      flex-basis: auto;
+    }
+
+    .rt-share__side > span {
+      display: flex;
+      flex-direction: column-reverse;
+      text-align: start;
+    }
+
+    .rt-share__side b {
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    .rt-time {
+      grid-template-columns: auto minmax(0, 1fr) var(--rt-space-4);
+    }
+
+    .rt-data__row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* The inks are the data, so they stay; the outlines turn CanvasText. */
+  @media (forced-colors: active) {
+    .rt-ink,
+    .rt-ramp__steps > li,
+    .rt-units__plot,
+    .rt-map > svg,
+    .rt-time__lines {
+      forced-color-adjust: none;
+      --_ink-edge: CanvasText;
+    }
+
+    .rt-units__total {
+      fill: CanvasText;
+    }
+  }
+}

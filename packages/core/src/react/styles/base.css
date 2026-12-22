@@ -27,6 +27,11 @@
     /* Two-ink data (charts, progress, log marks), and marks a bar or underline prints in. */
     --_data-1: initial;
     --_data-2: initial;
+
+    /* The data charts (14.8): the inks of one not about groups, and a dark ground's outline. */
+    --_plain-1: initial;
+    --_plain-2: initial;
+    --_ink-edge: initial;
     --_mark-ink: initial;
     --_row-bar: initial;
     --_inked-fill: initial;
@@ -111,9 +116,11 @@
     --_inked-word: var(--rt-paper-base);
   }
 
-  /* Gazette: a carbon scrim (14.1, board G5). */
+  /* Gazette: a carbon scrim (14.1, board G5), and press blue and graphite for a chart not about groups. */
   [data-theme="gazette"] {
     --_scrim: color-mix(in srgb, var(--rt-gazette-carbon) 60%, transparent);
+    --_plain-1: var(--rt-color-state-live);
+    --_plain-2: var(--rt-color-fill-secondary);
   }
 
   /* Every theme but light Overprint and light Bands: a panel is the theme's raised sheet, not paper. */
@@ -140,6 +147,7 @@
     --_well: var(--rt-color-surface-sunk);
     --_bar-blend: normal;
     --_loader-ink: currentColor;
+    --_ink-edge: var(--rt-color-border-strong);
     --_deep-edge: var(--rt-color-border-strong);
     --_danger-fill: var(--rt-color-surface-raised);
     --_danger-word: var(--rt-color-text-primary);
@@ -210,6 +218,7 @@
     --_on-shadow: var(--rt-gazette-carbon);
     --_scrim: color-mix(in srgb, var(--rt-gazette-carbon) 80%, transparent);
     --_data-2: var(--rt-gazette-raised);
+    --_plain-2: var(--rt-gazette-raised);
     --_deep-shadow: var(--rt-gazette-night-edge);
     --_cassette-shell: var(--rt-gazette-night-raised);
     --_cassette-edge: var(--rt-gazette-raised);
