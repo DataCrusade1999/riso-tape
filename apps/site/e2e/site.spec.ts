@@ -68,11 +68,22 @@ test("the front page shows the code of the screen it runs, on a phone too", asyn
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
-for (const width of [1120, 1440, 1920]) {
-  test(`the front page has no sideways scroll at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
-    await expect(page.getByRole("region", { name: "Home resolver" })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-  });
+// The pictures are uploaded with the CI run ("site-screens"), to look at a change without building the site.
+const SCREENS = [{ path: "/", region: "Home resolver", picture: "overprint" }];
+
+for (const { path, region, picture } of SCREENS) {
+  for (const width of [390, 1120, 1440, 1920]) {
+    test(`${path} fits its screen at ${width}px`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("pageerror", (e) => errors.push(String(e)));
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await expect(page.getByRole("region", { name: region })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: `test-results/screens/${picture}-${width}.png`, fullPage: true });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(errors).toEqual([]);
+    });
+  }
 }
