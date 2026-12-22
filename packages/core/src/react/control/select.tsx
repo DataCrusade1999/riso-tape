@@ -3,6 +3,7 @@ import { Select as RadixSelect } from "radix-ui";
 import { type JSX, type ReactNode, useEffect, useRef, useState } from "react";
 import { type FieldCommon, FieldShell, hasFieldError } from "../field/field-shell";
 import { cx } from "../internal/cx";
+import { useAnchorTheme } from "../internal/use-anchor-theme";
 import { useMedia } from "../internal/use-media";
 
 export interface SelectOption {
@@ -113,6 +114,7 @@ export function Select({
   // A form reset goes back to defaultValue. Both variants hold the value in React, which would
   // otherwise put the picked value back after the browser resets the form's controls.
   const control = useRef<HTMLSelectElement & HTMLButtonElement>(null);
+  const popup = useAnchorTheme(control);
   const latest = useRef({ value, defaultValue, onValueChange });
   latest.current = { value, defaultValue, onValueChange };
   useEffect(() => {
@@ -219,6 +221,7 @@ export function Select({
             </RadixSelect.Trigger>
             <RadixSelect.Portal>
               <RadixSelect.Content
+                ref={popup}
                 position="popper"
                 sideOffset={8}
                 collisionPadding={16}
