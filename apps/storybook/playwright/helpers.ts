@@ -41,12 +41,30 @@ export const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true, is
 /** True when the media query matches inside the story page. */
 export const matches = (page: Page, query: string) => page.evaluate((q) => matchMedia(q).matches, query);
 
+/** Let toasts finish sliding and fading in. Resolves at once when there are none. */
+export const settleToasts = (page: Page) =>
+  page.locator(".rt-toast").evaluateAll((els) =>
+    Promise.all(
+      els
+        .flatMap((el) => el.getAnimations())
+        .filter((a) => (a as CSSAnimation).animationName === "rt-toast-in")
+        .map((a) =>
+          a.finished.then(
+            () => {},
+            () => {},
+          ),
+        ),
+    ),
+  );
+
 /**
  * axe on the story root with colour contrast on (it is off in jsdom). Page-level rules
  * (one main landmark, a page heading, content in landmarks) are off: a story is a fragment.
- * Pass `include` to scan something else, such as a portaled popup.
+ * Pass `include` to scan something else, such as a portaled popup. Toasts are let in first: axe
+ * blends partial opacity into its contrast check.
  */
 export async function expectNoAxeViolations(page: Page, id: string, include = "#storybook-root") {
+  await settleToasts(page);
   const results = await new AxeBuilder({ page })
     .include(include)
     .disableRules(["landmark-one-main", "page-has-heading-one", "region"])
