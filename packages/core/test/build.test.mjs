@@ -8,6 +8,7 @@ import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
 import { FACES } from "../scripts/build-fonts.mjs";
+import { checkCssVars } from "../scripts/check-css-vars.mjs";
 import { cssValue, isDark, leaves, loadTokens, resolveValue, themeOf, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
@@ -19,6 +20,7 @@ const all = leaves(tree);
 const tokensCss = read("css/tokens.css");
 const themeCss = read("css/theme.css");
 const groundsCss = read("css/grounds.css");
+const pageCss = existsSync(dist("css/page.css")) ? read("css/page.css") : "";
 const tokensCssRoot = postcss.parse(tokensCss);
 const themeRoot = postcss.parse(themeCss);
 
@@ -38,7 +40,7 @@ const namesFor = ({ path, type }) =>
 
 describe("build output", () => {
   it("writes every file the package exports", () => {
-    for (const f of ["css/tokens.css", "css/theme.css", "css/grounds.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
+    for (const f of ["css/tokens.css", "css/theme.css", "css/grounds.css", "css/page.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
       expect(existsSync(dist(f)), f).toBe(true);
     }
     const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
@@ -71,7 +73,7 @@ describe("build output", () => {
   });
 
   it("uses no CSS feature above the README's browser floor", () => {
-    for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss })) {
+    for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss, "page.css": pageCss })) {
       expect(css.match(ABOVE_FLOOR)?.[0], file).toBeUndefined();
     }
   });
@@ -180,6 +182,53 @@ describe("no unresolved aliases", () => {
     for (const [file, text] of [["tokens.css", tokensCss], ["theme.css", themeCss]]) {
       for (const [, name] of text.matchAll(/var\((--[a-z0-9-]+)/gi)) expect(declared.has(name), `${file}: ${name}`).toBe(true);
     }
+  });
+});
+
+describe("css/page.css", () => {
+  const root = postcss.parse(pageCss);
+
+  it.each(["README.md", "packages/core/README.md"])("%s imports it in every setup block that imports the tokens", (file) => {
+    const doc = readFileSync(join(PKG, "..", "..", file), "utf8");
+    const blocks = [...doc.matchAll(/```css\r?\n([\s\S]*?)```/g)].map((m) => m[1]).filter((b) => b.includes("css/tokens.css"));
+    expect(blocks.length).toBeGreaterThan(1);
+    for (const b of blocks) expect(b).toContain("css/page.css");
+  });
+
+  // Without the order, riso-tape's layer comes before Tailwind's base and Preflight sets the page's face.
+  it.each(["README.md", "packages/core/README.md"])("%s declares the layer order in every block that imports it with Tailwind", (file) => {
+    const doc = readFileSync(join(PKG, "..", "..", file), "utf8");
+    const blocks = [...doc.matchAll(/```css\r?\n([\s\S]*?)```/g)].map((m) => m[1]).filter((b) => b.includes("css/page.css") && b.includes('"tailwindcss"'));
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const b of blocks) {
+      const order = b.indexOf("@layer theme, base, riso-tape, components, utilities;");
+      expect(order).toBeGreaterThanOrEqual(0);
+      expect(order).toBeLessThan(b.indexOf("@import"));
+    }
+  });
+
+  it("is exported", () => {
+    const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
+    expect(pkg.exports["./css/page.css"]).toBe("./dist/css/page.css");
+  });
+
+  it("gives the page its ground, ink and text face from the theme's roles", () => {
+    const decls = {};
+    root.walkRules("html", (r) => r.walkDecls((d) => (decls[d.prop] = d.value)));
+    expect(decls).toEqual({
+      "background-color": "var(--rt-color-surface-page)",
+      color: "var(--rt-color-text-primary)",
+      "font-family": "var(--rt-font-family-text)",
+    });
+    expect(checkCssVars({ files: { "page.css": pageCss }, tokenCss: tokensCss, groundsCss })).toEqual([]);
+  });
+
+  it("styles html and body only, inside the riso-tape layer, so a ground on body and a site's own CSS win", () => {
+    const top = root.nodes.filter((n) => n.type !== "comment");
+    expect(top.map((n) => `${n.type} ${n.name} ${n.params}`)).toEqual(["atrule layer riso-tape.page"]);
+    const selectors = [];
+    root.walkRules((r) => selectors.push(...r.selectors));
+    expect(selectors.sort()).toEqual(["body", "html"]);
   });
 });
 

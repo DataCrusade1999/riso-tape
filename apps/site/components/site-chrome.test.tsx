@@ -104,7 +104,7 @@ describe("GettingStarted", () => {
     for (const name of ["Terminal", "app.css", "save.tsx"]) expect(screen.getByRole("region", { name })).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: /copy/i })).toHaveLength(3);
     const css = screen.getByRole("region", { name: "app.css" }).textContent ?? "";
-    const order = ["fonts/bricolage-grotesque.css", "css/tokens.css", "css/grounds.css", "react/styles.css"].map((s) => css.indexOf(s));
+    const order = ["fonts/bricolage-grotesque.css", "css/tokens.css", "css/page.css", "css/grounds.css", "react/styles.css"].map((s) => css.indexOf(s));
     expect(order.every((i) => i >= 0)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });

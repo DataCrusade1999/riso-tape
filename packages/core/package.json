@@ -20,6 +20,7 @@
     "./css/tokens.css": "./dist/css/tokens.css",
     "./css/theme.css": "./dist/css/theme.css",
     "./css/grounds.css": "./dist/css/grounds.css",
+    "./css/page.css": "./dist/css/page.css",
     "./css/fonts/*": "./dist/css/fonts/*",
     "./tokens": {
       "types": "./dist/tokens.d.ts",

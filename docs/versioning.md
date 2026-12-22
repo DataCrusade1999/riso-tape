@@ -29,7 +29,7 @@ Anything that can make a consumer's working code, styles or types fail after an 
 - Removing or renaming a token path, which removes its `--rt-*` variable, its Tailwind utility and its JS key.
 - Changing a token's `$type`, or moving it to a group Tailwind maps differently (its utility disappears).
 - A value change that flips a contrast result: a pair that passed now fails, or a pair the table bans becomes the only way to reach a role. (The contrast gate blocks a gated pair from failing; this covers pairs a consumer combines themselves from the published roles.)
-- Removing or renaming a CSS file in the exports map (`css/tokens.css`, `css/grounds.css`, `react/styles.css`, a face file), a ground name, or the cascade layer names (`riso-tape`, `riso-tape.*`).
+- Removing or renaming a CSS file in the exports map (`css/tokens.css`, `css/page.css`, `css/grounds.css`, `react/styles.css`, a face file), a ground name, or the cascade layer names (`riso-tape`, `riso-tape.*`).
 - Raising the browser floor (README "Browser support").
 
 **Components**

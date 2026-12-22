@@ -55,12 +55,18 @@ npm install @datacrusade1999/riso-tape
 ```
 
 ```css
+/* The layer order first, so Tailwind's base styles don't override riso-tape's */
+@layer theme, base, riso-tape, components, utilities;
+
 /* The faces, self-hosted: Bricolage Grotesque plus the page's one display face */
 @import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
 
 /* CSS variables: Overprint in :root, Bands and Gazette under [data-theme="bands"] and [data-theme="gazette"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+
+/* The page itself: its ground, ink and text face, and no browser margin. Leave it out if your app sets these */
+@import "@datacrusade1999/riso-tape/css/page.css";
 
 /* Tailwind v4: a @theme block built from the same tokens */
 @import "tailwindcss";
@@ -80,6 +86,7 @@ The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviou
 
 ```css
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
@@ -90,6 +97,7 @@ Every component rule sits in a `riso-tape` cascade layer, so your own unlayered 
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
 
@@ -143,6 +151,7 @@ From the Next.js smoke app CI builds against the packed package (`scripts/smoke/
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
 

@@ -2,6 +2,7 @@
 //   dist/css/tokens.css  CSS variables, light in :root, dark, bands and gazette in [data-theme="dark"|"bands"|"gazette"]
 //   dist/css/theme.css   Tailwind v4 @theme, every value a var(--rt-*) except breakpoints
 //   dist/css/grounds.css opt-in grounds: data-rt-ground="<name>" re-points the --rt-ground-* roles
+//   dist/css/page.css    opt-in page styles, copied from src/css/page.css
 //   dist/tokens.js + dist/tokens.d.ts   nested object of resolved values
 //   dist/tokens.json     verbatim copy of the source
 import { copyFileSync, mkdirSync } from "node:fs";
@@ -423,4 +424,5 @@ if (allTokens.length !== sourceCount) {
 await sd.buildAllPlatforms();
 mkdirSync(`${DIST}`, { recursive: true });
 copyFileSync(SOURCE, `${DIST}tokens.json`);
+copyFileSync(`${PKG}src/css/page.css`, `${DIST}css/page.css`);
 console.log(`Built ${sourceCount} tokens into ${DIST} (${PREFIX}*)`);
