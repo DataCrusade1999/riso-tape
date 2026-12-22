@@ -97,6 +97,7 @@ Every component rule sits in a `riso-tape` cascade layer, so your own unlayered 
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
 
@@ -150,6 +151,7 @@ From the Next.js smoke app CI builds against the packed package (`scripts/smoke/
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
 

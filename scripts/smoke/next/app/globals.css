@@ -3,4 +3,5 @@
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
