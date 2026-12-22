@@ -9,7 +9,8 @@ const GAZETTE = "theme:gazette";
 
 // Stories that pin their own theme (Bands, or Overprint for the call to action, whose stories pin
 // Bands at meta level), the site's 2D Cassette (an object, not part of the kit, board G5) and the
-// Foundations pages, which draw the Overprint primitives on purpose.
+// Foundations pages, which draw the Overprint primitives on purpose. The night options pin a dark
+// theme on each sample.
 const SKIP = [
   /--bands/,
   /--(gazette-)?dark/,
@@ -18,6 +19,7 @@ const SKIP = [
   /^components-calltoaction--(?!gazette)/,
   /^components-cassette--(?!gazette)/,
   /^foundations-/,
+  /^tokens-night-options--(overprint|bands)/,
 ];
 
 const STORIES = storiesExcept(SKIP);
