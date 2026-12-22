@@ -115,9 +115,13 @@
 }
 
 .site-hero__ghost {
-  color: var(--rt-color-overprint);
+  color: var(--rt-ink-pink);
   mix-blend-mode: multiply;
   transform: translate(0.05em, 0.03em);
+}
+
+:where([data-theme="bands"]) .site-hero__ghost {
+  color: var(--rt-band-bubblegum);
 }
 
 /* The Gazette board has no misregistered ghost, and its title is Grenze Gotisch at full width. */
