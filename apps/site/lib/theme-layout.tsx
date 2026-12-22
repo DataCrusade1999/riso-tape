@@ -10,11 +10,13 @@ import "./page.css";
 
 export type SiteTheme = "overprint" | "bands" | "gazette";
 
-// Overprint is the default theme, so it carries no data-theme attribute.
+// Each theme's page ground (DESIGN.md 13.2, 14.2). Overprint is the default theme on the default paper, so it sets neither.
+const GROUND = { overprint: undefined, bands: "aurora", gazette: "gazette" } as const;
+
 export function ThemeLayout({ theme, children }: { theme: SiteTheme; children: ReactNode }) {
   return (
     <html lang="en" data-theme={theme === "overprint" ? undefined : theme}>
-      <body>{children}</body>
+      <body data-rt-ground={GROUND[theme]}>{children}</body>
     </html>
   );
 }

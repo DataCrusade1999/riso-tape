@@ -78,19 +78,29 @@ for (const path of PAGES) {
 }
 
 // The build reads the screen's file through a Turbopack rule that Vitest does not use, so check the real page.
-test("the front page shows the code of the screen it runs, on a phone too", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  const code = page.getByRole("region", { name: "overprint-dashboard.tsx" });
-  await expect(code).toBeHidden();
-  await page.getByRole("button", { name: "See the code" }).click();
-  await expect(code).toContainText('from "@datacrusade1999/riso-tape/react"');
-  await expect(code).toContainText("export function OverprintDashboard");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-});
+for (const [path, file, name] of [
+  ["/", "overprint-dashboard.tsx", "OverprintDashboard"],
+  ["/bands/", "bands-launch.tsx", "BandsLaunch"],
+  ["/gazette/", "gazette-results.tsx", "GazetteResults"],
+]) {
+  test(`${path} shows the code of the screen it runs, on a phone too`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const code = page.getByRole("region", { name: file });
+    await expect(code).toBeHidden();
+    await page.getByRole("button", { name: "See the code" }).click();
+    await expect(code).toContainText('from "@datacrusade1999/riso-tape/react"');
+    await expect(code).toContainText(`export function ${name}`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  });
+}
 
 // The pictures are uploaded with the CI run ("site-screens"), to look at a change without building the site.
-const SCREENS = [{ path: "/", region: "Home resolver", picture: "overprint" }];
+const SCREENS = [
+  { path: "/", region: "Home resolver", picture: "overprint" },
+  { path: "/bands/", region: "Turn any playlist into a party.", picture: "bands" },
+  { path: "/gazette/", region: "Riverland Assembly, election night", picture: "gazette" },
+];
 
 for (const { path, region, picture } of SCREENS) {
   for (const width of [390, 1120, 1440, 1920]) {

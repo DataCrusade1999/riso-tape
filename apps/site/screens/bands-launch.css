@@ -1,0 +1,91 @@
+/* The launch page's own spacing. Everything it prints comes from riso-tape. */
+.launch,
+.launch__pitch,
+.launch__proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-32);
+}
+
+.launch h3,
+.launch h4,
+.launch p {
+  margin: 0;
+}
+
+.launch h3 {
+  font-size: clamp(44px, 6vw, 88px);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.9;
+}
+
+.launch h4 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.launch p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.launch__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-40);
+  align-items: center;
+}
+
+.launch__pitch {
+  justify-items: start;
+  gap: var(--rt-space-24);
+}
+
+.launch__pitch > p {
+  max-inline-size: 40ch;
+}
+
+.launch__pitch > [role="status"]:empty {
+  display: none;
+}
+
+.launch__pitch form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rt-space-20) var(--rt-space-32);
+  inline-size: 100%;
+}
+
+.launch__pitch form > :first-child {
+  flex: 1 1 260px;
+  min-inline-size: 0;
+}
+
+.launch__mix,
+.launch__feature {
+  display: grid;
+  gap: var(--rt-space-12);
+  align-content: start;
+  justify-items: start;
+}
+
+.launch__feature {
+  block-size: 100%;
+}
+
+@media (min-width: 1120px) {
+  .launch__main {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--rt-space-56);
+    padding: var(--rt-space-48);
+  }
+}
+
+@media (max-width: 600px) {
+  .launch .launch__main,
+  .launch__proof > * {
+    padding: var(--rt-space-16);
+  }
+}
