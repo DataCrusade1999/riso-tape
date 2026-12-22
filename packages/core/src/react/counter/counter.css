@@ -65,6 +65,12 @@
     unicode-bidi: isolate;
   }
 
+  /* Each character is a flex item, so a space ("48 of 60") needs pre to keep its width. Not on the
+     digits: their strip stacks 0 to 9 by wrapping. */
+  .rt-counter__digits > :not(.rt-counter__digit) {
+    white-space: pre;
+  }
+
   /* One digit: a 1em-high window over a 0 to 9 strip moved by --_d. */
   .rt-counter__digit {
     position: relative;
