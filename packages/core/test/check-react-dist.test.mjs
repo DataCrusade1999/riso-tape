@@ -124,6 +124,7 @@ describe("checkBuiltCss", () => {
     expect(checkBuiltCss('.a .rt-title__ghost[data-layer="1"]{ color: var(--rt-ink-pink); }')).toEqual([]);
     expect(checkBuiltCss(".rt-title__ghost, .a { color: var(--rt-ink-pink); }")).toHaveLength(1);
     expect(checkBuiltCss(".rt-title__ghost .a { color: var(--rt-ink-pink); }")).toHaveLength(1);
+    expect(checkBuiltCss(".rt-alert__ghost { color: var(--rt-ink-pink); }")).toHaveLength(1);
   });
 
   test("derives the banned text variables from the tokens", () => {

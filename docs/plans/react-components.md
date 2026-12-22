@@ -541,6 +541,8 @@ interface DataTableProps<T> {
 
 Sorting on a phone (board B28, #234): with `onSortChange` and a sortable column, the stacked records open with a sort control. `phoneSort` is "list" (default: one native `Select` with every order), "split" (the column in a `Select`, the direction on a button) or "chips" (`FilterChip`s; pressing the chosen one turns the order round). A column's words come from `sortWords`, else "lowest first" and "highest first" when `numeric`, "A to Z" and "Z to A" when not; `sortByLabel` and `unsortedLabel` translate the rest. It stays through loading, so focus is not lost when a sort refetches.
 
+Research tables (board G7, #266): a column's `group` and `total` add the header row over groups and the totals row; `stickyHeader`, `maxHeight` and `actions` are the table's. `CellBar` (server-safe) is a bar beside a number. The data charts (#268 to #270) put their numbers in a `DataTable` too; their spec is `DESIGN.md` 14.8.
+
 ### 3.15 LiveChart
 
 ```ts

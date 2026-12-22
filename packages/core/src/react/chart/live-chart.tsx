@@ -1,10 +1,11 @@
 "use client";
 import { Collapsible, Tooltip as RadixTooltip } from "radix-ui";
-import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Button } from "../button/button";
 import { Skeleton } from "../feedback/skeleton-block";
 import { cx } from "../internal/cx";
 import { useMedia } from "../internal/use-media";
+import { useHydrated, useNumberFormat } from "../internal/use-number-format";
 import { useTick, useTickPeriod } from "../internal/use-tick";
 import { DataTable } from "../table/data-table";
 import { ChartBar } from "./chart-bar";
@@ -58,13 +59,9 @@ export interface LiveChartProps {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const defaultTime = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-const defaultValue = new Intl.NumberFormat().format;
-// Server and hydration render: UTC and a fixed locale, so the text matches whatever the
-// server's and browser's zones and locales; the local defaults take over after hydration.
+// Server and hydration render: UTC, so the text matches whatever the server's and browser's zones;
+// the local default takes over after hydration (useNumberFormat does the same for numbers).
 const stableTime = (d: Date) => `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`;
-const stableValue = new Intl.NumberFormat("en-US").format;
-const noop = () => () => {};
-const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 const SUMMARY_EVERY_MS = 30_000;
 
 /**
@@ -98,7 +95,7 @@ export function LiveChart({
 }: LiveChartProps): JSX.Element {
   const hydrated = useHydrated();
   const formatTime = formatTimeProp ?? (hydrated ? defaultTime : stableTime);
-  const formatValue = formatValueProp ?? (hydrated ? defaultValue : stableValue);
+  const formatValue = useNumberFormat(formatValueProp);
   const phone = useMedia("(max-width: 600px)");
   const coarse = useMedia("(pointer: coarse)");
   const count = phone ? 24 : 40;

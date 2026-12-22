@@ -1,0 +1,118 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./data-charts.stories";
+
+<Meta of={Stories} />
+
+# Data charts
+
+Charts of groups, change, time and place (`DESIGN.md` 14.8, boards G6 and G8). They share one frame: a title, the chart, a note, and the same numbers as a table. The data inks are one layer in every theme, so all of them work under Overprint, Bands and Gazette, light and dark. The numbers on this page are made up.
+
+<Canvas of={Stories.All} />
+
+## Which one
+
+| To show | Use |
+|---|---|
+| Shares of one whole, with or without a majority line | `ShareBar` |
+| A whole you can count, one mark each | `UnitGrid`: `shape="hemicycle"` for a house, `"waffle"` for a percentage |
+| Two sets side by side | `CompareBar` |
+| Gains and losses | `DeltaBar` |
+| The same split for many places | `SmallMultiples` |
+| Change over time | `TimeSeries` |
+| Places, by group or by a ramp | `ShapeMap`, with `RampKey` for a ramp |
+| Where the numbers came from | `SourceLine` |
+| A number that is missing | `NoData` |
+
+## When not to use
+
+- Live readings from a machine: `LiveChart`.
+- One number: `Counter`. Rows that people look up: `DataTable`, with `CellBar` when a size helps.
+- A pie or a 3D bar. riso-tape has neither.
+
+## Common mistakes
+
+- Passing 0 for a number you don't have. Pass `null`: it is said in words ("No data"), or breaks the line.
+- More than eight groups. Fold the rest into one with `slot="other"`; slots are never cycled.
+- Data inks for something that is not a group. For turnout or totals, `TimeSeries` takes `slot="plain"` and `"plain-2"`.
+- A red or green ramp for good and bad. The margin ramp says how much; the swing ramp says which way.
+
+## Shares and counts
+
+<Canvas of={Stories.ShareOfAWhole} />
+
+Give neighbours the same `side` and they share a bracket with its total. `total` above the sum leaves a dotted part, "Not in yet".
+
+<Canvas of={Stories.House} />
+<Canvas of={Stories.WaffleGrid} />
+
+## Change
+
+<Canvas of={Stories.TwoSets} />
+<Canvas of={Stories.Changes} />
+
+## Time
+
+`at` places a point in time, so uneven gaps look uneven. The crosshair snaps to the nearest point and names every line's value there.
+
+<Canvas of={Stories.OverTime} />
+<Canvas of={Stories.NotAboutGroups} />
+
+## Places
+
+`ShapeMap` holds no geography: pass each outline as an SVG path. Give a shape a `group`, or a `step` from 1 to 5 on the `ramp`; a shape with neither is drawn as no data. `selectedId` and `onSelect` make it a picker. In a frame under 400px wide a ranked list by `value` takes the map's place.
+
+<Canvas of={Stories.Map} />
+<Canvas of={Stories.MapWithARamp} />
+
+## Props
+
+<Controls of={Stories.All} />
+
+Every chart takes `title`, `unit`, `status`, `onRetry`, `note` and `formatValue`, and its words as props (`tableLabel`, `emptyLabel`, `errorLabel`, `retryLabel`, `noDataLabel`, `groupLabel`). Without `formatValue`, numbers follow the reader's own language. For one grouping everywhere, pass a formatter:
+
+```tsx
+const indian = new Intl.NumberFormat("en-IN");                      // 12,34,567
+const short = new Intl.NumberFormat("en-IN", {                      // 12.35 lakh
+  notation: "compact", compactDisplay: "long", maximumFractionDigits: 2,
+});
+<ShareBar formatValue={indian.format} … />
+```
+
+## States
+
+<Canvas of={Stories.States} />
+
+| State | Applies | How it shows |
+|---|---|---|
+| Default | yes | The chart, its note, and "Show as table" |
+| Hover | yes, where there is a tooltip | The mark under the pointer is named; on a touch screen, a tap |
+| Active | not a state | |
+| Focus | yes, where there is a tooltip | A 3px ring around the whole plot, one tab stop |
+| Disabled | not a state | |
+| Loading | `status="loading"` | A skeleton at the chart's own height |
+| Error | `status="error"` | The error with Try again, over the last chart you passed |
+| Empty | `status="empty"`, or no data | A dotted "No data yet" |
+
+## Keyboard
+
+`ShareBar`, `TimeSeries` and `ShapeMap` are one tab stop each. The others print every number beside its mark, so they need none.
+
+| Key | Does |
+|---|---|
+| Arrow keys | Move along the marks |
+| Home, End | The first, the last |
+| Enter, Space | Picks a place on a `ShapeMap` with `onSelect` |
+| Escape | Closes the tooltip |
+
+## Accessibility
+
+- Role and name: each chart is a `figure` named by its title. The marks are drawn for the eye; the table under every chart holds the numbers, and a pickable map has a button for each place there.
+- What the keys reach is announced. A passing mouse is not.
+- Colour never stands alone: groups are labelled on the chart or in a key beside it.
+- Motion: the first build plays once, under Gazette only (`DESIGN.md` 14.6). With reduced motion nothing moves.
+- Forced colours: marks keep their inks, since the key depends on them, with a system-coloured edge.
+- Dark grounds: every mark has a light edge, because some inks are close to the panel.
+
+## Server or client
+
+The charts are client components. `RampKey`, `SourceLine` and `NoData` are server-safe.

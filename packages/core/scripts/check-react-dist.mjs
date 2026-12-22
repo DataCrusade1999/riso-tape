@@ -94,7 +94,7 @@ function leadingDirectives(code) {
 }
 
 /** The second ink of an out-of-register title (DESIGN.md 2.5): an aria-hidden copy behind the words. */
-const isGhost = (selector) => postcss.list.comma(selector).every((s) => /__ghost(\[[^\]]*\])*$/.test(s));
+const isGhost = (selector) => postcss.list.comma(selector).every((s) => /\.rt-title__ghost(\[[^\]]*\])*$/.test(s));
 
 export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   const errors = [];

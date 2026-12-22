@@ -49,8 +49,8 @@ function Marks(): JSX.Element {
           />
         ))}
       </div>
-      <svg viewBox="0 0 300 70" style={{ inlineSize: 300, overflow: "visible" }} role="img" aria-label="Group A over six counts, rising from 10 to 58">
-        <path d={LINE} pathLength={1} data-rt-motion="draw" fill="none" style={{ stroke: "var(--rt-color-data-cat-1)", strokeWidth: 3 }} />
+      <svg viewBox="0 0 300 70" style={{ inlineSize: 300, overflow: "visible" }} data-rt-motion="draw" role="img" aria-label="Group A over six counts, rising from 10 to 58">
+        <path d={LINE} fill="none" style={{ stroke: "var(--rt-color-data-cat-1)", strokeWidth: 3 }} />
       </svg>
       <div>
         <Button variant="secondary" onClick={() => setY((n) => 1 - n)}>

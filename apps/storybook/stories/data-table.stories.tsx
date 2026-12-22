@@ -1,4 +1,4 @@
-import { Button, type Column, DataTable, type TableSort } from "@datacrusade1999/riso-tape/react";
+import { Button, CellBar, type Column, DataTable, NoData, Panel, SourceLine, type TableSort } from "@datacrusade1999/riso-tape/react";
 import { useState } from "react";
 import preview from "../.storybook/preview";
 
@@ -57,3 +57,83 @@ export const Empty = meta.story({
 /** stack={false}: the table scrolls in a focusable region with a sticky first column. */
 export const Scroll = meta.story({ render: () => <DataTable caption="Loops" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} stack={false} /> });
 export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <Sorted variant="inked" /> });
+
+interface Seat {
+  seat: string;
+  region: string;
+  winner: string;
+  group: string;
+  margin: number | null;
+}
+
+// Made-up places, people and numbers.
+const SEATS: Seat[] = [
+  { seat: "Alder Bank", region: "Northmoor", winner: "R. Pell", group: "Kites", margin: 248600 },
+  { seat: "Brack Quay", region: "Saltcoast", winner: "M. Osei", group: "Herons", margin: 183250 },
+  { seat: "Cold Mill", region: "Midvale", winner: "T. Lund", group: "Kites", margin: 96400 },
+  { seat: "Dunlin", region: "Saltcoast", winner: "J. Amari", group: "Otters", margin: 31700 },
+  { seat: "Eel Pie", region: "Southfen", winner: "S. Brook", group: "Herons", margin: 5290 },
+  { seat: "Fallow", region: "Eastry", winner: "K. Dass", group: "Kites", margin: null },
+];
+const indian = new Intl.NumberFormat("en-IN").format;
+const MAX = Math.max(...SEATS.map((s) => s.margin ?? 0));
+
+const SEAT_COLUMNS: Column<Seat>[] = [
+  { id: "seat", header: "Constituency", cell: (r) => r.seat, group: "Seat", total: "All 6 seats", sortable: true },
+  { id: "region", header: "Region", cell: (r) => r.region, group: "Seat" },
+  { id: "winner", header: "Winner", cell: (r) => r.winner, group: "Result" },
+  { id: "group", header: "Group", cell: (r) => r.group, group: "Result" },
+  {
+    id: "margin",
+    header: "Margin, votes",
+    group: "Result",
+    numeric: true,
+    sortable: true,
+    // A missing number says why; it is never 0.
+    cell: (r) =>
+      r.margin === null ? (
+        <NoData>Count stopped</NoData>
+      ) : (
+        <CellBar value={r.margin} max={MAX}>
+          {indian(r.margin)}
+        </CellBar>
+      ),
+    total: "Median 96,400",
+  },
+];
+
+function ResearchTable(props: { stack?: boolean; maxHeight?: number; variant?: "plain" | "inked" }) {
+  const [sort, setSort] = useState<TableSort>({ columnId: "margin", direction: "descending" });
+  const by = (r: Seat) => (sort.columnId === "seat" ? r.seat : (r.margin ?? -1));
+  const rows = [...SEATS].sort((a, b) => (by(a) < by(b) ? -1 : 1) * (sort.direction === "ascending" ? 1 : -1));
+  return (
+    <Panel>
+      <DataTable
+        caption="Seats by margin"
+        columns={SEAT_COLUMNS}
+        rows={rows}
+        getRowId={(r) => r.seat}
+        sort={sort}
+        onSortChange={setSort}
+        stickyHeader
+        actions={
+          <>
+            <Button variant="secondary">Download CSV</Button>
+            <Button variant="ghost">Cite</Button>
+          </>
+        }
+        {...props}
+      />
+      <SourceLine source="Made-up numbers for this page" updated="1 March" version="3" style={{ marginBlockStart: 16 }} />
+    </Panel>
+  );
+}
+
+/** Grouped columns, a header that stays, a bar in a cell, totals, and slots for Download and Cite (board G7). */
+export const Research = meta.story({ render: () => <ResearchTable /> });
+
+/** The same in a box: the rows scroll under the header, and the first column stays too. */
+export const ResearchInABox = meta.story({ render: () => <ResearchTable stack={false} maxHeight={300} /> });
+
+/** Under an inked head, the groups' row is inked too. */
+export const ResearchInked = meta.story({ render: () => <ResearchTable variant="inked" /> });

@@ -1,13 +1,15 @@
 "use client";
 import { type ComponentProps, type JSX, useId } from "react";
 import { cx } from "../internal/cx";
-import { type DataScreen, type DataSlot, ScreenPattern, screenFill } from "./screens";
+import { dotInk, type DataInk, type DataScreen, ScreenPattern, screenFill } from "./screens";
 
 export interface SwatchProps extends Omit<ComponentProps<"svg">, "children" | "slot"> {
-  /** The ink slot, 1 to 8, or "other" for the groups past the eighth (carbon dots). */
-  slot: DataSlot | "other";
+  /** The ink slot, 1 to 8, "other" for the groups past the eighth (carbon dots), or a "plain" chart ink. */
+  slot: DataInk;
   /** A screen over the slot's ink, for a sub-group of its family. Ignored for "other". */
   screen?: DataScreen;
+  /** "dot": the key to a chart of small dots, where a sub-group is a ring and Other is grey. Default "square". */
+  mark?: "square" | "dot";
 }
 
 /**
@@ -16,10 +18,11 @@ export interface SwatchProps extends Omit<ComponentProps<"svg">, "children" | "s
  * is drawn inside it, so it needs no PatternDefs. Decorative: always pair it with the group's word,
  * as Legend does. Client: the screen's id comes from useId, so two swatches never share one.
  */
-export function Swatch({ slot, screen, className, ...rest }: SwatchProps): JSX.Element {
+export function Swatch({ slot, screen, mark = "square", className, ...rest }: SwatchProps): JSX.Element {
   // useId's characters are not all safe in url(#…); its letters and digits are unique enough.
   const id = `rt-swatch-${useId().replace(/[^\w-]/g, "")}`;
-  const screened = slot === "other" || screen !== undefined;
+  const dot = mark === "dot";
+  const screened = !dot && (slot === "other" || screen !== undefined);
   return (
     <svg
       {...rest}
@@ -35,7 +38,11 @@ export function Swatch({ slot, screen, className, ...rest }: SwatchProps): JSX.E
           <ScreenPattern id={id} slot={slot} screen={screen} />
         </defs>
       ) : null}
-      <rect x={1} y={1} width={14} height={14} rx={2} className="rt-swatch__chip" style={{ fill: screened ? `url(#${id})` : screenFill(slot) }} />
+      {dot ? (
+        <circle cx={8} cy={8} r={screen ? 5.5 : 6.5} className="rt-dot" data-ring={screen ? "" : undefined} style={dotInk(slot, screen)} />
+      ) : (
+        <rect x={1} y={1} width={14} height={14} rx={2} className="rt-swatch__chip" style={{ fill: screened ? `url(#${id})` : screenFill(slot) }} />
+      )}
     </svg>
   );
 }
