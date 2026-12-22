@@ -84,17 +84,17 @@
      others have and a blue shadow, as a sky shadow would merge with it. Destructive is outlined:
      the raised fill with a red edge and shadow and quiet danger's red square. The loaders print
      in the word's own colour, which reads on every fill. */
-  :where([data-theme="dark"]) .rt-button[data-variant] {
+  .rt-button[data-variant]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
     --_loader: var(--_fg);
   }
 
-  :where([data-theme="dark"]) .rt-button[data-variant="deep"] {
+  .rt-button[data-variant="deep"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
     --_border: var(--rt-color-border-strong);
     --_shadow-rest: 4px 4px 0 0 var(--rt-ink-blue);
     --_shadow-hover: 6px 6px 0 0 var(--rt-ink-blue);
   }
 
-  :where([data-theme="dark"]) .rt-button[data-variant="danger"] {
+  .rt-button[data-variant="danger"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
     --_bg: var(--rt-color-surface-raised);
     --_fg: var(--rt-color-text-primary);
     --_border: var(--rt-color-state-danger);
@@ -102,7 +102,7 @@
     --_shadow-hover: 6px 6px 0 0 var(--rt-color-state-danger);
   }
 
-  :where([data-theme="dark"]) .rt-button[data-variant="danger"]::before {
+  .rt-button[data-variant="danger"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *))::before {
     content: "";
     box-sizing: border-box;
     inline-size: var(--rt-space-12);
@@ -200,7 +200,7 @@
     --_bg: transparent;
   }
 
-  :where([data-theme="dark"]) .rt-button[aria-disabled="true"][data-variant="danger"]::before,
+  .rt-button[aria-disabled="true"][data-variant="danger"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *))::before,
   .rt-button[aria-disabled="true"][data-variant="quiet-danger"]::before {
     border-color: var(--rt-color-border-disabled);
     background-color: transparent;

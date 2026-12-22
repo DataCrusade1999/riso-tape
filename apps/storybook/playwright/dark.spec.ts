@@ -75,7 +75,11 @@ test.describe("Dark rules (DESIGN.md 2.2, boards N1 to N5)", () => {
     const of = (id: string, part: string) => `[data-testid="${id}"] ${part}`;
     expect(await style(page, of("dark", deep), "background-color")).toBe(SKY);
     expect(await style(page, of("light", deep), "background-color")).toBe(`rgb(${rgb("#00558a")})`);
-    expect(await style(page, of("light", danger), "color")).toBe(NAVY);
+    // The light section's buttons look exactly as they do on the light page around it.
+    for (const [variant, part] of [["deep", deep], ["danger", danger]] as const)
+      for (const prop of ["background-color", "color", "border-top-color", "box-shadow"])
+        expect(await style(page, of("light", part), prop), `${variant} ${prop}`).toBe(await style(page, `#storybook-root > div .rt-button[data-variant="${variant}"]`, prop));
+    expect(await style(page, of("light", danger), "content", "::before")).toBe("none");
     for (const [id, ring, blend] of [["dark", PAPER, "screen"], ["light", NAVY, "multiply"]] as const) {
       const button = page.locator(of(id, '> div .rt-button[data-variant="primary"]'));
       await button.focus();

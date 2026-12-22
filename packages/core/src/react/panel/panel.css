@@ -25,7 +25,7 @@
   }
 
   /* Dark: a panel is the raised night sheet with the dark inks, not paper. */
-  :where([data-theme="dark"]) .rt-panel {
+  .rt-panel:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
     --_sheet: var(--rt-color-surface-raised);
     --rt-ground-surface: var(--rt-color-surface-raised);
     --rt-ground-text: var(--rt-color-text-primary);

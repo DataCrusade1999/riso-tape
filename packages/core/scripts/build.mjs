@@ -348,6 +348,7 @@ function groundsCss() {
     "/* Needs css/tokens.css loaded as well. Cool paper is the default ground; every other ground is opt-in. */",
     ":root,",
     '[data-theme="light"],',
+    '[data-theme="bands"],',
     '[data-rt-ground="paper"],',
     "[data-rt-ground-label] {",
     ...roleVars("paper"),
@@ -370,7 +371,8 @@ function groundsCss() {
     "/* In the dark theme (DESIGN.md 2.2) the default ground and every label are the raised night sheet with the",
     "   dark inks. A light ground on a dark page takes data-theme=\"light\" too, so what sits on it reads. */",
     '[data-theme="dark"],',
-    '[data-theme="dark"] [data-rt-ground-label] {',
+    // Not a label in a section with a theme of its own.
+    '[data-theme="dark"] [data-rt-ground-label]:not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {',
     ...themeGround("screen"),
     "}",
     "",

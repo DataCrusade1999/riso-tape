@@ -1,6 +1,6 @@
 // The dark theme's component CSS (DESIGN.md 2.2, boards N1 to N5). Most of it is a set of inherited
 // inks in base.css, so a light section inside a dark page gets the light ones back; a few parts
-// change shape under :where([data-theme="dark"]), which adds no specificity.
+// change shape in rules of their own, whose guard adds no specificity.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -48,10 +48,26 @@ describe("dark component CSS", () => {
     expect(found).toEqual([]);
   });
 
+  it("stops every dark rule at an inner theme, and starts it on the themed element itself", () => {
+    // The rules below match by ancestor, so without the guard a light section on a dark page would
+    // take the dark looks. No @scope: it is above the browser floor.
+    const other = '[data-theme="dark"] [data-theme]:not([data-theme="dark"])';
+    const guard = `:where([data-theme="dark"], [data-theme="dark"] *):not(:where(${other}, ${other} *))`;
+    let seen = 0;
+    for (const f of files.filter((f) => !f.endsWith("base.css")))
+      parse(f).walkRules((r) => {
+        for (const s of r.selectors.filter((s) => s.includes('data-theme="dark"'))) {
+          seen++;
+          expect(s.replace(guard, ""), `${f} ${s}`).not.toContain("data-theme");
+        }
+      });
+    expect(seen).toBeGreaterThan(5);
+  });
+
   it("wraps every theme rule outside base.css in :where()", () => {
     for (const f of files.filter((f) => !f.endsWith("base.css")))
       parse(f).walkRules((r) => {
-        for (const s of r.selectors) expect(s.replace(/:where\([^)]*\)/g, ""), `${f} ${s}`).not.toContain("data-theme");
+        for (const s of r.selectors.filter((s) => !s.includes('data-theme="dark"'))) expect(s.replace(/:where\([^)]*\)/g, ""), `${f} ${s}`).not.toContain("data-theme");
       });
   });
 });

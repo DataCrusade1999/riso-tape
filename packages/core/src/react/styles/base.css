@@ -25,7 +25,9 @@
 
   /* Dark (DESIGN.md 2.2): a second ink lightens (screen) and blue dots and rules turn sky, as blue
      is only 2.51:1 on a panel. Data, fields and disabled parts sit in a sunk well, where blue bars
-     reach 3:1 and dim words 4.5:1. */
+     reach 3:1 and dim words 4.5:1. A part whose shape changes has its own dark rule, whose long
+     selector means "dark, on this element or above it, and no other theme in between", so a light
+     section on a dark page keeps the light looks (test/dark-css.test.mjs holds the wording). */
   [data-theme="dark"] {
     --_blend: screen;
     --_bar-blend: normal;

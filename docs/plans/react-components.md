@@ -863,7 +863,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 5. **Settled (B11, 2026-12-09):** `Cached` is a dashed deep border with a stacked-discs glyph, so its border differs from Stale's dotted one even without colour.
 6. **Settled (#277, 2026-12-14):** the cassette shipped as SVG (#102), and `DESIGN.md` 3.8 now describes the SVG build.
 7. `cmdk` React 19 support and the exact `radix-ui` minor must be confirmed at install (cmdk was not looked up in this review). Radix umbrella dev-compile cost in a consumer is watched in the smoke app.
-8. ~~Dark theme is not shipped.~~ Shipped 2026-12-22 (#116): role variables did most of it, plus the `base.css` inks and a few `:where([data-theme="dark"])` rules.
+8. ~~Dark theme is not shipped.~~ Shipped 2026-12-22 (#116): role variables did most of it, plus the `base.css` inks and a few dark rules that stop at an inner theme.
 9. Any component need not covered by a token (for example the Cached glyph size, literal query widths such as 680px) is added to `tokens/tokens.json` (and `DESIGN.md`) rather than hard-coded.
 10. Settled (2026-12-09): Storybook 11 accepts Vite 8, and CI builds `apps/storybook` on Vite 8.
 11. Barrel versus Server Components: whether Next pulls unused client chunks for a barrel import is settled by the batch-0 smoke build, with `./react/layout` as the prepared remedy.

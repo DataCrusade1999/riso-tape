@@ -321,15 +321,17 @@ describe("css/grounds.css", () => {
 
   it("in the dark theme, points the default ground and every label at the dark roles, printed with screen", () => {
     const r = rule('[data-theme="dark"]');
-    expect(r?.selectors).toEqual(['[data-theme="dark"]', '[data-theme="dark"] [data-rt-ground-label]']);
+    // A label in a section with another theme inside the dark one keeps that theme's paper.
+    const inner = ':not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]) *))';
+    expect(r?.selectors).toEqual(['[data-theme="dark"]', `[data-theme="dark"] [data-rt-ground-label]${inner}`]);
     for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
     for (const d of r.nodes.filter((n) => n.type === "decl"))
       if (d.prop === "--rt-ground-blend") expect(d.value).toBe("screen");
       else expect(dark.has(d.value.match(/^var\((--rt-color-[\w-]+)\)$/)?.[1]), `${d.prop}: ${d.value}`).toBe(true);
   });
 
-  it("gives a light section inside a dark page the paper ground back, and lets it pick its own ground", () => {
-    expect(rule(":root").selectors).toContain('[data-theme="light"]');
+  it("gives a light or Bands section inside a dark page the paper ground back, and lets it pick its own ground", () => {
+    expect(rule(":root").selectors).toEqual(expect.arrayContaining(['[data-theme="light"]', '[data-theme="bands"]']));
     const at = (sel) => root.nodes.indexOf(rule(sel));
     expect(at('[data-theme="light"]')).toBeLessThan(at('[data-rt-ground="sky"]'));
     expect(at('[data-theme="dark"]')).toBeLessThan(at('[data-rt-ground="overprint"]'));

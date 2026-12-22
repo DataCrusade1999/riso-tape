@@ -128,7 +128,7 @@
   }
 
   /* Dark: the sunk block would melt into a panel, so it is framed; the pink bar stays. */
-  :where([data-theme="dark"]) .rt-error {
+  .rt-error:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
     border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
     border-inline-start: var(--rt-component-field-error-bar-width) var(--rt-border-style-solid) var(--rt-component-field-error-bar-color);
   }
