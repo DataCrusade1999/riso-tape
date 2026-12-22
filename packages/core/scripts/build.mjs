@@ -419,7 +419,7 @@ function groundsCss() {
     "   with the dark inks. A light ground on a dark page takes its light theme too, so what sits on it reads. */",
     ...Object.entries(DARK_SCOPES).flatMap(([theme, scope]) => [
       // One attribute's weight, so a data-rt-ground on the same element, further down, still wins.
-      `${scope.replace(/(\[data-scheme="dark"\])/, ":where($1)")},`,
+      `${scope},`,
       // Not a label in a section with a theme of its own.
       `${scope} [data-rt-ground-label]:not(:where(${scope} [data-theme]:not(${scope}) *)) {`,
       ...themeGround("screen"),

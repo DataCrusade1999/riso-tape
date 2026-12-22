@@ -144,13 +144,13 @@
 
     .rt-button[data-variant="ghost"][data-ghost-hover="fill"]:not([aria-disabled="true"]):hover {
       border-color: var(--_ghost-edge, transparent);
-      border-style: var(--_ghost-style, var(--rt-border-style-solid));
+      border-style: var(--_ghost-hover-style, var(--rt-border-style-solid));
       background-color: var(--rt-color-surface-sunk);
     }
 
     .rt-button[data-variant="ghost"][data-ghost-hover="underline"]:not([aria-disabled="true"]):hover {
       border-color: var(--_ghost-edge, transparent);
-      border-style: var(--_ghost-style, var(--rt-border-style-solid));
+      border-style: var(--_ghost-hover-style, var(--rt-border-style-solid));
       text-decoration: underline;
       text-decoration-color: var(--rt-color-border-rule);
       text-decoration-thickness: var(--rt-border-width-rule);
