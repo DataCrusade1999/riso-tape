@@ -157,6 +157,17 @@
     --_empty: var(--rt-gazette-raised);
   }
 
+  /* Dark, opt-in (board N2): a night shell edged in paper, with pink tape. */
+  .rt-cassette[data-variant="alt"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
+    --_shell: var(--rt-night-raised);
+    --_shell-edge: var(--rt-paper-base);
+    --_screw-edge: var(--rt-paper-base);
+    --_label-edge: var(--rt-paper-base);
+    --_window-edge: var(--rt-paper-base);
+    --_tape: var(--rt-ink-pink);
+    --_tape-blend: normal;
+  }
+
   .rt-cassette__reel {
     transform-box: fill-box;
     transform-origin: center;

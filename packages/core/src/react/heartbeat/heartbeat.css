@@ -57,12 +57,6 @@
     /* The rest colour (navy on a Bands Live badge, status.css) and the reduced-motion flash
        colour; a badge sets its own text colour as the flash (status.css). */
     --_beat-rest: var(--rt-ink-pink);
-    --_beat-fill: var(--rt-ink-navy);
-  }
-
-  /* Gazette (DESIGN.md 14.1): the live dot stays pink beside its word; the reduced-motion flash is
-     carbon, not navy. */
-  :where([data-theme="gazette"]) .rt-beat-dot {
     --_beat-fill: var(--rt-color-border-strong);
   }
 

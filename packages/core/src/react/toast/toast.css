@@ -132,14 +132,14 @@
     box-sizing: border-box;
     block-size: var(--rt-component-toast-working-bar-height);
     overflow: hidden;
-    border: var(--rt-component-progress-border-width) var(--rt-border-style-solid) var(--rt-ink-blue);
+    border: var(--rt-component-progress-border-width) var(--rt-border-style-solid) var(--_dots);
     border-radius: var(--rt-component-progress-radius);
   }
 
   .rt-toast__dots {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(var(--rt-ink-blue) 1.4px, transparent 1.8px);
+    background-image: radial-gradient(var(--_dots) 1.4px, transparent 1.8px);
     background-size: var(--rt-component-skeleton-dot-grid) var(--rt-component-skeleton-dot-grid);
     animation: rt-skeleton-drift var(--rt-motion-duration-dither-drift) linear infinite;
   }

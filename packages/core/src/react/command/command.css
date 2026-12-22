@@ -106,7 +106,7 @@
   .rt-command__item[data-selected="true"] {
     border-inline-start-color: var(--rt-color-border-strong);
     background-color: var(--rt-component-command-selected-bg);
-    color: var(--rt-color-text-primary);
+    color: var(--rt-color-selected-text);
   }
 
   :where([data-theme="gazette"]) .rt-command__item[data-selected="true"] {

@@ -79,6 +79,8 @@ export const Bands = meta.story({ render: () => <Looks /> });
 export const Loading = meta.story({ render: () => <Run /> });
 /** Overprint: the theme's fill and shadow roles, a blue and pink bar, no green. */
 export const Overprint = meta.story({ globals: { theme: "overprint", ground: "none" }, render: () => <Looks /> });
+/** The dark theme (DESIGN.md 2.2): a paper fill on pink and sky shadows. */
+export const Dark = meta.story({ globals: { theme: "dark", ground: "none" }, render: () => <Looks /> });
 /** Gazette on lilac (DESIGN.md 14.1): the carbon primary with one 4px press-blue shadow layer. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Looks /> });
 /** Gazette, the B19 run: the bar runs press blue and raised paper on the carbon fill. */

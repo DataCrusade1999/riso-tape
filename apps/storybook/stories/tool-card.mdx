@@ -23,6 +23,6 @@ Plan 3.9 and 3.10. Both are server-safe and take a `linkComponent` (such as `nex
 - A `ul` of rows, one link each. The name uses the page's display face through `--rt-display-font` (set it to one of the `--rt-font-family-*` faces); the component never picks a face.
 - In a cell the name sizes with the cell (40 to 64px); `fullWidth` rows size with the viewport (46 to 92px). Names do not wrap.
 - `ordered` shows each row's `index`.
-- Hover fades in a pink multiply bar and moves the name 4px; reduced motion keeps the bar and drops the move.
+- Hover fades in a pink multiply bar and moves the name 4px; reduced motion keeps the bar and drops the move. `rowHover="tint"` fills the row like a selected table row instead (the ordered list below). In the dark theme the pink prints flat, not multiplied, under paper words.
 
 <Canvas of={Stories.Ordered} />

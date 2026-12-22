@@ -12,7 +12,7 @@ export interface CassetteProps extends Omit<ComponentProps<"svg">, "name"> {
   emptyLabel?: string;
   /** Default true: hidden from assistive tech (the page says the name in text). false gives role="img" and a title. */
   decorative?: boolean;
-  /** Each theme's second colouring (data-variant="alt"): Bands a bubblegum shell with ultraviolet band and tape, Gazette a sunk-paper shell with a carbon window. Overprint has one look. Default "default". */
+  /** Each theme's second colouring (data-variant="alt"): Bands a bubblegum shell with ultraviolet band and tape, Gazette a sunk-paper shell with a carbon window. Overprint has one in the dark theme only: a night shell edged in paper. Default "default". */
   variant?: "default" | "alt";
 }
 

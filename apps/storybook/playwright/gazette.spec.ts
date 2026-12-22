@@ -1,9 +1,9 @@
 // Every component under Gazette (#265, DESIGN.md 14): each story opened with the Theme toolbar on
 // Gazette, checked with axe (colour contrast on) at 1440px, for sideways scroll at 390px, and swept
 // for Overprint inks that do not follow the Gazette roles. Then one check per rule 14.1 changes.
-import { readFileSync } from "node:fs";
 import { expect, type Page, test } from "@playwright/test";
 import { expectNoAxeViolations, expectNoHorizontalScroll, openStory } from "./helpers";
+import { paintedInks, rgb, storiesExcept } from "./theme-sweep";
 
 const GAZETTE = "theme:gazette";
 
@@ -12,6 +12,7 @@ const GAZETTE = "theme:gazette";
 // Foundations pages, which draw the Overprint primitives on purpose.
 const SKIP = [
   /--bands/,
+  /--dark/,
   /--sticker$/,
   /^examples-bands-showcase--/,
   /^components-calltoaction--(?!gazette)/,
@@ -19,14 +20,7 @@ const SKIP = [
   /^foundations-/,
 ];
 
-const index = JSON.parse(readFileSync(new URL("../storybook-static/index.json", import.meta.url), "utf8")) as {
-  entries: Record<string, { id: string; type: string }>;
-};
-const STORIES = Object.values(index.entries)
-  .filter((e) => e.type === "story" && !SKIP.some((re) => re.test(e.id)))
-  .map((e) => e.id);
-
-const rgb = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16)).join(", ");
+const STORIES = storiesExcept(SKIP);
 
 // Overprint inks that never appear under Gazette, and pink, which appears only on its allow-list.
 const BANNED: Record<string, string> = {
@@ -39,69 +33,11 @@ const BANNED: Record<string, string> = {
   [rgb("#e6e8e2")]: "Overprint sunk paper",
 };
 const PINK = rgb("#ff48b0");
+const strayInks = (page: Page) => paintedInks(page, BANNED, PINK);
 
 const CARBON = `rgb(${rgb("#1f1d1a")})`;
 const RAISED = `rgb(${rgb("#f7f5ef")})`;
 const PRESS_BLUE = rgb("#1e4e8c");
-
-/**
- * Every colour a riso-tape part paints (its own element, its SVG children and its ::before and
- * ::after), checked against the Overprint inks. Pink is allowed only as the live dot (and its
- * ring), the current-page underline and the bottom bar's current marker (DESIGN.md 14.1).
- */
-async function strayInks(page: Page) {
-  return page.evaluate(
-    ({ banned, pink }) => {
-      const found = new Set<string>();
-      const parse = (value: string) => {
-        const out: string[] = [];
-        for (const m of value.matchAll(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g)) out.push(`${m[1]}, ${m[2]}, ${m[3]}`);
-        for (const m of value.matchAll(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)/g))
-          out.push([m[1], m[2], m[3]].map((c) => Math.round(Number(c) * 255)).join(", "));
-        return out;
-      };
-      const name = (el: Element) => {
-        const cls = [...el.classList].find((c) => c.startsWith("rt-"));
-        return cls ? `.${cls}` : `${el.tagName.toLowerCase()} in .${[...(el.closest('[class*="rt-"]')?.classList ?? [])].find((c) => c.startsWith("rt-"))}`;
-      };
-      const pinkAllowed = (el: Element, prop: string, pseudo: string) =>
-        (prop === "fill" && el.closest(".rt-glyph-dot") !== null) ||
-        (el.matches(".rt-beat-dot") && (prop === "background-color" || prop === "box-shadow")) ||
-        (prop === "text-decoration-color" && el.closest('[aria-current="page"]') !== null) ||
-        (pseudo === "::before" && prop === "background-color" && el.matches('[aria-current="page"]'));
-
-      const check = (el: Element, pseudo: string) => {
-        const cs = getComputedStyle(el, pseudo || null);
-        if (pseudo && (cs.content === "none" || cs.content === "normal")) return;
-        const props = ["color", "background-color", "background-image", "box-shadow", "fill", "stroke"];
-        for (const side of ["top", "right", "bottom", "left"])
-          if (cs.getPropertyValue(`border-${side}-style`) !== "none" && Number.parseFloat(cs.getPropertyValue(`border-${side}-width`)) > 0)
-            props.push(`border-${side}-color`);
-        if (cs.outlineStyle !== "none" && Number.parseFloat(cs.outlineWidth) > 0) props.push("outline-color");
-        if (cs.textDecorationLine !== "none") props.push("text-decoration-color");
-        for (const prop of props) {
-          // Unpainted values: a transparent fill, no image, no shadow.
-          for (const c of parse(cs.getPropertyValue(prop))) {
-            if (banned[c]) found.add(`${name(el)}${pseudo} ${prop}: ${banned[c]}`);
-            if (c === pink && !pinkAllowed(el, prop, pseudo)) found.add(`${name(el)}${pseudo} ${prop}: pink`);
-          }
-        }
-      };
-      for (const el of document.querySelectorAll('[class*="rt-"], [class*="rt-"] svg *')) {
-        const own = [...el.classList].some((c) => c.startsWith("rt-"));
-        if (!own && !(el instanceof SVGElement)) continue;
-        if (el.getClientRects().length === 0) continue;
-        check(el, "");
-        if (own) {
-          check(el, "::before");
-          check(el, "::after");
-        }
-      }
-      return [...found].sort();
-    },
-    { banned: BANNED, pink: PINK },
-  );
-}
 
 test("the Gazette sweep found the stories", () => {
   expect(STORIES.length).toBeGreaterThan(40);

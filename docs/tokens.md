@@ -8,7 +8,7 @@ A token's path in `tokens.json` gives every output name. Path segments are lower
 
 | Output | Rule | `ink.blue` | `color.light.text.primary` |
 |---|---|---|---|
-| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*`, `color.dark.*`, `color.bands.*` and `color.gazette.*` drop the theme segment and share one name: light sets it in `:root`, dark, bands and gazette override it in `[data-theme="dark"]`, `[data-theme="bands"]` and `[data-theme="gazette"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
+| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*`, `color.dark.*`, `color.bands.*` and `color.gazette.*` drop the theme segment and share one name: light sets it in `:root` (and again in `[data-theme="light"]`, for a light section on a dark page), dark, bands and gazette override it in `[data-theme="dark"]`, `[data-theme="bands"]` and `[data-theme="gazette"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
 | Tailwind v4 (`dist/css/theme.css`) | Only these groups are mapped, always as `var(--rt-*)`: `ink`, `paper`, `night`, `overprint`, `band`, `gazette` and the light roles as `--color-*`; `font.family` as `--font-*`; `typography.desktop` as `--text-*`; `radius`, `shadow`, `motion.easing` as `--radius-*`, `--shadow-*`, `--ease-*`; `breakpoint` as literal `--breakpoint-*`. No `--spacing-*`: Tailwind keeps its 4px base | `bg-ink-blue` | `text-text-primary` |
 | JS (`dist/tokens.js`) | The same path, nested, with resolved values | `tokens.ink.blue` | `tokens.color.light.text.primary` |
 
@@ -31,6 +31,25 @@ Rules:
 - Components use semantic roles. Raw `--rt-ink-*` is allowed only for decoration (dots, bars, dither, overprint), never for text, surfaces or borders that carry meaning (`docs/plans/react-components.md` 1.3).
 - A component token aliases a semantic or primitive token wherever the value already exists; a new literal there needs a reason in the PR.
 - Primitives never alias semantic tokens. Semantic tokens never alias component tokens.
+
+## A theme on one section
+
+`data-theme` works on any element. The section starts its theme afresh: every colour role, and every token that follows one (the shadows, the badges), is declared again there. So a value you set on `:root` for such a token, for example `--rt-shadow-panel`, reaches the page but not the section. Set it on the section too; any selector of yours wins there. The section also needs its own background and text colour, for example `background: var(--rt-color-surface-page); color: var(--rt-color-text-primary)`.
+
+## The dark theme
+
+`data-theme="dark"` (`DESIGN.md` 2.2) turns Overprint dark, native controls and scrollbars included. It never turns on by itself. To follow the device, put this in `<head>`, before the styles, so the page does not flash:
+
+```html
+<script>
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const follow = () => document.documentElement.setAttribute("data-theme", dark.matches ? "dark" : "light");
+  follow();
+  dark.addEventListener("change", follow);
+</script>
+```
+
+In React, add `suppressHydrationWarning` to `<html>`, since the script sets an attribute the server did not send. A section with a light ground (`data-rt-ground="sky"` and the like) on a dark page takes `data-theme="light"` as well, so what sits on it reads.
 
 ## Adding a token
 

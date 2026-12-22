@@ -132,6 +132,8 @@ Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on
 <html lang="en" data-theme="bands">
 ```
 
+Overprint also has a dark form, `data-theme="dark"`: paper and sky words on a deep overprint blue. It turns on only where you ask for it, `data-theme="light"` turns a section of a dark page back, and [docs/tokens.md](docs/tokens.md#the-dark-theme) has the few lines that follow the device's setting.
+
 Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion and the first data components (`Legend`, `Swatch`, `PatternDefs`) have shipped; the charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
 
 Grounds are per section, from `grounds.css`: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. Cards and fields on a ground carry `data-rt-ground-label` so they keep paper and navy. Overprint's grounds are listed in `DESIGN.md` 2.11, Bands' (Aurora and the rest) in 13.2:
@@ -230,6 +232,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
+| Overprint's dark theme: tokens, grounds and component styles | Shipped |
 | Bands, the second theme: tokens, grounds and component styles | Shipped; the last items are tracked in [#191](https://github.com/DataCrusade1999/riso-tape/issues/191) |
 | Gazette, the third theme: chrome, shared data inks, data components and motion | Chrome, data inks, grounds and motion shipped; data components being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)) |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |

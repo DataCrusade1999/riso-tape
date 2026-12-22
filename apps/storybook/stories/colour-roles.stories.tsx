@@ -39,6 +39,9 @@ const meta = preview.meta({ title: "Tokens/Colour roles", component: ColourRoles
 
 export const Light = meta.story({});
 
+/** The same roles under data-theme="dark" (DESIGN.md 2.2). */
+export const Dark = meta.story({ globals: { theme: "dark" } });
+
 /** The same roles under data-theme="bands" (DESIGN.md 13.1), on the Aurora ground. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" } });
 

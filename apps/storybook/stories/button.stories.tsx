@@ -84,6 +84,33 @@ const meta = preview.meta({ title: "Components/Button", component: Button, param
 export const States = meta.story({ render: () => <ButtonStates /> });
 export const WidthHold = meta.story({ render: () => <WidthHoldDemo /> });
 
+/** The dark theme (DESIGN.md 2.2, boards N4 and N5): Deploy is sky with a paper edge and a blue
+ * shadow, and destructive is an outline in red with the red square. */
+export const Dark = meta.story({ globals: { theme: "dark" }, render: () => <ButtonStates /> });
+
+const Row = () => (
+  <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
+    <Button variant="primary">Save</Button>
+    <Button variant="deep">Deploy</Button>
+    <Button variant="danger">Delete</Button>
+  </div>
+);
+const section = { padding: 32, background: "var(--rt-color-surface-page)", color: "var(--rt-color-text-primary)" };
+/** A theme on one section: dark on a light page, and `data-theme="light"` inside it. */
+export const DarkSection = meta.story({
+  render: () => (
+    <>
+      <Row />
+      <section data-theme="dark" data-testid="dark" style={{ ...section, marginBlockStart: 24 }}>
+        <Row />
+        <section data-theme="light" data-testid="light" style={{ ...section, marginBlockStart: 24 }}>
+          <Row />
+        </section>
+      </section>
+    </>
+  ),
+});
+
 /** Bands on Aurora (board B21): the loading bar is the band fill along the whole bottom edge. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <ButtonStates /> });
 

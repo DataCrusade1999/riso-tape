@@ -8,9 +8,9 @@ Source of truth for the look is the canvas boards: B6 cassette, B4 components, B
 
 Provenance. A value is one of three kinds:
 
-- Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes, and from 2026-12-09 the ghost, danger and quiet danger buttons, the button loading looks, the Stale and Cached badges and the red Down status on B10 to B12).
+- Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes, and from 2026-12-09 the ghost, danger and quiet danger buttons, the button loading looks, the Stale and Cached badges and the red Down status on B10 to B12, and from 2026-12-22 the dark theme on N1 to N5).
 - Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
-- Proposed: a design decision with no board. This covers the dark theme, the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
+- Proposed: a design decision with no board. This covers the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
 
 Treat proposed values as drafts to confirm on a board before the component ships.
 
@@ -74,7 +74,18 @@ In Overprint there is no green. OK is a solid chip with the word ("On", "Up", "L
 
 ### 2.2 Dark theme (Night stock)
 
-Light is canonical and every board was drawn in it. Dark is proposed, with no board. It stays in the spec and tokens but is not shipped until it is drawn on a canvas board and reviewed; sites use light only until then. Once shipped it is opt-in through `prefers-color-scheme: dark` and a toggle, and a page ships it only after passing the dark contrast table. It is not near-black with one accent. The ground is the blue-times-pink overprint pulled 40% toward navy, a saturated deep blue. Pink is the shadow, ghost and live colour; sky (blue lifted toward paper) replaces deep blue for links. Overprint switches to `screen`. Blue on the ground is 3.06:1, so it is used for 3px rules only; dotted separators use sky-mid (6.48:1). Derivations are in `tokens.json` descriptions so the palette can be regenerated.
+Light is canonical. Dark is Overprint printed on a deep overprint blue: `data-theme="dark"` on `<html>` or on any section, and `data-theme="light"` gives a section of a dark page the light inks back (owner, 2026-12-22, boards N1 to N5). It never turns on by itself; a site that wants to follow the device sets the attribute from a script (`docs/tokens.md`). It is not near-black with one accent. The ground is the blue-times-pink overprint pulled 40% toward navy, a saturated deep blue. Pink is the shadow, ghost and live colour; sky (blue lifted toward paper) replaces deep blue for links. Derivations are in `tokens.json` descriptions so the palette can be regenerated.
+
+What changes besides the roles:
+
+- **Overprint** switches to `screen`: a chart's second ink and the blocked mark print as light pink on blue. The tracklist's hover bar is flat pink at the same strength, under paper words.
+- **Blue** is 3.06:1 on the ground and 2.51 on a panel, so dots, dotted rules and thin frames turn sky or sky-mid. Blue stays for chart bars and progress, which sit on sunk (3.20:1), and for shadows beside a paper edge.
+- **Sunk wells:** fields, charts, logs, progress tracks and disabled parts sit on `surface.sunk`, where dim words reach 4.5:1.
+- **Panels** are the raised sheet with a paper border and the pink shadow; `shadow="single"` is the sky one. A panel resets its ground inks to the dark ones, as it resets them to paper in light.
+- **Deploy** (the deep button) is sky with navy words, a paper edge and a blue shadow. A sky shadow would merge with its fill.
+- **Destructive** is an outline: the raised fill, paper words, a red edge and shadow, and quiet danger's red square. Quiet danger keeps the paper edge and sky shadow.
+- **Error block:** framed in 2px paper, as sunk melts into the page; the pink bar stays.
+- **Cassette:** the same pink shell; `variant="alt"` is a night shell edged in paper with pink tape.
 
 ### 2.3 Contrast (checked, WCAG 2.x luminance formula)
 
@@ -109,7 +120,7 @@ Text needs 4.5:1, or 3:1 at 24px and up (18.67px at weight 700). Non-text needs 
 | navy on blue screen, deep on blue screen | 10.52, 5.39 | Text and links on the fine blue screen (dots at 0.2) |
 | navy on pink screen, deep on pink screen | 10.94, 5.61 | Text and links on the pink screen (dots at 0.2) |
 
-Dark: paper on ground 12.89, sky on ground 7.49, sky on raised 6.14, navy on paper 13.66, navy on pink 4.98, navy on sky 7.94, navy on screened overprint 8.30. Night dim on ground 4.80, on sunk 5.02, on raised 3.94. Placeholders and disabled text therefore sit on ground or sunk only; a field on a raised surface gets a sunk fill. Banned in dark: blue on raised (2.51), deep on ground (1.84), navy on ground (1.06). Pink on ground is 4.70 and is non-text only. A tracklist row under hover or press (pink bar at 0.45 or 0.6 over paper) gives navy 8.00 and 6.70 but deep 4.10 and 3.43, so text on a row is navy, never deep.
+Dark: paper on ground 12.89, sky on ground 7.49, sky on raised 6.14, navy on paper 13.66, navy on pink 4.98, navy on sky 7.94, navy on screened overprint 8.30. Paper on raised 10.57, paper on sunk 13.47, sky on sunk 7.83, ground on paper 12.89 (the OK chip). Night dim on ground 4.80, on sunk 5.02, on raised 3.94. Placeholders and disabled text therefore sit on ground or sunk only; a field on a raised surface gets a sunk fill. Banned in dark: blue on raised (2.51), deep on ground (1.84), navy on ground (1.06). Pink on ground is 4.70 and on raised 3.85, non-text only. Also non-text: blue on sunk 3.20 (chart bars), screened overprint on sunk 8.18, sky-mid on raised 5.31, red on ground 4.97, red on raised 4.08. A dark tracklist row prints its pink bar flat, so paper on it is 7.04 under the pointer and 5.40 pressed (6.50 and 5.15 on a panel). A tracklist row under hover or press (pink bar at 0.45 or 0.6 over paper) gives navy 8.00 and 6.70 but deep 4.10 and 3.43, so text on a row is navy, never deep.
 
 ### 2.4 Dither and halftone
 
@@ -311,7 +322,7 @@ Cool paper is riso-tape's own ground and the default everywhere. Every other gro
 | `screen-double` | paper with solid blue and pink `dither.*.coarse` dots, half a pitch apart, multiplied | on a label | Decorative; text only inside a `data-rt-ground-label` |
 | `screen-coarse` | blue with paper `dither.*.coarse` dots knocked out | on a label | The coarse reversed screen: a hero that reads as print. Text only inside a `data-rt-ground-label` |
 
-Night stock is not a ground: it is the dark theme (2.2), still unshipped.
+Night stock is not a ground: it is the dark theme (2.2). The grounds above keep their own paper colours in it, so a section with one of them on a dark page also takes `data-theme="light"`.
 
 **Your own ground.** A site may use any flat colour: set `--rt-ground-surface` on the section and add `data-rt-ground="custom-light"` (paper inks: navy text, deep links, blue shadows) or `data-rt-ground="custom-dark"` (overprint inks: paper text, sky links, pink shadows, `screen`). The site checks its own colour reaches 4.5:1 with that ink set; the contrast gate only covers riso-tape's grounds. No green, even here.
 
@@ -417,7 +428,7 @@ A badge that changes live sits in `role="status"` and never changes faster than 
 
 Tool card: whole card is one `<a>`; title is the accessible name. Dither header 84px (64 on phone, proposed): pink 2px dots over blue 1.4px dots on an 8px grid, second ink offset 4px, 2px navy bottom border. Body padding 16px, title 24px 800, status tag top right, description 16px. D `4px` navy shadow; H lifts; A presses. A locked tool stays a link to its sign-in with a "Sign in" tag. No dead cards. L shows skeleton dither. E turns the tag to Down (red fill, navy text, navy square).
 
-Tracklist row, the signature list: name in the page's display face (`clamp(40px, 10cqi, 64px)` of its cell in the grid, proposed; B2 draws `clamp(46px, 7vw, 92px)` for a full-width row, which is kept only when the row spans the full content width; 800, line 0.95), one-line description 17px, status tag at the right, row padding 14px 8px. D has an invisible pink multiply bar behind. H fades the bar to 0.45 and shifts it (-4px, 3px), the name moves 4px right, 110ms. A bar at 0.6. In the row the Sign in tag uses a navy border and navy text (B2), because deep text on the hovered bar is 4.10:1 and on the pressed bar 3.43:1. Phone (proposed except the tag dropping under the description, which B2 draws at 600px): name `clamp(32px, 9vw, 46px)`, min height 64px, the bar follows press. The index column is off everywhere, including the home tracklist. It exists only for lists with a real order (a changelog, steps), 18px 700 tabular.
+Tracklist row, the signature list: name in the page's display face (`clamp(40px, 10cqi, 64px)` of its cell in the grid, proposed; B2 draws `clamp(46px, 7vw, 92px)` for a full-width row, which is kept only when the row spans the full content width; 800, line 0.95), one-line description 17px, status tag at the right, row padding 14px 8px. D has an invisible pink multiply bar behind. H fades the bar to 0.45 and shifts it (-4px, 3px), the name moves 4px right, 110ms. A bar at 0.6. `rowHover="tint"` (opt-in, board N2) fills the row flat with the selected-row colour and its text ink instead. In the row the Sign in tag uses a navy border and navy text (B2), because deep text on the hovered bar is 4.10:1 and on the pressed bar 3.43:1. Phone (proposed except the tag dropping under the description, which B2 draws at 600px): name `clamp(32px, 9vw, 46px)`, min height 64px, the bar follows press. The index column is off everywhere, including the home tracklist. It exists only for lists with a real order (a changelog, steps), 18px 700 tabular.
 
 ### 3.8 J-card hero and cassette
 
@@ -688,7 +699,7 @@ The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and b
 
 ## 10. Delivery shape
 
-Tokens compile to CSS variables (light and dark under `[data-theme]` and `prefers-color-scheme`) and a Tailwind v4 `@theme` file. Components are React 19 built on Radix, copied-in shadcn style or imported. 3D building blocks are the core package's `./three` export (optional peer dependency: three); apps bring their own scenes, with or without R3F. See README.md.
+Tokens compile to CSS variables (each theme under its own `[data-theme]`) and a Tailwind v4 `@theme` file. Components are React 19 built on Radix, copied-in shadcn style or imported. 3D building blocks are the core package's `./three` export (optional peer dependency: three); apps bring their own scenes, with or without R3F. See README.md.
 
 ### 10.1 What belongs in riso-tape
 
@@ -708,7 +719,7 @@ Decided 2026-12-07:
 2. ~~The 3D layer ships as the optional package `@datacrusade1999/riso-tape-3d`.~~ Replaced 2026-12-10: 3D building blocks ship in the core package as the optional `./three` export (three is an optional peer dependency), and finished 3D objects such as the cassette belong to the consuming app (#160).
 3. A Down service is red (`#F56A76` fill, navy text, navy square). Pink is no longer used for Down. Red is for failures (Down, Stale banner, errors) and destructive actions.
 4. List numbering is off everywhere, including the home tracklist. The index column exists only for lists with a real order.
-5. The dark theme (Night stock) stays in the spec and tokens, and is not shipped until it is drawn on a canvas board and reviewed. Sites use light only until then.
+5. ~~The dark theme (Night stock) stays in the spec and tokens, and is not shipped until it is drawn on a canvas board and reviewed.~~ Shipped 2026-12-22, below.
 6. Page and section transitions are plain cuts. The tape wipe is removed.
 7. Layout uses the screen width. The 1280px container is replaced by a fluid page margin, a 12-column grid, breakpoints at 1440, 1680 and 1920, and a 2200px content ceiling for ultra-wide screens only. Prose keeps a 60 to 68ch column with a related column beside it. Lists of equal items become grids whose last row stretches. Section 2.10 has the rules. The values are proposed.
 
@@ -735,6 +746,13 @@ Decided 2026-12-13 (owner; boards G1 and G5 to G9):
 8. Data inks: one layer shared by all three themes (14.3), so Overprint and Bands pages can show the same groups.
 9. The canvas has a cover page, one page per theme, and an Experiments page grouped by theme for what was tried, is in review or was replaced.
 
+Decided 2026-12-22 (owner; boards N1 to N5, #115, #116):
+
+1. The dark theme ships on Night stock, the deep overprint blue. The five other backgrounds on N3 (Navy ink, Black card, Charcoal, Deep blue, Plum) follow as opt-ins (#330).
+2. Its Deploy and Delete buttons are look C on N4: a sky fill with a paper edge and a blue shadow, and an outline in red with a red square. Looks A and B follow as opt-ins (#330).
+3. From N2: the pink panel shadow, the pink cassette and the flat pink hover bar are the defaults; the sky shadow, the night cassette and the tint bar are opt-in.
+4. It turns on only where a site asks for it. Following the device is the site's choice, from a script (`docs/tokens.md`).
+
 Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good with those", #279). These were the open questions; each keeps its number and is now decided on the default it stated:
 
 1. Link hover: navy colour change plus a pink underline; no darker non-text pink.
@@ -744,7 +762,7 @@ Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good w
 5. Rubik Wet Paint and Kablammo stay opt-in and decorative, off on phones.
 6. Sixtyfour floor: 20px static, 40px animated, DNS counter tiles on phones included.
 7. Mobile body size: 18px.
-8. Dark hard shadows are pink and sky, as specced (dark is still not shipped, #115).
+8. Dark hard shadows are pink and sky, as specced; the deep button's is blue and a destructive one's red (2.2).
 9. Switch, Select list and the error toast have boards (B23 and B22, Picked 2026-12-12); closed.
 10. The inked table header is 20px 800 paper on blue (4.21:1, passes as large text).
 11. Phone command sheet: input pinned at the bottom, results growing upward.

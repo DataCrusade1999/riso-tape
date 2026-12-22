@@ -40,6 +40,11 @@
     --_beat-fill: var(--_fg);
   }
 
+  /* Dark: the Live badge is a paper fill, so its dot is edged in the badge's word colour. */
+  .rt-status[data-status="live"] .rt-beat-dot:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
+    border-color: var(--rt-color-state-on-ok);
+  }
+
   .rt-status[data-status="paused"] {
     --_edge: var(--rt-color-border-outline);
   }

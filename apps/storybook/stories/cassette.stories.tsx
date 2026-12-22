@@ -34,6 +34,8 @@ export const Scales = meta.story({
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Cassette name="Mixtape" /> });
 /** Bands, opt-in `variant="alt"`: a bubblegum shell, ultraviolet band and tape, navy strokes. */
 export const BandsAlt = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Cassette name="Mixtape" variant="alt" /> });
+/** The dark theme, opt-in `variant="alt"` (board N2): a night shell edged in paper, with pink tape. */
+export const DarkAlt = meta.story({ globals: { theme: "dark" }, render: () => <Cassette name="Mixtape" variant="alt" /> });
 /** Gazette (DESIGN.md 14.1): a carbon shell, press-blue band and ghost, raised-paper label and window, sunk-paper tape. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Cassette name="Mixtape" /> });
 /** Gazette, opt-in `variant="alt"`: a sunk-paper shell in a carbon frame, a carbon window, press-blue tape. */
