@@ -159,7 +159,8 @@
   }
 }
 
-/* Getting started */
+/* A theme's screen and its code, then getting started: the same section frame */
+.site-screen,
 .site-steps {
   display: flex;
   flex-direction: column;
@@ -168,6 +169,7 @@
   border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
 }
 
+.site-screen h2,
 .site-steps h2 {
   margin: 0;
   font-family: var(--rt-font-family-text);
@@ -182,6 +184,21 @@
   max-inline-size: 68ch;
   font-size: 20px;
   line-height: 1.5;
+}
+
+.site-screen > * {
+  min-inline-size: 0;
+}
+
+.site-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-16);
+  justify-items: start;
+}
+
+.site-code > div {
+  inline-size: 100%;
 }
 
 .site-steps__list {

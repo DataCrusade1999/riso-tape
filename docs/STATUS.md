@@ -1,6 +1,6 @@
 # Status and handoff
 
-Last updated 2026-12-17. Read this first when picking the work up again, then run `git status` and `git log`. Work happens on issue branches off `dev` (the default branch); `main` only takes `dev` through a PR. Anything committed is done; the lists below say what was planned around it.
+Last updated 2026-12-22. Read this first when picking the work up again, then run `git status` and `git log`. Work happens on issue branches off `dev` (the default branch); `main` only takes `dev` through a PR. Anything committed is done; the lists below say what was planned around it.
 
 ## What riso-tape is
 
@@ -28,6 +28,8 @@ React stylesheet budget (owner, 2026-12-10, #93; raised 2026-12-12, #236): `dist
 Data label inks (owner, 2026-12-14, #261): labels on data fills are carbon and raised paper in every theme, not navy and paper under Overprint and Bands, which fail on margin steps 2 and 3.
 
 Open defaults (owner, 2026-12-13, #279: "for things that have a default, I'm good with those"): every open question in `DESIGN.md` 11 is decided on the default it stated, with the Bands roles no board set, the type boards B7 and B8 as specced in 2.6, and B13 Loud grounds as an experiment. Questions with no default have their own `needs decision` issues.
+
+First consumer (owner, 2026-12-22): riso-tape's own website (`apps/site`, #175) is the package's first real consumer, ahead of ashutosh-pandey.com. The three theme screens come first; every place where the site has to work around the package becomes an issue, and those gaps are closed in the package before 1.0. "Ready for other projects" means the site has no hand-built copy of something riso-tape should provide. Found so far: #270, #312 to #316.
 
 Decision record (owner, 2026-12-09, #110): this section stays the record of decisions; no ADRs. Per-area working rules live in path-scoped `.claude/rules/` files (#148), and rules that can be checked become checks (#149, #150).
 
