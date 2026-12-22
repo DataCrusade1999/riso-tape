@@ -37,6 +37,7 @@
     --_primary-shadow: initial;
     --_deep-edge: initial;
     --_deep-shadow: initial;
+    --_overlay-shadow: initial;
     --_ghost-fill: initial;
     --_ghost-edge: initial;
     --_ghost-style: initial;
@@ -139,6 +140,7 @@
     --_inked-word: var(--rt-color-fill-on-secondary);
     --_primary-shadow: var(--rt-band-gold);
     --_deep-shadow: var(--rt-band-bubblegum);
+    --_overlay-shadow: 8px 8px 0 0 var(--rt-band-lilac);
     --_danger-shape: polygon(50% 0, 100% 100%, 0 100%);
     --_error-bar: var(--rt-color-state-danger);
     --_cassette-edge: var(--rt-paper-base);

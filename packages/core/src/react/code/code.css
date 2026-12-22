@@ -44,6 +44,10 @@
     display: none;
   }
 
+  :where([data-theme="bands"]) .rt-code__strip {
+    background-color: transparent;
+  }
+
   :where([data-theme="bands"]) .rt-code__strip > span {
     display: block;
     flex: 1 1 0;
