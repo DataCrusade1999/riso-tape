@@ -7,6 +7,6 @@ export default defineConfig({
     environment: "node",
     setupFiles: ["test/setup.ts"],
     testTimeout: 30_000,
-    include: ["test/**/*.test.{mjs,ts,tsx}", "components/**/*.test.{ts,tsx}"],
+    include: ["test/**/*.test.{mjs,ts,tsx}", "components/**/*.test.{ts,tsx}", "screens/**/*.test.{ts,tsx}"],
   },
 });

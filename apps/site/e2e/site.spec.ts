@@ -19,6 +19,7 @@ for (const path of PAGES) {
         expect(box!.x).toBeGreaterThanOrEqual(0);
         expect(box!.x + box!.width).toBeLessThanOrEqual(390);
         expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(await tab.evaluate((a) => a.scrollWidth <= a.clientWidth), `${await tab.innerText()} is not clipped`).toBe(true);
       }
 
       // Wordmark, tab group and link row sit in three rows, one under the other.
@@ -31,6 +32,17 @@ for (const path of PAGES) {
 
       // No phone bottom bar.
       await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
+    });
+
+    test("sets the page's own face, ground and margin", async ({ page }) => {
+      await page.goto(path);
+      const css = await page.evaluate(() => {
+        const body = getComputedStyle(document.body);
+        return { face: body.fontFamily, margin: body.margin, ground: getComputedStyle(document.documentElement).backgroundColor };
+      });
+      expect(css.face).toContain("Bricolage Grotesque");
+      expect(css.margin).toBe("0px");
+      expect(css.ground).not.toBe("rgba(0, 0, 0, 0)");
     });
 
     // The control: with motion allowed the Cassette's reels turn, so the next test can fail.
@@ -54,4 +66,36 @@ for (const path of PAGES) {
       await context.close();
     });
   });
+}
+
+// The build reads the screen's file through a Turbopack rule that Vitest does not use, so check the real page.
+test("the front page shows the code of the screen it runs, on a phone too", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const code = page.getByRole("region", { name: "overprint-dashboard.tsx" });
+  await expect(code).toBeHidden();
+  await page.getByRole("button", { name: "See the code" }).click();
+  await expect(code).toContainText('from "@datacrusade1999/riso-tape/react"');
+  await expect(code).toContainText("export function OverprintDashboard");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+// The pictures are uploaded with the CI run ("site-screens"), to look at a change without building the site.
+const SCREENS = [{ path: "/", region: "Home resolver", picture: "overprint" }];
+
+for (const { path, region, picture } of SCREENS) {
+  for (const width of [390, 1120, 1440, 1920]) {
+    test(`${path} fits its screen at ${width}px`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("pageerror", (e) => errors.push(String(e)));
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      await expect(page.getByRole("region", { name: region })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await page.screenshot({ path: `test-results/screens/${picture}-${width}.png`, fullPage: true });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(errors).toEqual([]);
+    });
+  }
 }

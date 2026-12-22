@@ -6,6 +6,7 @@ import "@datacrusade1999/riso-tape/css/fonts/sixtyfour.css";
 import "@datacrusade1999/riso-tape/css/tokens.css";
 import "@datacrusade1999/riso-tape/css/grounds.css";
 import "@datacrusade1999/riso-tape/react/styles.css";
+import "./page.css";
 
 export type SiteTheme = "overprint" | "bands" | "gazette";
 

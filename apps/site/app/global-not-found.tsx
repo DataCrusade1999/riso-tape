@@ -6,6 +6,7 @@ import "@datacrusade1999/riso-tape/css/fonts/sixtyfour.css";
 import "@datacrusade1999/riso-tape/css/tokens.css";
 import "@datacrusade1999/riso-tape/css/grounds.css";
 import "@datacrusade1999/riso-tape/react/styles.css";
+import "../lib/page.css";
 import { Page, Section } from "@datacrusade1999/riso-tape/react";
 
 export const metadata = { title: "Not found · riso-tape", icons: { icon: { url: "/favicon-overprint.svg", type: "image/svg+xml" } } };

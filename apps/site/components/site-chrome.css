@@ -115,9 +115,13 @@
 }
 
 .site-hero__ghost {
-  color: var(--rt-color-overprint);
+  color: var(--rt-ink-pink);
   mix-blend-mode: multiply;
   transform: translate(0.05em, 0.03em);
+}
+
+:where([data-theme="bands"]) .site-hero__ghost {
+  color: var(--rt-band-bubblegum);
 }
 
 /* The Gazette board has no misregistered ghost, and its title is Grenze Gotisch at full width. */
@@ -159,7 +163,8 @@
   }
 }
 
-/* Getting started */
+/* A theme's screen and its code, then getting started: the same section frame */
+.site-screen,
 .site-steps {
   display: flex;
   flex-direction: column;
@@ -168,6 +173,7 @@
   border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
 }
 
+.site-screen h2,
 .site-steps h2 {
   margin: 0;
   font-family: var(--rt-font-family-text);
@@ -182,6 +188,21 @@
   max-inline-size: 68ch;
   font-size: 20px;
   line-height: 1.5;
+}
+
+.site-screen > * {
+  min-inline-size: 0;
+}
+
+.site-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-16);
+  justify-items: start;
+}
+
+.site-code > div {
+  inline-size: 100%;
 }
 
 .site-steps__list {
@@ -247,17 +268,15 @@
   }
 
   .site-themes {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--rt-space-4);
     inline-size: 100%;
     margin-inline-end: 0;
   }
 
-  .site-seg {
-    flex: 1 1 auto;
-  }
-
   .site-seg li {
-    flex: 1 1 0;
-    min-inline-size: 0;
+    flex: 1 1 auto;
   }
 
   .site-seg a {

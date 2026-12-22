@@ -1,0 +1,62 @@
+/* The dashboard's own spacing. Everything it prints comes from riso-tape. */
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-32);
+}
+
+.dashboard h3,
+.dashboard h4,
+.dashboard p {
+  margin: 0;
+}
+
+.dashboard h3 {
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 800;
+}
+
+.dashboard h4 {
+  margin-block-end: var(--rt-space-8);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.dashboard__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-12) var(--rt-space-20);
+}
+
+.dashboard__head p {
+  margin-inline-start: auto;
+  color: var(--rt-color-text-secondary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dashboard__services {
+  gap: 0 var(--rt-space-40);
+}
+
+.dashboard__services > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rt-space-16);
+  min-block-size: 56px;
+  border-block-end: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: var(--rt-space-16);
+  }
+
+  .dashboard__head p {
+    margin-inline-start: 0;
+  }
+}
