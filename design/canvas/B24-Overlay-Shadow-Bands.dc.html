@@ -1,0 +1,1034 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands: overlay shadow (B24)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+:root {
+  --rt-ink-blue: #0078bf;
+  --rt-ink-pink: #ff48b0;
+  --rt-ink-pink-tint: #ff8fcc;
+  --rt-ink-navy: #1d2340;
+  --rt-ink-deep: #00558a;
+  --rt-ink-red: #f56a76;
+  
+  
+  
+  --rt-paper-base: #f1f2ee;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-band-coral: #fb4d3d;
+  
+  --rt-band-nile: #345995;
+  
+  --rt-band-ultraviolet: #5b21b6;
+  --rt-band-bubblegum: #ff7ac6;
+  --rt-band-peach: #ffb38a;
+  --rt-band-tangerine: #ff9a3c;
+  --rt-band-lilac: #a78bfa;
+  --rt-band-lilac-pale: #d9ccff;
+  --rt-band-blush: #ffd1ec;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-paper-surface: var(--rt-paper-base);
+  --rt-ground-paper-text: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-aurora-surface: var(--rt-band-lilac-pale);
+  --rt-ground-aurora-text: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  --rt-color-border-rule: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  --rt-color-selected-row: var(--rt-ink-pink-tint);
+  
+  --rt-color-selected-text: var(--rt-ink-navy);
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  --rt-color-state-on-danger: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-space-8: 8px;
+  --rt-space-12: 12px;
+  --rt-space-16: 16px;
+  
+  --rt-space-24: 24px;
+  --rt-space-32: 32px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-layout-grid-gap-md: 16px;
+  --rt-layout-grid-gap-lg: 20px;
+  --rt-layout-grid-gap-xl: 24px;
+  --rt-layout-grid-gap-2xl: 28px;
+  --rt-layout-grid-gap-3xl: 32px;
+  --rt-layout-grid-gap-4xl: 32px;
+  --rt-layout-section-gap-desktop: 56px;
+  --rt-layout-section-gap-mobile: 40px;
+  --rt-layout-section-gap-wide: 64px;
+  --rt-layout-section-gap-ultra: 72px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-target-min-desktop: 44px;
+  --rt-target-min-coarse: 48px;
+  
+  
+  
+  
+  --rt-radius-md: 6px;
+  --rt-radius-lg: 10px;
+  
+  
+  
+  --rt-border-width-thin: 2px;
+  
+  --rt-border-width-rule: 3px;
+  
+  
+  --rt-border-style-solid: solid;
+  
+  
+  --rt-focus-width: 3px;
+  
+  --rt-focus-offset-button: 4px;
+  
+  
+  
+  
+  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-overlay: 8px 8px 0px 0px var(--rt-ink-blue);
+  
+  
+  
+  
+  --rt-motion-duration-press: 80ms;
+  --rt-motion-duration-hover: 110ms;
+  
+  --rt-motion-duration-enter: 180ms;
+  
+  --rt-motion-duration-sheet: 240ms;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --rt-motion-easing-out: cubic-bezier(0, 0, 0.58, 1);
+  
+  
+  --rt-motion-distance-hover-lift: 2px;
+  --rt-motion-distance-press: 4px;
+  --rt-motion-distance-row-enter: 16px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-z-dialog: 50;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-button-padding-x: 24px;
+  --rt-component-button-border-width: 2px;
+  --rt-component-button-radius: 6px;
+  --rt-component-button-font-size: 18px;
+  --rt-component-button-font-weight: 700;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-heartbeat-scale-from: 1.35;
+  --rt-component-heartbeat-ring-spread: 12px;
+  --rt-component-heartbeat-ring-color: var(--rt-ink-pink);
+  
+  
+  
+  --rt-component-skeleton-dot-color: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+}
+
+:where([data-theme]) {
+  
+  
+  
+  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="bands"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  --rt-color-border-rule: var(--rt-band-nile);
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-shadow-primary: var(--rt-band-bubblegum);
+  --rt-color-shadow-secondary: var(--rt-band-ultraviolet);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  --rt-color-selected-row: var(--rt-band-blush);
+  
+  --rt-color-selected-text: var(--rt-ink-navy);
+  
+  
+  --rt-color-state-danger: var(--rt-band-coral);
+  
+  
+  
+  --rt-color-state-on-danger: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+[data-theme] {
+  --_night-aurora-surface: initial;
+  --_night-aurora-text: initial;
+  --_night-aurora-link: initial;
+  --_night-aurora-border: initial;
+  --_night-aurora-shadow: initial;
+  --_night-aurora-blend: initial;
+  --_night-aurora-image: initial;
+  --_night-gazette-surface: initial;
+  --_night-gazette-text: initial;
+  --_night-gazette-link: initial;
+  --_night-gazette-border: initial;
+  --_night-gazette-shadow: initial;
+  --_night-gazette-blend: initial;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="bands"],
+[data-rt-ground="paper"],
+[data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-ground-paper-surface);
+  --rt-ground-text: var(--rt-ground-paper-text);
+  
+  
+  
+  
+}
+
+[data-rt-ground],
+[data-rt-ground-label] {
+  background-color: var(--rt-ground-surface);
+  color: var(--rt-ground-text);
+}
+[data-rt-ground="aurora"] {
+  --rt-ground-surface: var(--_night-aurora-surface, var(--rt-ground-aurora-surface));
+  --rt-ground-text: var(--_night-aurora-text, var(--rt-ground-aurora-text));
+  
+  
+  
+  
+  background-image: var(--_night-aurora-image, radial-gradient(55% 45% at 8% 4%, var(--rt-band-bubblegum) 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, var(--rt-band-peach) 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, var(--rt-band-lilac) 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, var(--rt-band-tangerine) 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, var(--rt-band-blush) 0, transparent 70%));
+}
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root{--_target:var(--rt-target-min-desktop)}:root,[data-theme]{--_ring:var(--rt-focus-width) solid var(--rt-color-focus-ring);--_blend:multiply;--_bar-blend:multiply;--_dots:var(--rt-ink-blue);--_skeleton-dots:var(--rt-component-skeleton-dot-color);--_rule:var(--rt-ink-blue);--_gap-edge:var(--rt-ink-deep);--_hard-shadow:var(--rt-color-border-strong);--_on-shadow:var(--rt-paper-base);--_well:var(--rt-color-surface-raised);--_sheet:var(--rt-color-surface-page);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);--_data-1:initial;--_data-2:initial;--_mark-ink:initial;--_row-bar:initial;--_inked-fill:initial;--_inked-word:initial;--_loader-ink:initial;--_primary-shadow:initial;--_deep-fill:initial;--_deep-word:initial;--_deep-edge:initial;--_deep-shadow:initial;--_overlay-shadow:initial;--_ghost-fill:initial;--_ghost-edge:initial;--_ghost-style:initial;--_ghost-hover-style:initial;--_danger-fill:initial;--_danger-word:initial;--_danger-edge:initial;--_danger-shadow:initial;--_danger-mark:initial;--_danger-mark-edge:initial;--_danger-mark-off:initial;--_danger-shape:initial;--_panel-surface:initial;--_panel-text:initial;--_panel-link:initial;--_panel-border:initial;--_panel-shadow:initial;--_error-frame:initial;--_error-bar:initial;--_live-dot-edge:initial;--_cassette-shell:initial;--_cassette-edge:initial;--_cassette-alt-shell:initial;--_cassette-alt-edge:initial;--_cassette-alt-tape:initial;--_cassette-alt-blend:initial}@media (pointer: coarse), (max-width: 600px){:root{--_target:var(--rt-target-min-coarse)}}:root{--_gap:var(--rt-layout-grid-gap-md);--_section-gap:var(--rt-layout-section-gap-mobile)}@media (min-width: 900px){:root{--_section-gap:var(--rt-layout-section-gap-desktop)}}@media (min-width: 1120px){:root{--_gap:var(--rt-layout-grid-gap-lg)}}@media (min-width: 1280px){:root{--_gap:var(--rt-layout-grid-gap-xl)}}@media (min-width: 1440px){:root{--_gap:var(--rt-layout-grid-gap-2xl);--_section-gap:var(--rt-layout-section-gap-wide)}}@media (min-width: 1680px){:root{--_gap:var(--rt-layout-grid-gap-3xl);--_section-gap:var(--rt-layout-section-gap-ultra)}}@media (min-width: 1920px){:root{--_gap:var(--rt-layout-grid-gap-4xl)}}}
+@layer riso-tape.components{}@keyframes rt-band-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@layer riso-tape.components{}@keyframes rt-data-grow-x{from{transform:scaleX(0)}}@keyframes rt-data-grow-y{from{transform:scaleY(0)}}@keyframes rt-data-fill{from{opacity:0}}@keyframes rt-data-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-button{--_bg:var(--rt-color-surface-raised);--_fg:var(--rt-color-text-primary);--_border:var(--rt-color-border-strong);--_shadow-rest:var(--rt-shadow-rest-secondary);--_shadow-hover:var(--rt-shadow-hover-secondary);--_loader:var(--_loader-ink, var(--rt-ink-blue));box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-8);min-block-size:var(--_target);margin:0;padding:0 var(--rt-component-button-padding-x);overflow:hidden;border:var(--rt-component-button-border-width) var(--rt-border-style-solid) var(--_border);border-radius:var(--rt-component-button-radius);background-color:var(--_bg);box-shadow:var(--_shadow-rest);color:var(--_fg);font-family:var(--rt-font-family-text);font-size:var(--rt-component-button-font-size);font-weight:var(--rt-component-button-font-weight);line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}.rt-button[data-variant="danger"]{--_bg:var(--_danger-fill, var(--rt-color-state-danger));--_fg:var(--_danger-word, var(--rt-color-state-on-danger));--_border:var(--_danger-edge, var(--rt-color-border-strong));--_shadow-rest:4px 4px 0 0 var(--_danger-shadow, var(--_danger-edge, var(--rt-color-shadow-secondary)));--_shadow-hover:6px 6px 0 0 var(--_danger-shadow, var(--_danger-edge, var(--rt-color-shadow-secondary)));--_loader:var(--_loader-ink, var(--rt-color-state-on-danger))}.rt-button[data-variant="danger"]::before{content:var(--_danger-mark, none);box-sizing:border-box;inline-size:var(--rt-space-12);block-size:var(--rt-space-12);flex:none;border:var(--_danger-mark-edge, 0);background-color:var(--_danger-edge, currentColor);clip-path:var(--_danger-shape, none)}.rt-button:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-button)}@media (hover: hover){.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):hover{transform:translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));box-shadow:var(--_shadow-hover)}}.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):active{transform:translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));box-shadow:none;transition-duration:var(--rt-motion-duration-press)}@media (prefers-reduced-motion: reduce){.rt-button{transition:none}}}@keyframes rt-button-bar{from{transform:translateX(-100%)}to{transform:translateX(286%)}}@keyframes rt-button-step{0%{opacity:0.25}33%{opacity:1}}@keyframes rt-button-reel{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}@keyframes rt-reel-turn{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-cta-wiggle{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-6deg) scale(1.08)}}@keyframes rt-cta-nudge{0%,100%{transform:none;box-shadow:var(--_shadow-rest)}50%{transform:translate(-3px, -3px);box-shadow:7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2)}}@keyframes rt-cta-sheen{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-sheen-again{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-arrow{from{transform:translateX(0)}to{transform:translateX(5px)}}@keyframes rt-cta-cycle{0%{box-shadow:5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2)}33%{box-shadow:5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4)}66%{box-shadow:5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-dialog{position:fixed;inset-block-start:50%;inset-inline-start:50%;z-index:var(--rt-z-dialog);box-sizing:border-box;display:flex;flex-direction:column;gap:var(--rt-space-16);inline-size:min(480px, calc(100vw - 2 * var(--rt-space-16)));max-block-size:calc(100dvh - 2 * var(--rt-space-32));overflow:auto;padding:var(--rt-space-24);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-radius-md);background-color:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text);box-shadow:var(--_overlay-shadow, var(--rt-shadow-overlay));transform:translate(-50%, -50%);animation:rt-dialog-in var(--rt-motion-duration-enter) var(--rt-motion-easing-out)}.rt-dialog:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-button)}.rt-dialog__title{margin:0;font-size:26px;font-weight:800;line-height:1.2}.rt-dialog__description{margin:0;font-size:18px;line-height:1.5}.rt-dialog__footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--rt-space-12)}@media (max-width: 600px){.rt-dialog,.rt-dialog[data-size="form"]{inset-block:auto 0;inset-inline:0;inline-size:100%;max-block-size:85dvh;padding-block-end:calc(var(--rt-space-24) + env(safe-area-inset-bottom));border-width:var(--rt-border-width-rule) 0 0;border-color:var(--rt-color-border-rule);border-radius:var(--rt-radius-lg) var(--rt-radius-lg) 0 0;box-shadow:none;transform:none;animation:rt-dialog-sheet var(--rt-motion-duration-sheet) var(--rt-motion-easing-out)}.rt-dialog__footer{flex-direction:column;align-items:stretch}.rt-dialog__footer .rt-button{inline-size:100%}}@media (prefers-reduced-motion: reduce){.rt-dialog,.rt-dialog[data-state="closed"],.rt-dialog__scrim{animation:rt-dialog-fade var(--rt-motion-duration-enter) steps(1, end)}}}@keyframes rt-dialog-fade{from{opacity:0}}@keyframes rt-dialog-in{from{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-out{to{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-sheet{from{transform:translateY(100%)}}@keyframes rt-dialog-sheet-out{to{transform:translateY(100%)}}
+@layer riso-tape.components{}@keyframes rt-skeleton-drift{to{background-position:6px 0}}@keyframes rt-feedback-fade{from{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-beat-a{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-b{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-ring-a{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-ring-b{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-fill-a{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}@keyframes rt-beat-fill-b{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-log-row-in{from{opacity:0;transform:translateY(calc(-1 * var(--rt-motion-distance-row-enter)))}to{opacity:1;transform:none}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-toast-in{from{opacity:0;transform:translateX(var(--rt-space-24))}}@keyframes rt-toast-out{to{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}.wb{padding:44px 64px 64px}.wb h1{margin:0;font-size:44px;font-weight:800;font-stretch:75%;line-height:1}.wb>p{margin:12px 0 0;max-width:68ch}.wb h2{margin:0;font-size:24px;font-weight:800}.wb h2+p{margin:4px 0 16px;max-width:60ch}.sc{display:grid;grid-template-columns:1fr 1fr;gap:48px 40px;margin-top:36px}.dim{position:relative;padding:44px 40px 56px;border:2px solid var(--rt-ink-navy);display:grid;gap:40px;isolation:isolate}.dim::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--rt-ink-navy) 60%,transparent)}.dim .rt-dialog,.dim .rt-command{position:static;transform:none;animation:none;inline-size:auto;max-inline-size:none;max-block-size:none;margin:0}</style>
+</helmet>
+<div style="min-height: 1470px; font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<section class="wb" data-theme="bands" data-rt-ground="aurora"><h1>Bands: the shadow under dialogs and the command bar</h1><p>Both open over a dimmed page, so each option is drawn on the dimmed Aurora ground.</p><div class="sc"><div><h2>Now</h2><p>Overprint's blue, 8px. It is not one of the five Bands colours.</p><div class="dim" data-rt-ground="aurora"><div class="rt-dialog" data-size="default" style="box-shadow:8px 8px 0 0 var(--rt-ink-blue)"><h2 class="rt-dialog__title">Delete 3 loops?</h2><p class="rt-dialog__description">They leave the library for good. This cannot be undone.</p><div class="rt-dialog__footer"><button type="button" class="rt-button" data-variant="secondary">Cancel</button><button type="button" class="rt-button" data-variant="danger">Delete 3 loops</button></div></div><div style="box-shadow:8px 8px 0 0 var(--rt-ink-blue);border:3px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);border-radius:12px;padding:14px 18px;color:var(--rt-color-text-primary)"><p style="margin:0;font-size:20px">Search tools and pages</p><p style="margin:14px -18px 0;padding:10px 18px;background:var(--rt-color-selected-row);color:var(--rt-color-selected-text);font-weight:700">Loop library</p><p style="margin:0;padding:10px 0 0">Docs</p></div></div></div><div><h2>A. Ultraviolet</h2><p>One 8px layer in the main Bands ink. On the dimmed page it is the quietest.</p><div class="dim" data-rt-ground="aurora"><div class="rt-dialog" data-size="default" style="box-shadow:8px 8px 0 0 var(--rt-band-ultraviolet)"><h2 class="rt-dialog__title">Delete 3 loops?</h2><p class="rt-dialog__description">They leave the library for good. This cannot be undone.</p><div class="rt-dialog__footer"><button type="button" class="rt-button" data-variant="secondary">Cancel</button><button type="button" class="rt-button" data-variant="danger">Delete 3 loops</button></div></div><div style="box-shadow:8px 8px 0 0 var(--rt-band-ultraviolet);border:3px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);border-radius:12px;padding:14px 18px;color:var(--rt-color-text-primary)"><p style="margin:0;font-size:20px">Search tools and pages</p><p style="margin:14px -18px 0;padding:10px 18px;background:var(--rt-color-selected-row);color:var(--rt-color-selected-text);font-weight:700">Loop library</p><p style="margin:0;padding:10px 0 0">Docs</p></div></div></div><div><h2>B. The two panel layers</h2><p>The same two layers Bands panels already have, so a dialog reads as the biggest panel.</p><div class="dim" data-rt-ground="aurora"><div class="rt-dialog" data-size="default" style="box-shadow:var(--rt-shadow-stacked)"><h2 class="rt-dialog__title">Delete 3 loops?</h2><p class="rt-dialog__description">They leave the library for good. This cannot be undone.</p><div class="rt-dialog__footer"><button type="button" class="rt-button" data-variant="secondary">Cancel</button><button type="button" class="rt-button" data-variant="danger">Delete 3 loops</button></div></div><div style="box-shadow:var(--rt-shadow-stacked);border:3px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);border-radius:12px;padding:14px 18px;color:var(--rt-color-text-primary)"><p style="margin:0;font-size:20px">Search tools and pages</p><p style="margin:14px -18px 0;padding:10px 18px;background:var(--rt-color-selected-row);color:var(--rt-color-selected-text);font-weight:700">Loop library</p><p style="margin:0;padding:10px 0 0">Docs</p></div></div></div><div><h2>C. Bubblegum</h2><p>One 8px layer in the hover pink. The brightest against the dimmed page.</p><div class="dim" data-rt-ground="aurora"><div class="rt-dialog" data-size="default" style="box-shadow:8px 8px 0 0 var(--rt-band-bubblegum)"><h2 class="rt-dialog__title">Delete 3 loops?</h2><p class="rt-dialog__description">They leave the library for good. This cannot be undone.</p><div class="rt-dialog__footer"><button type="button" class="rt-button" data-variant="secondary">Cancel</button><button type="button" class="rt-button" data-variant="danger">Delete 3 loops</button></div></div><div style="box-shadow:8px 8px 0 0 var(--rt-band-bubblegum);border:3px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);border-radius:12px;padding:14px 18px;color:var(--rt-color-text-primary)"><p style="margin:0;font-size:20px">Search tools and pages</p><p style="margin:14px -18px 0;padding:10px 18px;background:var(--rt-color-selected-row);color:var(--rt-color-selected-text);font-weight:700">Loop library</p><p style="margin:0;padding:10px 0 0">Docs</p></div></div></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1470}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

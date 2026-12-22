@@ -40,6 +40,8 @@
     --_deep-edge: initial;
     --_deep-shadow: initial;
     --_overlay-shadow: initial;
+    --_panel-cast: initial;
+    --_card-cast: initial;
     --_ghost-fill: initial;
     --_ghost-edge: initial;
     --_ghost-style: initial;
@@ -68,6 +70,30 @@
     --_cassette-alt-edge: initial;
     --_cassette-alt-tape: initial;
     --_cassette-alt-blend: initial;
+  }
+
+  /* On a coloured ground a panel casts that ground's own shadow ink, as blue is lost on the blue one
+     (DESIGN.md 2.11, board B25). A card keeps its navy, which only the overprint grounds hide. The
+     paper ground, a paper label and the inside of a panel are paper again. */
+  .rt-panel > *,
+  [data-rt-ground],
+  [data-rt-ground-label] {
+    --_panel-cast: initial;
+    --_card-cast: initial;
+  }
+
+  [data-rt-ground]:not([data-rt-ground="paper"]) {
+    --_panel-cast: 5px 5px 0 0 var(--rt-ground-shadow);
+  }
+
+  [data-rt-ground="overprint"],
+  [data-rt-ground="custom-dark"] {
+    --_card-cast: var(--rt-ground-shadow);
+  }
+
+  /* Bands: what opens over the page casts the two panel layers (13.4, board B24). */
+  [data-theme="bands"] {
+    --_overlay-shadow: var(--rt-shadow-stacked);
   }
 
   /* Gazette: a carbon scrim (14.1, board G5). */

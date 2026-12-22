@@ -13,7 +13,7 @@
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);
     text-decoration: none;
-    box-shadow: 4px 4px 0 0 var(--_hard-shadow);
+    box-shadow: 4px 4px 0 0 var(--_card-cast, var(--_hard-shadow));
     transition:
       transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
       box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
@@ -83,7 +83,7 @@
   @media (hover: hover) {
     .rt-tool-card:not([data-loading]):hover {
       transform: translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));
-      box-shadow: 6px 6px 0 0 var(--_hard-shadow);
+      box-shadow: 6px 6px 0 0 var(--_card-cast, var(--_hard-shadow));
     }
   }
 

@@ -18,7 +18,7 @@
     border-radius: var(--rt-radius-md);
     background-color: var(--rt-color-surface-raised);
     color: var(--rt-color-text-primary);
-    box-shadow: var(--rt-shadow-panel);
+    box-shadow: var(--_panel-cast, var(--rt-shadow-panel));
   }
 
   :where([data-theme="bands"]) .rt-panel {
@@ -35,7 +35,7 @@
 
   /* An attribute outranks the :where() theme rules above, so these win in every theme. */
   .rt-panel[data-shadow="single"] {
-    box-shadow: var(--rt-shadow-hover-secondary);
+    box-shadow: 6px 6px 0 0 var(--_card-cast, var(--rt-color-shadow-secondary));
   }
 
   .rt-panel[data-shadow="nested"] {
