@@ -15,8 +15,8 @@ export function BandsLaunch() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const email = String(new FormData(event.currentTarget).get("email"));
-    const valid = /^\S+@\S+\.\S+$/.test(email);
+    const email = event.currentTarget.elements.namedItem("email") as HTMLInputElement;
+    const valid = email.value !== "" && email.validity.valid;
     setError(valid ? undefined : "Enter an email address, such as you@example.com.");
     setMessage(valid ? "Nothing was sent: Mixtape is made up." : "");
   };

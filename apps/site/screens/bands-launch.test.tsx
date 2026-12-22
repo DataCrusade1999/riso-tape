@@ -27,6 +27,13 @@ describe("BandsLaunch", () => {
     expect(screen.getByRole("status", { name: "Sign-up" })).toHaveTextContent("Nothing was sent: Mixtape is made up.");
   });
 
+  it.each(["", "a@@example.com", "a@example..com"])("refuses %j", (email) => {
+    render(<BandsLaunch />);
+    submit(email);
+    expect(screen.getByLabelText(/^Email/)).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByRole("status", { name: "Sign-up", hidden: true })).toBeEmptyDOMElement();
+  });
+
   it("gives each status a word and a shape", () => {
     const { container } = render(<BandsLaunch />);
     const badges = [...container.querySelectorAll(".rt-status")];
