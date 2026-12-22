@@ -264,17 +264,15 @@
   }
 
   .site-themes {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--rt-space-4);
     inline-size: 100%;
     margin-inline-end: 0;
   }
 
-  .site-seg {
-    flex: 1 1 auto;
-  }
-
   .site-seg li {
-    flex: 1 1 0;
-    min-inline-size: 0;
+    flex: 1 1 auto;
   }
 
   .site-seg a {

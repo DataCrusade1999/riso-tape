@@ -19,6 +19,7 @@ for (const path of PAGES) {
         expect(box!.x).toBeGreaterThanOrEqual(0);
         expect(box!.x + box!.width).toBeLessThanOrEqual(390);
         expect(box!.height).toBeGreaterThanOrEqual(44);
+        expect(await tab.evaluate((a) => a.scrollWidth <= a.clientWidth), `${await tab.innerText()} is not clipped`).toBe(true);
       }
 
       // Wordmark, tab group and link row sit in three rows, one under the other.
@@ -31,6 +32,17 @@ for (const path of PAGES) {
 
       // No phone bottom bar.
       await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
+    });
+
+    test("sets the page's own face, ground and margin", async ({ page }) => {
+      await page.goto(path);
+      const css = await page.evaluate(() => {
+        const body = getComputedStyle(document.body);
+        return { face: body.fontFamily, margin: body.margin, ground: getComputedStyle(document.documentElement).backgroundColor };
+      });
+      expect(css.face).toContain("Bricolage Grotesque");
+      expect(css.margin).toBe("0px");
+      expect(css.ground).not.toBe("rgba(0, 0, 0, 0)");
     });
 
     // The control: with motion allowed the Cassette's reels turn, so the next test can fail.

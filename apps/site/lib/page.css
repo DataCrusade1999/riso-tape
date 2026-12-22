@@ -1,0 +1,11 @@
+/* The page itself: riso-tape styles components only, so each consumer sets these (#319). */
+html {
+  background-color: var(--rt-color-surface-page);
+  color: var(--rt-color-text-primary);
+  font-family: var(--rt-font-family-text);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+}
