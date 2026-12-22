@@ -71,7 +71,7 @@ Old Storybook deep links at the root (`/?path=/docs/...`, `/iframe.html`) redire
    - `/gazette/`: a results page on made-up data (legend, swatches, table, chart).
 4. **"See the code"** toggle under the screen: its imports and JSX, with a copy button.
 5. **Getting started:** three steps (install, import the CSS in order, use a component), each copyable, plus the line to turn on this route's theme.
-6. **Footer:** links, the package version shown, the licence.
+6. **Footer:** links (npm shows the version), the licence. No version number: production builds from the promotion push, before the release is out (#320).
 
 Rough shape (each route):
 
@@ -80,7 +80,7 @@ Rough shape (each route):
 ┌ cassette hero: name, one line, npm install [copy] ┐
 ├ this theme's showcase screen        [See the code] ┤
 ├ Getting started: 1 install  2 CSS  3 component     ┤
-└ footer: links, version, licence ───────────────────┘
+└ footer: links, licence ────────────────────────────┘
 ```
 
 ### Build

@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Cassette, CodeBlock, Footer, Page, SkipLink } from "@datacrusade1999/riso-tape/react";
-import pkg from "@datacrusade1999/riso-tape/package.json";
+import { Cassette, CodeBlock, Footer, Link, Page, SkipLink } from "@datacrusade1999/riso-tape/react";
 import type { SiteTheme } from "../lib/theme-layout";
 import { GettingStarted } from "./getting-started";
 import "./site-chrome.css";
@@ -14,12 +13,6 @@ const TABS: { theme: SiteTheme; label: string; href: string }[] = [
   { theme: "bands", label: "Bands", href: "/bands/" },
   { theme: "gazette", label: "Gazette", href: "/gazette/" },
 ];
-
-const EXTERNAL_GLYPH = (
-  <svg className="rt-link__external" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-    <path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
 
 function Header({ theme }: { theme: SiteTheme }) {
   return (
@@ -53,21 +46,13 @@ function Header({ theme }: { theme: SiteTheme }) {
         <nav className="site-links" aria-label="Primary">
           <ul>
             <li>
-              <a className="rt-link" data-nav="" href={DOCS} rel="noopener noreferrer">
-                Docs
-                {EXTERNAL_GLYPH}
-              </a>
+              <Link nav href={DOCS} external>Docs</Link>
             </li>
             <li>
-              <a className="rt-link" data-nav="" href="/storybook/">
-                Storybook
-              </a>
+              <Link nav href="/storybook/">Storybook</Link>
             </li>
             <li>
-              <a className="rt-link" data-nav="" href={REPO} rel="noopener noreferrer">
-                GitHub
-                {EXTERNAL_GLYPH}
-              </a>
+              <Link nav href={REPO} external>GitHub</Link>
             </li>
           </ul>
         </nav>
@@ -94,16 +79,9 @@ export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: R
             <p className="site-hero__lead">A design system that prints like a risograph: React components, tokens and grounds in three themes. This site is built from nothing else.</p>
             <CodeBlock code="npm install @datacrusade1999/riso-tape" />
             <div className="site-hero__links">
-              <a className="rt-link" href={DOCS}>
-                Read the docs
-              </a>
-              <a className="rt-link" href="/storybook/">
-                Open Storybook
-              </a>
-              <a className="rt-link" href={REPO} rel="noopener noreferrer">
-                See the source on GitHub
-                {EXTERNAL_GLYPH}
-              </a>
+              <Link href={DOCS}>Read the docs</Link>
+              <Link href="/storybook/">Open Storybook</Link>
+              <Link href={REPO} external>See the source on GitHub</Link>
             </div>
           </div>
           <Cassette name="riso-tape" className="site-hero__cassette" />
@@ -120,7 +98,7 @@ export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: R
           { label: "GitHub", href: REPO, external: true },
           { label: "npm", href: NPM, external: true },
         ]}
-        note={`Version ${pkg.version}. MIT licence. Every page here is built with riso-tape.`}
+        note="MIT licence. Every page here is built with riso-tape."
       />
     </>
   );

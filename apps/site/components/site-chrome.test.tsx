@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../test/axe";
@@ -22,6 +24,11 @@ beforeEach(() => {
 });
 
 describe("SiteChrome", () => {
+  it("draws its links with the package's Link, not a copy of its classes", () => {
+    const source = readFileSync(join(import.meta.dirname, "site-chrome.tsx"), "utf8");
+    expect(source).not.toMatch(/rt-link/);
+  });
+
   it.each(THEMES)("marks only the %s tab as the current page", (theme) => {
     render(<SiteChrome theme={theme} />);
     const tabs = within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link");
@@ -63,10 +70,10 @@ describe("SiteChrome", () => {
     expect(within(hero).getByRole("button", { name: /copy/i })).toBeInTheDocument();
   });
 
-  it("puts the package version and the licence in the footer", () => {
+  it("puts the licence in the footer, and no version: the site builds before its release is out", () => {
     render(<SiteChrome theme="overprint" />);
     const footer = screen.getByRole("contentinfo");
-    expect(footer).toHaveTextContent(/Version \d+\.\d+\.\d+/);
+    expect(footer).not.toHaveTextContent(/\d+\.\d+\.\d+/);
     expect(footer).toHaveTextContent("MIT");
   });
 
