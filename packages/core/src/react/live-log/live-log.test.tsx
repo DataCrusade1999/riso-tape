@@ -1,7 +1,7 @@
 // LiveLog (plan 3.16, batch 5): one DOM update per tick, freeze on hover, focus and pause,
 // Catch up, row counts, announcements, reduced-motion tick, states, axe and SSR.
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
 import { setMedia } from "../../../test/react/media";
 import { expectCleanHydration } from "../../../test/react/ssr";
