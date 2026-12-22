@@ -31,7 +31,7 @@
   border-inline-start: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
 }
 
-.site-seg a {
+.site-seg__tab {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -45,24 +45,24 @@
   text-decoration: none;
 }
 
-.site-seg a svg {
+.site-seg__tab svg {
   inline-size: 16px;
   block-size: 16px;
   flex: none;
 }
 
-.site-seg a:hover {
+.site-seg__tab:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
 
-.site-seg a:focus-visible {
+.site-seg__tab:focus-visible {
   outline: var(--rt-focus-width) solid var(--rt-color-focus-ring);
   outline-offset: -4px;
 }
 
-.site-seg a[aria-current="page"] {
+.site-seg__tab[aria-current="page"] {
   background-color: var(--rt-color-fill-primary);
   color: var(--rt-color-fill-on-primary);
   font-weight: 800;
@@ -279,7 +279,7 @@
     flex: 1 1 auto;
   }
 
-  .site-seg a {
+  .site-seg__tab {
     inline-size: 100%;
     padding-inline: var(--rt-space-8);
     font-size: 16px;

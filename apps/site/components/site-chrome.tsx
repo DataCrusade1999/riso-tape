@@ -37,7 +37,7 @@ function Header({ theme }: { theme: SiteTheme }) {
               const current = tab.theme === theme;
               return (
                 <li key={tab.theme}>
-                  <a href={tab.href} aria-current={current ? "page" : undefined}>
+                  <a className="site-seg__tab" href={tab.href} aria-current={current ? "page" : undefined}>
                     {current ? (
                       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
                         <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.5" />
