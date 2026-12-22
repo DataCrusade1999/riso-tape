@@ -5,14 +5,14 @@ import * as Stories from "./toast.stories";
 
 # Toast
 
-`DESIGN.md` 3.9, board B22 and its Bands twin (Picked 2026-12-12). Wrap the app in `ToastProvider` and raise toasts with `useToast()`: `working`, `done`, `show` and `dismiss`. Desktop: top right, newest on top, at most three. Phones: bottom, full width, above the bottom bar.
+`DESIGN.md` 3.9, board B22 and its Bands twin (Picked 2026-12-12). Wrap the app in `ToastProvider` and raise toasts with `useToast()`: `working`, `done`, `show` and `dismiss`. Desktop: top right, newest on top, at most three. When a fourth arrives, the oldest that is not an error goes. Errors are never dropped, because each holds its Retry, so while three are open the stack can grow past three. Phones: bottom, full width, above the bottom bar.
 
 <Canvas of={Stories.Default} />
 
 ## Kinds
 
 - **Working**: paper, a blue shadow and a 12px bar of drifting dots (Bands: the band fill). It stays until it resolves.
-- **Done**: navy with a paper word and a pink shadow (Bands: teal with a navy word and a tick). It leaves after 5s, paused while hovered or focused. With `undo` it stays 8s; Undo runs the inverse and shows "Undone." for 3s.
+- **Done**: navy with a paper word and a pink shadow (Bands: teal with a navy word and a tick). It leaves after 5s, paused while hovered or focused. With `undo` it stays 8s; Undo runs the inverse and shows "Undone." for 3s. If the inverse fails, an error toast says so with a Retry that runs it again, and `undo.onError` gets the error.
 - **Error**: never times out. A triangle and "Failed", the sentence, the reason and Retry. Retry calls `retry(id)` and leaves the toast open, so the handler can turn the same toast into Working, then Done or the error again.
 
 Turn one toast into another with the same `id`: there is never a Working and a Done for the same job.

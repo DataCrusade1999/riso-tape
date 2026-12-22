@@ -40,7 +40,7 @@ export function OverprintDashboard() {
 
       <Grid>
         <GridItem span={{ md: 12, xl: 6 }}>
-          <LiveChart title="Queries every 10 seconds" unit="queries" points={feed.points} yMax={80} status={status} intervalSeconds={10} />
+          <LiveChart title="Queries every 10 seconds" unit="queries" shareLabel="blocked" points={feed.points} yMax={80} status={status} intervalSeconds={10} />
         </GridItem>
         <GridItem span={{ md: 12, xl: 6 }}>
           <h4>Recent queries, a sample</h4>

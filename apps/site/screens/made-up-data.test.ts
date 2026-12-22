@@ -34,6 +34,6 @@ describe("the made-up feed", () => {
   });
 
   it("uses only example domains", () => {
-    for (const e of run(200).entries) expect(e.domain).toMatch(/\.example\.(com|net|org)$/);
+    for (const e of run(200).entries) expect(e.subject).toMatch(/\.example\.(com|net|org)$/);
   });
 });

@@ -52,6 +52,13 @@ describe("check-site", () => {
     expect(res.stderr).toContain(path);
   });
 
+  // The repo's package.json always says 0.1.0; only the release workflow stamps the real version (#320).
+  it.each(["index.html", "bands/index.html", "gazette/index.html"])("fails when %s prints the unstamped version", (path) => {
+    const res = run(tree({ [path]: FILES[path].replace("<body>", "<body>Version <!-- -->0.1.0") }));
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain(`${path}: prints the unstamped version 0.1.0`);
+  });
+
   it("fails when the root page carries a data-theme", () => {
     const res = run(tree({ "index.html": html("bands") }));
     expect(res.status).toBe(1);

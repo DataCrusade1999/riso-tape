@@ -1,5 +1,5 @@
 // Toast (plan 3.11, DESIGN.md 3.9, board B22).
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
@@ -86,6 +86,27 @@ describe("Toast", () => {
     expect(toasts()[0]?.querySelector(".rt-toast__title")?.textContent).toBe("Retrying");
     // Announced once by the provider's polite region, as Radix only announces at mount.
     expect(document.querySelector('.rt-visually-hidden[aria-live="polite"]')?.textContent).toContain("Retrying");
+  });
+
+  test("a failed undo says so, tells the caller, and Retry runs it again (#299)", async () => {
+    const user = userEvent.setup();
+    const broken = new Error("offline");
+    const run = vi.fn().mockRejectedValueOnce(broken).mockResolvedValueOnce(undefined);
+    const onError = vi.fn();
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "done", title: "Loop deleted.", undo: { run, onError } });
+    });
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(await screen.findByText("Couldn't undo that.")).toBeTruthy();
+    expect(onError).toHaveBeenCalledWith(broken);
+    expect(screen.queryByText("Undone.")).toBeNull();
+    // Radix turns pointer events back on in the effect after the new toast mounts.
+    await waitFor(() => expect(getComputedStyle(screen.getByRole("region")).pointerEvents).not.toBe("none"));
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    expect(run).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText("Undone.")).toBeTruthy();
+    expect(screen.queryByText("Couldn't undo that.")).toBeNull();
   });
 
   test("Undo runs the inverse, then shows Undone", async () => {

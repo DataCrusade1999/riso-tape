@@ -117,7 +117,24 @@ function tokensCss({ dictionary }) {
     }
     lines.push(...declarations([t]));
   }
+  // var() resolves where it is declared, so a token that follows a colour role is declared again
+  // where a theme starts; without this a themed section keeps the page's shadows and badge.
+  // :where() keeps a consumer's own :root value on top.
+  const rootLines = declarations(light).map((l) => [l.trim().split(":")[0], l]);
+  const following = new Set(rootLines.map(([name]) => name).filter((n) => n.startsWith("--rt-color-")));
+  const again = [];
+  for (let size = -1; size !== following.size; ) {
+    size = following.size;
+    for (const [name, line] of rootLines)
+      if (!following.has(name) && [...line.matchAll(/var\((--rt-[\w-]+)/g)].some((m) => following.has(m[1]))) following.add(name);
+  }
+  for (const [name, line] of rootLines) if (following.has(name) && !name.startsWith("--rt-color-")) again.push(line);
   lines.push(
+    "}",
+    "",
+    ":where([data-theme]) {",
+    "  /* Tokens that follow a colour role, declared again so a theme on one section reaches them. */",
+    ...again,
     "}",
     "",
     '[data-theme="dark"] {',

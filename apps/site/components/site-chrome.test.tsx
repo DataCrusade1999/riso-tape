@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../test/axe";
@@ -10,7 +12,7 @@ describe("the theme tabs", () => {
   // On a ground, a link without a class takes the ground's link ink; the tabs keep their own.
   it("carry a class, so a page ground doesn't recolour them", () => {
     render(<SiteChrome theme="gazette">x</SiteChrome>);
-    for (const tab of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(tab).toHaveClass("site-seg__tab");
+    for (const tab of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(tab).toHaveClass("rt-segmented__segment");
   });
 });
 
@@ -22,6 +24,11 @@ beforeEach(() => {
 });
 
 describe("SiteChrome", () => {
+  it.each(["tsx", "css"])("uses the package's own parts, not a copy of their classes (.%s)", (ext) => {
+    const source = readFileSync(join(import.meta.dirname, `site-chrome.${ext}`), "utf8");
+    expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links)\b/);
+  });
+
   it.each(THEMES)("marks only the %s tab as the current page", (theme) => {
     render(<SiteChrome theme={theme} />);
     const tabs = within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link");
@@ -63,10 +70,10 @@ describe("SiteChrome", () => {
     expect(within(hero).getByRole("button", { name: /copy/i })).toBeInTheDocument();
   });
 
-  it("puts the package version and the licence in the footer", () => {
+  it("puts the licence in the footer, and no version: the site builds before its release is out", () => {
     render(<SiteChrome theme="overprint" />);
     const footer = screen.getByRole("contentinfo");
-    expect(footer).toHaveTextContent(/Version \d+\.\d+\.\d+/);
+    expect(footer).not.toHaveTextContent(/\d+\.\d+\.\d+/);
     expect(footer).toHaveTextContent("MIT");
   });
 

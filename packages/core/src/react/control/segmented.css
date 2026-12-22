@@ -1,0 +1,106 @@
+/* SegmentedControl and SegmentedNav (DESIGN.md 14.8, boards W1 and W1m): one row of segments in a 3px
+   frame; the chosen one has the primary fill, weight 800 and a tick. */
+@layer riso-tape.components {
+  .rt-segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-4) var(--rt-space-12);
+    max-inline-size: 100%;
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-segmented__label {
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .rt-segmented__row {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    list-style: none;
+  }
+
+  .rt-segmented__row > * + * {
+    border-inline-start: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-segmented__segment {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rt-space-8);
+    min-block-size: var(--_target);
+    margin: 0;
+    padding: 0 var(--rt-space-16);
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--rt-color-text-primary);
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .rt-segmented__tick {
+    inline-size: 16px;
+    block-size: 16px;
+    flex: none;
+  }
+
+  @media (hover: hover) {
+    .rt-segmented__segment:hover:not(:disabled) {
+      text-decoration: underline;
+      text-decoration-thickness: var(--rt-border-width-link-underline);
+      text-underline-offset: var(--rt-space-4);
+    }
+  }
+
+  /* The row clips its corners, so the ring sits inside the segment. */
+  .rt-segmented__segment:focus-visible {
+    outline: var(--rt-focus-width) var(--rt-border-style-solid) var(--rt-color-focus-ring);
+    outline-offset: calc(-1 * var(--rt-focus-width) - 1px);
+  }
+
+  .rt-segmented__segment[aria-current="page"],
+  .rt-segmented__segment[data-state="checked"] {
+    background-color: var(--rt-color-fill-primary);
+    color: var(--rt-color-fill-on-primary);
+    font-weight: 800;
+  }
+
+  .rt-segmented__segment[aria-current="page"]:focus-visible,
+  .rt-segmented__segment[data-state="checked"]:focus-visible {
+    outline-color: var(--rt-color-fill-on-primary);
+  }
+
+  .rt-segmented__segment:disabled {
+    color: var(--rt-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 600px) {
+    .rt-segmented__segment {
+      padding-inline: var(--rt-space-8);
+      font-size: 16px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rt-segmented__segment[aria-current="page"],
+    .rt-segmented__segment[data-state="checked"] {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+  }
+}

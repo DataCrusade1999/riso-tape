@@ -8,4 +8,6 @@ export interface NavItem {
   icon?: ReactNode;
   /** The current page: aria-current="page", weight 800, the current marker. */
   current?: boolean;
+  /** Leaves the site: rel="noopener noreferrer" and the external glyph (SiteHeader and SegmentedNav). */
+  external?: boolean;
 }

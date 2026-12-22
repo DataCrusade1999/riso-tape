@@ -8,6 +8,7 @@ import { expectCleanHydration } from "../../../test/react/ssr";
 import { BottomBar } from "./bottom-bar";
 import { Footer } from "./footer";
 import type { NavItem } from "./nav-item";
+import { SegmentedNav } from "./segmented-nav";
 import { SiteHeader } from "./site-header";
 import { SkipLink } from "./skip-link";
 
@@ -125,6 +126,60 @@ describe("BottomBar", () => {
 
   test("hydrates cleanly", async () => {
     const { unmount } = await expectCleanHydration(<BottomBar items={[ITEMS[0], ITEMS[1]]} />);
+    unmount();
+  });
+});
+
+describe("SiteHeader, a second group and links on phones (#312)", () => {
+  const themes = <SegmentedNav label="Theme" items={[{ label: "Paper", href: "/", current: true }, { label: "Night", href: "/night" }]} />;
+
+  test("the second group sits between the wordmark and the links, and each navigation has its own name", async () => {
+    const { container } = render(<SiteHeader wordmark="W" wordmarkHref="/" items={ITEMS} secondaryNav={themes} />);
+    expect(screen.getAllByRole("navigation").map((n) => n.getAttribute("aria-label") ?? document.getElementById(n.getAttribute("aria-labelledby")!)?.textContent)).toEqual(["Theme", "Primary"]);
+    await expectNoA11yViolations(container);
+  });
+
+  test("links stay on phones only when asked", () => {
+    const { container, rerender } = render(<SiteHeader wordmark="W" wordmarkHref="/" items={ITEMS} />);
+    const header = container.querySelector(".rt-site-header")!;
+    expect(header.hasAttribute("data-phone-links")).toBe(false);
+    expect(container.querySelector(".rt-site-header__secondary")).toBeNull();
+    rerender(<SiteHeader wordmark="W" wordmarkHref="/" items={ITEMS} phoneLinks="stacked" />);
+    expect(header.getAttribute("data-phone-links")).toBe("stacked");
+  });
+
+  test("an external item gets rel and the glyph, and skips linkComponent", () => {
+    const Custom = (props: ComponentProps<"a">) => <a data-custom="" {...props} />;
+    render(<SiteHeader wordmark="W" wordmarkHref="/" items={[{ label: "Source", href: "https://example.com", external: true }]} linkComponent={Custom} />);
+    const link = screen.getByRole("link", { name: "Source" });
+    expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    expect(link.querySelector(".rt-link__external")).toBeTruthy();
+    expect(link.hasAttribute("data-custom")).toBe(false);
+  });
+});
+
+describe("SegmentedNav (#270)", () => {
+  const items: NavItem[] = [{ label: "Day", href: "/day" }, { label: "Week", href: "/week", current: true }, { label: "Month", href: "/month" }];
+
+  test("a named navigation of links, the current one marked with a tick", async () => {
+    const { container } = render(<SegmentedNav label="Range" items={items} />);
+    const nav = screen.getByRole("navigation", { name: "Range" });
+    expect([...nav.querySelectorAll("a")].map((a) => a.getAttribute("aria-current"))).toEqual([null, "page", null]);
+    expect(nav.querySelectorAll("svg")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: "Week" }).querySelector("svg")).toBeTruthy();
+    await expectNoA11yViolations(container);
+  });
+
+  test("a hidden label still names it; linkComponent renders the links", () => {
+    const Custom = (props: ComponentProps<"a">) => <a data-custom="" {...props} />;
+    const { container } = render(<SegmentedNav label="Range" labelHidden items={items} linkComponent={Custom} />);
+    expect(screen.getByRole("navigation", { name: "Range" })).toBeTruthy();
+    expect(screen.queryByText("Range")).toBeNull();
+    expect(container.querySelectorAll("a[data-custom]")).toHaveLength(3);
+  });
+
+  test("hydrates cleanly", async () => {
+    const { unmount } = await expectCleanHydration(<SegmentedNav label="Range" items={items} />);
     unmount();
   });
 });

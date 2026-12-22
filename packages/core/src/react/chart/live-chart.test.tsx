@@ -182,3 +182,24 @@ describe("LiveChart", () => {
     unmount();
   });
 });
+
+describe("LiveChart, a name for the second ink (#315)", () => {
+  const named = [{ at: new Date(2026, 11, 10, 14, 0, 0), value: 40, share: 0.25 }];
+  const props = { title: "Queries per second", unit: "queries", points: named, yMax: 80, status: "live" as const, intervalSeconds: 1 };
+
+  test("shareLabel gives the legend a second key and replaces \"overprint\" everywhere", async () => {
+    const { container } = render(<LiveChart {...props} shareLabel="blocked" />);
+    expect([...container.querySelectorAll(".rt-chart__key")].map((k) => k.textContent)).toEqual(["queries", "blocked"]);
+    expect(container.querySelector(".rt-chart__readout")!.textContent).toMatch(/, 25% blocked$/);
+    fireEvent.click(screen.getByRole("button", { name: "Show as table" }));
+    expect(screen.getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Time", "queries", "blocked"]);
+    expect(container.textContent!.toLowerCase()).not.toContain("overprint");
+    await expectNoA11yViolations(container);
+  });
+
+  test("without it nothing changes", () => {
+    const { container } = render(<LiveChart {...props} />);
+    expect(container.querySelectorAll(".rt-chart__key")).toHaveLength(1);
+    expect(container.querySelector(".rt-chart__readout")!.textContent).toMatch(/, 25% overprint$/);
+  });
+});

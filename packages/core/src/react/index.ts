@@ -13,6 +13,7 @@ export { focusFirstInvalid } from "./field/focus-first-invalid";
 // Form controls (batch 6, plan 3.5, board B23), client.
 export { Checkbox, type CheckboxProps } from "./control/checkbox";
 export { type RadioGroupProps, RadioGroup, type RadioOption } from "./control/radio-group";
+export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./control/segmented-control";
 export { Select, type SelectOption, type SelectProps } from "./control/select";
 export { Switch, type SwitchLook, type SwitchProps } from "./control/switch";
 
@@ -33,7 +34,7 @@ export {
 export { Heartbeat, type HeartbeatProps, type HeartbeatStatus } from "./heartbeat/heartbeat";
 
 // LiveLog (batch 5), client.
-export { type LiveLogProps, LiveLog, type LogEntry, type LogResult } from "./live-log/live-log";
+export { type LiveLogProps, LiveLog, type LogEntry, type LogResult, type LogResultLook, type LogResultStyle, type LogRow } from "./live-log/live-log";
 
 // Panel (Bands, board B21), server-safe.
 export { Panel, type PanelProps } from "./panel/panel";
@@ -42,6 +43,7 @@ export { Panel, type PanelProps } from "./panel/panel";
 export { BottomBar, type BottomBarProps } from "./nav/bottom-bar";
 export { Footer, type FooterLink, type FooterProps } from "./nav/footer";
 export type { NavItem } from "./nav/nav-item";
+export { SegmentedNav, type SegmentedNavProps } from "./nav/segmented-nav";
 export { SiteHeader, type SiteHeaderProps } from "./nav/site-header";
 export { SkipLink, type SkipLinkProps } from "./nav/skip-link";
 // Dialog and ConfirmDialog (batch 8, plan 3.12), client components on Radix.

@@ -9,6 +9,14 @@ A fixed-height list of the newest events in a stream (DNS queries, requests, job
 
 <Canvas of={Stories.Streaming} />
 
+## Any log, not only DNS
+
+The words default to a DNS log's. For anything else, pass `results` (a word and a look for each key: `solid`, `dotted`, `mark` or `failed`), `newLabel` for what a screen reader hears, and `emptyLabel`. The other fixed words have props too: `waitingLabel`, `pauseLabel`, `resumeLabel`, `catchUpLabel`, `retryLabel`, `loadingLabel` and `errorLabel`.
+
+<Canvas of={Stories.Deploys} />
+
+Each row is a `LogRow`: `id`, `at`, `source`, `subject` and `result`. The older `LogEntry`, with `domain` in place of `subject`, still works and goes in 1.0.
+
 ## When to use
 
 - A stream where the latest few events matter more than the history: pass `entries` newest first, with a stable `id` each.
@@ -23,7 +31,7 @@ A fixed-height list of the newest events in a stream (DNS queries, requests, job
 
 - Unstable ids. Rows are matched by `id` between ticks; a new id for the same event re-animates it.
 - Throttling the data yourself. Pass every event; the log updates once per tick and keeps the newest rows.
-- Expecting it to announce every event. It says "N new queries" at most every 10 seconds, and nothing while paused.
+- Expecting it to announce every event. It says "N new queries" (or your `newLabel`) at most every 10 seconds, and nothing while paused.
 
 ## Props
 

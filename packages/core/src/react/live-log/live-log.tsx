@@ -8,8 +8,20 @@ import { useTick, useTickPeriod } from "../internal/use-tick";
 
 export type LogResult = "allowed" | "cached" | "blocked";
 
-export interface LogEntry {
+export interface LogRow {
   /** Unique and stable: rows are matched by id between ticks. */
+  id: string;
+  at: Date | number;
+  /** Where it came from: a device, a service, a branch. */
+  source: string;
+  /** What it was about: a domain, an order, a build. Monospaced. */
+  subject: string;
+  /** "allowed", "cached" or "blocked", or a key of the log's `results`. */
+  result: string;
+}
+
+/** @deprecated Use LogRow, whose `subject` replaces `domain`. Removed in 1.0. */
+export interface LogEntry {
   id: string;
   at: Date | number;
   source: string;
@@ -17,9 +29,24 @@ export interface LogEntry {
   result: LogResult;
 }
 
-export interface LiveLogProps extends Omit<ComponentProps<"div">, "children"> {
+/**
+ * How a result is drawn. solid and dotted: an outline. mark: the two-ink square. failed: the
+ * failure fill with its square, for failures only.
+ */
+export type LogResultLook = "solid" | "dotted" | "mark" | "failed";
+
+export interface LogResultStyle {
+  /** The word shown in the row. */
+  label: string;
+  /** Default "solid". */
+  look?: LogResultLook;
+}
+
+export interface LiveLogProps extends Omit<ComponentProps<"div">, "children" | "results"> {
   /** Newest first. May change faster than the tick; the list updates once per tick. */
-  entries: LogEntry[];
+  entries: readonly (LogRow | LogEntry)[];
+  /** The words and looks of the log's results, by key. Default: the DNS set (Allowed, Cached, Blocked). */
+  results?: Readonly<Record<string, LogResultStyle>>;
   /** Accessible name of the log. */
   label: string;
   /** "error" keeps the frame and shows the error block with Retry; "loading" shows skeleton rows. Default "live". */
@@ -36,9 +63,33 @@ export interface LiveLogProps extends Omit<ComponentProps<"div">, "children"> {
   onPausedChange?: (paused: boolean) => void;
   /** Minimum time between two "N new queries" announcements. Default 10000. */
   announceEveryMs?: number;
+  /** What a screen reader hears when rows arrive. Default "1 new query", "3 new queries". */
+  newLabel?: (count: number) => string;
+  /** The bar while rows wait. Default "Paused. 3 new.", or "Paused while you read. 3 new." */
+  waitingLabel?: (count: number, paused: boolean) => string;
+  /** Default "Pause". */
+  pauseLabel?: string;
+  /** Default "Resume". */
+  resumeLabel?: string;
+  /** Default "Catch up". */
+  catchUpLabel?: string;
+  /** Default "Retry". */
+  retryLabel?: string;
+  /** Said while loading. Default "Loading". */
+  loadingLabel?: string;
 }
 
-const RESULT_WORDS: Record<LogResult, string> = { allowed: "Allowed", cached: "Cached", blocked: "Blocked" };
+type Row = LogRow | LogEntry;
+
+const DNS_RESULTS: Record<string, LogResultStyle> = {
+  allowed: { label: "Allowed" },
+  cached: { label: "Cached", look: "dotted" },
+  blocked: { label: "Blocked", look: "mark" },
+};
+const nodeEnv = (): string | undefined =>
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.NODE_ENV;
+const newQueries = (n: number) => `${n} new ${n === 1 ? "query" : "queries"}`;
+const waitingWords = (n: number, paused: boolean) => `${paused ? "Paused" : "Paused while you read"}. ${n} new.`;
 
 const two = (n: number) => String(n).padStart(2, "0");
 const clock = (at: Date | number) => {
@@ -52,10 +103,10 @@ const noop = () => () => {};
 const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
 
 /** Whether the next window holds exactly the rows (and entry objects) already shown. */
-const sameRows = (next: LogEntry[], shown: LogEntry[]) => next.length === shown.length && next.every((e, i) => e === shown[i]);
+const sameRows = (next: readonly Row[], shown: readonly Row[]) => next.length === shown.length && next.every((e, i) => e === shown[i]);
 
 /** How many entries are newer than the newest one shown. */
-function countNewer(entries: LogEntry[], shown: LogEntry[]): number {
+function countNewer(entries: readonly Row[], shown: readonly Row[]): number {
   if (shown.length === 0) return entries.length;
   const i = entries.findIndex((e) => e.id === shown[0]!.id);
   return i === -1 ? entries.length : i;
@@ -65,10 +116,12 @@ function countNewer(entries: LogEntry[], shown: LogEntry[]): number {
  * Live log (DESIGN.md 3.15, plan 3.16): a `role="log"` frame (aria-live off) around a list of
  * the newest rows, updated once per tick. It freezes while the pointer is over it or focus is
  * inside, and while paused, with a "Paused while you read. 3 new." bar and Catch up. A hidden
- * polite region says "N new queries" at most every 10 seconds. Client component.
+ * polite region says "N new queries" at most every 10 seconds. The words default to a DNS log's;
+ * `results` and the label props fit it to any other. Client component.
  */
 export function LiveLog({
   entries,
+  results = DNS_RESULTS,
   label,
   status = "live",
   errorLabel = "The log stopped updating.",
@@ -78,6 +131,13 @@ export function LiveLog({
   paused: pausedProp,
   onPausedChange,
   announceEveryMs = 10_000,
+  newLabel = newQueries,
+  waitingLabel = waitingWords,
+  pauseLabel = "Pause",
+  resumeLabel = "Resume",
+  catchUpLabel = "Catch up",
+  retryLabel = "Retry",
+  loadingLabel = "Loading",
   className,
   onPointerEnter,
   onPointerLeave,
@@ -99,7 +159,7 @@ export function LiveLog({
   const [focused, setFocused] = useState(false);
   const frozen = paused || hovered || focused;
 
-  const [shown, setShown] = useState<LogEntry[]>(() => entries.slice(0, rows));
+  const [shown, setShown] = useState<readonly Row[]>(() => entries.slice(0, rows));
   const [fresh, setFresh] = useState<ReadonlySet<string>>(() => new Set());
   const [pending, setPending] = useState(0);
   const [spoken, setSpoken] = useState("");
@@ -110,6 +170,10 @@ export function LiveLog({
     if (shown.length > rows) setShown((s) => s.slice(0, rows));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reacts to the cap only
   }, [rows]);
+  const old = entries.some((e) => !("subject" in e));
+  useEffect(() => {
+    if (old && nodeEnv() !== "production") console.warn("riso-tape LiveLog: name each row's text `subject`; `domain` (LogEntry) is deprecated and goes in 1.0.");
+  }, [old]);
   const latest = useRef(entries);
   latest.current = entries;
   const unspoken = useRef(0);
@@ -118,6 +182,8 @@ export function LiveLog({
   const restore = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const everyMs = useRef(announceEveryMs);
   everyMs.current = announceEveryMs;
+  const words = useRef(newLabel);
+  words.current = newLabel;
   useEffect(
     () => () => {
       clearTimeout(trailing.current);
@@ -144,7 +210,7 @@ export function LiveLog({
     lastSpoke.current = Date.now();
     setSpoken("");
     clearTimeout(restore.current);
-    restore.current = setTimeout(() => setSpoken(`${n} new ${n === 1 ? "query" : "queries"}`), 50);
+    restore.current = setTimeout(() => setSpoken(words.current(n)), 50);
   };
 
   // Shows the newest window. Counts every entry newer than the newest row shown, not only the
@@ -176,7 +242,6 @@ export function LiveLog({
   }, [tick]);
 
   const empty = status === "live" && shown.length === 0;
-  const pauseWords = paused ? "Paused" : "Paused while you read";
 
   return (
     // Hover and focus freeze the whole log, bar included, so the pointer or focus can reach
@@ -205,13 +270,11 @@ export function LiveLog({
     >
       <div className="rt-log__bar">
         <Toggle.Root ref={pauseRef} className="rt-log__pause" pressed={paused} onPressedChange={setPaused}>
-          {paused ? "Resume" : "Pause"}
+          {paused ? resumeLabel : pauseLabel}
         </Toggle.Root>
         {frozen && pending > 0 ? (
           <p className="rt-log__waiting">
-            <span>
-              {pauseWords}. {pending} new.
-            </span>
+            <span>{waitingLabel(pending, paused)}</span>
             <Button
               variant="ghost"
               className="rt-log__catch-up"
@@ -222,7 +285,7 @@ export function LiveLog({
                 apply();
               }}
             >
-              Catch up
+              {catchUpLabel}
             </Button>
           </p>
         ) : null}
@@ -239,19 +302,19 @@ export function LiveLog({
             <span>{errorLabel}</span>
             {onRetry ? (
               <Button variant="secondary" onClick={onRetry}>
-                Retry
+                {retryLabel}
               </Button>
             ) : null}
           </div>
         ) : null}
         {status === "loading" ? (
           <div className="rt-log__skeleton" aria-busy="true">
-            <span className="rt-visually-hidden">Loading</span>
+            <span className="rt-visually-hidden">{loadingLabel}</span>
           </div>
         ) : empty ? (
           <p className="rt-log__empty">{emptyLabel}</p>
         ) : (
-          <Rows entries={shown} fresh={fresh} />
+          <Rows entries={shown} results={results} fresh={fresh} />
         )}
       </div>
       <span role="status" className="rt-visually-hidden">
@@ -261,35 +324,37 @@ export function LiveLog({
   );
 }
 
-const Rows = memo(function Rows({ entries, fresh }: { entries: LogEntry[]; fresh: ReadonlySet<string> }): JSX.Element {
+const Rows = memo(function Rows({ entries, results, fresh }: { entries: readonly Row[]; results: Readonly<Record<string, LogResultStyle>>; fresh: ReadonlySet<string> }): JSX.Element {
   return (
     <ul className="rt-log__list">
       {entries.map((e) => (
-        <Row key={e.id} entry={e} fresh={fresh.has(e.id)} />
+        <LogLine key={e.id} entry={e} result={results[e.result] ?? { label: e.result }} fresh={fresh.has(e.id)} />
       ))}
     </ul>
   );
 });
 
-function Row({ entry, fresh }: { entry: LogEntry; fresh: boolean }): JSX.Element {
+function LogLine({ entry, result: { label, look = "solid" }, fresh }: { entry: Row; result: LogResultStyle; fresh: boolean }): JSX.Element {
   const [open, setOpen] = useState(false);
   const hydrated = useHydrated();
   // An invalid date would throw in toISOString and take the whole log down, so the row shows a dash instead.
   const at = new Date(entry.at);
   const valid = !Number.isNaN(at.getTime());
+  const subject = "subject" in entry ? entry.subject : entry.domain;
   return (
     <li className="rt-log__row" data-new={fresh ? "" : undefined} data-open={open ? "" : undefined}>
       <time className="rt-log__time" dateTime={valid ? at.toISOString() : undefined}>
         {hydrated ? (valid ? clock(at) : "--:--:--") : ""}
       </time>
       <span className="rt-log__source">{entry.source}</span>
-      <span className="rt-log__domain">{entry.domain}</span>
+      <span className="rt-log__domain">{subject}</span>
       <button type="button" className="rt-log__domain-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        {entry.domain}
+        {subject}
       </button>
-      <span className="rt-log__result" data-result={entry.result}>
-        {entry.result === "blocked" ? <span className="rt-log__mark" aria-hidden="true" /> : null}
-        {RESULT_WORDS[entry.result]}
+      <span className="rt-log__result" data-result={entry.result} data-look={look}>
+        {look === "mark" ? <span className="rt-log__mark" aria-hidden="true" /> : null}
+        {look === "failed" ? <span className="rt-log__square" aria-hidden="true" /> : null}
+        {label}
       </span>
     </li>
   );

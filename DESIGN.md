@@ -363,6 +363,7 @@ Shared rules:
 | Live log | `Toggle` | |
 | Counter, heartbeat, page states, skeleton | none | |
 | Loading bar | `Progress` | Indeterminate |
+| Segmented nav, segmented control | none, `RadioGroup` | One row of two to five segments (14.8) |
 | Code block, copy button | none | `<pre>` in a focusable region; the copy button is a plain `<button>` (3.19) |
 
 ### 3.2 Button
@@ -429,13 +430,13 @@ Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping 
 
 ### 3.9 Toast
 
-Radix Toast (board B22 and its Bands twin, Picked 2026-12-12). Desktop: top right, 24px inset, 400px wide, newest on top, at most 3 (overflow drops the oldest that is not an error), `F8` to focus, swipe right to dismiss. Phone: bottom, full width less 16px each side, above the bottom bar and the home indicator, swipe down. Every toast has a visible Close button (44px).
+Radix Toast (board B22 and its Bands twin, Picked 2026-12-12). Desktop: top right, 24px inset, 400px wide, newest on top, at most 3 (overflow drops the oldest that is not an error; errors are never dropped, so with three open the stack grows past 3 instead: owner, 2026-12-22, #250), `F8` to focus, swipe right to dismiss. Phone: bottom, full width less 16px each side, above the bottom bar and the home indicator, swipe down. Every toast has a visible Close button (44px).
 
 | Kind | Look | Behaviour |
 |---|---|---|
 | Working | Paper, 2px navy, `4px 4px` blue; the title and a 12px bar (Bands: the band fill) | Stays until it resolves; announced politely |
 | Done | Navy fill, paper text, `4px 4px` pink (Bands: teal fill, navy word, a tick) | 5s, paused while hovered, focused or the window is in the background |
-| Undo | Done plus an Undo button (44px min, 2px paper border, pink underline) | 8s; runs the inverse and shows "Undone" for 3s |
+| Undo | Done plus an Undo button (44px min, 2px paper border, pink underline) | 8s; runs the inverse and shows "Undone" for 3s. If the inverse fails, an Error toast says "Couldn't undo that." with a Retry that runs it again (#299) |
 | Error | Look B (default): paper with a red head strip holding a triangle and "Failed", the sentence, the reason and a Retry button, `4px 4px` blue (Bands: a panel with a coral head and the two-layer shadow, Retry the ultraviolet primary). Opt-in A: the whole toast red with a navy shadow (Bands: coral). Opt-in C: Overprint navy like Done with a red "Failed" chip and red shadow; Bands a paper toast with a tilted coral "Failed" sticker | Never times out; leaves on Retry or Close; announced assertively without taking focus |
 
 Retry turns the same toast into Working ("Retrying", with the bar), then Done, or back to the error if it fails again. Working turns into Done in place under one toast id: the surface changes in 140ms and the live region announces once ("Done. Loop saved."). Never stack both. Radix renders every toast with `role="status"` and announces foreground toasts (errors) assertively and background toasts politely; that is the behaviour `role="alert"` stood for here. Reduced motion: toasts appear in place, no slide or tilt, and the Working bar is still.
@@ -458,9 +459,9 @@ Phone: a bottom sheet from the Search slot, 85dvh tracking `visualViewport`. The
 
 ### 3.12 Navigation
 
-Desktop header: wordmark left (22px 800, no underline), links right (18px, 28px gap), Search button at the far right with its key hint. Skip link is the first tab stop.
+Desktop header: wordmark left (22px 800, no underline), links right (18px, 28px gap), Search button at the far right with its key hint. Skip link is the first tab stop. A second group (#312), such as a segmented nav, may sit between the wordmark and the links; it has its own accessible name and stays at every width.
 
-Phone bottom bar: fixed, paper, 3px blue top rule, 64px plus safe area, 5 equal slots at least 64px wide: four destinations plus Search or More, never six. Each slot has a 24px glyph over a 14px 700 label; labels always show. Current: label 800, filled navy glyph, a 5px pink bar across the top of the slot, `aria-current="page"`. A shifts the glyph 2px down on a sunk-paper background. F is a 3px inset ring. The bar stays visible while scrolling and hides only while the keyboard is up (visual viewport drops more than 150px). Pages add bottom padding equal to the bar. The phone header is the wordmark only. One primary `<nav>` is in the accessibility tree per breakpoint.
+Phone bottom bar: fixed, paper, 3px blue top rule, 64px plus safe area, 5 equal slots at least 64px wide: four destinations plus Search or More, never six. Each slot has a 24px glyph over a 14px 700 label; labels always show. Current: label 800, filled navy glyph, a 5px pink bar across the top of the slot, `aria-current="page"`. A shifts the glyph 2px down on a sunk-paper background. F is a 3px inset ring. The bar stays visible while scrolling and hides only while the keyboard is up (visual viewport drops more than 150px). Pages add bottom padding equal to the bar. The phone header is the wordmark only, plus the second group when there is one. A site without a bottom bar may keep the links instead, stacked in a row of their own under it (#312). One primary `<nav>` is in the accessibility tree per breakpoint.
 
 ### 3.13 Table
 
@@ -470,7 +471,7 @@ Phone (600px and below): each row is a stacked record (2px border, 12px padding,
 
 ### 3.14 Live chart
 
-2px navy frame, plot 240px high (on a dashboard at lg and up it grows to fill the row beside the log, up to 520px, proposed), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
+2px navy frame, plot 240px high (on a dashboard at lg and up it grows to fill the row beside the log, up to 520px, proposed), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. When the caller names the share, the legend shows a second key for it and the readout, tooltips and table use that word (#315). 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
 
 A missing report is a gap, never zero and never interpolated: full-height ghost with a 2px dotted deep outline and 30% blue dither fill, shown as "No report" in the table view. A real zero is a 2px bar. Three gaps in a row set the Stale badge.
 
@@ -480,7 +481,7 @@ Phone: 24 bars, 200px high, bars 10px minimum with a 2px gutter, tap a bar to se
 
 ### 3.15 Live log
 
-A `div role="log"` with `aria-live="off"` wrapping a `ul` (a `ul` cannot take the log role), 2px navy border, fixed height (12 rows of 48px). Row: time (mono 15px, tabular, 72px), source (15px 700, 96px), domain (mono 16px, wraps anywhere), result chip (112px, 16px 800); in a log narrower than its 440px minimum the row takes the phone's two-line form: Allowed is a 2px solid navy border; Cached a 2px dotted deep border; Blocked a 24px blue square with a 12px pink square overprinted, plus the word. New rows slide in from the top over 420ms; the list keeps the last 12.
+A `div role="log"` with `aria-live="off"` wrapping a `ul` (a `ul` cannot take the log role), 2px navy border, fixed height (12 rows of 48px). Row: time (mono 15px, tabular, 72px), source (15px 700, 96px), domain (mono 16px, wraps anywhere), result chip (112px, 16px 800); in a log narrower than its 440px minimum the row takes the phone's two-line form: Allowed is a 2px solid navy border; Cached a 2px dotted deep border; Blocked a 24px blue square with a 12px pink square overprinted, plus the word. These are the DNS words and marks; a log of anything else names its own results and noun, and each result takes one of the four looks: solid, dotted, the overprinted mark, or failed, a red fill with a navy square (#316). New rows slide in from the top over 420ms; the list keeps the last 12.
 
 Streaming pauses while the pointer is over the list or focus is inside, with a bar "Paused while you read. 3 new." and a "Catch up" button. Pause is a Radix Toggle ("Pause" and "Resume"). Phone: 8 rows, two lines each (time and chip, then subject), min 56px, tap to expand, pause bar sticks above the list. M is "Waiting for the first query" on a dot field.
 
@@ -1065,6 +1066,8 @@ Built (#265): the roles recolour every component, and the rules that differ sit 
 - Likely app-side, built in the consuming app first: a seat search, a candidate card, a winners timeline, an election picker, and the geography trail unless it generalises into a plain breadcrumb.
 
 Every component is drawn with its loading, empty, error and no-data states.
+
+**Built (#312, boards W1 and W1m).** One row of two to five segments in a 3px frame; the current one takes the primary fill and a tick, so it never relies on colour. Two parts share the look: `SegmentedNav` for views with their own page (links, `aria-current="page"`, server-safe) and `SegmentedControl` for how the same content is shown (Radix RadioGroup, arrow keys choose). Both take their name from a visible label, which `labelHidden` hides from sight only. ShapeMap and SourceLine are still to build (#270).
 
 **Built (#267, G6).** `Swatch`: a 16px key, a 14px square with a 2px radius and a 1px border in the theme's strong border ink, filled with a slot's ink solid or under a screen, or with Other's dots; it draws its own screen, needs no PatternDefs, and is decorative (the word beside it names the group). `Legend`: a list of swatches and words, 15px, in a row that wraps (8px by 16px gaps). `PatternDefs`: one hidden, zero-size SVG with, for each slot, a hatch at 45°, a back hatch at 135°, a cross and a dot screen, and Other, each on raised paper; marks take `screenFill(slot, screen, prefix)` as their `style.fill`. The screens' numbers come from the `pattern` tokens (a test ties them), their inks from `color.*.data`, and their paper and Other's dots from the Gazette raised and carbon primitives, the data layer's own paper and ink in every theme (14.3). Legend and PatternDefs are server-safe; Swatch is a client component, for the `useId` behind its screen's id. All three work in every theme.
 

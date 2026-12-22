@@ -71,7 +71,7 @@ Old Storybook deep links at the root (`/?path=/docs/...`, `/iframe.html`) redire
    - `/gazette/`: a results page on made-up data (legend, swatches, table, chart).
 4. **"See the code"** toggle under the screen: its imports and JSX, with a copy button.
 5. **Getting started:** three steps (install, import the CSS in order, use a component), each copyable, plus the line to turn on this route's theme.
-6. **Footer:** links, the package version shown, the licence.
+6. **Footer:** links (npm shows the version), the licence. No version number: production builds from the promotion push, before the release is out (#320).
 
 Rough shape (each route):
 
@@ -80,7 +80,7 @@ Rough shape (each route):
 ┌ cassette hero: name, one line, npm install [copy] ┐
 ├ this theme's showcase screen        [See the code] ┤
 ├ Getting started: 1 install  2 CSS  3 component     ┤
-└ footer: links, version, licence ───────────────────┘
+└ footer: links, licence ────────────────────────────┘
 ```
 
 ### Build
@@ -99,6 +99,7 @@ Rough shape (each route):
 
 - **Tarball:** in local work `apps/site` uses the workspace package. `scripts/build-site.sh` builds core, runs `npm pack`, and installs that tarball into `apps/site` before `next build`, so the production site runs on exactly what users install.
 - **Missing pieces:** the screens use only what ships today. The Bands screen's sticker comes from `CallToAction`'s own look. The Gazette screen uses `Legend`, `Swatch`, `DataTable` and `LiveChart`; the share bar is added when #268 ships it, not built in the site.
+- **Header:** since #312 the site uses `SiteHeader` with a `SegmentedNav` and `phoneLinks="stacked"`; nothing in it is hand-built.
 - **Redirects:** only Storybook's own root entry points redirect to `/storybook/`: `/?path=...` (matched on the `path` query) and `/iframe.html`, `/index.json`. `/type/`, `/grounds/`, `/playground/` and `/` itself are untouched. The Storybook story checks run against `/storybook/`.
 - **Docs link** goes to the repo README's "Use it today" section until #175's docs exist. **"See the code"** shows the screen's source file (imports plus JSX); screens are kept short enough for that.
 - **Canvas gate:** the skeleton and the Storybook move (step 2) change no look, so they may start before the board is approved; the hero and screens (step 3) wait for the owner's opinion.

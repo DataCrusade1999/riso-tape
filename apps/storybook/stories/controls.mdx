@@ -3,11 +3,13 @@ import * as Stories from "./controls.stories";
 
 <Meta of={Stories} />
 
-# Checkbox, RadioGroup and Switch
+# Checkbox, RadioGroup, SegmentedControl and Switch
 
-`DESIGN.md` 3.5 and 13.4, board B23 and its Bands twin (Picked 2026-12-12). All three are Radix underneath and are client components.
+`DESIGN.md` 3.5 and 13.4, board B23 and its Bands twin (Picked 2026-12-12). All are Radix underneath and are client components.
 
 <Canvas of={Stories.Checkboxes} />
+
+<Canvas of={Stories.SegmentedControls} />
 
 <Canvas of={Stories.Switches} />
 
@@ -15,6 +17,7 @@ import * as Stories from "./controls.stories";
 
 - **Checkbox** for choices applied on submit, alone or as a list where several can be on. `checked="indeterminate"` for a parent of a partly picked list.
 - **RadioGroup** for one choice from a short list (up to about six options) that should all be visible. Each option can carry its own `helper`.
+- **SegmentedControl** for two to five short options that change how the same content is shown, such as Votes, Seats or Change. For views with their own page, use `SegmentedNav`.
 - **Switch** for a setting that acts at once. It never waits for a Save button. Return a promise from `onCheckedChange` and the switch waits: it shows a dither in the knob, sets `aria-busy`, and flips only when the promise resolves. A rejection leaves it unchanged and calls `onError`, where you show an error toast.
 
 ## Looks

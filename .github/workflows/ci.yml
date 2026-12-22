@@ -36,6 +36,9 @@ jobs:
       - run: npm ci -w packages/core --include-workspace-root --ignore-scripts
       - run: npm run check
       - run: npm test -w apps/site
+      - name: Say what else this job checked
+        run: |
+          echo "Also checked here, before the tests: the package build, the contrast gate, the CSS variables, and the published files (publint, attw)." >> "$GITHUB_STEP_SUMMARY"
       # Every action pinned by full SHA and from an allowed owner (#149).
       - run: node --test ".github/scripts/*.test.mjs"
       - run: node .github/scripts/check-actions.mjs

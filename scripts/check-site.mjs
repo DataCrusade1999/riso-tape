@@ -34,6 +34,12 @@ for (const { path, theme } of PAGES) {
   if (found !== theme) problems.push(`${path}: <html> data-theme is ${found ?? "absent"}, expected ${theme ?? "absent"}`);
 }
 
+// The packed package says 0.1.0 until the release workflow stamps it, so a theme page must not print it (#320).
+for (const { path, theme } of PAGES) {
+  if (theme === undefined || !existsSync(join(root, path))) continue;
+  if (/\b0\.1\.0\b/.test(readFileSync(join(root, path), "utf8"))) problems.push(`${path}: prints the unstamped version 0.1.0`);
+}
+
 // Each theme page links its own favicon.
 for (const { path, theme } of PAGES) {
   if (theme === undefined || !existsSync(join(root, path))) continue;

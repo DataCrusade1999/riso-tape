@@ -24,12 +24,12 @@ for (const path of PAGES) {
 
       // The tabs that are not current print in the text ink, not the ground's link ink.
       const ink = (loc: ReturnType<typeof page.locator>) => loc.evaluate((el) => getComputedStyle(el).color);
-      const text = await ink(page.locator(".site-themes__label"));
-      for (const tab of await page.locator(".site-seg__tab:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
+      const text = await ink(page.locator(".rt-segmented__label").first());
+      for (const tab of await page.locator(".rt-segmented__segment:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
 
       // Wordmark, tab group and link row sit in three rows, one under the other.
       const y = async (loc: ReturnType<typeof page.locator>) => (await loc.first().boundingBox())!.y;
-      const wordmark = await y(page.locator(".rt-site-header__wordmark"));
+      const wordmark = await y(page.getByRole("banner").getByRole("link", { name: "riso-tape", exact: true }));
       const themes = await y(page.getByRole("navigation", { name: "Theme" }));
       const links = await y(page.getByRole("navigation", { name: "Primary" }));
       expect(themes).toBeGreaterThan(wordmark);

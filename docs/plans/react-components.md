@@ -440,7 +440,7 @@ interface ToastProviderProps { children: ReactNode; max?: 3; }          // wraps
 interface ToastApi {
   working(opts: { title: string; id?: string }): string;                              // returns id, no auto-dismiss
   done(id: string, opts: { title: string; undo?: { label?: string; run: () => void | Promise<void> } }): void;  // in-place transition
-  show(opts: { kind: "done" | "error"; title: string; description?: string; retry?: () => void; undo?: UndoOpts; id?: string }): string;
+  show(opts: { kind: "done" | "error"; title: string; description?: string; retry?: () => void; undo?: UndoOpts; id?: string }): string;       // UndoOpts adds onError?(error); a failed undo shows an error toast with Retry (#299)
   dismiss(id: string): void;
 }
 function useToast(): ToastApi;
@@ -450,7 +450,7 @@ function useToast(): ToastApi;
 - Kinds: Working (paper, 2px navy, blue shadow, "Working" and a 12px dither bar, `role="status"` semantics through Radix `type="background"`, no auto-dismiss, `duration: Infinity`). Done (navy fill, paper text, pink `4px 4px` shadow, 5s since board B22; pauses on hover, focus and window blur. From recall of the Radix source, not confirmed in this review, the viewport already pauses on pointer, focus and window blur, so no extra listener is planned; the fake-timer test with a dispatched window `blur` decides it, and a `window` blur and focus listener that calls the Radix pause and resume is the stated fallback). Undo (8s; runs `undo.run`, then shows an "Undone" done toast for 3s). Error (red fill, navy text, 2px navy border, navy shadow, Retry action; `type="foreground"`, never auto-dismisses). Correction to the first draft: Radix does not put `role="alert"` on foreground toasts. Its source renders every toast with `role="status"` and sets the announce region to `aria-live="assertive"` for foreground and `"polite"` for background, deliberately avoiding `role="alert"` to prevent screen reader stuttering. That is the same user-visible behaviour as the spec's `role="alert"`; do not override it, and note the wording difference in the spec when the component ships.
 - Working to Done in place under one id: the store keeps one entry per id and flips `kind`. The component animates bar collapse 80ms then surface change 140ms (CSS keyed on `data-kind` via a short two-step: set `data-phase="collapsing"` for 80ms, then change kind). Announce once: Radix re-announces when content changes only if the toast re-mounts; therefore the provider also renders one visually hidden `<div role="status" aria-live="polite">` that receives "Done. Loop saved." exactly once, (assertive when the working toast resolves to an error, since the Root's `type` is fixed at mount as `background`). Radix announces a toast only once, from a short-lived announce element rendered when the toast mounts, so a kind flip on a mounted Root does not repeat the announcement. Changing `duration` on the mounted Root is expected to restart its timer (Working stays, Done 5000; Radix skips `Infinity` without clearing a running timer, so the built Toast uses the longest setTimeout delay for "stays"); this is from recall of the Radix source, so the fake-timer test asserts it, and remounting the Root under a new `key` is the fallback. Verify this combination with a screen reader pass before calling the component done; it is the highest risk item in the toast.
 - Never stack both: the store enforces one entry per id; creating `done` with a working id replaces it.
-- Placement (board B22 moved it, 2026-12-12): top right, 24px inset, 400px, newest on top, max 3 stacked (oldest dismissed on overflow; error toasts are not auto-evicted, so overflow evicts the oldest non-error). `F8` hotkey is the Radix viewport default; label "Notifications (F8)". Swipe right to dismiss on desktop. Phone: bottom, full width minus 16px each side, above the bottom bar (`bottom: calc(var(--rt-layout-bottom-bar) + 24px + env(safe-area-inset-bottom))` when the bar exists, driven by a `data-bottom-bar` attribute on `<body>` set by `BottomBar`), swipe down. Every gesture has a visible Close button.
+- Placement (board B22 moved it, 2026-12-12): top right, 24px inset, 400px, newest on top, max 3 stacked (oldest dismissed on overflow; error toasts are not auto-evicted, so overflow evicts the oldest non-error, and the stack passes three when only errors are left: owner, 2026-12-22, #250). `F8` hotkey is the Radix viewport default; label "Notifications (F8)". Swipe right to dismiss on desktop. Phone: bottom, full width minus 16px each side, above the bottom bar (`bottom: calc(var(--rt-layout-bottom-bar) + 24px + env(safe-area-inset-bottom))` when the bar exists, driven by a `data-bottom-bar` attribute on `<body>` set by `BottomBar`), swipe down. Every gesture has a visible Close button.
 - Reduced motion: no slide, appear and disappear instantly; working bar is a static dither.
 - z-index 60 from the token. Hover effects in hover media only.
 
@@ -547,6 +547,7 @@ interface LiveChartProps {
   points: ChartPoint[];                      // newest last; the component renders the last N (40 desktop, 24 phone)
   yMax: number;                              // fixed Y scale per chart
   unit: string;                              // "queries", used in text
+  shareLabel?: string;                       // "blocked": names the share in the legend, readout, tooltips and table (#315)
   title: string;                             // accessible name base
   status: "live" | "paused" | "stale" | "error" | "loading" | "empty";
   pausedSince?: string;
@@ -570,14 +571,18 @@ function deriveStatus(points: ChartPoint[], opts: { paused?: boolean; staleAfter
 ### 3.16 LiveLog
 
 ```ts
-interface LogEntry { id: string; at: Date | number; source: string; domain: string; result: "allowed" | "cached" | "blocked" }
+// #316: LogRow takes any log. LogEntry (`domain` for `subject`, the three DNS results) is deprecated and goes in 1.0.
+interface LogRow { id: string; at: Date | number; source: string; subject: string; result: string }
+interface LogResultStyle { label: string; look?: "solid" | "dotted" | "mark" | "failed" }
 interface LiveLogProps {
-  entries: LogEntry[];                       // newest first; may arrive faster than the tick
+  entries: readonly (LogRow | LogEntry)[];   // newest first; may arrive faster than the tick
   label: string;                             // accessible name
   status?: "live" | "paused" | "empty" | "error";
   onRetry?: () => void;
   maxRows?: number;                          // 12 desktop, 8 phone by default
   emptyLabel?: string;                       // "Waiting for the first query"
+  results?: Record<string, LogResultStyle>;  // default: the DNS words
+  newLabel?: (n: number) => string;          // "3 new queries"; the other fixed words have props too
   paused?: boolean; onPausedChange?: (p: boolean) => void;   // controlled pause (Toggle)
 }
 ```
@@ -671,9 +676,11 @@ interface OfflineBarProps { since: string /* "14:02" */; }       // persistent s
 ### 3.21 SiteHeader, BottomBar, Footer, SkipLink
 
 ```ts
-interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean }
+interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean; external?: boolean }
 // SiteHeader and Footer are server-safe: no function props, so a Server Component can render them.
-interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */ }
+interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ }
+// Server-safe: links in one row of segments; the current one is filled and ticked.
+interface SegmentedNavProps { label: string; labelHidden?: boolean; items: NavItem[]; linkComponent?: ElementType }
 // BottomBar is a client component (visualViewport, keyboard hide); it takes data and a component reference, never a render function.
 interface BottomBarProps { items: NavItem[] /* four destinations */; search?: { onOpen: () => void }; more?: ReactNode /* Dialog sheet content */; linkComponent?: ElementType }   // max five slots
 interface FooterProps { wordmark: ReactNode; links: { label: string; href: string; external?: boolean }[] }
