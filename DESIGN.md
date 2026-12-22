@@ -803,7 +803,7 @@ Decided 2026-12-23 (owner):
 3. A board gets a twin in another theme only when the component ships there and looks different (#280).
 4. Tilt Prism and the melted Climate Crisis start at 56px; the other display-face minimums are confirmed (board B31, #104).
 5. The Bands twins of B3, B4, B9b, B9c, B14 and B15 are not picked and will not be redrawn (#206).
-6. Gazette's boards with real-world data (G1, G5 to G9) stay on the private canvas, with no public copies (#274). Its public pictures are Storybook, the playground, and boards N7, N9, W1 and W3.
+6. Gazette's boards G1 and G5 to G9 are in the public copy as they are, with the real 2024 election results they were drawn on (#274). Stories, the site and the playground keep made-up data.
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
@@ -1007,7 +1007,7 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 
 Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
 
-Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. Its dark form is 14.10.
+Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards G1 and G5 to G9 are in `design/canvas/`, drawn on the real 2024 election results; its experiments stay on the private canvas. Its dark form is 14.10.
 
 ### 14.1 Palette and roles
 
@@ -1197,7 +1197,7 @@ Every component is drawn with its loading, empty, error and no-data states.
 - **Frame:** a `figure` named by its title, then the chart, a note, and "Show as table", a `Disclosure` in its link look. Loading is a skeleton at the chart's height, an error sits over the last data, and a missing number is said, never drawn as zero.
 - **One tab stop** for ShareBar, TimeSeries and ShapeMap: arrows, Home and End move, Escape closes, Enter picks. Only what the keys reach is announced.
 - **Narrow form**, by the frame's own width (under 400px), not the screen's: ShareBar moves its labels into a key and its sides over the bar, TimeSeries thins its dates and names its lines in the key alone, ShapeMap gives its place to a ranked list.
-- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; a number that needs more goes under its bar.
+- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; when a number needs more, every row puts its number under its bar.
 - **Not about groups:** `plain` and `plain-2` are the theme's own two chart inks (press blue and graphite in Gazette).
 - **Dark grounds:** every mark and key has a 1px edge in the theme's light ink, because the darkest inks come close to a dark panel.
 - **Geography:** ShapeMap takes SVG paths. It bundles no outlines.
