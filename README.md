@@ -180,7 +180,7 @@ import { Page, Section } from "@datacrusade1999/riso-tape/react";
 
 ### Upgrading and questions
 
-Versions follow semver from the commit history; each [release](https://github.com/DataCrusade1999/riso-tape/releases) lists its changes, with a "Migration notes" section when something breaks ([docs/versioning.md](docs/versioning.md)). Questions and ideas go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions), bugs to [Issues](https://github.com/DataCrusade1999/riso-tape/issues).
+Versions follow semver from the commit history; each [release](https://github.com/DataCrusade1999/riso-tape/releases) lists its changes, with a "Migration notes" section when something breaks ([docs/versioning.md](docs/versioning.md)). Questions, ideas and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
 ### Browser support
 

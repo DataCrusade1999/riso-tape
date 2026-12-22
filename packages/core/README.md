@@ -55,7 +55,7 @@ Load the stylesheet once, after the tokens (and after `grounds.css` if you use g
 import { Button, Page, Section } from "@datacrusade1999/riso-tape/react";
 ```
 
-With Tailwind v4, Next.js or Vite, see the [setup guides in the repo README](https://github.com/DataCrusade1999/riso-tape#use-it-today). Every component has a docs page at <https://riso-tape.ashutosh-pandey.is-a.dev/>.
+With Tailwind v4, Next.js or Vite, see the [setup guides in the repo README](https://github.com/DataCrusade1999/riso-tape#use-it-today). Every component has a docs page in the Storybook on <https://riso-tape.ashutosh-pandey.is-a.dev/>.
 
 ### Themes and grounds
 
