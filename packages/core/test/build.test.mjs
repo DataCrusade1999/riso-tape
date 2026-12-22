@@ -188,6 +188,18 @@ describe("no unresolved aliases", () => {
 describe("css/page.css", () => {
   const root = postcss.parse(pageCss);
 
+  // Without the order, riso-tape's layer comes before Tailwind's base and Preflight sets the page's face.
+  it.each(["README.md", "packages/core/README.md"])("%s declares the layer order in every block that imports it with Tailwind", (file) => {
+    const doc = readFileSync(join(PKG, "..", "..", file), "utf8");
+    const blocks = [...doc.matchAll(/```css\r?\n([\s\S]*?)```/g)].map((m) => m[1]).filter((b) => b.includes("css/page.css") && b.includes('"tailwindcss"'));
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const b of blocks) {
+      const order = b.indexOf("@layer theme, base, riso-tape, components, utilities;");
+      expect(order).toBeGreaterThanOrEqual(0);
+      expect(order).toBeLessThan(b.indexOf("@import"));
+    }
+  });
+
   it("is exported", () => {
     const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
     expect(pkg.exports["./css/page.css"]).toBe("./dist/css/page.css");

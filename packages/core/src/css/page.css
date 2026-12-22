@@ -1,6 +1,7 @@
 /* The page itself, opt-in: paper, ink, the text face and no browser margin, from the active theme's
    roles. Needs css/tokens.css. It sits in the riso-tape layer, so a data-rt-ground on <body> and your
-   own unlayered CSS win. */
+   own unlayered CSS win. With Tailwind v4, declare
+   `@layer theme, base, riso-tape, components, utilities;` first, or Preflight sets the face. */
 @layer riso-tape.page {
   html {
     background-color: var(--rt-color-surface-page);

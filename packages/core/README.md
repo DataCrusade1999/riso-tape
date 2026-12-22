@@ -25,6 +25,9 @@ Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questio
 ## Use
 
 ```css
+/* The layer order first, so Tailwind's base styles don't override riso-tape's */
+@layer theme, base, riso-tape, components, utilities;
+
 /* Bricolage Grotesque plus the one display face the page uses */
 @import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";

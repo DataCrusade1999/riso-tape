@@ -55,6 +55,9 @@ npm install @datacrusade1999/riso-tape
 ```
 
 ```css
+/* The layer order first, so Tailwind's base styles don't override riso-tape's */
+@layer theme, base, riso-tape, components, utilities;
+
 /* The faces, self-hosted: Bricolage Grotesque plus the page's one display face */
 @import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
