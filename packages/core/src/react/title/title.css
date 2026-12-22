@@ -1,0 +1,100 @@
+/* Title (DESIGN.md 2.5 and 2.6, board B26): the words over hidden copies of themselves in a second
+   ink, moved down and right. The copies blend with whatever ground is behind them. */
+@layer riso-tape.components {
+  .rt-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
+    font-family: var(--rt-font-family-text);
+    font-size: clamp(52px, 8vw, 112px);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 0.9;
+    overflow-wrap: break-word;
+  }
+
+  .rt-title[data-size="name"] {
+    font-size: clamp(52px, 10vw, 150px);
+  }
+
+  .rt-title[data-size="heading"] {
+    font-size: clamp(40px, 6vw, 56px);
+    line-height: 1;
+  }
+
+  .rt-title > * {
+    grid-area: 1 / 1;
+  }
+
+  .rt-title__text {
+    position: relative;
+  }
+
+  .rt-title__ghost {
+    color: var(--rt-ink-pink);
+    mix-blend-mode: var(--_title-blend, var(--rt-ground-blend, multiply));
+    transform: translate(0.062em, 0.045em);
+    user-select: none;
+  }
+
+  .rt-title__ghost[data-layer="2"] {
+    transform: translate(0.124em, 0.09em);
+  }
+
+  .rt-title[data-look="layered"] > .rt-title__ghost[data-layer="1"] {
+    color: var(--rt-ink-blue);
+  }
+
+  .rt-title[data-look="bright"] {
+    color: var(--_title-bright, var(--rt-ink-blue));
+  }
+
+  :where([data-theme="bands"]) .rt-title__ghost {
+    color: var(--_title-ghost, var(--rt-band-bubblegum));
+  }
+
+  :where([data-theme="bands"]) .rt-title[data-look="bright"] {
+    color: var(--_title-bright, var(--rt-band-ultraviolet));
+  }
+
+  :where([data-theme="bands"]) .rt-title[data-look="layered"] > .rt-title__ghost[data-layer="1"] {
+    color: var(--rt-band-gold);
+  }
+
+  :where([data-theme="bands"]) .rt-title[data-look="layered"] > .rt-title__ghost[data-layer="2"] {
+    color: var(--rt-band-coral);
+  }
+
+  /* Gazette prints its masthead in one ink; "layered" adds its one pink. */
+  :where([data-theme="gazette"]) .rt-title:not([data-look="bright"]) {
+    font-family: var(--rt-font-family-grenze-gotisch);
+    font-stretch: 100%;
+    line-height: 0.95;
+  }
+
+  :where([data-theme="gazette"]) .rt-title[data-look="bright"] {
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
+  }
+
+  :where([data-theme="gazette"]) .rt-title:not([data-look="layered"]) > .rt-title__ghost,
+  :where([data-theme="gazette"]) .rt-title > .rt-title__ghost[data-layer="2"] {
+    display: none;
+  }
+
+  :where([data-theme="gazette"]) .rt-title[data-look="layered"] > .rt-title__ghost[data-layer="1"] {
+    color: var(--rt-ink-pink);
+  }
+
+  /* Two attributes: it has to win over Gazette's own face. */
+  .rt-title[data-face="display"][data-size] {
+    font-family: var(--rt-display-font, var(--rt-font-family-text));
+    font-stretch: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .rt-title__ghost {
+      display: none;
+    }
+  }
+}

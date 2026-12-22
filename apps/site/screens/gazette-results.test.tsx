@@ -50,7 +50,7 @@ describe("GazetteResults", () => {
 describe("the Gazette page", () => {
   it("shows its own screen's source", () => {
     render(<GazettePage />);
-    fireEvent.click(screen.getByRole("button", { name: "See the code" }));
+    fireEvent.click(screen.getByText("See the code"));
     expect(within(screen.getByRole("region", { name: "gazette-results.tsx" })).getByText(/export function GazetteResults/)).toBeVisible();
   });
 });

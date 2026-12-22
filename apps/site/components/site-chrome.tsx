@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Cassette, CodeBlock, Footer, Link, Page, SegmentedNav, SiteHeader, SkipLink } from "@datacrusade1999/riso-tape/react";
+import { Cassette, CodeBlock, Footer, Link, Page, SegmentedNav, SiteHeader, SkipLink, Title } from "@datacrusade1999/riso-tape/react";
 import type { SiteTheme } from "../lib/theme-layout";
 import { GettingStarted } from "./getting-started";
 import "./site-chrome.css";
@@ -33,12 +33,9 @@ export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: R
       <Page as="main" id="main">
         <section className="site-hero" aria-labelledby="site-hero-title">
           <div className="site-hero__text">
-            <h1 id="site-hero-title" className="site-hero__title">
-              <span className="site-hero__ghost" aria-hidden="true">
-                riso-tape
-              </span>
-              <span>riso-tape</span>
-            </h1>
+            <Title id="site-hero-title" className="site-hero__title" size="name">
+              riso-tape
+            </Title>
             <p className="site-hero__lead">A design system that prints like a risograph: React components, tokens and grounds in three themes. This site is built from nothing else.</p>
             <CodeBlock code="npm install @datacrusade1999/riso-tape" />
             <div className="site-hero__links">

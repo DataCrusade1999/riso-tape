@@ -1,0 +1,31 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./disclosure.stories";
+
+<Meta of={Stories} />
+
+# Disclosure
+
+A control that opens the block under it (board B27), on the native `details` element. It works without JavaScript, the browser's own find opens it, and it is server-safe.
+
+<Canvas of={Stories.Overprint} />
+
+## When to use
+
+- Detail that most people skip: a code sample, the full error, the answers in a list of questions.
+- `look="row"` (default) is a framed row; stack them for questions. "button" stands alone in a layout; "link" is for inside text.
+- Give several the same `name` and opening one closes the others.
+
+<Canvas of={Stories.Questions} />
+
+## When not to use
+
+- Content everyone needs, or an error someone has to act on: show it.
+- Something that covers the page: use a Dialog.
+
+## Accessibility
+
+- The browser announces the control and whether it is open. Keep `summary` the same in both states.
+- `open` sets how it starts; after that the reader's choice stands. Listen with `onToggle`.
+- The mark changes shape (plus to minus, or a chevron that turns), so the state is never colour alone.
+
+<Controls />

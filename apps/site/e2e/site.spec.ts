@@ -93,7 +93,7 @@ for (const [path, file, name] of [
     await page.goto(path);
     const code = page.getByRole("region", { name: file });
     await expect(code).toBeHidden();
-    await page.getByRole("button", { name: "See the code" }).click();
+    await page.getByText("See the code").click();
     await expect(code).toContainText('from "@datacrusade1999/riso-tape/react"');
     await expect(code).toContainText(`export function ${name}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

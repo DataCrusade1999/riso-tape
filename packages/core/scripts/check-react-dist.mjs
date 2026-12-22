@@ -93,11 +93,14 @@ function leadingDirectives(code) {
   return found.length;
 }
 
+/** The second ink of an out-of-register title (DESIGN.md 2.5): an aria-hidden copy behind the words. */
+const isGhost = (selector) => postcss.list.comma(selector).every((s) => /__ghost(\[[^\]]*\])*$/.test(s));
+
 export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   const errors = [];
   postcss.parse(css).walkDecls((d) => {
     if (colourLiteral(d.value)) errors.push(`styles.css: colour literal in ${d.prop}: ${d.value} (use a --rt-* variable)`);
-    if (d.prop.toLowerCase() === "color") {
+    if (d.prop.toLowerCase() === "color" && !isGhost(d.parent.selector ?? "")) {
       for (const [, name] of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
         if (bannedTextVars.has(name)) errors.push(`styles.css: ${name} is pink or red and never carries text (color: ${d.value})`);
       }

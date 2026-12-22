@@ -120,6 +120,12 @@ describe("checkBuiltCss", () => {
     expect(checkBuiltCss(ok)).toEqual([]);
   });
 
+  test("a misregistration ghost may be pink: it is a hidden copy of the words, not the words", () => {
+    expect(checkBuiltCss('.a .rt-title__ghost[data-layer="1"]{ color: var(--rt-ink-pink); }')).toEqual([]);
+    expect(checkBuiltCss(".rt-title__ghost, .a { color: var(--rt-ink-pink); }")).toHaveLength(1);
+    expect(checkBuiltCss(".rt-title__ghost .a { color: var(--rt-ink-pink); }")).toHaveLength(1);
+  });
+
   test("derives the banned text variables from the tokens", () => {
     const banned = textBannedVars();
     for (const name of ["--rt-ink-pink", "--rt-ink-red", "--rt-color-state-danger", "--rt-color-state-down"]) expect(banned.has(name), name).toBe(true);
