@@ -33,10 +33,10 @@ The local machine is slow, so prefer letting CI run full builds: open the PR int
 
 ## Architecture
 
-Per-area rules live in `.claude/rules/` and load when you touch that area's files: `tokens.md` (tokens, core build, contrast gate, fonts), `react.md` (components, CSS checks, tests, Storybook), `playground.md`, `ci.md` (workflows, rulesets, release), `design.md` (visual rules). Each rule says which check enforces it, or that nothing does.
+Per-area rules live in `.claude/rules/` and load when you touch that area's files: `tokens.md` (tokens, core build, contrast gate, fonts), `react.md` (components, CSS checks, tests, Storybook), `playground.md`, `ci.md` (workflows, rulesets, release), `design.md` (visual rules). A rule names the check that enforces it where one is recorded.
 
 - **Tokens:** `tokens/tokens.json` (W3C DTCG, 2025.10 object forms) is the single source. `packages/core/scripts/build.mjs` (Style Dictionary 5) emits `dist/css/tokens.css` (`--rt-*` vars: light in `:root`, dark, Bands and Gazette in `[data-theme="dark"|"bands"|"gazette"]`), `dist/css/grounds.css` (opt-in grounds, `data-rt-ground="<name>"`), `dist/css/theme.css` (Tailwind v4 `@theme`), `dist/tokens.js` + `.d.ts` and `tokens.json`. A contrast gate (`contrast-pairs.json`) ties the colours to the tables in `DESIGN.md` 2.3, 13.1, 14.1 and 14.3.
-- **Fonts:** `scripts/build-fonts.mjs` self-hosts each face from Fontsource as `dist/css/fonts/<face>.css`.
+- **Fonts:** `packages/core/scripts/build-fonts.mjs` self-hosts each face from Fontsource as `dist/css/fonts/<face>.css`.
 - **React** (`./react` export, `packages/core/src/react`, plan in `docs/plans/react-components.md`): tsdown build; components import no CSS, and all component CSS is concatenated into `dist/react/styles.css`, plain CSS on `--rt-*` variables only, checked by `check-css-vars.mjs` and `check-react-dist.mjs` (which also holds the browser floor).
 - **Three** (`./three` and `./three/support` exports, `packages/core/src/three`): optional three.js building blocks (`RisoMaterial`, the `canRender3D` gate), three as an optional peer dependency; tsdown build, and `check-three-dist.mjs` fails if anything outside `dist/three` imports three or `support.js` imports anything. Finished 3D objects belong to the consuming app (`DESIGN.md` 4.1, 10.1).
 - **Playground** (`playground/`, the R3F prototype, not a workspace): lazy 3D on desktop with WebGL only, SVG fallbacks elsewhere. It consumes `RisoMaterial` from the built `./three` export; its Cassette, Reels and scene are example code.

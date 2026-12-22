@@ -6,6 +6,7 @@ paths:
   - "**/*.html"
   - "**/*.svg"
   - site/**
+  - apps/site/**
   - apps/storybook/**
   - packages/core/src/react/**
   - playground/src/**

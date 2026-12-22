@@ -161,7 +161,8 @@ First gate once more, on everything step 3 let through, now that the bots are do
    - `gh release view vX.Y.Z --json url,assets` should list `datacrusade1999-riso-tape-X.Y.Z.tgz` and the matching `.sigstore.json`.
    - Download the tarball into the session scratchpad, not the repo, and run `gh attestation verify <tgz> -R DataCrusade1999/riso-tape` (the build provenance).
    - The release must be immutable and signed: `gh release verify vX.Y.Z` checks GitHub's release attestation, and `gh release verify-asset vX.Y.Z <tgz>` checks the tarball against it. `gh api repos/{owner}/{repo}/releases/tags/vX.Y.Z --jq .immutable` must print `true`.
-3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). If the tag exists but the release is missing or incomplete, create the missing release for that tag with the same steps the workflow uses: pack from the tagged commit, attest, then `gh release create <tag> --verify-tag`. Don't delete or recreate anything; the tag rules forbid it anyway.
+   - npm only has the version staged at this point: it goes live when the owner approves it with their security key. Report it as staged and awaiting their approval, not as published.
+3. If the release run failed, show the failed log. Re-running is safe: the workflow skips a tag that already exists, so a run that failed before tagging can be re-run as it is (`gh run rerun <id>`). A run that failed after tagging is re-run the same way: the workflow finishes a tag at that commit whose release is missing or still a draft (#32), and retries the npm step. Don't delete or recreate anything; the tag rules forbid it anyway.
 
 ### Issue branch and dependency update
 
