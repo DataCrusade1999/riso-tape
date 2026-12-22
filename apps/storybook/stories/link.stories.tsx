@@ -17,7 +17,8 @@ function LinkStates(): JSX.Element {
         <Link href="#tools" nav>Tools</Link>
       </nav>
       <p style={{ margin: 0, maxInlineSize: "68ch" }}>
-        Inside prose a link keeps the line height: see the <Link href="#notes" inline data-testid="inline">notes</Link> for details.
+        Inside prose a link keeps the line height: see the <Link href="#notes" inline data-testid="inline">notes</Link> for details, or{" "}
+        <Link href="https://example.com" external inline target="_blank" data-testid="inline-external">an example site</Link>.
       </p>
     </div>
   );

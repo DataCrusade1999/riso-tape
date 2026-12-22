@@ -11,6 +11,7 @@
     --_s3: var(--rt-color-shadow-confirm);
     --_s4: var(--rt-color-border-strong);
     --_sticker-bg: var(--rt-color-surface-raised);
+    --_sticker-fg: var(--rt-color-text-primary);
     --_tip-fg: var(--_on-shadow);
     --_shadow-rest: 4px 4px 0 var(--_s1), 8px 8px 0 var(--_s2);
     --_shadow-hover: 6px 6px 0 var(--_s1), 12px 12px 0 var(--_s2);
@@ -44,6 +45,7 @@
     --_s3: var(--rt-band-gold);
     --_s4: var(--rt-band-magenta);
     --_sticker-bg: var(--rt-band-gold);
+    --_sticker-fg: var(--rt-ink-navy);
     --_tip-fg: var(--rt-ink-navy);
     border-radius: var(--rt-radius-lg);
   }
@@ -104,6 +106,7 @@
     --_fill: var(--rt-color-surface-raised);
     --_fg: var(--rt-color-text-disabled);
     --_sticker-bg: var(--rt-color-surface-raised);
+    --_sticker-fg: var(--rt-color-text-primary);
     border-style: var(--rt-border-style-dashed);
     border-color: var(--rt-color-border-disabled);
     box-shadow: none;
@@ -119,10 +122,10 @@
     align-items: center;
     min-block-size: 28px;
     padding: 0 var(--rt-space-8);
-    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--_sticker-fg);
     border-radius: var(--rt-radius-pill);
     background-color: var(--_sticker-bg);
-    color: var(--rt-color-text-primary);
+    color: var(--_sticker-fg);
     font-size: 14px;
     font-weight: 800;
     transform: rotate(9deg);

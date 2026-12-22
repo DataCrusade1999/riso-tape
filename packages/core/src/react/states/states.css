@@ -89,8 +89,14 @@
     margin-block-start: var(--rt-space-8);
   }
 
+  /* Framed and as tall as the button beside it, so the two read as a pair. */
   .rt-error-state__code {
-    padding: var(--rt-space-4) var(--rt-space-8);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--_target);
+    padding: 0 var(--rt-space-12);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-row);
     border-radius: var(--rt-radius-sm);
     background-color: var(--rt-color-surface-sunk);
     font-family: var(--rt-font-family-mono);

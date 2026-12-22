@@ -12,7 +12,7 @@ const GAZETTE = "theme:gazette";
 // Foundations pages, which draw the Overprint primitives on purpose.
 const SKIP = [
   /--bands/,
-  /--dark/,
+  /--(gazette-)?dark/,
   /--sticker$/,
   /^examples-bands-showcase--/,
   /^components-calltoaction--(?!gazette)/,

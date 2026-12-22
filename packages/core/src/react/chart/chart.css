@@ -40,7 +40,7 @@
     position: relative;
     inline-size: 14px;
     block-size: 14px;
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
   }
 
   /* The second key prints exactly what the bars print: the share over the bar's own ink. */
@@ -122,7 +122,7 @@
     block-size: var(--_h);
     overflow: hidden;
     border-radius: var(--rt-component-chart-bar-radius) var(--rt-component-chart-bar-radius) 0 0;
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
   }
 
   .rt-chart__share {
@@ -131,7 +131,7 @@
     inset-inline: 0;
     inset-block-end: 0;
     block-size: var(--_s);
-    background-color: var(--rt-ink-pink);
+    background-color: var(--_data-2, var(--rt-ink-pink));
     mix-blend-mode: var(--_blend);
   }
 
@@ -162,7 +162,7 @@
   }
 
   :where([data-theme="gazette"]) .rt-chart__share {
-    background-color: var(--rt-color-fill-secondary);
+    background-color: var(--_data-2, var(--rt-color-fill-secondary));
     mix-blend-mode: normal;
   }
 

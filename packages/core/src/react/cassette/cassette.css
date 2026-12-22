@@ -5,7 +5,7 @@
   .rt-cassette {
     --_reel: var(--rt-motion-duration-reel-idle);
     --_shell: var(--rt-ink-pink);
-    --_shell-edge: var(--rt-ink-navy);
+    --_shell-edge: var(--_cassette-edge, var(--rt-ink-navy));
     --_paper: var(--rt-paper-base);
     --_screw-edge: var(--rt-ink-navy);
     --_mark: var(--rt-ink-navy);
@@ -101,6 +101,18 @@
     mix-blend-mode: var(--_tape-blend);
   }
 
+  /* Opt-in in Overprint's dark theme (board N2): a night shell edged in paper, with pink tape. In the
+     light it is the default look. */
+  .rt-cassette[data-variant="alt"] {
+    --_shell: var(--_cassette-alt-shell, var(--rt-ink-pink));
+    --_shell-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_screw-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_label-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_window-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_tape: var(--_cassette-alt-tape, var(--rt-ink-blue));
+    --_tape-blend: var(--_cassette-alt-blend, multiply);
+  }
+
   /* Bands (DESIGN.md 13.1, board W2-Cassette-Bands, #304): an ultraviolet shell with a bubblegum
      band and ghost and gold tape. Strokes that sit on the shell are gold (5.32:1; navy is 1.71),
      the rest stay navy on paper. The tape is a flat ink, not multiplied, so gold stays gold. */
@@ -118,19 +130,21 @@
   /* Opt-in: a bubblegum shell, ultraviolet band and tape, navy strokes. */
   :where([data-theme="bands"]) .rt-cassette[data-variant="alt"] {
     --_shell: var(--rt-band-bubblegum);
+    --_shell-edge: var(--_cassette-edge, var(--rt-ink-navy));
     --_screw-edge: var(--rt-ink-navy);
     --_label-edge: var(--rt-ink-navy);
     --_window-edge: var(--rt-ink-navy);
     --_band: var(--rt-band-ultraviolet);
     --_tape: var(--rt-band-ultraviolet);
+    --_tape-blend: normal;
   }
 
   /* Gazette (DESIGN.md 14.1, board W2-Cassette-Gazette, #304): a carbon shell, press-blue band and
      ghost, raised-paper label and window, sunk-paper tape and a carbon name. Raised paper edges
      the label and window, so they read against the carbon (15.42). */
   :where([data-theme="gazette"]) .rt-cassette {
-    --_shell: var(--rt-gazette-carbon);
-    --_shell-edge: var(--rt-gazette-carbon);
+    --_shell: var(--_cassette-shell, var(--rt-gazette-carbon));
+    --_shell-edge: var(--_cassette-edge, var(--rt-gazette-carbon));
     --_paper: var(--rt-gazette-raised);
     --_screw-edge: var(--rt-gazette-carbon);
     --_mark: var(--rt-gazette-carbon);
@@ -150,22 +164,14 @@
   /* Opt-in: a sunk-paper shell in a carbon frame, a carbon window, press-blue tape. */
   :where([data-theme="gazette"]) .rt-cassette[data-variant="alt"] {
     --_shell: var(--rt-gazette-sunk);
+    --_shell-edge: var(--rt-gazette-carbon);
+    --_screw-edge: var(--rt-gazette-carbon);
     --_label-edge: var(--rt-gazette-carbon);
     --_window: var(--rt-gazette-carbon);
     --_window-edge: var(--rt-gazette-carbon);
     --_tape: var(--rt-gazette-press-blue);
-    --_empty: var(--rt-gazette-raised);
-  }
-
-  /* Dark, opt-in (board N2): a night shell edged in paper, with pink tape. */
-  .rt-cassette[data-variant="alt"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
-    --_shell: var(--rt-night-raised);
-    --_shell-edge: var(--rt-paper-base);
-    --_screw-edge: var(--rt-paper-base);
-    --_label-edge: var(--rt-paper-base);
-    --_window-edge: var(--rt-paper-base);
-    --_tape: var(--rt-ink-pink);
     --_tape-blend: normal;
+    --_empty: var(--rt-gazette-raised);
   }
 
   .rt-cassette__reel {

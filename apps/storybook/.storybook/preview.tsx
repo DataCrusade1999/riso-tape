@@ -26,7 +26,7 @@ export default definePreview({
   addons: [addonA11y(), addonDocs()],
   globalTypes: {
     theme: {
-      description: 'Theme (data-theme on <html>): Overprint, the default, its dark theme (DESIGN.md 2.2), Bands (DESIGN.md 13) or Gazette (DESIGN.md 14)',
+      description: 'Theme (data-theme on <html>): Overprint, the default, Bands (DESIGN.md 13) or Gazette (DESIGN.md 14), each with its dark form (2.2, 13.6, 14.10)',
       toolbar: {
         title: "Theme",
         icon: "mirror",
@@ -34,7 +34,9 @@ export default definePreview({
           { value: "overprint", title: "Overprint" },
           { value: "dark", title: "Overprint, dark" },
           { value: "bands", title: "Bands" },
+          { value: "bands-dark", title: "Bands, dark" },
           { value: "gazette", title: "Gazette" },
+          { value: "gazette-dark", title: "Gazette, dark" },
         ],
         dynamicTitle: true,
       },
@@ -73,8 +75,12 @@ export default definePreview({
   decorators: [
     (Story, { globals }) => {
       const root = document.documentElement;
-      if (["dark", "bands", "gazette"].includes(globals.theme)) root.setAttribute("data-theme", globals.theme);
+      // "bands-dark" is data-theme="bands" with data-scheme="dark"; Overprint's dark form is a theme of its own.
+      const [, theme, scheme] = /^(dark|bands|gazette)(?:-(dark))?$/.exec(globals.theme) ?? [];
+      if (theme) root.setAttribute("data-theme", theme);
       else root.removeAttribute("data-theme");
+      if (scheme) root.setAttribute("data-scheme", scheme);
+      else root.removeAttribute("data-scheme");
       if (globals.motion === "reduce") root.setAttribute("data-reduce-motion", "true");
       else root.removeAttribute("data-reduce-motion");
       return globals.ground && globals.ground !== "none" ? (

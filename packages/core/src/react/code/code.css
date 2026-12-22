@@ -44,6 +44,10 @@
     display: none;
   }
 
+  :where([data-theme="bands"]) .rt-code__strip {
+    background-color: transparent;
+  }
+
   :where([data-theme="bands"]) .rt-code__strip > span {
     display: block;
     flex: 1 1 0;
@@ -259,7 +263,7 @@
   }
 
   :where([data-theme="bands"]) .rt-copy__button {
-    --_hover-bar: var(--rt-band-magenta);
+    --_hover-bar: var(--_mark-ink, var(--rt-band-magenta));
   }
 
   :where([data-theme="gazette"]) .rt-copy__button {
@@ -296,7 +300,7 @@
 
   .rt-copy__word {
     grid-area: 1 / 1;
-    text-align: center;
+    text-align: start;
   }
 
   .rt-copy__word[data-active="false"] {

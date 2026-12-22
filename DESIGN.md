@@ -74,6 +74,8 @@ In Overprint there is no green. OK is a solid chip with the word ("On", "Up", "L
 
 ### 2.2 Dark theme (Night stock)
 
+This is Overprint's. Bands and Gazette have dark forms of their own (13.6, 14.10), asked for with `data-scheme="dark"` beside their `data-theme`.
+
 Light is canonical. Dark is Overprint printed on a deep overprint blue: `data-theme="dark"` on `<html>` or on any section, and `data-theme="light"` gives a section of a dark page the light inks back (owner, 2026-12-22, boards N1 to N5). It never turns on by itself; a site that wants to follow the device sets the attribute from a script (`docs/tokens.md`). It is not near-black with one accent. The ground is the blue-times-pink overprint pulled 40% toward navy, a saturated deep blue. Pink is the shadow, ghost and live colour; sky (blue lifted toward paper) replaces deep blue for links. Derivations are in `tokens.json` descriptions so the palette can be regenerated.
 
 What changes besides the roles:
@@ -506,7 +508,7 @@ Heartbeat: an 18px pink dot with 2px navy border, then "Live" or "Paused" and "L
 
 - Empty: dot-field panel with a 2px dotted blue border, a 26px heading saying what is missing, one sentence why, one Primary button that says what to do.
 - Loading: the final layout in skeleton blocks, `aria-busy`, hidden "Loading" status. After 3s "Still loading." After 15s it becomes the error state with Retry. On a slow connection (8s) the line adds "Your connection looks slow."
-- Error: 56px red strip with a triangle glyph, 2px navy border, heading in plain words, what the user can do, Retry (Primary), a link home, a mono error code with "Copy details". 404 uses the same layout without red: "That page is not here." Focus moves to the heading; `role="alert"` once.
+- Error: 56px red strip with a triangle glyph, 2px navy border, heading in plain words, what the user can do, Retry (Primary), a link home, a mono error code in a thin frame, as tall as the "Copy details" button beside it. 404 uses the same layout without red: "That page is not here." Focus moves to the heading; `role="alert"` once.
 - Offline: a persistent sunk-paper bar above the bottom nav: "You are offline. Showing data from 14:02." Live indicators turn to Paused and network actions are disabled with a reason.
 
 Phone (proposed): empty and error states put their one button full width at the bottom of the content, the error code and Copy details sit in the "Details" sheet, and the offline bar sits above the bottom bar.
@@ -529,7 +531,7 @@ Tooltip (proposed): Radix Tooltip. Paper, 2px navy border, 6px radius, `4px 4px`
 
 **Option 2, the inked plate (`variant="alt"`, opt-in).** A solid plate in the darkest ink (navy, navy, carbon) holding the code in paper, a paper caption tab on its top edge and an outlined paper copy button in the top-right corner. Overprint casts the 5px panel shadow (blue), Bands the two-layer bubblegum and ultraviolet shadow, Gazette none.
 
-**CopyButton.** A 2px-framed cap, 44px high (48px coarse); in the block it keeps only a rule on the inline-start side. Words and shapes: Copy (two squares), Copied (a tick), Select (a dashed square). All three words sit in one grid cell, so the width never changes.
+**CopyButton.** A 2px-framed cap, 44px high (48px coarse); in the block it keeps only a rule on the inline-start side. Words and shapes: Copy (two squares), Copied (a tick), Select (a dashed square with closed corners). All three words sit in one grid cell, so the width never changes.
 
 | State | Look |
 |---|---|
@@ -693,7 +695,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 830 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 922 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -752,6 +754,12 @@ Decided 2026-12-22 (owner; boards N1 to N5, #115, #116):
 2. Its Deploy and Delete buttons are look C on N4: a sky fill with a paper edge and a blue shadow, and an outline in red with a red square. Looks A and B follow as opt-ins (#330).
 3. From N2: the pink panel shadow, the pink cassette and the flat pink hover bar are the defaults; the sky shadow, the night cassette and the tint bar are opt-in.
 4. It turns on only where a site asks for it. Following the device is the site's choice, from a script (`docs/tokens.md`).
+
+Decided 2026-12-22 (owner; boards N6 to N9, #333):
+
+1. Bands goes dark on Aurora night and Gazette on night lilac. The other backgrounds on N6 (Ultraviolet night, Berry, Violet blue) and N7 (Mulberry, Deep teal, Carbon) follow as opt-ins (#336).
+2. In dark Gazette, data in the eight inks sits on a light paper sheet; the outlined form on dark follows as an opt-in (#336).
+3. They are asked for with a second attribute, `data-scheme="dark"`, not a new theme name, so everything a site or a component keys on `data-theme="bands"` or `"gazette"` still holds. Overprint keeps `data-theme="dark"`, which shipped first. (Claude's call, open to change before the next release.)
 
 Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good with those", #279). These were the open questions; each keeps its number and is now decided on the default it stated:
 
@@ -903,11 +911,42 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 
 Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="bands"]`, the gated contrast table in 13.1, and `check-css-vars.mjs`'s green check scoped to Overprint (it skips `--rt-band-*` and the bands block). Grounds built (#193). Status badges and panels built (#194): `color.*.state.on-ok` is the word on the OK fill, `component.badge.live-*` and `down-*` alias the state roles so the theme sets them, `shadow.stacked` is the two-layer shadow, and `Panel` takes it under Bands. Built (#195): `CallToAction` with every B18 look (lift the default), the sticker and the B19 run (`state`, `progress`), and `Button`'s band-fill bar under Bands, all drawn as solid band segments (component CSS bans gradients). The Storybook theme switch is built (#196).
 
+### 13.6 Bands after dark (owner, 2026-12-22, boards N6 and N8, #333)
+
+`data-theme="bands" data-scheme="dark"`, on `<html>` or on any section. The band inks stay; the paper under them turns to ultraviolet night: page `#2A0D61`, panels `#3D1785`, wells (charts, fields, code) `#1C0943`. Like every dark form it is on only where a site asks for it, and `data-theme="bands"` on its own turns a section of a dark page back.
+
+- **Aurora night** is the default ground: `data-rt-ground="aurora"` turns to it with the scheme. Its glows (magenta `#701354`, ultraviolet `#4C1B9C`, Nile `#1F3B7C`) are calmer than the board's first draft, because words sit straight on them. The other Bands grounds keep their own colours, so a section with one of them on a dark page also takes `data-theme="bands"`.
+- **Words** are paper, secondary words pale lilac, links gold with a bubblegum hover underline. These two carry words only here.
+- **Buttons:** primary is bubblegum with a navy word and a gold shadow; Deploy is lilac with a paper edge and a bubblegum shadow; Delete is an outline with a coral edge, shadow and triangle. The ghost button (Cancel) has an ultraviolet fill in a dotted lilac edge, solid under the pointer, because bare words sank into the page (owner, 2026-12-22); it still has no shadow.
+- **Panels** keep two layers, bubblegum then lilac; dialogs and the command bar cast one 8px lilac layer. Data prints lilac, then gold. The call to action keeps its coral and teal layers and its gold sticker.
+- **Status** keeps 13.4's fills: teal is OK, coral is failure, each with a navy word and a shape.
+
+| Words | Night | Panel | Well | Magenta glow | Violet glow | Nile glow | Use |
+|---|---|---|---|---|---|---|---|
+| paper | 14.06 | 11.25 | 15.97 | 9.78 | 9.61 | 9.46 | Text |
+| pale lilac | 10.56 | 8.45 | 12.00 | 7.35 | 7.22 | 7.10 | Secondary text |
+| night dim | 7.28 | 5.83 | 8.27 | 5.07 | 4.98 | 4.90 | Disabled words, placeholders |
+| gold | 9.37 | 7.50 | 10.64 | 6.52 | 6.40 | 6.30 | Links |
+
+| Pair | Ratio | Use |
+|---|---|---|
+| navy on lilac fill | 5.65 | Secondary fills, the inked table head |
+| navy on bubblegum fill | 6.48 | Primary fills |
+| lilac on the night panel | 4.65 | Paused and Cached edges, row rules, info |
+| ultraviolet on blush | 6.67 | Non-text: the selected row's bar |
+| lilac on the night well | 6.60 | Non-text: the first data series |
+| gold on the night well (data) | 10.64 | Non-text: the second data series |
+| coral on the night panel | 3.75 | Non-text: the edge and mark of a destructive button |
+| coral on the Nile glow | 3.15 | Non-text: the same edge on Aurora's brightest spot |
+| paper on the magenta row bar | 5.00 | Tracklist row under the pointer |
+| paper on ultraviolet | 7.99 | Ghost buttons |
+| lilac on ultraviolet | 3.30 | Non-text: a ghost button's edge |
+
 ## 14. Gazette theme (owner, 2026-12-13, boards G1 and G5 to G9)
 
 Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
 
-Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. A dark Gazette is not proposed: dark stays unshipped for every theme until it has a board.
+Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. Its dark form is 14.10.
 
 ### 14.1 Palette and roles
 
@@ -1107,3 +1146,27 @@ The same shape as Bands, plus the shared data layer:
 - **Hatches** are SVG patterns, because component CSS bans linear gradients (`check-react-dist.mjs`); dots may stay CSS radial gradients, like the dither.
 - **Browser floor** (Chrome 111, Safari 16.4, Firefox 128): no `text-wrap: balance` for headlines, no `light-dark()`. Component CSS stays in the `riso-tape.components` layer.
 - **Fonts:** the font build ships Latin subsets only today; Gazette needs the Indian script files too (14.4).
+
+### 14.10 Gazette after dark (owner, 2026-12-22, boards N7 and N9, #333)
+
+`data-theme="gazette" data-scheme="dark"`, on `<html>` or on any section. The lilac page turns to night lilac `#30234F`, panels to `#40316A`, wells (charts, fields, code) to `#231939`; carbon and raised paper change places. `data-rt-ground="gazette"` turns with it. It is on only where a site asks for it, and `data-theme="gazette"` on its own turns a section of a dark page back.
+
+- **One blue, lifted:** links, the focus ring and secondary fills are light press blue `#A9CDF8`; the live series is `#6EA3E8`, with its second series in raised paper.
+- **Data sits on a light sheet.** Maroon, indigo and violet are under 2:1 on any dark colour, so a chart, map or share in the eight data inks (14.3) keeps its light paper: give its panel `data-theme="gazette"`, and its inks, labels and outlines are exactly the light ones. Printing them on the dark panel in a raised-paper outline is the opt-in form (#336).
+- **Buttons:** primary is raised paper with a carbon word and a blue shadow; Deploy is light press blue with a paper edge; Delete is an outline with a red edge, shadow and triangle.
+- **Selected row:** lilac with a carbon word and a press-blue bar.
+- Panels stay flat and framed (14.5), and pink stays on the live dot and the current-page marks.
+
+| Words | Night | Panel | Well | Use |
+|---|---|---|---|---|
+| raised paper | 13.02 | 10.33 | 15.17 | Text |
+| sunk paper | 10.67 | 8.46 | 12.43 | Secondary text |
+| night dim | 5.79 | 4.59 | 6.75 | Disabled words, row rules |
+| light press blue | 8.64 | 6.85 | 10.06 | Links, focus ring |
+
+| Pair | Ratio | Use |
+|---|---|---|
+| carbon on light press blue | 10.23 | Secondary fills |
+| live blue on the night well | 6.35 | Non-text: the live data series |
+| red on the night panel | 3.86 | Non-text: the edge and mark of a destructive button |
+| red on night | 4.87 | Non-text: the same edge on the page |

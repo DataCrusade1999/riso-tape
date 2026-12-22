@@ -59,10 +59,10 @@
   }
 
   .rt-table[data-variant="inked"] .rt-table__th {
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_inked-fill, var(--rt-ink-blue));
     background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-navy) 20%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
-    color: var(--rt-paper-base);
+    color: var(--_inked-word, var(--rt-paper-base));
     font-size: var(--rt-component-table-head-size-inked);
     border-block-end-color: var(--rt-color-border-strong);
   }
@@ -205,7 +205,7 @@
 
   /* An inked header keeps its blue when it sticks: its text is paper. */
   .rt-data-table__scroll .rt-table[data-variant="inked"] .rt-table__th:first-child {
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_inked-fill, var(--rt-ink-blue));
   }
 
   :where([data-theme="gazette"]) .rt-data-table__scroll .rt-table__rowhead,

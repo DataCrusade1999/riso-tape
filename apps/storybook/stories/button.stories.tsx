@@ -117,6 +117,13 @@ export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" },
 /** Gazette on lilac (board G5): carbon primary with the press-blue shadow, raised secondary, and
  * destructive on the red fill with a carbon triangle before the word. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <ButtonStates /> });
+
+/** Dark Bands on Aurora night (DESIGN.md 13.6): Deploy is lilac with a bubblegum shadow, and
+ * destructive is an outline in coral with the coral mark. */
+export const BandsDark = meta.story({ globals: { theme: "bands-dark", ground: "aurora" }, render: () => <ButtonStates /> });
+
+/** Dark Gazette on night lilac (DESIGN.md 14.10): raised-paper primary, light press-blue Deploy. */
+export const GazetteDark = meta.story({ globals: { theme: "gazette-dark", ground: "gazette" }, render: () => <ButtonStates /> });
 export const Playground = meta.story({
   args: { children: "Save", variant: "secondary", loading: false, loadingLabel: "Saving" },
 });

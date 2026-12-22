@@ -37,7 +37,9 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | | B22 and B23 twins | The Bands error toast (a panel with a coral head), the sticker-knob switch and the ultraviolet active row |
 | | Screens | B1, B2, B5, B5L and B6 twins | Bands screens use the Aurora mesh ground |
 | | Grounds | B20 Aurora, Lilac pop, Tangerine, Ultraviolet, Holo sheen, Full-band stripes | Aurora mesh picked; the other five stay opt-in |
+| | Dark | N6 Four backgrounds, N8 Components on Aurora night | Picked (2026-12-22, #333): Aurora night, with Cancel as an ultraviolet fill in a dotted lilac edge (`DESIGN.md` 13.6). The other backgrounds follow as opt-ins (#336) |
 | Gazette | | G1 theme, G5 to G9 components, data primitives, tables, geography and motion | Private, not in this copy (`DESIGN.md` 14) |
+| | Dark | N7 Four backgrounds and two ways to hold data, N9 Components on night lilac | Picked (2026-12-22, #333): night lilac, with data on a light paper sheet (`DESIGN.md` 14.10). Made-up data, so these two are in this copy. The rest follow as opt-ins (#336) |
 | Showcase site | One row on each theme page | W1 and W1m (the page at 1440 and on a phone), W2 Cassette colourings (Bands, Gazette), W3 CodeBlock (all three) | The showcase site, one theme per route (2026-12-20). Picked: theme tabs set apart from the Docs links, no phone bottom bar; cassette defaults ultraviolet shell with gold outlines (Bands) and carbon shell (Gazette), the others opt-in (#304); CodeBlock option 1, label bar, in every theme, option 2 opt-in (#306). These Gazette boards show no real-world data, so they are in this copy |
 | Experiments | Overprint | B13 Loud grounds (in review), D1 and E1 (private) | Loud grounds not part of the system yet (`DESIGN.md` 2.12) |
 | | Bands | B10 to B12 twins (replaced by B21), B4, B9b, B9c, B14 and B15 twins | Plain recolours, in review or not picked |

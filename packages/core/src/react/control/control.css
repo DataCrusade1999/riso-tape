@@ -363,14 +363,14 @@
     --_knob: 22px;
     --_radius: var(--rt-radius-lg);
     --_knob-radius: var(--rt-radius-md);
-    --_on-shadow: 4px 4px 0 0 var(--rt-color-shadow-primary);
+    --_on-shadow: 4px 4px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));
     --_knob-off: var(--rt-band-gold);
     --_knob-on: var(--rt-band-gold);
     --_tilt: -8deg;
   }
 
   :where([data-theme="bands"]) .rt-switch[data-look="square"] .rt-switch__thumb {
-    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-ink-navy);
   }
 
   :where([data-theme="bands"]) .rt-switch[data-look="word"] {
@@ -378,7 +378,7 @@
     --_knob-radius: var(--rt-radius-pill);
     --_knob-off: var(--rt-color-text-primary);
     --_knob-on: var(--rt-color-fill-on-primary);
-    --_on-shadow: 3px 3px 0 0 var(--rt-color-shadow-primary);
+    --_on-shadow: 3px 3px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));
     --_tilt: 0deg;
   }
 

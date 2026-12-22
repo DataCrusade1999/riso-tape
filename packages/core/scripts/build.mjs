@@ -1,5 +1,5 @@
 // Token build: Style Dictionary v4 reads tokens/tokens.json (DTCG) and emits
-//   dist/css/tokens.css  CSS variables, light in :root, dark, bands and gazette in [data-theme="dark"|"bands"|"gazette"]
+//   dist/css/tokens.css  CSS variables, light in :root, the themes in [data-theme="dark"|"bands"|"gazette"], a dark Bands or Gazette with [data-scheme="dark"]
 //   dist/css/theme.css   Tailwind v4 @theme, every value a var(--rt-*) except breakpoints
 //   dist/css/grounds.css opt-in grounds: data-rt-ground="<name>" re-points the --rt-ground-* roles
 //   dist/css/page.css    opt-in page styles, copied from src/css/page.css
@@ -8,7 +8,7 @@
 import { copyFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
-import { checkDeprecations, cssValue, leaves, loadTokens, PREFIX, themeOf, TOKENS_PATH, varName } from "./tokens-lib.mjs";
+import { checkDeprecations, cssValue, DARK_SCOPES, leaves, loadTokens, PREFIX, themeOf, TOKENS_PATH, varName } from "./tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
 // RISO_TOKENS and RISO_DIST point the build at another source and output folder (the deprecation tests use them).
@@ -106,6 +106,13 @@ function tokensCss({ dictionary }) {
   const dark = all.filter((t) => themeOf(t.path) === "dark");
   const bands = all.filter((t) => themeOf(t.path) === "bands");
   const gazette = all.filter((t) => themeOf(t.path) === "gazette");
+  const night = (theme) => [
+    `${DARK_SCOPES[theme]} {`,
+    "  color-scheme: dark;",
+    ...declarations(all.filter((t) => themeOf(t.path) === theme)),
+    "}",
+    "",
+  ];
   const lines = [`/* ${GENERATED} */`, ":root {"];
   let group;
   for (const t of light) {
@@ -154,15 +161,21 @@ function tokensCss({ dictionary }) {
     '[data-theme="bands"] {',
     "  /* Bands (DESIGN.md 13): the loud five-colour theme. Content sits on paper panels; the Aurora",
     "     and the other Bands grounds come from grounds.css. */",
+    "  color-scheme: light;",
     ...declarations(bands),
     "}",
     "",
+    "/* Bands after dark (DESIGN.md 13.6): only where a site asks for it. */",
+    ...night("bands-dark"),
     '[data-theme="gazette"] {',
     "  /* Gazette (DESIGN.md 14): carbon chrome for dense data. The page is lilac for now and content sits on",
     "     raised paper; the Gazette grounds come from grounds.css. */",
+    "  color-scheme: light;",
     ...declarations(gazette),
     "}",
     "",
+    "/* Gazette after dark (DESIGN.md 14.10): only where a site asks for it. Data keeps its inks. */",
+    ...night("gazette-dark"),
   );
   return lines.join("\n");
 }
@@ -249,7 +262,7 @@ const tsType = (v, pad, path = []) => {
 };
 
 const tokensJs = ({ dictionary }) =>
-  `// ${GENERATED}\n// Resolved values (aliases followed), nested by token path. Light, dark, bands and gazette roles are under color.light, color.dark, color.bands and color.gazette.\nexport const tokens = ${JSON.stringify(nest(dictionary.allTokens), null, 2)};\n\nexport default tokens;\n`;
+  `// ${GENERATED}\n// Resolved values (aliases followed), nested by token path. The role sets are color.light, color.dark, color.bands, color["bands-dark"], color.gazette and color["gazette-dark"].\nexport const tokens = ${JSON.stringify(nest(dictionary.allTokens), null, 2)};\n\nexport default tokens;\n`;
 
 const tokensDts = ({ dictionary }) =>
   `// ${GENERATED}\nexport declare const tokens: ${tsType(nest(dictionary.allTokens), "")};\n\nexport type Tokens = typeof tokens;\n\nexport default tokens;\n`;
@@ -287,6 +300,13 @@ const GROUND_PATTERNS = {
     blob("45% 45%", "2% 80%", "tangerine"),
     blob("40% 35%", "50% 50%", "blush"),
   ],
+  // Calmer spots than Aurora's: words sit straight on them, so each holds the contrast table's pairs.
+  "aurora-night": () => [
+    blob("55% 45%", "8% 4%", "night-glow-magenta"),
+    blob("45% 45%", "96% 14%", "night-glow-nile"),
+    blob("60% 55%", "82% 92%", "night-glow-magenta"),
+    blob("45% 45%", "2% 80%", "night-glow-violet"),
+  ],
   burst: (name) => burst(COOL_BURST, tint(["ink", "navy"], name === "tangerine" ? 12 : 10)),
   "burst-warm": () => burst(WARM_BURST, tint(["paper", "base"], 9)),
   holo: () => [
@@ -304,11 +324,11 @@ const GROUND_PATTERNS = {
     ],
   ],
 };
-const patternLines = (name, pattern) => {
+const patternLines = (name, pattern, image = (v) => v) => {
   const make = GROUND_PATTERNS[pattern];
   if (!make) throw new Error(`ground.${name}: no pattern named ${pattern}`);
   const layers = make(name);
-  const lines = [`  background-image: ${layers.map((l) => l[0]).join(", ")};`];
+  const lines = [`  background-image: ${image(layers.map((l) => l[0]).join(", "))};`];
   if (layers.some((l) => l[1])) lines.push(`  background-size: ${layers.map((l) => l[1] ?? "auto").join(", ")};`);
   if (layers.some((l) => l[2])) lines.push(`  background-position: ${layers.map((l) => l[2] ?? "0 0").join(", ")};`);
   return lines;
@@ -316,7 +336,12 @@ const patternLines = (name, pattern) => {
 
 function groundsCss() {
   const { ground, dither } = TREE;
-  const names = Object.keys(ground).filter((k) => !k.startsWith("$"));
+  const ext = (name) => ground[name].surface.$extensions?.["riso-tape"] ?? {};
+  const all = Object.keys(ground).filter((k) => !k.startsWith("$"));
+  // A ground with `nightOf` is the dark form of another: that ground turns to it with the scheme.
+  const nights = all.filter((n) => ext(n).nightOf);
+  const names = all.filter((n) => !ext(n).nightOf);
+  const knob = (day, role) => `--_night-${day}-${role}`;
   const roleVars = (name, roles = GROUND_ROLES) =>
     roles.map((r) => `  --rt-ground-${r}: var(${varName(["ground", name, r])});`);
   const blend = (name) => `  --rt-ground-blend: ${ground[name].surface.$extensions?.["riso-tape"]?.blend ?? "multiply"};`;
@@ -339,6 +364,15 @@ function groundsCss() {
       "  background-blend-mode: multiply;",
     ];
   };
+  const nightKnobs = nights.flatMap((n) => [...GROUND_ROLES, "blend", ...(ext(n).pattern ? ["image"] : [])].map((r) => knob(ext(n).nightOf, r)));
+  const nightValues = (theme) =>
+    nights
+      .filter((n) => `${ext(n).theme}-dark` === theme)
+      .flatMap((n) => [
+        ...GROUND_ROLES.map((r) => `  ${knob(ext(n).nightOf, r)}: var(${varName(["ground", n, r])});`),
+        `  ${knob(ext(n).nightOf, "blend")}: ${ext(n).blend};`,
+        ...(ext(n).pattern ? [`  ${knob(ext(n).nightOf, "image")}: ${GROUND_PATTERNS[ext(n).pattern]().map((l) => l[0]).join(", ")};`] : []),
+      ]);
   const themeGround = (blendMode) => [
     ...Object.entries(THEME_GROUND_ROLES).map(([r, role]) => `  --rt-ground-${r}: var(--rt-color-${role});`),
     `  --rt-ground-blend: ${blendMode};`,
@@ -346,6 +380,12 @@ function groundsCss() {
   const lines = [
     `/* ${GENERATED} */`,
     "/* Needs css/tokens.css loaded as well. Cool paper is the default ground; every other ground is opt-in. */",
+    "/* A ground with a dark form reads it first. Reset where a theme starts, so a light section inside a",
+    "   dark page has the day ground. */",
+    "[data-theme] {",
+    ...nightKnobs.map((k) => `  ${k}: initial;`),
+    "}",
+    "",
     ":root,",
     '[data-theme="light"],',
     '[data-theme="bands"],',
@@ -368,26 +408,34 @@ function groundsCss() {
     "  color: var(--rt-ground-link);",
     "}",
     "",
-    "/* In the dark theme (DESIGN.md 2.2) the default ground and every label are the raised night sheet with the",
-    "   dark inks. A light ground on a dark page takes data-theme=\"light\" too, so what sits on it reads. */",
-    '[data-theme="dark"],',
-    // Not a label in a section with a theme of its own.
-    '[data-theme="dark"] [data-rt-ground-label]:not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {',
-    ...themeGround("screen"),
-    "}",
-    "",
     "/* Under Gazette (DESIGN.md 14.1) the default ground and every label are raised paper with the Gazette inks,",
     "   not Overprint's paper and navy: the roles below follow [data-theme=\"gazette\"] in tokens.css. */",
     '[data-theme="gazette"],',
     '[data-theme="gazette"] [data-rt-ground-label] {',
     ...themeGround("multiply"),
     "}",
+    "",
+    "/* In a dark form (DESIGN.md 2.2, 13.6, 14.10) the default ground and every label are the raised night sheet",
+    "   with the dark inks. A light ground on a dark page takes its light theme too, so what sits on it reads. */",
+    ...Object.entries(DARK_SCOPES).flatMap(([theme, scope]) => [
+      // One attribute's weight, so a data-rt-ground on the same element, further down, still wins.
+      `${scope},`,
+      // Not a label in a section with a theme of its own.
+      `${scope} [data-rt-ground-label]:not(:where(${scope} [data-theme]:not(${scope}) *)) {`,
+      ...themeGround("screen"),
+      "}",
+      "",
+      ...(nightValues(theme).length ? [`${scope} {`, ...nightValues(theme), "}", ""] : []),
+    ]),
   ];
   for (const name of names.filter((n) => n !== "paper")) {
     const labelOnly = ground[name].surface.$extensions?.["riso-tape"]?.labelOnly;
     lines.push("", `/* ${ground[name].$description}${labelOnly ? " Put text in a [data-rt-ground-label]." : ""} */`);
-    const pattern = ground[name].surface.$extensions?.["riso-tape"]?.pattern;
-    lines.push(`[data-rt-ground="${name}"] {`, ...roleVars(name), blend(name), ...dots(name), ...(pattern ? patternLines(name, pattern) : []), "}");
+    const { pattern } = ext(name);
+    const night = nights.find((n) => ext(n).nightOf === name);
+    const or = (line) => (night ? line.replace(/^  --rt-ground-([\w]+): (.*);$/, (_, r, v) => `  --rt-ground-${r}: var(${knob(name, r)}, ${v});`) : line);
+    const image = night && ext(night).pattern ? (v) => `var(${knob(name, "image")}, ${v})` : undefined;
+    lines.push(`[data-rt-ground="${name}"] {`, ...[...roleVars(name), blend(name)].map(or), ...dots(name), ...(pattern ? patternLines(name, pattern, image) : []), "}");
   }
   lines.push(
     "",
