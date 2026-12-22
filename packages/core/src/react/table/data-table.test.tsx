@@ -219,3 +219,11 @@ describe("DataTable for research tables", () => {
     await expectCleanHydration(<DataTable {...base} columns={GROUPED} stickyHeader />);
   });
 });
+
+test("grouped columns are column groups, so a group's header names its columns", () => {
+  const columns: Column<Loop>[] = COLUMNS.map((c, i) => (i === 1 || i === 2 ? { ...c, group: "Runtime" } : c));
+  const { container } = render(<DataTable {...base} columns={columns} />);
+  expect([...container.querySelectorAll("colgroup")].map((c) => c.span)).toEqual([1, 2, 1]);
+  expect(container.querySelector("caption")!.nextElementSibling!.tagName).toBe("COLGROUP");
+  expect(render(<DataTable {...base} />).container.querySelector("colgroup")).toBeNull();
+});

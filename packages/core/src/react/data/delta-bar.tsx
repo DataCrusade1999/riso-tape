@@ -35,6 +35,7 @@ export function DeltaBar({ rows, ...props }: DeltaBarProps): JSX.Element {
   const format = (n: number) => (n > 0 ? `+${plain(n)}` : n < 0 ? `−${plain(-n)}` : plain(0));
   const sorted = [...rows].sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity) || 0);
   const max = Math.max(...rows.map((r) => Math.abs(r.value ?? 0)), 0) || 1;
+  const longest = Math.max(...rows.map((r) => (r.value === null ? 0 : format(r.value).length)), 0);
   return (
     <ChartFigure
       {...props}
@@ -47,7 +48,7 @@ export function DeltaBar({ rows, ...props }: DeltaBarProps): JSX.Element {
         { id: "value", header: unit, numeric: true, cell: (r) => (r.value === null ? noDataLabel : format(r.value)) },
       ]}
     >
-      <ul className="rt-delta">
+      <ul className="rt-delta" style={{ "--_len": longest } as CSSProperties}>
         {sorted.map((r, i) => (
           <li key={r.label} data-side={r.value === null ? "none" : r.value > 0 ? "up" : r.value < 0 ? "down" : "same"}>
             <span className="rt-delta__name">{r.label}</span>

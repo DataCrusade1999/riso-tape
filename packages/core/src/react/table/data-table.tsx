@@ -278,6 +278,7 @@ export function DataTable<T>({
       <TableCaption visuallyHidden={captionHidden} id={captionId}>
         {caption}
       </TableCaption>
+      {grouped ? groups.map((g, i) => <colgroup key={i} span={g.span} />) : null}
       <TableHead>
         {grouped ? (
           <tr className="rt-table__groups">

@@ -6,6 +6,11 @@ import { expectNoA11yViolations } from "../../../test/react/axe";
 import { NoData } from "./no-data";
 import { SourceLine } from "./source-line";
 
+test("SourceLine keeps a zero, and leaves out what is not given", () => {
+  const { container } = render(<SourceLine source="The returning officer" updated="" version={0} />);
+  expect(container.querySelector(".rt-source__text")!.textContent).toBe("Source: The returning officer. Data version 0.");
+});
+
 test("SourceLine says where the data came from; NoData says why there is none", async () => {
   const { container } = render(
     <SourceLine source="The returning officer" updated="3 May, 18:20" version="7">

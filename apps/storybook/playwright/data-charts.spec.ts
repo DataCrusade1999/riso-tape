@@ -28,6 +28,21 @@ test("a narrow ShareBar moves its labels into a list and its sides over the bar"
   await expect(page.locator(".rt-key b").first()).toHaveText("74");
 });
 
+test("bars keep to one scale beside long numbers", async ({ page }) => {
+  await reduceMotion(page);
+  for (const width of [390, 1280]) {
+    await openStory(page, "data-charts--long-numbers", { width });
+    const widths = (selector: string) => page.locator(selector).evaluateAll((all) => all.map((b) => b.getBoundingClientRect().width));
+    const [a, b, c, d] = await widths(".rt-compare__bar");
+    for (const [got, share] of [[b!, 0.5], [c!, 0.25], [d!, 0.75]] as const) expect(got / a!).toBeCloseTo(share, 1);
+    const [up, half, down] = await widths(".rt-delta .rt-ink");
+    expect(half! / up!).toBeCloseTo(0.5, 1);
+    expect(down! / up!).toBeCloseTo(0.75, 1);
+    // And no number runs out of its row.
+    expect(await page.locator(".rt-compare__line, .rt-delta__end").evaluateAll((all) => all.filter((l) => l.scrollWidth > l.clientWidth).length)).toBe(0);
+  }
+});
+
 test("a tooltip stays inside its chart, for the pointer and the keys", async ({ page }) => {
   await reduceMotion(page);
   for (const [id, plot] of [

@@ -19,6 +19,12 @@ describe("SmallMultiples", () => {
     expect(within(container.querySelector<HTMLElement>(".rt-legend")!).getAllByRole("listitem")).toHaveLength(3);
   });
 
+  test("shares under 1 still fill their row's bar", () => {
+    const { container } = render(<SmallMultiples title="By region" unit="share" rows={[{ label: "North", segments: [{ ...A, value: 0.3 }, { ...C, value: 0.2 }] }, { label: "South", segments: [{ ...C, value: 1 }] }, { label: "East", segments: [{ ...C, value: 0 }] }]} />);
+    const grow = [...container.querySelectorAll(".rt-multiples__bar")].map((b) => [...b.querySelectorAll<HTMLElement>(".rt-ink")].map((x) => Number(x.style.flexGrow)));
+    expect(grow).toEqual([[0.6, 0.4], [1], [0]]);
+  });
+
   test("each row reads as a sentence", () => {
     const { container } = render(<SmallMultiples title="By region" unit="seats" rows={[{ label: "North", detail: "90 seats", segments: SEGMENTS }]} />);
     expect(container.querySelector(".rt-multiples__row")).toHaveTextContent("North90 seatsKites 40, Kite allies 15, Herons 35");

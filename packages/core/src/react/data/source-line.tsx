@@ -16,6 +16,9 @@ export interface SourceLineProps extends ComponentProps<"div"> {
   versionLabel?: string;
 }
 
+/** A zero counts: data versions start there. */
+const given = (x: ReactNode) => x != null && x !== "" && typeof x !== "boolean";
+
 /**
  * Where a chart's or a table's numbers came from (DESIGN.md 14.8, board G8). Every one ends with it:
  * pass it as a chart's `note`, or place it under a table. Server-safe.
@@ -34,8 +37,8 @@ export function SourceLine({
   return (
     <div {...rest} className={cx("rt-source", className)}>
       <p className="rt-source__text">
-        {sourceLabel}: {source}.{updated ? <> {updatedLabel} {updated}.</> : null}
-        {version ? <> {versionLabel} {version}.</> : null}
+        {sourceLabel}: {source}.{given(updated) ? <> {updatedLabel} {updated}.</> : null}
+        {given(version) ? <> {versionLabel} {version}.</> : null}
       </p>
       {children}
     </div>

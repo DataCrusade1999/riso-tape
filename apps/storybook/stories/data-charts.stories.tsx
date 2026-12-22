@@ -210,6 +210,16 @@ export const Counting = meta.story({
 
 export const TwoSets = meta.story({ render: () => <Compare /> });
 export const Changes = meta.story({ render: () => <Delta /> });
+
+/** Long numbers take their room from every bar alike, so the bars keep to one scale. */
+export const LongNumbers = meta.story({
+  render: () => (
+    <Board>
+      <CompareBar title="Votes, two elections" unit="votes" beforeLabel="2011" afterLabel="2016" rows={[{ ...KITES, before: 12_400_000, after: 6_200_000 }, { ...HERONS, before: 3_100_000, after: 9_300_000 }]} />
+      <DeltaBar title="Votes gained or lost" unit="votes" rows={[{ ...KITES, value: 12_400_000 }, { ...HERONS, value: 6_200_000 }, { ...LARKS, value: -9_300_000 }]} />
+    </Board>
+  ),
+});
 export const House = meta.story({ render: () => <Hemicycle /> });
 export const WaffleGrid = meta.story({ render: () => <Waffle /> });
 export const ManySmall = meta.story({ render: () => <Multiples /> });

@@ -262,6 +262,12 @@
   }
 
   /* Rows with a name and bars: CompareBar and SmallMultiples */
+  /* Characters in the longest number; CompareBar and DeltaBar set it. */
+  .rt-data__rows,
+  .rt-delta {
+    --_len: 0;
+  }
+
   .rt-data__rows,
   .rt-delta,
   .rt-ramp__steps {
@@ -298,7 +304,9 @@
 
   .rt-compare__bar {
     box-sizing: border-box;
-    inline-size: calc((100% - 72px) * var(--_r));
+    /* Every bar gives the same room to the longest number, so the bars stay on one scale. */
+    flex: none;
+    inline-size: calc((100% - max(72px, 8px + var(--_len) * 0.62em)) * var(--_r));
     min-inline-size: 4px;
     block-size: 14px;
   }
@@ -377,7 +385,8 @@
   }
 
   .rt-delta .rt-ink {
-    inline-size: calc((100% - 88px) * var(--_r));
+    flex: none;
+    inline-size: calc((100% - max(88px, 24px + var(--_len) * 0.62em)) * var(--_r));
     min-inline-size: 3px;
     block-size: 20px;
     margin-inline-end: var(--rt-space-4);

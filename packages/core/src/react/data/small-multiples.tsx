@@ -56,7 +56,7 @@ export function SmallMultiples({ rows, ...props }: SmallMultiplesProps): JSX.Ele
             <span>
               <span className="rt-multiples__bar" data-rt-motion="grow-x" style={{ inlineSize: `${(sum(r.segments) / max) * 100}%`, "--_order": i } as CSSProperties}>
                 {r.segments.map((s) => (
-                  <Ink key={s.label} slot={s.slot} screen={s.screen} style={{ flexGrow: s.value }} />
+                  <Ink key={s.label} slot={s.slot} screen={s.screen} style={{ flexGrow: s.value / (sum(r.segments) || 1) }} />
                 ))}
               </span>
               <span className="rt-visually-hidden">{r.segments.map((s) => `${s.label} ${format(s.value)}`).join(", ")}</span>

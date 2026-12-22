@@ -30,6 +30,7 @@ export function CompareBar({ rows, beforeLabel, afterLabel, ...props }: CompareB
   const { groupLabel = "Group", noDataLabel = "No data" } = props;
   const format = useNumberFormat(props.formatValue);
   const max = Math.max(...rows.flatMap((r) => [r.before ?? 0, r.after ?? 0]), 0) || 1;
+  const longest = Math.max(...rows.flatMap((r) => [r.before, r.after]).map((n) => (n === null ? 0 : format(n).length)), 0);
   const cell = (n: number | null) => (n === null ? noDataLabel : format(n));
   const bar = (row: CompareBarRow, value: number | null, set: "before" | "after", order: number) => {
     const shared = { className: "rt-compare__bar", "data-set": set, "data-rt-motion": "grow-x", style: { "--_r": String((value ?? 0) / max), "--_order": order } as CSSProperties };
@@ -58,7 +59,7 @@ export function CompareBar({ rows, beforeLabel, afterLabel, ...props }: CompareB
         { id: "after", header: afterLabel, numeric: true, cell: (r) => cell(r.after) },
       ]}
     >
-      <ul className="rt-data__rows">
+      <ul className="rt-data__rows" style={{ "--_len": longest } as CSSProperties}>
         {rows.map((r, i) => (
           <li key={r.label} className="rt-data__row">
             <span className="rt-data__name">{r.label}</span>
