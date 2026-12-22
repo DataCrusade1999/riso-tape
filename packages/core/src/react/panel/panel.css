@@ -24,6 +24,16 @@
     box-shadow: var(--rt-shadow-stacked);
   }
 
+  /* Dark: a panel is the raised night sheet with the dark inks, not paper. */
+  :where([data-theme="dark"]) .rt-panel {
+    --_sheet: var(--rt-color-surface-raised);
+    --rt-ground-surface: var(--rt-color-surface-raised);
+    --rt-ground-text: var(--rt-color-text-primary);
+    --rt-ground-link: var(--rt-color-link-default);
+    --rt-ground-border: var(--rt-color-border-strong);
+    --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  }
+
   /* Gazette (DESIGN.md 14.1 and 14.5, board G5): content and data sit flat on raised paper in a
      2px carbon frame; only what you press or what floats casts a shadow. Its paper is raised
      paper with the Gazette inks, not Overprint's paper set (as grounds.css does for the page). */
@@ -43,7 +53,7 @@
   }
 
   .rt-panel[data-shadow="nested"] {
-    box-shadow: 4px 4px 0 var(--rt-color-border-strong);
+    box-shadow: 4px 4px 0 var(--_hard-shadow);
   }
 
   @media (forced-colors: active) {

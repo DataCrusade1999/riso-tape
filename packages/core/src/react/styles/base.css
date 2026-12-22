@@ -2,7 +2,41 @@
 @layer riso-tape.base {
   :root {
     --_target: var(--rt-target-min-desktop);
+  }
+
+  /* The inks a theme changes under the same shapes. var() resolves where it is declared, so they
+     are declared again wherever a theme starts: a dark section on a light page, or a light one on
+     a dark page, gets its own. Light, Bands and Gazette share these values. */
+  :root,
+  [data-theme] {
     --_ring: var(--rt-focus-width) solid var(--rt-color-focus-ring);
+    --_blend: multiply;
+    --_bar-blend: multiply;
+    --_dots: var(--rt-ink-blue);
+    --_skeleton-dots: var(--rt-component-skeleton-dot-color);
+    --_rule: var(--rt-ink-blue);
+    --_gap-edge: var(--rt-ink-deep);
+    --_hard-shadow: var(--rt-color-border-strong);
+    --_on-shadow: var(--rt-paper-base);
+    --_well: var(--rt-color-surface-raised);
+    --_sheet: var(--rt-color-surface-page);
+    --_scrim: color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);
+  }
+
+  /* Dark (DESIGN.md 2.2): a second ink lightens (screen) and blue dots and rules turn sky, as blue
+     is only 2.51:1 on a panel. Data, fields and disabled parts sit in a sunk well, where blue bars
+     reach 3:1 and dim words 4.5:1. */
+  [data-theme="dark"] {
+    --_blend: screen;
+    --_bar-blend: normal;
+    --_dots: var(--rt-ink-sky);
+    --_skeleton-dots: var(--rt-ink-sky);
+    --_rule: var(--rt-color-border-row);
+    --_gap-edge: var(--rt-color-border-row);
+    --_hard-shadow: var(--rt-color-shadow-secondary);
+    --_on-shadow: var(--rt-ink-navy);
+    --_well: var(--rt-color-surface-sunk);
+    --_scrim: color-mix(in srgb, var(--rt-ink-navy) 80%, transparent);
   }
 
   @media (pointer: coarse), (max-width: 600px) {

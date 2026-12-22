@@ -11,7 +11,7 @@
     --_s3: var(--rt-color-shadow-confirm);
     --_s4: var(--rt-color-border-strong);
     --_sticker-bg: var(--rt-color-surface-raised);
-    --_tip-fg: var(--rt-paper-base);
+    --_tip-fg: var(--_on-shadow);
     --_shadow-rest: 4px 4px 0 var(--_s1), 8px 8px 0 var(--_s2);
     --_shadow-hover: 6px 6px 0 var(--_s1), 12px 12px 0 var(--_s2);
     position: relative;
@@ -184,13 +184,9 @@
     inset-block: 0;
     inset-inline-start: 0;
     inline-size: 24%;
-    background-color: color-mix(in srgb, var(--rt-paper-base) 38%, transparent);
+    background-color: color-mix(in srgb, var(--rt-color-fill-on-primary) 38%, transparent);
     transform: translateX(-150%) skewX(-15deg);
     animation: rt-cta-sheen 1400ms var(--rt-motion-easing-standard) 800ms 3;
-  }
-
-  :where([data-theme="gazette"]) .rt-cta__sheen > span {
-    background-color: color-mix(in srgb, var(--rt-color-fill-on-primary) 38%, transparent);
   }
 
   /* Slide: the band strip grows in under the label on hover or focus. */

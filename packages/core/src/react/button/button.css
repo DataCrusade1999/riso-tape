@@ -55,11 +55,11 @@
   .rt-button[data-variant="danger"] {
     --_bg: var(--rt-color-state-danger);
     --_fg: var(--rt-color-state-on-danger);
-    --_loader: var(--rt-ink-navy);
+    --_loader: var(--rt-color-state-on-danger);
   }
 
   .rt-button[data-variant="quiet-danger"] {
-    --_loader: var(--rt-ink-navy);
+    --_loader: var(--rt-color-text-primary);
   }
 
   /* Quiet danger: the secondary look with a 12px red square, navy-bordered, before the label (B10). */
@@ -78,6 +78,38 @@
     --_border: transparent;
     --_shadow-rest: none;
     --_shadow-hover: none;
+  }
+
+  /* Dark (DESIGN.md 2.2, boards N4 and N5): the deep button's sky fill takes the paper edge the
+     others have and a blue shadow, as a sky shadow would merge with it. Destructive is outlined:
+     the raised fill with a red edge and shadow and quiet danger's red square. The loaders print
+     in the word's own colour, which reads on every fill. */
+  :where([data-theme="dark"]) .rt-button[data-variant] {
+    --_loader: var(--_fg);
+  }
+
+  :where([data-theme="dark"]) .rt-button[data-variant="deep"] {
+    --_border: var(--rt-color-border-strong);
+    --_shadow-rest: 4px 4px 0 0 var(--rt-ink-blue);
+    --_shadow-hover: 6px 6px 0 0 var(--rt-ink-blue);
+  }
+
+  :where([data-theme="dark"]) .rt-button[data-variant="danger"] {
+    --_bg: var(--rt-color-surface-raised);
+    --_fg: var(--rt-color-text-primary);
+    --_border: var(--rt-color-state-danger);
+    --_shadow-rest: 4px 4px 0 0 var(--rt-color-state-danger);
+    --_shadow-hover: 6px 6px 0 0 var(--rt-color-state-danger);
+  }
+
+  :where([data-theme="dark"]) .rt-button[data-variant="danger"]::before {
+    content: "";
+    box-sizing: border-box;
+    inline-size: var(--rt-space-12);
+    block-size: var(--rt-space-12);
+    flex: none;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-state-danger);
   }
 
   /* Gazette (DESIGN.md 14.1, board G5): the colours come from the roles (primary carbon with a
@@ -151,7 +183,7 @@
 
   /* Disabled: paper fill, dashed dim border, dim text, no shadow, still focusable. */
   .rt-button[aria-disabled="true"] {
-    --_bg: var(--rt-color-surface-raised);
+    --_bg: var(--_well);
     --_fg: var(--rt-color-text-disabled);
     --_border: var(--rt-color-border-disabled);
     --_shadow-rest: none;
@@ -168,6 +200,7 @@
     --_bg: transparent;
   }
 
+  :where([data-theme="dark"]) .rt-button[aria-disabled="true"][data-variant="danger"]::before,
   .rt-button[aria-disabled="true"][data-variant="quiet-danger"]::before {
     border-color: var(--rt-color-border-disabled);
     background-color: transparent;

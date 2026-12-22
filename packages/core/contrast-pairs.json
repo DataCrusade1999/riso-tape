@@ -438,6 +438,157 @@
     "use": "Banned in dark"
   },
   {
+    "id": "paper on raised",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.raised",
+    "spec": 10.57,
+    "min": 4.5,
+    "use": "Dark text on a panel"
+  },
+  {
+    "id": "paper on night sunk",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.sunk",
+    "spec": 13.47,
+    "min": 4.5,
+    "use": "Dark text in a field, chart or log"
+  },
+  {
+    "id": "sky on night sunk",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.sunk",
+    "spec": 7.83,
+    "min": 4.5,
+    "use": "Dark links and helper text on sunk"
+  },
+  {
+    "id": "night ground on paper",
+    "theme": "dark",
+    "fg": "night.ground",
+    "bg": "paper.base",
+    "spec": 12.89,
+    "min": 4.5,
+    "use": "The word on the dark OK chip and Live badge"
+  },
+  {
+    "id": "sky-mid on raised",
+    "theme": "dark",
+    "fg": "ink.sky-mid",
+    "bg": "night.raised",
+    "spec": 5.31,
+    "min": 3,
+    "use": "Dark dotted rules on a panel"
+  },
+  {
+    "id": "sky-mid on night sunk",
+    "theme": "dark",
+    "fg": "ink.sky-mid",
+    "bg": "night.sunk",
+    "spec": 6.76,
+    "min": 3,
+    "use": "Dark gap outline in a chart"
+  },
+  {
+    "id": "blue on night sunk",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.sunk",
+    "spec": 3.2,
+    "min": 3,
+    "use": "Dark chart bars and progress, always on sunk"
+  },
+  {
+    "id": "screened overprint on night sunk",
+    "theme": "dark",
+    "fg": "overprint.dark",
+    "bg": "night.sunk",
+    "spec": 8.18,
+    "min": 3,
+    "use": "The dark chart's second ink"
+  },
+  {
+    "id": "pink on raised",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.raised",
+    "spec": 3.85,
+    "min": 3,
+    "use": "Non-text only"
+  },
+  {
+    "id": "red on night ground",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.ground",
+    "spec": 4.97,
+    "min": 3,
+    "use": "The edge and shadow of a dark destructive button"
+  },
+  {
+    "id": "red on raised",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.raised",
+    "spec": 4.08,
+    "min": 3,
+    "use": "The same on a panel, and its red square"
+  },
+  {
+    "id": "paper on a night row bar at 0.45 over ground",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.45,
+      "over": "night.ground"
+    },
+    "spec": 7.04,
+    "min": 4.5,
+    "use": "Dark tracklist row under the pointer"
+  },
+  {
+    "id": "paper on a night row bar at 0.6 over ground",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.6,
+      "over": "night.ground"
+    },
+    "spec": 5.4,
+    "min": 4.5,
+    "use": "Dark tracklist row pressed"
+  },
+  {
+    "id": "paper on a night row bar at 0.45 over raised",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.45,
+      "over": "night.raised"
+    },
+    "spec": 6.5,
+    "min": 4.5,
+    "use": "Dark tracklist row under the pointer"
+  },
+  {
+    "id": "paper on a night row bar at 0.6 over raised",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": {
+      "color": "ink.pink",
+      "alpha": 0.6,
+      "over": "night.raised"
+    },
+    "spec": 5.15,
+    "min": 4.5,
+    "use": "Dark tracklist row pressed"
+  },
+  {
     "id": "navy on row hover (pink multiply 0.45)",
     "theme": "light",
     "fg": "ink.navy",

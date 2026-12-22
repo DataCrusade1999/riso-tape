@@ -24,7 +24,7 @@
   }
 
   .rt-table__th {
-    border-block-end: var(--rt-component-table-head-rule) var(--rt-border-style-solid) var(--rt-ink-blue);
+    border-block-end: var(--rt-component-table-head-rule) var(--rt-border-style-solid) var(--_rule);
     font-weight: 800;
     white-space: nowrap;
   }
@@ -34,7 +34,7 @@
   }
 
   .rt-table tbody tr {
-    border-block-end: var(--rt-component-table-row-rule) dotted var(--rt-ink-blue);
+    border-block-end: var(--rt-component-table-row-rule) dotted var(--_rule);
   }
 
   .rt-table [data-align="end"] {
@@ -168,8 +168,8 @@
 
   .rt-table__empty {
     padding: var(--rt-space-24);
-    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    border: var(--rt-border-width-thin) dotted var(--_rule);
+    background-image: radial-gradient(color-mix(in srgb, var(--_dots) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
   }
 
@@ -200,7 +200,7 @@
     position: sticky;
     inset-inline-start: 0;
     background-color: var(--rt-color-surface-raised);
-    box-shadow: 6px 0 0 0 color-mix(in srgb, var(--rt-ink-blue) 20%, transparent);
+    box-shadow: 6px 0 0 0 color-mix(in srgb, var(--_dots) 20%, transparent);
   }
 
   /* An inked header keeps its blue when it sticks: its text is paper. */
@@ -240,6 +240,7 @@
 
   .rt-data-table__record[data-selected="true"] {
     background-color: var(--rt-component-table-selected-bg);
+    color: var(--rt-color-selected-text);
     box-shadow: inset 6px 0 0 0 var(--rt-color-selected-bar);
   }
 

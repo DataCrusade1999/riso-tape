@@ -119,7 +119,8 @@ function tokensCss({ dictionary }) {
   }
   // var() resolves where it is declared, so a token that follows a colour role is declared again
   // where a theme starts; without this a themed section keeps the page's shadows and badge.
-  // :where() keeps a consumer's own :root value on top.
+  // :where() lets any rule of the consumer's on the themed element win; their value on :root wins
+  // only when the theme sits on <html> too (a section starts its tokens afresh, roles included).
   const rootLines = declarations(light).map((l) => [l.trim().split(":")[0], l]);
   const following = new Set(rootLines.map(([name]) => name).filter((n) => n.startsWith("--rt-color-")));
   const again = [];
@@ -137,9 +138,16 @@ function tokensCss({ dictionary }) {
     ...again,
     "}",
     "",
+    '[data-theme="light"] {',
+    "  /* Overprint's light roles again, for a light section inside a dark page. */",
+    "  color-scheme: light;",
+    ...declarations(light.filter((t) => themeOf(t.path) === "light")),
+    "}",
+    "",
     '[data-theme="dark"] {',
-    "  /* Dark (Night stock) is specified in DESIGN.md 2.2 but not shipped. Sites use light only until",
-    "     it is drawn on a board and passes the dark contrast table. */",
+    "  /* Dark (Night stock, DESIGN.md 2.2): Overprint on a deep overprint blue. Only where a site asks",
+    "     for it; to follow the device, set the attribute from a script (docs/tokens.md). */",
+    "  color-scheme: dark;",
     ...declarations(dark),
     "}",
     "",
@@ -331,10 +339,15 @@ function groundsCss() {
       "  background-blend-mode: multiply;",
     ];
   };
+  const themeGround = (blendMode) => [
+    ...Object.entries(THEME_GROUND_ROLES).map(([r, role]) => `  --rt-ground-${r}: var(--rt-color-${role});`),
+    `  --rt-ground-blend: ${blendMode};`,
+  ];
   const lines = [
     `/* ${GENERATED} */`,
     "/* Needs css/tokens.css loaded as well. Cool paper is the default ground; every other ground is opt-in. */",
     ":root,",
+    '[data-theme="light"],',
     '[data-rt-ground="paper"],',
     "[data-rt-ground-label] {",
     ...roleVars("paper"),
@@ -354,12 +367,18 @@ function groundsCss() {
     "  color: var(--rt-ground-link);",
     "}",
     "",
+    "/* In the dark theme (DESIGN.md 2.2) the default ground and every label are the raised night sheet with the",
+    "   dark inks. A light ground on a dark page takes data-theme=\"light\" too, so what sits on it reads. */",
+    '[data-theme="dark"],',
+    '[data-theme="dark"] [data-rt-ground-label] {',
+    ...themeGround("screen"),
+    "}",
+    "",
     "/* Under Gazette (DESIGN.md 14.1) the default ground and every label are raised paper with the Gazette inks,",
     "   not Overprint's paper and navy: the roles below follow [data-theme=\"gazette\"] in tokens.css. */",
     '[data-theme="gazette"],',
     '[data-theme="gazette"] [data-rt-ground-label] {',
-    ...Object.entries(THEME_GROUND_ROLES).map(([r, role]) => `  --rt-ground-${r}: var(--rt-color-${role});`),
-    "  --rt-ground-blend: multiply;",
+    ...themeGround("multiply"),
     "}",
   ];
   for (const name of names.filter((n) => n !== "paper")) {

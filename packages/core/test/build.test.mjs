@@ -26,7 +26,7 @@ const themeRoot = postcss.parse(themeCss);
 
 const declsOf = (selector) => {
   const out = new Map();
-  tokensCssRoot.walkRules(selector, (rule) => rule.walkDecls((d) => out.set(d.prop, d.value)));
+  tokensCssRoot.walkRules(selector, (rule) => rule.walkDecls(/^--/, (d) => out.set(d.prop, d.value)));
   return out;
 };
 const light = declsOf(":root");
@@ -139,12 +139,20 @@ describe("css/tokens.css", () => {
     for (const name of darkNames) expect(light.has(name), name).toBe(true);
   });
 
-  it("has a dark block that says it is not shipped, and no prefers-color-scheme", () => {
+  it("ships dark only where a site asks for it: native controls go dark with it, and the device never decides", () => {
     const rule = tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === '[data-theme="dark"]');
-    expect(rule).toBeDefined();
-    expect(rule.first.type).toBe("comment");
-    expect(rule.first.text).toMatch(/not shipped/);
+    expect(rule.nodes.find((n) => n.prop === "color-scheme")?.value).toBe("dark");
+    expect(tokensCss).not.toMatch(/not shipped/);
     expect(tokensCss).not.toMatch(/prefers-color-scheme/);
+  });
+
+  it("gives a light section inside a dark page the light roles back", () => {
+    const back = declsOf('[data-theme="light"]');
+    const roles = all.filter((t) => themeOf(t.path) === "light").map((t) => varName(t.path));
+    expect([...back.keys()].sort()).toEqual(roles.sort());
+    for (const [name, value] of back) expect(value, name).toBe(light.get(name));
+    const rule = tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === '[data-theme="light"]');
+    expect(rule.nodes.find((n) => n.prop === "color-scheme")?.value).toBe("light");
   });
 
   it("keeps aliases as var() references", () => {
@@ -309,6 +317,22 @@ describe("css/grounds.css", () => {
       const [, target] = d.value.match(/^var\((--rt-color-[\w-]+)\)$/) ?? [];
       expect(gazette.get(target), `${d.prop}: ${d.value}`).toMatch(/^var\(--rt-gazette-/);
     }
+  });
+
+  it("in the dark theme, points the default ground and every label at the dark roles, printed with screen", () => {
+    const r = rule('[data-theme="dark"]');
+    expect(r?.selectors).toEqual(['[data-theme="dark"]', '[data-theme="dark"] [data-rt-ground-label]']);
+    for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
+    for (const d of r.nodes.filter((n) => n.type === "decl"))
+      if (d.prop === "--rt-ground-blend") expect(d.value).toBe("screen");
+      else expect(dark.has(d.value.match(/^var\((--rt-color-[\w-]+)\)$/)?.[1]), `${d.prop}: ${d.value}`).toBe(true);
+  });
+
+  it("gives a light section inside a dark page the paper ground back, and lets it pick its own ground", () => {
+    expect(rule(":root").selectors).toContain('[data-theme="light"]');
+    const at = (sel) => root.nodes.indexOf(rule(sel));
+    expect(at('[data-theme="light"]')).toBeLessThan(at('[data-rt-ground="sky"]'));
+    expect(at('[data-theme="dark"]')).toBeLessThan(at('[data-rt-ground="overprint"]'));
   });
 
   it("gives every ground in the tokens a selector that sets all its roles", () => {

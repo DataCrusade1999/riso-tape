@@ -7,10 +7,10 @@
     align-items: flex-start;
     gap: var(--rt-space-12);
     padding: var(--rt-space-32) var(--rt-space-24);
-    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+    border: var(--rt-border-width-thin) dotted var(--_rule);
     border-radius: var(--rt-radius-md);
     background-color: var(--rt-color-surface-raised);
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-image: radial-gradient(color-mix(in srgb, var(--_dots) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);

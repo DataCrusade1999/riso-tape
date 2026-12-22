@@ -41,7 +41,7 @@ export const List = meta.story({
 
 export const Ordered = meta.story({
   render: () => (
-    <Tracklist ordered style={{ maxWidth: 520 }}>
+    <Tracklist ordered rowHover="tint" style={{ maxWidth: 520 }}>
       <TracklistRow name="Loops" description="Side A" href="#a" index={1} />
       <TracklistRow name="Ports" description="Side A" href="#b" index={2} />
     </Tracklist>

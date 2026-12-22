@@ -23,7 +23,7 @@ Mapping to `docs/STATUS.md`: STATUS item 5 ("batch 1": layout, Button, TextField
 
 - Next.js 16 App Router: client components need `'use client'` at the top of the emitted file, and layout primitives should stay importable from Server Components.
 - Tailwind v4 app and future projects: CSS must not depend on Tailwind. Tokens arrive as CSS variables from `dist/css/tokens.css`, all named `--rt-*` (for example `--rt-ink-navy`, `--rt-color-text-primary`, `--rt-layout-page-margin-desktop`). Tailwind users additionally import `dist/css/theme.css`; the React CSS never needs it. Sites that use section grounds also import `dist/css/grounds.css` (`data-rt-ground`, `DESIGN.md` 2.11); the React CSS must work with and without it (see Grounds in 1.3).
-- Light theme only ships for now (section 2.2 and open decision 5). All colour comes from `var(--…)`, so dark works when it is drawn.
+- The dark theme ships (2026-12-22, `DESIGN.md` 2.2). All colour comes from `var(--…)`; the inks it changes under the same shapes are private variables in `base.css`, declared again wherever a theme starts.
 
 ### 1.2 Tool choice: tsdown
 
@@ -863,7 +863,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 5. **Settled (B11, 2026-12-09):** `Cached` is a dashed deep border with a stacked-discs glyph, so its border differs from Stale's dotted one even without colour.
 6. **Settled (#277, 2026-12-14):** the cassette shipped as SVG (#102), and `DESIGN.md` 3.8 now describes the SVG build.
 7. `cmdk` React 19 support and the exact `radix-ui` minor must be confirmed at install (cmdk was not looked up in this review). Radix umbrella dev-compile cost in a consumer is watched in the smoke app.
-8. Dark theme is not shipped; components use semantic role variables and the blend variable so it can ship without component changes (1.3).
+8. ~~Dark theme is not shipped.~~ Shipped 2026-12-22 (#116): role variables did most of it, plus the `base.css` inks and a few `:where([data-theme="dark"])` rules.
 9. Any component need not covered by a token (for example the Cached glyph size, literal query widths such as 680px) is added to `tokens/tokens.json` (and `DESIGN.md`) rather than hard-coded.
 10. Settled (2026-12-09): Storybook 11 accepts Vite 8, and CI builds `apps/storybook` on Vite 8.
 11. Barrel versus Server Components: whether Next pulls unused client chunks for a barrel import is settled by the batch-0 smoke build, with `./react/layout` as the prepared remedy.

@@ -6,14 +6,17 @@ import { StatusBadge } from "../status/status-badge";
 export interface TracklistProps extends ComponentProps<"ul"> {
   /** Shows the index column. Off by default. */
   ordered?: boolean;
+  /** The bar under the pointer: "ink" (default) prints pink behind the row, "tint" fills it like a selected table row. */
+  rowHover?: "ink" | "tint";
 }
 
 /** Tracklist (plan 3.10): a list of rows, one link each. Server-safe. */
-export function Tracklist({ ordered = false, className, ...rest }: TracklistProps): JSX.Element {
+export function Tracklist({ ordered = false, rowHover = "ink", className, ...rest }: TracklistProps): JSX.Element {
   // role="list" keeps the list announced in Safari, where list-style: none drops it.
   // An ordered Tracklist is an <ol>, so screen readers hear the positions the hidden index shows.
-  if (ordered) return <ol role="list" {...(rest as ComponentProps<"ol">)} className={cx("rt-tracklist", className)} data-ordered="" />;
-  return <ul role="list" {...rest} className={cx("rt-tracklist", className)} />;
+  const hover = rowHover === "tint" ? "tint" : undefined;
+  if (ordered) return <ol role="list" {...(rest as ComponentProps<"ol">)} className={cx("rt-tracklist", className)} data-ordered="" data-row-hover={hover} />;
+  return <ul role="list" {...rest} className={cx("rt-tracklist", className)} data-row-hover={hover} />;
 }
 
 export interface TracklistRowProps extends ComponentProps<"a"> {
