@@ -132,7 +132,7 @@ From the repo root:
 npm install
 npm run build     # writes packages/core/dist
 npm test          # rebuilds, then runs the vitest suite
-npm run check     # build, contrast check, tests
+npm run check     # typecheck, build, contrast check, tests
 ```
 
 The contrast check is `packages/core/scripts/contrast.mjs`. It reads the pairs in `contrast-pairs.json` (the table in `DESIGN.md` section 2.3 and the dark paragraph after it, as token paths), computes WCAG 2.x ratios from the resolved token values, prints a table and exits 1 if a gated pair is below its minimum or a ratio no longer matches the one the spec prints. Pairs marked `banned` are printed but not gated. Run it on another list with `node scripts/contrast.mjs path/to/pairs.json`.

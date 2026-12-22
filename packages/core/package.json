@@ -47,9 +47,10 @@
     "build:react": "tsdown -c tsdown.react.config.mjs && node scripts/build-react-css.mjs && node scripts/check-react-dist.mjs",
     "check:css-vars": "node scripts/check-css-vars.mjs",
     "contrast": "node scripts/contrast.mjs",
+    "typecheck": "tsc -p tsconfig.react.json && tsc -p tsconfig.three.json",
     "test": "vitest run",
     "test:react": "vitest run --project react",
-    "check": "npm run build && npm run contrast && npm run check:css-vars && npm run check:package && npm run test",
+    "check": "npm run typecheck && npm run build && npm run contrast && npm run check:css-vars && npm run check:package && npm run test",
     "check:package": "publint --strict && node scripts/check-attw.mjs",
     "build:three": "tsdown -c tsdown.three.config.mjs && node scripts/check-three-dist.mjs",
     "test:three": "vitest run --project three"
