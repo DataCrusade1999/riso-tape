@@ -917,7 +917,7 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 
 - **Aurora night** is the default ground: `data-rt-ground="aurora"` turns to it with the scheme. Its glows (magenta `#701354`, ultraviolet `#4C1B9C`, Nile `#1F3B7C`) are calmer than the board's first draft, because words sit straight on them. The other Bands grounds keep their own colours, so a section with one of them on a dark page also takes `data-theme="bands"`.
 - **Words** are paper, secondary words pale lilac, links gold with a bubblegum hover underline. These two carry words only here.
-- **Buttons:** primary is bubblegum with a navy word and a gold shadow; Deploy is lilac with a paper edge and a bubblegum shadow; Delete is an outline with a coral edge, shadow and triangle.
+- **Buttons:** primary is bubblegum with a navy word and a gold shadow; Deploy is lilac with a paper edge and a bubblegum shadow; Delete is an outline with a coral edge, shadow and triangle. The ghost button (Cancel) has an ultraviolet fill in a dotted lilac edge, solid under the pointer, because bare words sank into the page (owner, 2026-12-22); it still has no shadow.
 - **Panels** keep two layers, bubblegum then lilac. Data prints lilac, then gold. The call to action keeps its coral and teal layers and its gold sticker.
 - **Status** keeps 13.4's fills: teal is OK, coral is failure, each with a navy word and a shape.
 
@@ -939,6 +939,8 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 | coral on the night panel | 3.75 | Non-text: the edge and mark of a destructive button |
 | coral on the Nile glow | 3.15 | Non-text: the same edge on Aurora's brightest spot |
 | paper on the magenta row bar | 5.00 | Tracklist row under the pointer |
+| paper on ultraviolet | 7.99 | Ghost buttons |
+| lilac on ultraviolet | 3.30 | Non-text: a ghost button's edge |
 
 ## 14. Gazette theme (owner, 2026-12-13, boards G1 and G5 to G9)
 

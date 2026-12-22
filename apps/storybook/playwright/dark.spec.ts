@@ -147,6 +147,21 @@ test.describe("Dark Bands rules (DESIGN.md 13.6)", () => {
     expect(await style(page, danger, "box-shadow")).toContain(css("#fb4d3d"));
   });
 
+  test("a ghost button has a fill and a dotted edge, so it does not sink into the page", async ({ page }) => {
+    await openStory(page, "components-button--bands-dark", { width: 1440 });
+    const ghost = '[data-testid="variant-ghost"]';
+    expect(await style(page, ghost, "background-color")).toBe(css("#5b21b6"));
+    expect(await style(page, ghost, "border-top-color")).toBe(css("#a78bfa"));
+    expect(await style(page, ghost, "border-top-style")).toBe("dotted");
+    await page.locator(ghost).hover();
+    expect(await style(page, ghost, "border-top-style")).toBe("solid");
+    for (const theme of ["bands", "dark", "gazette-dark", "gazette"]) {
+      await openStory(page, `components-button--${theme}`, { width: 1440 });
+      expect(await style(page, ghost, "background-color"), theme).toBe("rgba(0, 0, 0, 0)");
+      expect(await style(page, ghost, "border-top-color"), theme).toBe("rgba(0, 0, 0, 0)");
+    }
+  });
+
   test("the Aurora ground turns to night with the scheme", async ({ page }) => {
     await openStory(page, "components-panel--bands-dark", { width: 1440 });
     const night = await style(page, '[data-rt-ground="aurora"]', "background-image");

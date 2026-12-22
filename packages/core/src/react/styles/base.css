@@ -37,6 +37,10 @@
     --_primary-shadow: initial;
     --_deep-edge: initial;
     --_deep-shadow: initial;
+    --_ghost-fill: initial;
+    --_ghost-edge: initial;
+    --_ghost-style: initial;
+    --_ghost-hover-style: initial;
     --_danger-fill: initial;
     --_danger-word: initial;
     --_danger-edge: initial;
@@ -138,6 +142,11 @@
     --_danger-shape: polygon(50% 0, 100% 100%, 0 100%);
     --_error-bar: var(--rt-color-state-danger);
     --_cassette-edge: var(--rt-paper-base);
+    /* Bare words sank into the page here (owner, 2026-12-22). */
+    --_ghost-fill: var(--rt-band-ultraviolet);
+    --_ghost-edge: var(--rt-band-lilac);
+    --_ghost-style: var(--rt-border-style-dotted);
+    --_ghost-hover-style: var(--rt-border-style-solid);
   }
 
   /* Gazette, dark (DESIGN.md 14.10): one light press blue for the live series, raised paper for its

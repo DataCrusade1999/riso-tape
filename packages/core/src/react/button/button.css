@@ -90,11 +90,13 @@
     background-color: var(--rt-color-state-danger);
   }
 
+  /* Bare words, but dark Bands gives them a fill and a dotted edge (13.6). */
   .rt-button[data-variant="ghost"] {
-    --_bg: transparent;
-    --_border: transparent;
+    --_bg: var(--_ghost-fill, transparent);
+    --_border: var(--_ghost-edge, transparent);
     --_shadow-rest: none;
     --_shadow-hover: none;
+    border-style: var(--_ghost-style, var(--rt-border-style-solid));
   }
 
   /* Gazette (DESIGN.md 14.1, board G5): the colours come from the roles (primary carbon with a
@@ -137,18 +139,18 @@
 
     .rt-button[data-variant="ghost"]:not([aria-disabled="true"]):hover {
       border-color: var(--rt-color-border-rule);
-      border-style: var(--rt-border-style-dotted);
+      border-style: var(--_ghost-hover-style, var(--rt-border-style-dotted));
     }
 
     .rt-button[data-variant="ghost"][data-ghost-hover="fill"]:not([aria-disabled="true"]):hover {
-      border-color: transparent;
-      border-style: var(--rt-border-style-solid);
+      border-color: var(--_ghost-edge, transparent);
+      border-style: var(--_ghost-style, var(--rt-border-style-solid));
       background-color: var(--rt-color-surface-sunk);
     }
 
     .rt-button[data-variant="ghost"][data-ghost-hover="underline"]:not([aria-disabled="true"]):hover {
-      border-color: transparent;
-      border-style: var(--rt-border-style-solid);
+      border-color: var(--_ghost-edge, transparent);
+      border-style: var(--_ghost-style, var(--rt-border-style-solid));
       text-decoration: underline;
       text-decoration-color: var(--rt-color-border-rule);
       text-decoration-thickness: var(--rt-border-width-rule);

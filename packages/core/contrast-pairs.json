@@ -1473,6 +1473,24 @@
     "use": "Tracklist row under the pointer"
   },
   {
+    "id": "bands dark: paper on ultraviolet",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.ultraviolet",
+    "spec": 7.99,
+    "min": 4.5,
+    "use": "Ghost buttons"
+  },
+  {
+    "id": "bands dark: lilac on ultraviolet",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.ultraviolet",
+    "spec": 3.3,
+    "min": 3,
+    "use": "Non-text: a ghost button's edge"
+  },
+  {
     "id": "gazette dark: raised paper on night",
     "theme": "gazette-dark",
     "fg": "gazette.raised",
