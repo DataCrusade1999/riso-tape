@@ -77,6 +77,7 @@ describe("pink never carries text", () => {
     expect(pinkErrors({ "a/a.css": '.a .rt-title__ghost[data-layer="1"] { color: var(--rt-ink-pink); }' })).toEqual([]);
     expect(pinkErrors({ "a/a.css": ".rt-title__ghost, .a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
     expect(pinkErrors({ "a/a.css": ".rt-title__ghost .a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".rt-alert__ghost { color: var(--rt-ink-pink); }" })).toHaveLength(1);
   });
 
   test("fails pink as color, text fill or caret, directly or through a token", () => {

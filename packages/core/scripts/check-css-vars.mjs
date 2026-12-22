@@ -84,7 +84,7 @@ export function allowedQueryWidths(tokenCss) {
 
 /** Leaves out rules for the second ink of an out-of-register title: an aria-hidden copy, so it may be pink (DESIGN.md 2.5). */
 const withoutGhosts = (css) =>
-  css.replace(/([^{};]+)\{[^{}]*\}/g, (rule, sel) => (sel.split(",").every((s) => /__ghost(\[[^\]]*\])*$/.test(s.trim())) ? "" : rule));
+  css.replace(/([^{};]+)\{[^{}]*\}/g, (rule, sel) => (sel.split(",").every((s) => /\.rt-title__ghost(\[[^\]]*\])*$/.test(s.trim())) ? "" : rule));
 
 // files: { "button/button.css": "<css>", ... } relative to src/react.
 export function checkCssVars({ files, tokenCss, groundsCss }) {
