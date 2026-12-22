@@ -12,6 +12,7 @@ Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questio
 | `@datacrusade1999/riso-tape/css/theme.css` | A Tailwind v4 `@theme inline` block mapping tokens to `--color-*`, `--font-*`, `--text-*`, `--radius-*`, `--shadow-*` and `--ease-*`, each pointing at a `--rt-*` variable, plus a plain `@theme` block with literal `--breakpoint-*` values. |
 | `@datacrusade1999/riso-tape/css/fonts/<face>.css` | Self-hosted `@font-face` rules for one face (woff2, Latin and Latin Extended, `font-display: swap`), named as the tokens name it. Faces: `bricolage-grotesque` (opsz, wdth, wght), `sixtyfour` (BLED, SCAN), `grenze-gotisch` (wght), `climate-crisis` (YEAR), `tilt-warp` (XROT, YROT), and the static `tilt-prism`, `danfo`, `kablammo`, `jacquard-24`, `rubik-wet-paint`, `rubik-distressed`, `shrikhand`, `bungee-shade`. Files from Fontsource, each under the SIL Open Font License 1.1 (`dist/fonts/*.LICENSE.txt`). |
 | `@datacrusade1999/riso-tape/css/grounds.css` | Opt-in grounds per section: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. |
+| `@datacrusade1999/riso-tape/css/page.css` | Opt-in styles for the page itself: `html` takes the theme's ground, ink and text face, `body` loses the browser margin. In the `riso-tape` cascade layer, so a ground on `<body>` and your own unlayered CSS win. |
 | `@datacrusade1999/riso-tape/react` | React 19 components (Radix for behaviour only), typed. They import no CSS. `react` and `react-dom` are optional peer dependencies. |
 | `@datacrusade1999/riso-tape/react/styles.css` | All component CSS in one file, inside a `riso-tape` cascade layer, so your own unlayered CSS wins. |
 | `@datacrusade1999/riso-tape/tokens` | ESM module with `tokens`, a nested object of resolved values, and its `.d.ts`. |
@@ -29,6 +30,7 @@ Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questio
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
 
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/theme.css";
@@ -47,6 +49,7 @@ Load the stylesheet once, after the tokens (and after `grounds.css` if you use g
 
 ```css
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```

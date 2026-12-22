@@ -62,6 +62,9 @@ npm install @datacrusade1999/riso-tape
 /* CSS variables: Overprint in :root, Bands and Gazette under [data-theme="bands"] and [data-theme="gazette"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
 
+/* The page itself: its ground, ink and text face, and no browser margin. Leave it out if your app sets these */
+@import "@datacrusade1999/riso-tape/css/page.css";
+
 /* Tailwind v4: a @theme block built from the same tokens */
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/theme.css";
@@ -80,6 +83,7 @@ The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviou
 
 ```css
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```

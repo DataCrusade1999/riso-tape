@@ -4,6 +4,7 @@ import type { SiteTheme } from "../lib/theme-layout";
 const CSS = `@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
 @import "@datacrusade1999/riso-tape/react/styles.css";`;
 
@@ -23,7 +24,7 @@ interface Step {
 function steps(theme: SiteTheme): Step[] {
   const list: Step[] = [
     { title: "Install the package", body: "One package: tokens, fonts, grounds and the React components.", caption: "Terminal", code: "npm install @datacrusade1999/riso-tape" },
-    { title: "Import the CSS, in this order", body: "The faces, the tokens, the grounds if you use them, then the component styles, once.", caption: "app.css", code: CSS },
+    { title: "Import the CSS, in this order", body: "The faces, the tokens, the page, the grounds if you use them, then the component styles, once.", caption: "app.css", code: CSS },
     { title: "Use a component", body: "Components import no CSS and take plain props.", caption: "save.tsx", code: COMPONENT },
   ];
   if (theme !== "overprint") {
