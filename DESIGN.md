@@ -803,7 +803,7 @@ Decided 2026-12-23 (owner):
 3. A board gets a twin in another theme only when the component ships there and looks different (#280).
 4. Tilt Prism and the melted Climate Crisis start at 56px; the other display-face minimums are confirmed (board B31, #104).
 5. The Bands twins of B3, B4, B9b, B9c, B14 and B15 are not picked and will not be redrawn (#206).
-6. Gazette's boards G1 and G5 to G9 are in the public copy as they are, with the real 2024 election results they were drawn on (#274). Stories, the site and the playground keep made-up data.
+6. Gazette's boards G1 and G5 to G9 are in the public copy as they are, with the real 2024 election results they were drawn on (#274). Not everything on them is a result: G8's sample candidate and G9's live feed are made up, and G8's Varanasi winners before 2024 are from memory. Stories, the site and the playground keep made-up data.
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
@@ -1158,7 +1158,7 @@ Gazette lets data move, once: when a chart first appears, or when its data chang
 
 `grow`, `fill`, `draw` and `tween` are Gazette's (board G9), the `motion.duration` tokens of those names (#264); the stagger is section 5's `motion.stagger.step`, for at most `stagger.max-items` marks, and the others are section 5's too. Kept as they are: nothing bounces; page and section changes are plain cuts; the live tick (500ms on desktop, 1s on phones) and at most one pulse per 500ms.
 
-Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7).
+Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7). Print does the same, so a chart the reader never scrolled to is still on the page.
 
 How it is built (#264): the server HTML is always the final chart, with every number in it. A chart's root takes an internal hook, `useBuildOnce`, which holds its marks at their start once it mounts off screen (`data-rt-build="wait"`) and plays them the first time it is on screen (`"run"`); a chart already on screen in the server HTML is not built again (`"done"`). Each mark names its motion: `data-rt-motion="grow-x"`, `"grow-y"`, `"fill"` (with `--_at`, 0 to 1, its place in the fill) or `"draw"` (on the box around the lines, which appear from left to right), and `--_order` for the stagger. A change of data moves `flex-grow`, sizes, the inline start and `transform` over `tween`. All of it is in `styles/data-motion.css`, under `:where([data-theme="gazette"])` and `prefers-reduced-motion: no-preference`, and `data-reduce-motion="true"` turns it off: under every other theme, and under reduced motion, nothing moves. A test checks those scopes in the CSS, and the Storybook page "Foundations/Data motion" checks them in Chromium.
 

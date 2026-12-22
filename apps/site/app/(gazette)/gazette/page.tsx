@@ -8,7 +8,7 @@ export default function GazettePage() {
     <SiteChrome theme="gazette">
       <Screen
         title="A results page, in Gazette"
-        lead="An election night for a made-up place: a status, counters, a legend, a table with a swatch and a word on every row, and a chart of the count. Dense, flat and framed, built to be read and compared."
+        lead="An election night for a made-up place: a status, counters, the seats against a majority, a table with a swatch and a word on every row, and a chart of the count. Dense, flat and framed, built to be read and compared."
         file="gazette-results.tsx"
         source={source}
       >
