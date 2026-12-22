@@ -30,18 +30,54 @@ export const FACES = {
   "bungee-shade": ["@fontsource/bungee-shade", "index.css", "Bungee Shade"],
 };
 
+// The Indian scripts (DESIGN.md 14.4, #263). slug: [package, CSS file, family, Fontsource subset,
+// languages]. Only the script's own subset ships, so Latin and digits stay Bricolage. An Anek face
+// has two files: weights alone, and "-wdth" with the width axis for condensed headings, which is
+// about three times larger.
+const ANEK = {
+  devanagari: ["Devanagari", "devanagari", ["hi", "mr", "ne", "sa", "kok", "mai", "brx", "doi"]],
+  bangla: ["Bangla", "bengali", ["bn", "as"]],
+  tamil: ["Tamil", "tamil", ["ta"]],
+  telugu: ["Telugu", "telugu", ["te"]],
+  gujarati: ["Gujarati", "gujarati", ["gu"]],
+  gurmukhi: ["Gurmukhi", "gurmukhi", ["pa"]],
+  kannada: ["Kannada", "kannada", ["kn"]],
+  malayalam: ["Malayalam", "malayalam", ["ml"]],
+  odia: ["Odia", "oriya", ["or"]],
+};
+export const SCRIPTS = Object.fromEntries([
+  ...Object.entries(ANEK).flatMap(([script, [name, subset, langs]]) => {
+    const pkg = `@fontsource-variable/anek-${script}`;
+    return [
+      [`anek-${script}`, [pkg, "wght.css", `Anek ${name}`, subset, langs]],
+      [`anek-${script}-wdth`, [pkg, "standard.css", `Anek ${name}`, subset, langs]],
+    ];
+  }),
+  ["noto-nastaliq-urdu", ["@fontsource-variable/noto-nastaliq-urdu", "wght.css", "Noto Nastaliq Urdu", "arabic", ["ur", "ks"]]],
+  ["noto-sans-ol-chiki", ["@fontsource-variable/noto-sans-ol-chiki", "wght.css", "Noto Sans Ol Chiki", "ol-chiki", ["sat"]]],
+]);
+
+// Some marks (the danda) belong to several scripts. On a page in one of its languages a face comes
+// before the other scripts', so that page never fetches a second face for them.
+const TEXT = JSON.parse(readFileSync(new URL("../../../tokens/tokens.json", import.meta.url), "utf8")).font.family.text.$value;
+// :lang() with a list is newer than the browser floor.
+const rootIn = (langs) => (langs.length > 1 ? `:root:is(${langs.map((l) => `:lang(${l})`).join(", ")})` : `:root:lang(${langs[0]})`);
+const stackFor = (family) =>
+  [TEXT[0], family, ...TEXT.slice(1).filter((f) => f !== family)].map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ");
+
 export function buildFonts() {
   rmSync(join(DIST, "fonts"), { recursive: true, force: true });
   rmSync(join(DIST, "css", "fonts"), { recursive: true, force: true });
   mkdirSync(join(DIST, "fonts"), { recursive: true });
   mkdirSync(join(DIST, "css", "fonts"), { recursive: true });
   const licences = [];
-  for (const [slug, [pkg, cssFile, family]] of Object.entries(FACES)) {
+  for (const [slug, [pkg, cssFile, family, script, langs]] of Object.entries({ ...FACES, ...SCRIPTS })) {
     const root = dirname(require.resolve(`${pkg}/package.json`));
     const { version, license } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
     const blocks = readFileSync(join(root, cssFile), "utf8").match(/\/\*[^*]*\*\/\s*@font-face\s*\{[^}]*\}/g) ?? [];
-    const kept = blocks.filter((b) => SUBSETS.test(b.match(/url\(\.\/files\/([^)]+)\)/)?.[1] ?? ""));
-    if (kept.length === 0) throw new Error(`${pkg}/${cssFile}: no Latin @font-face blocks`);
+    const subsets = script ? new RegExp(`-${script}-(standard|wght)-[\\w-]+\\.woff2$`) : SUBSETS;
+    const kept = blocks.filter((b) => subsets.test(b.match(/url\(\.\/files\/([^)]+)\)/)?.[1] ?? ""));
+    if (kept.length === 0) throw new Error(`${pkg}/${cssFile}: no ${script ?? "Latin"} @font-face blocks`);
     const rules = kept.map((block) => {
       const file = block.match(/url\(\.\/files\/([^)]+)\)/)[1];
       copyFileSync(join(root, "files", file), join(DIST, "fonts", file));
@@ -50,6 +86,7 @@ export function buildFonts() {
         .replace(/font-display:\s*\w+/, "font-display: swap")
         .replace(/url\(\.\/files\//, "url(../../fonts/");
     });
+    if (langs) rules.push(`${rootIn(langs)} {\n  --rt-font-family-text: ${stackFor(family)};\n}`);
     copyFileSync(join(root, "LICENSE"), join(DIST, "fonts", `${slug}.LICENSE.txt`));
     licences.push(`${family}: ${pkg}@${version}, ${license}`);
     writeFileSync(

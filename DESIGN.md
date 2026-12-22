@@ -1100,6 +1100,8 @@ Label inks on the data fills (WCAG 2.x, gated by `npm run contrast` as `data:` p
 - **Numbers** are tabular and lining, so columns line up; Indian digit grouping in every language (12,34,567), and lakh and crore spelled out in sentences.
 - **Metadata** (source, counted at, data version): Bricolage 16px in graphite; 14px only on chips and timestamps. No monospace except codes and IDs.
 
+**Built (#263).** One CSS file per script under `css/fonts/`, holding only that script's letters, so Latin and digits stay Bricolage. Every face is in the text stack after Bricolage, in every theme, and a page fetches one only when it has text in it. On a page in a script's language (`lang` on `<html>`) that face comes first among them, because marks such as the danda belong to several scripts and would fetch a second face. Each Anek face has two files: `anek-<script>.css` with weights alone (32 to 258 KB) and `anek-<script>-wdth.css` with the width axis for condensed headings (76 to 726 KB). Noto Nastaliq Urdu is 239 KB, Noto Sans Ol Chiki 15 KB. Nastaliq needs a line height of about 2.2. The display faces cover no Indian script, so headings in one take the text face.
+
 ### 14.5 Rules that differ from Overprint
 
 | Overprint rule | In Gazette |
