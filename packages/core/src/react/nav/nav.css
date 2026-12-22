@@ -29,7 +29,7 @@
     box-sizing: border-box;
     padding-inline: clamp(var(--rt-layout-page-margin-mobile), 3.5vw, var(--rt-layout-page-margin-desktop));
     font-family: var(--rt-font-family-text);
-    color: var(--rt-color-text-primary);
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
   }
 
   .rt-site-header {
@@ -101,7 +101,7 @@
 
   .rt-footer__note {
     flex-basis: 100%;
-    color: var(--rt-color-text-secondary);
+    color: var(--rt-ground-text, var(--rt-color-text-secondary));
   }
 
   /* BottomBar: hidden from 900px. */

@@ -19,6 +19,7 @@ export const Counters = meta.story({
         <Counter label="Runs today" value={n} format={fmt} widthCh={6} delta="+7 a second" />
         <Counter label="Errors" value={0} format={fmt} />
         <Counter label="Queue depth" value={null} reason="No reports" />
+        <Counter label="Jobs done" value={48} format={(jobs) => `${jobs} of 60`} />
       </CounterGroup>
     );
   },
