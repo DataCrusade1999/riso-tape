@@ -36,7 +36,7 @@ npm run measure    # what the 3D costs, against a running preview; needs a real 
 ## How the 3D works
 
 1. **One shared WebGL context.** A fixed, full-viewport canvas with drei's `<View.Port />`, created by `src/three/Root.tsx` with R3F's `createRoot` and `extend` (only the three classes used are registered), not `<Canvas>`, which would pull in all of three. Each slot is a drei `<View>` portalled into its HTML element, so it follows the page.
-2. **Riso look without postprocessing.** `RisoMaterial` comes from the package's `./three` export (`src/three/RisoMaterial.ts` wraps it in a hook). Lighting only decides how many Bayer 8x8 dots print, in 2 CSS px cells here (the package default is 6). Overprint multiplies over the paper, and misregistration shifts a plate in clip space.
+2. **Riso look without postprocessing.** `RisoMaterial` comes from the package's `./three` export (`src/three/RisoMaterial.ts` wraps it in a hook). Lighting only decides how many Bayer 8x8 dots print, in cells of 2 CSS px. Overprint multiplies over the paper, and misregistration shifts a plate in clip space.
 3. **It runs only when seen.** The loop stops when every slot is more than 200px off-screen, and when the tab is hidden.
 4. **Motion.** The cassette tilts idly and follows the pointer over it; the reels follow the simulated queries a second. The hemicycle sways 6° and the towers rise in 600ms.
 

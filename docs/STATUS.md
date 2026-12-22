@@ -122,7 +122,6 @@ Components and tooling:
 
 ## Open details and known issues
 
-- Playground dither cell: the playground passes `dot: 2` to `RisoMaterial`; the package default is the spec's 6 CSS px (`dither.shader.cell`). Board B30 compares the two and waits for the owner's pick (#275).
 - Playground: tilt and hover react only over each 3D slot, not the whole page (a drei `View` limit). Checked in Chromium on 2026-12-09 (#120): the no-WebGL and failed-context fallbacks, the hidden-tab pause (no draws while hidden) and live resizes at 1120, 1440 and 1920 px; 390 px gets the SVG fallbacks only. A failed context logs three's "Error creating WebGL context" a few times before the fallback, which is expected.
 - Layout values are measured (#124, 2026-12-23; `DESIGN.md` 2.10): track minimums, the 6/6 to 7/5 switch at 1280px, the chart's 520px cap and the blog post's columns. Settled: a tracklist name too long for its row at 40px wraps (it used to run past the row); a lone last card stretches in its horizontal form; a blog post with no notes puts related posts in the notes column, since the design system can't fill it.
 - Placeholders in copy: [POST TITLE], [DATE], [YEAR], "[N] seconds".

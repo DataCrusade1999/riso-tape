@@ -144,7 +144,7 @@ A dither is `radial-gradient(<ink> r1, transparent r2)` on a square pitch. A sec
 |---|---|---|---|
 | `dither.micro` | 4px | 1.2 / 1.6 | Cassette tape strip |
 | `dither.fine` | 5px | 1.0 / 1.4 | Progress fills, footer bar |
-| `dither.base` | 6px | 1.3 / 1.7 | Default: hero ground, empty states, skeleton, shader cell |
+| `dither.base` | 6px | 1.3 / 1.7 | Default: hero ground, empty states, skeleton |
 | `dither.medium` | 7px | 1.6 / 2.0 | Large overprint discs |
 | `dither.coarse` | 8px | 2.0 / 2.5 | Pink dots in two-ink thumbnails (blue 1.4 / 1.8 at +4,+4) |
 | `dither.sparse` | 9px | 1.0 / 1.4 | Faint bands |
@@ -598,7 +598,7 @@ riso-tape ships the building blocks, not the objects (decided 2026-12-10): the `
 
 No 3D in forms, tables, the command bar or any text area.
 
-Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. One post pass: Bayer 4x4 ordered dither or 45 degree halftone, cell 6 CSS px times DPR, quantised to the ink palette. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
+Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. The dither is in the material, not a post pass: Bayer 8x8 ordered dots in cells of 2 CSS px times DPR (`dither.shader.cell`; owner, 2026-12-23, board B30: 2px reads as a tone and keeps spokes and edges clear). 6px, a bold pattern, is an opt-in through `dot`. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
 
 Budget, for each page: 200 KB gzip for three, R3F, drei and the scene, lazy-loaded (most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; under 5k triangles per mesh; 8 ms GPU and 4 ms JS per frame at 60 fps (medians; drop to 30 fps when missed for 2s); 10 MB of buffers and textures, beside the canvas's own frame; nothing drawn while every slot is off-screen or the tab is hidden; DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
 
@@ -795,6 +795,12 @@ Decided 2026-12-22 (owner; boards N1 to N5, #115, #116):
 2. Its Deploy and Delete buttons are look C on N4: a sky fill with a paper edge and a blue shadow, and an outline in red with a red square. Looks A and B are opt-ins (#330).
 3. From N2: the pink panel shadow, the pink cassette and the flat pink hover bar are the defaults; the sky shadow, the night cassette and the tint bar are opt-in.
 4. It turns on only where a site asks for it. Following the device is the site's choice, from a script (`docs/tokens.md`).
+
+Decided 2026-12-23 (owner):
+
+1. Dots on 3D objects are 2px (board B30, #275); 6px is an opt-in (4.1).
+2. The hemicycle sways 6° and follows the pointer up to 6°, and the region towers rise in 600ms (14.7, #271).
+3. A board gets a twin in another theme only when the component ships there and looks different (#280).
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
@@ -1157,12 +1163,12 @@ How it is built (#264): the server HTML is always the final chart, with every nu
 
 Two three.js scenes restate the results on desktop (owner, 2026-12-13: both stay):
 
-- **The hemicycle:** every seat as a short disc on tiered rows, swaying on the `tilt` token (10s). A 6° sway and pointer parallax up to 6° are proposed.
-- **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` in 600ms (proposed). They are decorative: the table beside them is what people read.
+- **The hemicycle:** every seat as a short disc on tiered rows, swaying on the `tilt` token (10s). It sways 6° and leans up to 6° towards the pointer.
+- **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` once in 600ms. They are decorative: the table beside them is what people read.
 
 Inks are unlit and flat, never shaded, so one group's ink never drifts toward another's. Every number is also in the HTML beside the scene. The gate, the fallbacks and the budget are section 4.1's, unchanged: phones, no WebGL, reduced motion or a failed gate get a flat SVG of the same data in the same place, server-rendered at the same size, with the 3D cross-fading in over 180ms. Under 4.1 and 10.1 the scenes belong to the consuming app; riso-tape provides `RisoMaterial` and `canRender3D`. G9 draws them in CSS: they show the look, not the build.
 
-Built (#271) as a playground example, `playground/gazette.html`, on made-up data: `UnitGrid` and a bar list are the flat versions, and tables hold every number. An ally is a ring, as in `UnitGrid`. The majority is a flat line laid over the tiers. The sway, the parallax and the rise run at the proposed values. `RisoMaterial` takes the data inks as they are.
+Built (#271) as a playground example, `playground/gazette.html`, on made-up data: `UnitGrid` and a bar list are the flat versions, and tables hold every number. An ally is a ring, as in `UnitGrid`. The majority is a flat line laid over the tiers. The sway, the parallax and the rise are as the owner kept them (2026-12-23). `RisoMaterial` takes the data inks as they are.
 
 ### 14.8 Components
 

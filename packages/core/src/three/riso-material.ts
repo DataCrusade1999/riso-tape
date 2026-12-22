@@ -14,7 +14,7 @@ import {
 
 /** Defaults from the tokens: `ink.blue` and `dither.shader.cell` (a test keeps them in step). */
 export const RISO_DEFAULT_INK = "#0078bf";
-export const RISO_DEFAULT_DOT = 6;
+export const RISO_DEFAULT_DOT = 2;
 
 export interface RisoMaterialParameters {
   /** Main ink. Default: the token blue. */
@@ -31,7 +31,7 @@ export interface RisoMaterialParameters {
   density?: number;
   /** Misregistration of this plate in CSS px, x right and y up. */
   offset?: [number, number];
-  /** Dither cell in CSS px; multiplied by the renderer's pixel ratio. Default 6. */
+  /** Dither cell in CSS px; multiplied by the renderer's pixel ratio. Default 2; 6 prints a bold pattern that suits large objects. */
   dot?: number;
   /** Direction the shading light comes from, in view space. Normalised. */
   lightDirection?: [number, number, number];

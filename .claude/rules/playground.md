@@ -12,7 +12,7 @@ Commands live in the root `CLAUDE.md`; `playground/README.md` maps the code. The
 - **One shared WebGL canvas** (`three/Stage.tsx` on `three/Root.tsx`, a stand-in for R3F's `<Canvas>` that registers only the three classes it uses) with drei `View`s portalled into HTML slots (`SlotView`). Root keeps one R3F root per canvas under StrictMode by deferring the unmount a tick.
 - **Frame loop:** `always` while a slot is within 200px of the screen, `never` while the tab is hidden, `demand` otherwise and when reduced motion is turned on after 3D loaded (one still frame; Stage redraws on scroll, resize and slot size changes).
 - **Fit by the camera's aspect, not `viewport.width`** (`three/fit.ts`): inside a drei View the viewport is the whole canvas's, so a wide object clips in a narrow slot.
-- `three/RisoMaterial.ts` wraps the package's `RisoMaterial` in a `useRiso` hook that keeps the playground's 2px dither cell; the package default is 6px (#275).
+- `three/RisoMaterial.ts` wraps the package's `RisoMaterial` in a `useRiso` hook that disposes it on unmount.
 - `sim.ts` simulates the DNS queries. Its state drives `DnsPanel.tsx`, and a mutable `shared` ref feeds the 3D reels every frame.
 - **Budget:** each page's lazy 3D code stays under 200 kB gzip. *(Enforced: `scripts/check-scene-budget.mjs` in the playground CI job reads the budget from `three.chunk-gzip-kb`.)* Frame time, draw calls, triangles and memory: `npm run measure` against `npm run preview`, on a machine with a GPU, after changing a scene.
 - `Stage.tsx` filters one three.js warning (R3F's `THREE.Clock` deprecation) through `setConsoleFunction`; every other three log passes through. Drop the filter once R3F stops creating a Clock.

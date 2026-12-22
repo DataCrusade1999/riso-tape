@@ -10,12 +10,12 @@ describe("defaults", () => {
     expect(`${RISO_DEFAULT_DOT}px`).toBe(`${tokens.dither.shader.cell.$value.value}${tokens.dither.shader.cell.$value.unit}`);
   });
 
-  test("a bare material prints solid token blue, lit by the scene, 6px cells", () => {
+  test("a bare material prints solid token blue, lit by the scene, 2px cells", () => {
     const m = new RisoMaterial();
     expect(m.ink.getHexString()).toBe(RISO_DEFAULT_INK.slice(1));
     expect(m.shade).toBeNull();
     expect(m.uniforms.uShadeOwn!.value).toBe(0);
-    expect(m.dot).toBe(6);
+    expect(m.dot).toBe(2);
     expect(m.tone).toBeNull();
     expect(m.density).toBe(1);
     expect(m.halftone).toBe(false);

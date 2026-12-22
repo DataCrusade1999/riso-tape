@@ -99,7 +99,7 @@ const shell = new RisoMaterial({ ink: "#ff48b0", shade: "#1d2340", density: 1.9,
 const overprint = new RisoMaterial({ ink: "#0078bf", multiply: true, tone: 0.35 });
 ```
 
-Options: `ink` (default token blue), `shade` (dot colour in solid mode; by default the dots follow the ink), `multiply` (overprint onto what is already drawn), `halftone` (print only the dots), `tone` (fixed shade 0 to 1 instead of lighting), `density`, `offset` (misregistration in CSS px), `dot` (dither cell in CSS px, default 6, scaled by the pixel ratio), `lightDirection`, `side`. Each is also a property you can change later; `ink`, `offset` and `lightDirection` change in place (`material.ink.set(...)`), and `shade` is assigned (`material.shade = "#1d2340"`, or `null` to follow the ink). The dark-theme palette is `tokens.dither.shader["palette-dark"]` in `./tokens`.
+Options: `ink` (default token blue), `shade` (dot colour in solid mode; by default the dots follow the ink), `multiply` (overprint onto what is already drawn), `halftone` (print only the dots), `tone` (fixed shade 0 to 1 instead of lighting), `density`, `offset` (misregistration in CSS px), `dot` (dither cell in CSS px, default 2, scaled by the pixel ratio; 6 prints a bold pattern for large objects), `lightDirection`, `side`. Each is also a property you can change later; `ink`, `offset` and `lightDirection` change in place (`material.ink.set(...)`), and `shade` is assigned (`material.shade = "#1d2340"`, or `null` to follow the ink). The dark-theme palette is `tokens.dither.shader["palette-dark"]` in `./tokens`.
 
 In React Three Fiber, register it once and use it as JSX:
 
