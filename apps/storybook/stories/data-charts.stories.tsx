@@ -46,8 +46,8 @@ const MARGIN: RampSteps = ["Under 1%", "1 to 5%", "5 to 10%", "10 to 20%", "Over
 const SWING: RampSteps = ["Lost by over 10%", "Lost by 2 to 10%", "Within 2%", "Won by 2 to 10%", "Won by over 10%"];
 
 const SHAPES: MapShape[] = [
-  { id: "north", label: "Northmoor", path: "M40 10 150 4l30 46-60 34-86-18z", group: "Kites", value: 48, detail: "Kites 31, Herons 17", step: 4 },
-  { id: "coast", label: "Saltcoast", path: "M184 50 254 22l58 40-20 62-82 10-84-50z", group: "Herons", value: 39, detail: "Herons 22, Kites 17", step: 2 },
+  { id: "north", label: "Northmoor", path: "M40 10 150 4l30 46-60 34-86-18z", group: "Kites", value: 44, detail: "Kites 29, Herons 15", step: 4 },
+  { id: "coast", label: "Saltcoast", path: "M184 50 254 22l58 40-20 62-82 10-84-50z", group: "Herons", value: 37, detail: "Herons 22, Kites 15", step: 2 },
   { id: "middle", label: "Midvale", path: "M32 70l86 18 84 50-24 58-110 6-52-60z", group: "Kites", value: 36, detail: "Kites 19, Otters 17", step: 1 },
   { id: "south", label: "Southfen", path: "M66 206l112-6 26 60-64 32-82-24z", group: "Otters", value: 25, detail: "Otters 14, Kites 11", step: 3 },
   { id: "east", label: "Eastry", path: "M208 138l84-10 24 64-40 66-68 0-26-60z", group: "Kite allies", value: 20, detail: "Kite allies 14, Herons 6", step: 5 },
@@ -121,8 +121,8 @@ const Multiples = (): JSX.Element => (
     groupLabel="Region"
     noDataLabel="None"
     rows={[
-      { label: "Northmoor", detail: "48 seats", segments: [{ ...KITES, value: 31 }, { ...HERONS, value: 17 }] },
-      { label: "Saltcoast", detail: "39 seats", segments: [{ ...KITES, value: 17 }, { ...HERONS, value: 22 }] },
+      { label: "Northmoor", detail: "44 seats", segments: [{ ...KITES, value: 29 }, { ...HERONS, value: 15 }] },
+      { label: "Saltcoast", detail: "37 seats", segments: [{ ...KITES, value: 15 }, { ...HERONS, value: 22 }] },
       { label: "Midvale", detail: "36 seats", segments: [{ ...KITES, value: 19 }, { ...OTTERS, value: 17 }] },
       { label: "Eastry", detail: "20 seats", segments: [{ ...ALLIES, value: 14 }, { ...HERONS, value: 6 }] },
     ]}

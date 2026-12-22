@@ -88,7 +88,7 @@ test("a map is picked by a click, and a phone reads a ranked list in its place",
   await expect(page.locator(".rt-tooltip")).toContainText("Saltcoast");
   await openStory(page, "data-charts--map", { width: 390 });
   await expect(page.locator(".rt-map")).toBeHidden();
-  await expect(page.locator(".rt-map__ranked li").first()).toHaveText("Northmoor48");
+  await expect(page.locator(".rt-map__ranked li").first()).toHaveText("Northmoor44");
 });
 
 test("charts build once under Gazette, and stand still under reduced motion", async ({ page }) => {
