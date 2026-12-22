@@ -351,7 +351,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     min-block-size: 30px;
-    padding-block: var(--rt-space-4);
+    box-sizing: border-box;
+    padding-block: 3px;
   }
 
   .rt-delta > li::before {
@@ -369,6 +370,8 @@
   }
 
   .rt-delta__end {
+    --_room: max(88px, 24px + var(--_len) * 0.62em);
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -393,7 +396,7 @@
   /* The number never takes more than half the side: past that it goes under its bar. */
   .rt-delta .rt-ink {
     flex: none;
-    inline-size: calc((100% - min(50%, max(88px, 24px + var(--_len) * 0.62em))) * var(--_r));
+    inline-size: calc((100% - min(50%, var(--_room))) * var(--_r));
     min-inline-size: 3px;
     block-size: 20px;
     margin-inline-end: var(--rt-space-4);
@@ -409,8 +412,11 @@
     inline-size: 10px;
   }
 
+  /* Wider than any side when the longest number needs more than half of one, so every row wraps. */
   .rt-delta__value {
     display: flex;
+    flex: 0 1 max(0px, (var(--_room) - 50%) * 999);
+    white-space: nowrap;
     align-items: center;
     gap: var(--rt-space-4);
     font-weight: 700;

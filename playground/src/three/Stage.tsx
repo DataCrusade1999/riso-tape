@@ -71,13 +71,21 @@ export function Stage({ eventSource, reduced, shown, onFail, slots, children }: 
   const [watched] = useState(slots)
   const near = useNear(watched)
   const still = reduced || !near
+  // R3F drops the context itself after an unmount, so a lost one counts only while the canvas is up.
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
   return (
     <>
       <div className="canvas-layer" data-shown={shown} aria-hidden="true">
         <Root
           eventSource={eventSource}
           frameloop={hidden ? 'never' : still ? 'demand' : 'always'}
-          onCreated={(gl) => gl.domElement.addEventListener('webglcontextlost', onFail)}
+          onCreated={(gl) => gl.domElement.addEventListener('webglcontextlost', () => mounted.current && onFail())}
         >
           <View.Port />
           {still && <RedrawOnScroll targets={targets} />}
