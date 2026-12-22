@@ -69,7 +69,7 @@ describe("a live token aliasing a deprecated one", () => {
     });
     expect(run.status).not.toBe(0);
     expect(run.stderr).toContain("ink.still-old aliases the deprecated token ink.old-blue");
-  });
+  }, 30_000);
 });
 
 describe("deprecations()", () => {

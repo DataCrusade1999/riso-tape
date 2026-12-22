@@ -7,7 +7,7 @@
     --_border: var(--rt-color-border-strong);
     --_shadow-rest: var(--rt-shadow-rest-secondary);
     --_shadow-hover: var(--rt-shadow-hover-secondary);
-    --_loader: var(--rt-ink-blue);
+    --_loader: var(--_loader-ink, var(--rt-ink-blue));
     box-sizing: border-box;
     position: relative;
     display: inline-flex;
@@ -40,26 +40,43 @@
     --_bg: var(--rt-color-fill-primary);
     --_fg: var(--rt-color-fill-on-primary);
     --_border: var(--rt-color-fill-primary);
-    --_shadow-rest: var(--rt-shadow-rest);
-    --_shadow-hover: var(--rt-shadow-hover);
-    --_loader: var(--rt-ink-pink);
+    --_shadow-rest: 4px 4px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));
+    --_shadow-hover: 6px 6px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));
+    --_loader: var(--_loader-ink, var(--rt-ink-pink));
   }
 
   .rt-button[data-variant="deep"] {
     --_bg: var(--rt-color-fill-secondary);
     --_fg: var(--rt-color-fill-on-secondary);
-    --_border: var(--rt-color-fill-secondary);
-    --_loader: var(--rt-ink-pink);
+    --_border: var(--_deep-edge, var(--rt-color-fill-secondary));
+    --_shadow-rest: 4px 4px 0 0 var(--_deep-shadow, var(--rt-color-shadow-secondary));
+    --_shadow-hover: 6px 6px 0 0 var(--_deep-shadow, var(--rt-color-shadow-secondary));
+    --_loader: var(--_loader-ink, var(--rt-ink-pink));
   }
 
+  /* A dark form outlines it (base.css): the raised fill, a danger edge and shadow, and a mark. */
   .rt-button[data-variant="danger"] {
-    --_bg: var(--rt-color-state-danger);
-    --_fg: var(--rt-color-state-on-danger);
-    --_loader: var(--rt-color-state-on-danger);
+    --_bg: var(--_danger-fill, var(--rt-color-state-danger));
+    --_fg: var(--_danger-word, var(--rt-color-state-on-danger));
+    --_border: var(--_danger-edge, var(--rt-color-border-strong));
+    --_shadow-rest: 4px 4px 0 0 var(--_danger-edge, var(--rt-color-shadow-secondary));
+    --_shadow-hover: 6px 6px 0 0 var(--_danger-edge, var(--rt-color-shadow-secondary));
+    --_loader: var(--_loader-ink, var(--rt-color-state-on-danger));
+  }
+
+  .rt-button[data-variant="danger"]::before {
+    content: var(--_danger-mark, none);
+    box-sizing: border-box;
+    inline-size: var(--rt-space-12);
+    block-size: var(--rt-space-12);
+    flex: none;
+    border: var(--_danger-mark-edge, 0);
+    background-color: var(--_danger-edge, currentColor);
+    clip-path: var(--_danger-shape, none);
   }
 
   .rt-button[data-variant="quiet-danger"] {
-    --_loader: var(--rt-color-text-primary);
+    --_loader: var(--_loader-ink, var(--rt-color-text-primary));
   }
 
   /* Quiet danger: the secondary look with a 12px red square, navy-bordered, before the label (B10). */
@@ -80,54 +97,22 @@
     --_shadow-hover: none;
   }
 
-  /* Dark (DESIGN.md 2.2, boards N4 and N5): the deep button's sky fill takes the paper edge the
-     others have and a blue shadow, as a sky shadow would merge with it. Destructive is outlined:
-     the raised fill with a red edge and shadow and quiet danger's red square. The loaders print
-     in the word's own colour, which reads on every fill. */
-  .rt-button[data-variant]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
-    --_loader: var(--_fg);
-  }
-
-  .rt-button[data-variant="deep"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
-    --_border: var(--rt-color-border-strong);
-    --_shadow-rest: 4px 4px 0 0 var(--rt-ink-blue);
-    --_shadow-hover: 6px 6px 0 0 var(--rt-ink-blue);
-  }
-
-  .rt-button[data-variant="danger"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
-    --_bg: var(--rt-color-surface-raised);
-    --_fg: var(--rt-color-text-primary);
-    --_border: var(--rt-color-state-danger);
-    --_shadow-rest: 4px 4px 0 0 var(--rt-color-state-danger);
-    --_shadow-hover: 6px 6px 0 0 var(--rt-color-state-danger);
-  }
-
-  .rt-button[data-variant="danger"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *))::before {
-    content: "";
-    box-sizing: border-box;
-    inline-size: var(--rt-space-12);
-    block-size: var(--rt-space-12);
-    flex: none;
-    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
-    background-color: var(--rt-color-state-danger);
-  }
-
   /* Gazette (DESIGN.md 14.1, board G5): the colours come from the roles (primary carbon with a
      press-blue shadow, secondary raised paper with a carbon border and shadow); the loaders leave
      pink for press blue, raised paper or carbon, whichever reads on the fill; destructive gains a
      carbon triangle before its word. */
   :where([data-theme="gazette"]) .rt-button {
-    --_loader: var(--rt-color-shadow-primary);
+    --_loader: var(--_loader-ink, var(--rt-color-shadow-primary));
   }
 
   :where([data-theme="gazette"]) .rt-button[data-variant="primary"],
   :where([data-theme="gazette"]) .rt-button[data-variant="deep"] {
-    --_loader: var(--rt-color-fill-on-primary);
+    --_loader: var(--_loader-ink, var(--rt-color-fill-on-primary));
   }
 
   :where([data-theme="gazette"]) .rt-button[data-variant="danger"],
   :where([data-theme="gazette"]) .rt-button[data-variant="quiet-danger"] {
-    --_loader: var(--rt-color-state-on-danger);
+    --_loader: var(--_loader-ink, var(--rt-color-state-on-danger));
   }
 
   :where([data-theme="gazette"]) .rt-button[data-variant="danger"]::before {
@@ -135,7 +120,7 @@
     inline-size: var(--rt-space-12);
     block-size: 11px;
     flex: none;
-    background-color: currentColor;
+    background-color: var(--_danger-edge, currentColor);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 
@@ -200,7 +185,11 @@
     --_bg: transparent;
   }
 
-  .rt-button[aria-disabled="true"][data-variant="danger"]:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *))::before,
+  .rt-button[aria-disabled="true"][data-variant="danger"]::before {
+    border-color: var(--rt-color-border-disabled);
+    background-color: var(--_danger-mark-off, currentColor);
+  }
+
   .rt-button[aria-disabled="true"][data-variant="quiet-danger"]::before {
     border-color: var(--rt-color-border-disabled);
     background-color: transparent;

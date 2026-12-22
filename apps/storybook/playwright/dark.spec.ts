@@ -1,6 +1,6 @@
-// Every component in the dark theme (#116, DESIGN.md 2.2): each story opened with the Theme toolbar
-// on dark, checked with axe (colour contrast on) at 1440px and 390px, for sideways scroll, and swept
-// for the light theme's own inks. Then one check per rule 2.2 changes.
+// Every component in the three dark forms (#116, #333; DESIGN.md 2.2, 13.6, 14.10): each story opened
+// with the Theme toolbar on that form, checked with axe (colour contrast on) at 1440px and 390px, for
+// sideways scroll, and swept for the inks of its light form. Then one check per rule they change.
 import { expect, type Page, test } from "@playwright/test";
 import { expectNoAxeViolations, expectNoHorizontalScroll, forceColors, openStory } from "./helpers";
 import { paintedInks, rgb, storiesExcept } from "./theme-sweep";
@@ -10,14 +10,29 @@ const DARK = "theme:dark";
 // Stories that pin another theme (the call to action's pin Bands at meta level), and the
 // Foundations pages, which draw the Overprint primitives on purpose. DarkSection holds a light
 // section; it has its own test below.
-const STORIES = storiesExcept([/--(bands|gazette|overprint)/, /--dark-section$/, /--sticker$/, /^examples-bands-showcase--/, /^components-calltoaction--(?!dark)/, /^foundations-/]);
+const sweep = (own: string, others: RegExp) =>
+  storiesExcept([others, /--dark-section$/, /--sticker$/, /^examples-bands-showcase--/, new RegExp(`^components-calltoaction--(?!${own})`), /^foundations-/]);
 
-// Inks that vanish or fail on the night surfaces: they belong to the light theme.
-const BANNED: Record<string, string> = {
+// Inks that vanish or fail on the night surfaces: they belong to a light theme. The two sheets that
+// stay light on purpose sit in stories of their own.
+const LIGHT_INKS: Record<string, string> = {
   [rgb("#00558a")]: "deep blue",
   [rgb("#5a6075")]: "dim",
   [rgb("#e6e8e2")]: "sunk paper",
 };
+const OVERPRINT_INKS: Record<string, string> = {
+  ...LIGHT_INKS,
+  [rgb("#0078bf")]: "Overprint blue",
+  [rgb("#91c1db")]: "Overprint sky",
+  [rgb("#ff8fcc")]: "Overprint pink tint",
+};
+// Bands and Gazette keep pink for the live dot and the current-page marks.
+const PINK = rgb("#ff48b0");
+const FORMS = [
+  { theme: "dark", html: ["dark", null], banned: LIGHT_INKS, pink: "", stories: sweep("dark", /--(bands|gazette|overprint)/) },
+  { theme: "bands-dark", html: ["bands", "dark"], banned: OVERPRINT_INKS, pink: PINK, stories: sweep("bands-dark", /--(dark|bands(?!-dark)|gazette|overprint)/) },
+  { theme: "gazette-dark", html: ["gazette", "dark"], banned: { ...OVERPRINT_INKS, [rgb("#1d2340")]: "Overprint navy", [rgb("#f1f2ee")]: "Overprint paper" }, pink: PINK, stories: sweep("gazette-dark", /--(dark|gazette(?!-dark)|bands|overprint)|^components-panel--gazette-dark/) },
+] as const;
 
 const GROUND = `rgb(${rgb("#0c2269")})`;
 const RAISED = `rgb(${rgb("#0a337a")})`;
@@ -28,20 +43,23 @@ const BLUE = `rgb(${rgb("#0078bf")})`;
 const RED = `rgb(${rgb("#f56a76")})`;
 const NAVY = `rgb(${rgb("#1d2340")})`;
 
-test("the dark sweep found the stories", () => {
-  expect(STORIES.length).toBeGreaterThan(40);
-});
+for (const { theme, html, banned, pink, stories } of FORMS) {
+  test(`the ${theme} sweep found the stories`, () => {
+    expect(stories.length).toBeGreaterThan(40);
+  });
 
-for (const id of STORIES)
-  for (const width of [1440, 390])
-    test(`${id} in the dark theme at ${width}px: axe, no light-theme inks, no sideways scroll`, async ({ page }) => {
-      await openStory(page, id, { width, globals: DARK });
-      await expect(page.locator("html"), `story "${id}"`).toHaveAttribute("data-theme", "dark");
-      // The cassette's Scales story draws fixed widths up to 760px, in every theme.
-      if (width === 390 && !id.endsWith("cassette--scales")) await expectNoHorizontalScroll(page, id);
-      await expectNoAxeViolations(page, id);
-      expect(await paintedInks(page, BANNED), `story "${id}" in the dark theme paints light-theme inks`).toEqual([]);
-    });
+  for (const id of stories)
+    for (const width of [1440, 390])
+      test(`${id} in ${theme} at ${width}px: axe, no light-theme inks, no sideways scroll`, async ({ page }) => {
+        await openStory(page, id, { width, globals: `theme:${theme}` });
+        const attributes = await page.locator("html").evaluate((el) => [el.getAttribute("data-theme"), el.getAttribute("data-scheme")]);
+        expect(attributes, `story "${id}"`).toEqual(html);
+        // The cassette's Scales story draws fixed widths up to 760px, in every theme.
+        if (width === 390 && !id.endsWith("cassette--scales")) await expectNoHorizontalScroll(page, id);
+        await expectNoAxeViolations(page, id);
+        expect(await paintedInks(page, banned, pink), `story "${id}" in ${theme} paints light-theme inks`).toEqual([]);
+      });
+}
 
 const style = (page: Page, selector: string, prop: string, pseudo = "") =>
   page.locator(selector).first().evaluate((el, [p, ps]) => getComputedStyle(el, ps || null).getPropertyValue(p), [prop, pseudo]);
@@ -108,6 +126,50 @@ test.describe("Dark rules (DESIGN.md 2.2, boards N1 to N5)", () => {
     await page.locator(".rt-tracklist__link").first().hover();
     expect(await style(page, ".rt-tracklist__link", "color")).toBe(NAVY);
     await expect.poll(() => style(page, ".rt-tracklist__bar", "opacity")).toBe("1");
+  });
+});
+
+const css = (hex: string) => `rgb(${rgb(hex)})`;
+
+test.describe("Dark Bands rules (DESIGN.md 13.6)", () => {
+  test("Deploy is lilac with a bubblegum shadow; Delete is outlined in coral, never filled", async ({ page }) => {
+    await openStory(page, "components-button--bands-dark", { width: 1440 });
+    expect(await style(page, "html", "background-color")).toBe(css("#2a0d61"));
+    expect(await style(page, "html", "color-scheme")).toBe("dark");
+    const deep = '[data-testid="variant-deep"]';
+    expect(await style(page, deep, "background-color")).toBe(css("#a78bfa"));
+    expect(await style(page, deep, "color")).toBe(NAVY);
+    expect(await style(page, deep, "border-top-color")).toBe(PAPER);
+    expect(await style(page, deep, "box-shadow")).toContain(css("#ff7ac6"));
+    const danger = '[data-testid="variant-danger"]';
+    expect(await style(page, danger, "background-color")).toBe(css("#3d1785"));
+    expect(await style(page, danger, "border-top-color")).toBe(css("#fb4d3d"));
+    expect(await style(page, danger, "box-shadow")).toContain(css("#fb4d3d"));
+  });
+
+  test("the Aurora ground turns to night with the scheme", async ({ page }) => {
+    await openStory(page, "components-panel--bands-dark", { width: 1440 });
+    const night = await style(page, '[data-rt-ground="aurora"]', "background-image");
+    expect(night).toContain(rgb("#701354"));
+    await openStory(page, "components-panel--bands", { width: 1440 });
+    expect(await style(page, '[data-rt-ground="aurora"]', "background-image")).not.toBe(night);
+  });
+});
+
+test.describe("Dark Gazette rules (DESIGN.md 14.10)", () => {
+  test("the page is night lilac, and a data sheet inside it is light Gazette again", async ({ page }) => {
+    await openStory(page, "components-panel--gazette-dark", { width: 1440 });
+    expect(await style(page, "html", "background-color")).toBe(css("#30234f"));
+    expect(await style(page, '[data-testid="panel-theme"]', "background-color")).toBe(css("#40316a"));
+    const sheet = '[data-testid="data-sheet"]';
+    const look = async () => [
+      await style(page, sheet, "background-color"),
+      await style(page, sheet, "color"),
+      await style(page, sheet, "color-scheme"),
+      await style(page, `${sheet} .rt-link`, "color"),
+    ];
+    expect(await look()).toEqual([css("#f7f5ef"), css("#1f1d1a"), "light", css("#1e4e8c")]);
+    await expectNoAxeViolations(page, "components-panel--gazette-dark");
   });
 });
 

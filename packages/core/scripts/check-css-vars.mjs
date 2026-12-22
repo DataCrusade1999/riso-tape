@@ -57,7 +57,7 @@ function hsl(hex) {
   return { h: (h + 360) % 360, s, l };
 }
 
-const THEME_BLOCK = /\[data-theme=["']?(?:bands|gazette)["']?\]\s*\{[^}]*\}/g;
+const THEME_BLOCK = /\[data-theme=["']?(?:bands|gazette)["']?\](?:\[data-scheme=["']?dark["']?\])?\s*\{[^}]*\}/g;
 const isThemeToken = (name) => ["--rt-band-", "--rt-gazette-", "--rt-data-"].some((p) => name.startsWith(p));
 
 /** Overprint colour tokens whose hue reads as green (90° to 160°, not near-grey or near-white; dark greens count too). */

@@ -326,8 +326,8 @@
     --_bg: var(--rt-color-fill-primary);
     --_fg: var(--rt-color-fill-on-primary);
     --_border: var(--rt-color-fill-primary);
-    --_shadow-rest: var(--rt-shadow-rest);
-    --_shadow-hover: var(--rt-shadow-hover);
+    --_shadow-rest: 4px 4px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));
+    --_shadow-hover: 6px 6px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));
     text-decoration: none;
   }
 

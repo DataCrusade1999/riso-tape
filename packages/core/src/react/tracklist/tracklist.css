@@ -40,7 +40,7 @@
   .rt-tracklist__bar {
     position: absolute;
     inset: 0;
-    background-color: var(--rt-ink-pink);
+    background-color: var(--_row-bar, var(--rt-ink-pink));
     mix-blend-mode: var(--_bar-blend);
     opacity: 0;
     transition:

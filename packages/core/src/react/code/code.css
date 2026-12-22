@@ -259,7 +259,7 @@
   }
 
   :where([data-theme="bands"]) .rt-copy__button {
-    --_hover-bar: var(--rt-band-magenta);
+    --_hover-bar: var(--_mark-ink, var(--rt-band-magenta));
   }
 
   :where([data-theme="gazette"]) .rt-copy__button {

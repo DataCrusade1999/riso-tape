@@ -15,7 +15,7 @@ describe("Bands component CSS", () => {
   it("Panel resets the ground inks to paper, so links read inside it on any ground", () => {
     const css = src("panel/panel.css");
     for (const k of ["surface", "text", "link", "border", "shadow"]) {
-      expect(css).toContain(`--rt-ground-${k}: var(--rt-ground-paper-${k});`);
+      expect(css).toContain(`--rt-ground-${k}: var(--_panel-${k}, var(--rt-ground-paper-${k}));`);
     }
   });
 

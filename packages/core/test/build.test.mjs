@@ -33,6 +33,9 @@ const light = declsOf(":root");
 const dark = declsOf('[data-theme="dark"]');
 const bands = declsOf('[data-theme="bands"]');
 const gazette = declsOf('[data-theme="gazette"]');
+const NIGHT = { "bands-dark": '[data-theme="bands"][data-scheme="dark"]', "gazette-dark": '[data-theme="gazette"][data-scheme="dark"]' };
+const bandsDark = declsOf(NIGHT["bands-dark"]);
+const gazetteDark = declsOf(NIGHT["gazette-dark"]);
 
 const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
 const namesFor = ({ path, type }) =>
@@ -112,14 +115,14 @@ describe("css/tokens.css", () => {
 
   it("declares every token, light ones in :root and dark, bands and gazette roles in their [data-theme] blocks", () => {
     for (const t of all) {
-      const target = { dark, bands, gazette }[themeOf(t.path)] ?? light;
+      const target = { dark, bands, gazette, "bands-dark": bandsDark, "gazette-dark": gazetteDark }[themeOf(t.path)] ?? light;
       for (const name of namesFor(t)) expect(target.has(name), `${t.path.join(".")} -> ${name}`).toBe(true);
     }
   });
 
   it("declares nothing that is not a token", () => {
     const expected = new Set(all.flatMap(namesFor));
-    for (const name of [...light.keys(), ...dark.keys(), ...bands.keys(), ...gazette.keys()]) expect(expected.has(name), name).toBe(true);
+    for (const name of [...light.keys(), ...dark.keys(), ...bands.keys(), ...gazette.keys(), ...bandsDark.keys(), ...gazetteDark.keys()]) expect(expected.has(name), name).toBe(true);
   });
 
   it("gives bands exactly the light roles, under the same names", () => {
@@ -144,6 +147,17 @@ describe("css/tokens.css", () => {
     expect(rule.nodes.find((n) => n.prop === "color-scheme")?.value).toBe("dark");
     expect(tokensCss).not.toMatch(/not shipped/);
     expect(tokensCss).not.toMatch(/prefers-color-scheme/);
+  });
+
+  // A light section in a dark page has the same data-theme and no scheme, so every role the dark form
+  // changes has to stand in the light block too, or it would leak through.
+  it.each([["bands", bands, bandsDark], ["gazette", gazette, gazetteDark]])("gives %s a dark form of the same roles, which its light form can take back", (theme, lit, night) => {
+    const chrome = [...dark.keys()].sort();
+    expect([...night.keys()].sort()).toEqual(chrome);
+    for (const name of night.keys()) expect(lit.has(name), name).toBe(true);
+    const scheme = (sel) => tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === sel).nodes.find((n) => n.prop === "color-scheme")?.value;
+    expect(scheme(NIGHT[`${theme}-dark`])).toBe("dark");
+    expect(scheme(`[data-theme="${theme}"]`)).toBe("light");
   });
 
   it("gives a light section inside a dark page the light roles back", () => {
@@ -270,7 +284,30 @@ describe("css/grounds.css", () => {
     return found;
   };
   const props = (r) => new Set(r.nodes.filter((n) => n.type === "decl").map((d) => d.prop));
-  const grounds = Object.keys(tree.ground).filter((k) => !k.startsWith("$"));
+  // A ground with `nightOf` is another ground's dark form, not a name a page can ask for.
+  const nightOf = (n) => tree.ground[n].surface.$extensions?.["riso-tape"]?.nightOf;
+  const grounds = Object.keys(tree.ground).filter((k) => !k.startsWith("$") && !nightOf(k));
+  const nights = Object.keys(tree.ground).filter((k) => !k.startsWith("$") && nightOf(k));
+
+  it("turns Aurora and the lilac page to their night forms with the scheme, at any depth", () => {
+    expect(nights.map((n) => [n, nightOf(n)])).toEqual([["aurora-night", "aurora"], ["gazette-night", "gazette"]]);
+    const reset = root.nodes.find((n) => n.type === "rule" && n.selector === "[data-theme]");
+    for (const n of nights) {
+      const day = nightOf(n);
+      const theme = tree.ground[n].surface.$extensions["riso-tape"].theme;
+      const set = props(rule(NIGHT[`${theme}-dark`]));
+      const r = rule(`[data-rt-ground="${day}"]`);
+      expect(rule(`[data-rt-ground="${n}"]`), n).toBeUndefined();
+      for (const role of ROLES.map((x) => x.replace("--rt-ground-", ""))) {
+        const knob = `--_night-${day}-${role}`;
+        expect(r.nodes.find((d) => d.prop === `--rt-ground-${role}`).value, knob).toMatch(new RegExp(`^var\\(${knob}, `));
+        expect(set.has(knob), knob).toBe(true);
+        // A light section inside the dark page starts again from the day ground.
+        expect(reset.nodes.find((d) => d.prop === knob)?.value, knob).toBe("initial");
+      }
+    }
+    expect(rule('[data-rt-ground="aurora"]').nodes.find((d) => d.prop === "background-image").value).toMatch(/^var\(--_night-aurora-image, /);
+  });
 
   it("keeps paper as the default: :root carries the paper roles", () => {
     const r = rule(":root");
@@ -319,11 +356,13 @@ describe("css/grounds.css", () => {
     }
   });
 
-  it("in the dark theme, points the default ground and every label at the dark roles, printed with screen", () => {
-    const r = rule('[data-theme="dark"]');
+  it.each(['[data-theme="dark"]', ...Object.values(NIGHT)])("under %s, points the default ground and every label at the dark roles, printed with screen", (scope) => {
     // A label in a section with another theme inside the dark one keeps that theme's paper.
-    const inner = ':not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]) *))';
-    expect(r?.selectors).toEqual(['[data-theme="dark"]', `[data-theme="dark"] [data-rt-ground-label]${inner}`]);
+    const self = scope.replace('[data-scheme="dark"]', ':where([data-scheme="dark"])');
+    const label = `${scope} [data-rt-ground-label]:not(:where(${scope} [data-theme]:not(${scope}) *))`;
+    const r = rule(label);
+    // The theme's own selector weighs one attribute, so a data-rt-ground on the same element wins.
+    expect(r?.selectors).toEqual([self, label]);
     for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
     for (const d of r.nodes.filter((n) => n.type === "decl"))
       if (d.prop === "--rt-ground-blend") expect(d.value).toBe("screen");
@@ -541,6 +580,20 @@ describe("contrast check", () => {
       expect(Boolean(pair.banned), cells[1]).toBe(/^Banned/.test(cells[3]));
     }
     expect(rows).toBe(pairs.filter((p) => p.theme === "gazette").length);
+  });
+
+  // Text on a gradient is measured on its brightest spots (the Aurora glows), not only its base.
+  it("gates the words of both dark forms on every surface, and on each Aurora glow", () => {
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const has = (theme, fg, bg) => pairs.some((p) => p.theme === theme && p.fg === fg && p.bg === bg && !p.banned && p.min >= 4.5);
+    const role = (theme, name) => tree.color[theme][name[0]][name[1]].$value.slice(1, -1);
+    const WORDS = [["text", "primary"], ["text", "secondary"], ["text", "disabled"], ["link", "default"]];
+    for (const [theme, prim] of [["bands-dark", "band"], ["gazette-dark", "gazette"]]) {
+      const glows = Object.keys(tree[prim].night).filter((k) => k.startsWith("glow-"));
+      expect(glows.length).toBe(theme === "bands-dark" ? 3 : 0);
+      for (const w of WORDS)
+        for (const s of ["ground", "raised", "sunk", ...glows]) expect(has(theme, role(theme, w), `${prim}.night.${s}`), `${theme}: ${role(theme, w)} on ${s}`).toBe(true);
+    }
   });
 
   it("fails a deliberately bad pair", () => {

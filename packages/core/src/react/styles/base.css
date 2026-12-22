@@ -4,9 +4,11 @@
     --_target: var(--rt-target-min-desktop);
   }
 
-  /* The inks a theme changes under the same shapes. var() resolves where it is declared, so they
-     are declared again wherever a theme starts: a dark section on a light page, or a light one on
-     a dark page, gets its own. Light, Bands and Gazette share these values. */
+  /* What a theme or its dark form changes inside the parts. var() resolves where it is declared, so
+     all of it is declared again wherever a theme starts: a dark section on a light page, a light one
+     on a dark page, or either inside the other, gets its own at any depth. A part reads an `initial`
+     one with its light look as the fallback. The dark forms are only here: a component rule that
+     matched by ancestor would reach a light section inside (test/dark-css.test.mjs). */
   :root,
   [data-theme] {
     --_ring: var(--rt-focus-width) solid var(--rt-color-focus-ring);
@@ -21,24 +23,135 @@
     --_well: var(--rt-color-surface-raised);
     --_sheet: var(--rt-color-surface-page);
     --_scrim: color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);
+
+    /* Two-ink data (charts, progress, log marks), and marks a bar or underline prints in. */
+    --_data-1: initial;
+    --_data-2: initial;
+    --_mark-ink: initial;
+    --_row-bar: initial;
+    --_inked-fill: initial;
+    --_inked-word: initial;
+
+    /* Buttons: loader ink, the shadow under a primary fill, the deep button, the destructive one. */
+    --_loader-ink: initial;
+    --_primary-shadow: initial;
+    --_deep-edge: initial;
+    --_deep-shadow: initial;
+    --_danger-fill: initial;
+    --_danger-word: initial;
+    --_danger-edge: initial;
+    --_danger-mark: initial;
+    --_danger-mark-edge: initial;
+    --_danger-mark-off: initial;
+    --_danger-shape: initial;
+
+    /* A panel's own ground roles, the error block, the Live badge's dot, the cassette. */
+    --_panel-surface: initial;
+    --_panel-text: initial;
+    --_panel-link: initial;
+    --_panel-border: initial;
+    --_panel-shadow: initial;
+    --_error-frame: initial;
+    --_error-bar: initial;
+    --_live-dot-edge: initial;
+    --_cassette-shell: initial;
+    --_cassette-edge: initial;
+    --_cassette-alt-shell: initial;
+    --_cassette-alt-edge: initial;
+    --_cassette-alt-tape: initial;
+    --_cassette-alt-blend: initial;
   }
 
-  /* Dark (DESIGN.md 2.2): a second ink lightens (screen) and blue dots and rules turn sky, as blue
-     is only 2.51:1 on a panel. Data, fields and disabled parts sit in a sunk well, where blue bars
-     reach 3:1 and dim words 4.5:1. A part whose shape changes has its own dark rule, whose long
-     selector means "dark, on this element or above it, and no other theme in between", so a light
-     section on a dark page keeps the light looks (test/dark-css.test.mjs holds the wording). */
-  [data-theme="dark"] {
-    --_blend: screen;
-    --_bar-blend: normal;
-    --_dots: var(--rt-ink-sky);
-    --_skeleton-dots: var(--rt-ink-sky);
+  /* Gazette: a carbon scrim (14.1, board G5). */
+  [data-theme="gazette"] {
+    --_scrim: color-mix(in srgb, var(--rt-gazette-carbon) 60%, transparent);
+  }
+
+  /* Every theme but light Overprint and light Bands: a panel is the theme's raised sheet, not paper. */
+  [data-theme="dark"],
+  [data-theme="gazette"],
+  [data-theme="bands"][data-scheme="dark"] {
+    --_panel-surface: var(--rt-color-surface-raised);
+    --_panel-text: var(--rt-color-text-primary);
+    --_panel-link: var(--rt-color-link-default);
+    --_panel-border: var(--rt-color-border-strong);
+    --_panel-shadow: var(--rt-color-shadow-secondary);
+  }
+
+  /* What the dark forms share. Data, fields and disabled parts sit in a sunk well; the sunk error
+     block is framed, or it would melt into a panel. The deep button's light fill takes the border
+     the others have. Destructive is outlined, not filled: the raised fill, a danger edge and shadow,
+     and a mark before the word (owner, 2026-12-22). Loaders print in the word's own ink. */
+  [data-theme="dark"],
+  [data-theme="bands"][data-scheme="dark"],
+  [data-theme="gazette"][data-scheme="dark"] {
     --_rule: var(--rt-color-border-row);
     --_gap-edge: var(--rt-color-border-row);
     --_hard-shadow: var(--rt-color-shadow-secondary);
-    --_on-shadow: var(--rt-ink-navy);
     --_well: var(--rt-color-surface-sunk);
+    --_bar-blend: normal;
+    --_loader-ink: currentColor;
+    --_deep-edge: var(--rt-color-border-strong);
+    --_danger-fill: var(--rt-color-surface-raised);
+    --_danger-word: var(--rt-color-text-primary);
+    --_danger-edge: var(--rt-color-state-danger);
+    --_danger-mark: "";
+    --_error-frame: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    --_live-dot-edge: var(--rt-color-state-on-ok);
+  }
+
+  /* Overprint, dark (DESIGN.md 2.2): a second ink lightens (screen); blue dots and rules turn sky, as
+     blue is only 2.51:1 on a panel, while blue bars reach 3:1 in the well. The deep button's sky fill
+     takes a blue shadow, as a sky one would merge with it; the destructive mark is quiet danger's
+     red square. */
+  [data-theme="dark"] {
+    --_blend: screen;
+    --_dots: var(--rt-ink-sky);
+    --_skeleton-dots: var(--rt-ink-sky);
+    --_on-shadow: var(--rt-ink-navy);
     --_scrim: color-mix(in srgb, var(--rt-ink-navy) 80%, transparent);
+    --_deep-shadow: var(--rt-ink-blue);
+    --_danger-mark-edge: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    --_danger-mark-off: transparent;
+    --_cassette-alt-shell: var(--rt-night-raised);
+    --_cassette-alt-edge: var(--rt-paper-base);
+    --_cassette-alt-tape: var(--rt-ink-pink);
+    --_cassette-alt-blend: normal;
+  }
+
+  /* Bands, dark (DESIGN.md 13.6): data prints lilac and gold, flat; the bubblegum primary takes a gold
+     shadow and the lilac deep button a bubblegum one; failures keep coral and the triangle. */
+  [data-theme="bands"][data-scheme="dark"] {
+    --_blend: normal;
+    --_dots: var(--rt-band-lilac);
+    --_skeleton-dots: var(--rt-band-lilac);
+    --_on-shadow: var(--rt-ink-navy);
+    --_scrim: color-mix(in srgb, var(--rt-band-night-sunk) 80%, transparent);
+    --_data-1: var(--rt-band-lilac);
+    --_data-2: var(--rt-band-gold);
+    --_mark-ink: var(--rt-band-bubblegum);
+    --_row-bar: var(--rt-band-magenta);
+    --_inked-fill: var(--rt-color-fill-secondary);
+    --_inked-word: var(--rt-color-fill-on-secondary);
+    --_primary-shadow: var(--rt-band-gold);
+    --_deep-shadow: var(--rt-band-bubblegum);
+    --_danger-shape: polygon(50% 0, 100% 100%, 0 100%);
+    --_error-bar: var(--rt-color-state-danger);
+    --_cassette-edge: var(--rt-paper-base);
+  }
+
+  /* Gazette, dark (DESIGN.md 14.10): one light press blue for the live series, raised paper for its
+     share; the cassette's shell is the raised sheet in a paper frame. */
+  [data-theme="gazette"][data-scheme="dark"] {
+    --_blend: normal;
+    --_dots: var(--rt-gazette-night-dim);
+    --_skeleton-dots: var(--rt-gazette-night-dim);
+    --_on-shadow: var(--rt-gazette-carbon);
+    --_scrim: color-mix(in srgb, var(--rt-gazette-carbon) 80%, transparent);
+    --_data-2: var(--rt-gazette-raised);
+    --_deep-shadow: var(--rt-gazette-night-edge);
+    --_cassette-shell: var(--rt-gazette-night-raised);
+    --_cassette-edge: var(--rt-gazette-raised);
   }
 
   @media (pointer: coarse), (max-width: 600px) {

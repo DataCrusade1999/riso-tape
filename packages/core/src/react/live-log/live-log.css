@@ -165,14 +165,14 @@
     inline-size: var(--rt-component-log-mark-size);
     block-size: var(--rt-component-log-mark-size);
     flex: none;
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
   }
 
   .rt-log__mark::after {
     content: "";
     position: absolute;
     inset: calc((var(--rt-component-log-mark-size) - var(--rt-component-log-mark-ink-size)) / 2);
-    background-color: var(--rt-ink-pink);
+    background-color: var(--_data-2, var(--rt-ink-pink));
     mix-blend-mode: var(--_blend);
   }
 

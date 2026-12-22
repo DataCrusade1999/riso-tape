@@ -40,9 +40,9 @@
     --_beat-fill: var(--_fg);
   }
 
-  /* Dark: the Live badge is a paper fill, so its dot is edged in the badge's word colour. */
-  .rt-status[data-status="live"] .rt-beat-dot:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]), [data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
-    border-color: var(--rt-color-state-on-ok);
+  /* Where the Live fill is as light as a dark page's borders, the dot takes the word's ink. */
+  .rt-status[data-status="live"] .rt-beat-dot {
+    border-color: var(--_live-dot-edge, var(--rt-color-border-strong));
   }
 
   .rt-status[data-status="paused"] {
@@ -85,7 +85,7 @@
 
   /* Gazette (DESIGN.md 14.1): the live dot stays pink, always beside its word, with a carbon edge. */
   :where([data-theme="gazette"]) .rt-glyph-dot {
-    stroke: var(--rt-color-border-strong);
+    stroke: var(--_live-dot-edge, var(--rt-color-border-strong));
   }
 
   /* Bands (DESIGN.md 13.4, board B21): Live is a teal fill with a navy word and a tick; Down is

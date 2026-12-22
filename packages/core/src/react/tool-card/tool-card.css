@@ -31,7 +31,7 @@
     border-block-end: var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
     background-color: var(--rt-color-surface-raised);
     background-image:
-      radial-gradient(var(--rt-ink-pink) 2px, transparent 2.4px),
+      radial-gradient(var(--_data-2, var(--rt-ink-pink)) 2px, transparent 2.4px),
       radial-gradient(var(--_dots) 1.4px, transparent 1.8px);
     background-position:
       4px 4px,

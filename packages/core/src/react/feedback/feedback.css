@@ -69,7 +69,7 @@
     --_pct: 100%;
     block-size: 100%;
     inline-size: var(--_pct);
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
     background-image: radial-gradient(color-mix(in srgb, var(--rt-paper-base) 35%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: 5px 5px;
     transition: inline-size var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
