@@ -300,7 +300,7 @@
 
   .rt-copy__word {
     grid-area: 1 / 1;
-    text-align: center;
+    text-align: start;
   }
 
   .rt-copy__word[data-active="false"] {

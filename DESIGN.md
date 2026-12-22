@@ -508,7 +508,7 @@ Heartbeat: an 18px pink dot with 2px navy border, then "Live" or "Paused" and "L
 
 - Empty: dot-field panel with a 2px dotted blue border, a 26px heading saying what is missing, one sentence why, one Primary button that says what to do.
 - Loading: the final layout in skeleton blocks, `aria-busy`, hidden "Loading" status. After 3s "Still loading." After 15s it becomes the error state with Retry. On a slow connection (8s) the line adds "Your connection looks slow."
-- Error: 56px red strip with a triangle glyph, 2px navy border, heading in plain words, what the user can do, Retry (Primary), a link home, a mono error code with "Copy details". 404 uses the same layout without red: "That page is not here." Focus moves to the heading; `role="alert"` once.
+- Error: 56px red strip with a triangle glyph, 2px navy border, heading in plain words, what the user can do, Retry (Primary), a link home, a mono error code in a thin frame, as tall as the "Copy details" button beside it. 404 uses the same layout without red: "That page is not here." Focus moves to the heading; `role="alert"` once.
 - Offline: a persistent sunk-paper bar above the bottom nav: "You are offline. Showing data from 14:02." Live indicators turn to Paused and network actions are disabled with a reason.
 
 Phone (proposed): empty and error states put their one button full width at the bottom of the content, the error code and Copy details sit in the "Details" sheet, and the offline bar sits above the bottom bar.
@@ -531,7 +531,7 @@ Tooltip (proposed): Radix Tooltip. Paper, 2px navy border, 6px radius, `4px 4px`
 
 **Option 2, the inked plate (`variant="alt"`, opt-in).** A solid plate in the darkest ink (navy, navy, carbon) holding the code in paper, a paper caption tab on its top edge and an outlined paper copy button in the top-right corner. Overprint casts the 5px panel shadow (blue), Bands the two-layer bubblegum and ultraviolet shadow, Gazette none.
 
-**CopyButton.** A 2px-framed cap, 44px high (48px coarse); in the block it keeps only a rule on the inline-start side. Words and shapes: Copy (two squares), Copied (a tick), Select (a dashed square). All three words sit in one grid cell, so the width never changes.
+**CopyButton.** A 2px-framed cap, 44px high (48px coarse); in the block it keeps only a rule on the inline-start side. Words and shapes: Copy (two squares), Copied (a tick), Select (a dashed square with closed corners). All three words sit in one grid cell, so the width never changes.
 
 | State | Look |
 |---|---|

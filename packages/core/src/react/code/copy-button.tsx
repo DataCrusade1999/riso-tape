@@ -118,7 +118,8 @@ export function CopyButton({
           {state === "copied" ? (
             <path d="M2 7.5l3.5 3.5L12 3.5" fill="none" stroke="currentColor" strokeWidth="2.2" />
           ) : state === "select" ? (
-            <rect x="2" y="2" width="10" height="10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2.4 2" />
+            // Four sides, each dash, gap, dash on whole pixels, so the corners always close.
+            <path d="M1 2h12M12 1v12M13 12H1M2 13V1" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
           ) : (
             <>
               <rect x="4.5" y="4.5" width="7.5" height="7.5" fill="none" stroke="currentColor" strokeWidth="1.6" />

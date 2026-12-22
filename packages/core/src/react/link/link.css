@@ -61,6 +61,12 @@
     flex: none;
   }
 
+  /* Inline, the flex gap does not apply: the arrow keeps its own, and sits on the words' line. */
+  .rt-link[data-inline] .rt-link__external {
+    margin-inline-start: var(--rt-space-4);
+    vertical-align: -2px;
+  }
+
   @media (forced-colors: active) {
     .rt-link {
       color: LinkText;
