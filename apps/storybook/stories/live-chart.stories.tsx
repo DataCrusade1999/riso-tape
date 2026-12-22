@@ -1,4 +1,4 @@
-import { type ChartPoint, LiveChart } from "@datacrusade1999/riso-tape/react";
+import { type ChartPoint, Grid, GridItem, LiveChart } from "@datacrusade1999/riso-tape/react";
 import { useEffect, useState } from "react";
 import preview from "../.storybook/preview";
 
@@ -24,6 +24,19 @@ const still = seed(40, [12, 13, 30]);
 export const Static = meta.story({ render: () => <LiveChart points={still} yMax={100} unit="queries" title="Queries per second" status="live" intervalSeconds={1} /> });
 /** shareLabel names the second ink in the legend, readout, tooltips and table. */
 export const NamedShare = meta.story({ render: () => <LiveChart points={still} yMax={100} unit="queries" shareLabel="blocked" title="Queries per second" status="live" intervalSeconds={1} /> });
+/** height="fill" in a GridItem: the plot grows to the row's height, here an 800px neighbour, up to 520px. */
+export const FillsItsRow = meta.story({
+  render: () => (
+    <Grid>
+      <GridItem span={7}>
+        <LiveChart points={still} yMax={100} unit="queries" title="Queries per second" status="live" intervalSeconds={1} height="fill" />
+      </GridItem>
+      <GridItem span={5}>
+        <div style={{ boxSizing: "border-box", blockSize: 800, border: "2px dotted var(--rt-color-border-rule)" }} />
+      </GridItem>
+    </Grid>
+  ),
+});
 export const Paused = meta.story({ render: () => <LiveChart points={still} yMax={100} unit="queries" title="Queries per second" status="paused" pausedSince="14:32" intervalSeconds={1} /> });
 export const Loading = meta.story({ render: () => <LiveChart points={[]} yMax={100} unit="queries" title="Queries per second" status="loading" intervalSeconds={1} /> });
 export const Empty = meta.story({ render: () => <LiveChart points={[]} yMax={100} unit="queries" title="Queries per second" status="empty" intervalSeconds={5} /> });
