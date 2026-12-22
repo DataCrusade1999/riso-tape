@@ -122,7 +122,7 @@ for (const { path, region, picture } of SCREENS) {
         await chart.scrollIntoViewIfNeeded();
         await expect(chart).not.toHaveAttribute("data-rt-build", "wait");
       }
-      await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
+      await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getTiming().iterations !== Infinity).length)).toBe(0);
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({ path: `test-results/screens/${picture}-${width}.png`, fullPage: true });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
