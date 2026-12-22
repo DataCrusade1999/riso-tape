@@ -1,5 +1,5 @@
 "use client";
-import { type Column, Counter, CounterGroup, DataTable, Grid, GridItem, Legend, LiveChart, Panel, StatusBadge, Swatch } from "@datacrusade1999/riso-tape/react";
+import { type Column, Counter, CounterGroup, DataTable, Grid, GridItem, LiveChart, Panel, ShareBar, StatusBadge, Swatch } from "@datacrusade1999/riso-tape/react";
 import { clock, counts, lastCount, parties, type Party, SEATS, votesCounted } from "./made-up-results";
 import "./gazette-results.css";
 
@@ -41,7 +41,14 @@ export function GazetteResults() {
         <Counter label="Last update" value={lastCount} format={clock} delta="every 10 minutes" />
       </CounterGroup>
 
-      <Legend aria-label="Parties" items={parties.map((party) => ({ label: party.name, slot: party.slot }))} />
+      <ShareBar
+        title="Seats declared so far"
+        unit="seats"
+        segments={parties.map((party) => ({ label: party.name, slot: party.slot, value: party.won }))}
+        total={SEATS}
+        marker={{ value: SEATS / 2 + 1, label: "Majority" }}
+        restLabel="Still counting"
+      />
 
       <Grid>
         <GridItem span={{ md: 12, xl: 6 }}>
