@@ -6,6 +6,14 @@ import type { SiteTheme } from "../lib/theme-layout";
 import { GettingStarted } from "./getting-started";
 import { SiteChrome } from "./site-chrome";
 
+describe("the theme tabs", () => {
+  // On a ground, a link without a class takes the ground's link ink; the tabs keep their own.
+  it("carry a class, so a page ground doesn't recolour them", () => {
+    render(<SiteChrome theme="gazette">x</SiteChrome>);
+    for (const tab of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(tab).toHaveClass("site-seg__tab");
+  });
+});
+
 const THEMES: SiteTheme[] = ["overprint", "bands", "gazette"];
 
 beforeEach(() => {
