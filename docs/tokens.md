@@ -34,7 +34,7 @@ Rules:
 
 ## A theme on one section
 
-`data-theme` works on any element. The section starts its theme afresh: every colour role, and every token that follows one (the shadows, the badges), is declared again there. So a value you set on `:root` for such a token, for example `--rt-shadow-panel`, reaches the page but not the section. Set it on the section too; any selector of yours wins there. The section also needs its own background and text colour, for example `background: var(--rt-color-surface-page); color: var(--rt-color-text-primary)`. Parts that open over the page (dialogs, the command bar, select lists, tooltips) take the page's theme, not the section's ([#332](https://github.com/DataCrusade1999/riso-tape/issues/332)).
+`data-theme` works on any element, a component included (`<Panel data-theme="gazette">`), and the nearest one wins: colours at any depth, a theme's own shapes (corners, stacked shadows, marks) up to three themes deep. The section starts its theme afresh: every colour role, and every token that follows one (the shadows, the badges), is declared again there. So a value you set on `:root` for such a token, for example `--rt-shadow-panel`, reaches the page but not the section. Set it on the section too; any selector of yours wins there. The section also needs its own background and text colour, for example `background: var(--rt-color-surface-page); color: var(--rt-color-text-primary)`. Parts that open over the page (dialogs, the command bar, select lists, tooltips) take the page's theme, not the section's ([#332](https://github.com/DataCrusade1999/riso-tape/issues/332)).
 
 ## The dark theme
 

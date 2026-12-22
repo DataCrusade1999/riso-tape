@@ -380,8 +380,7 @@
     opacity: 1;
   }
 
-  :where([data-theme="bands"]) [data-reduce-motion="true"] .rt-button__bar,
-  :where([data-theme="bands"][data-reduce-motion="true"]) .rt-button__bar {
+  [data-reduce-motion="true"] :where([data-theme="bands"]) .rt-button__bar {
     inline-size: 62%;
   }
 }
