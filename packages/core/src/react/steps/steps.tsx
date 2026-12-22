@@ -9,7 +9,7 @@ export interface StepItem {
   content?: ReactNode;
 }
 
-export interface StepsProps extends Omit<ComponentProps<"ol">, "children"> {
+export interface StepsProps extends Omit<ComponentProps<"ol">, "children" | "reversed"> {
   items: StepItem[];
   /** The first number. Default 1. */
   start?: number;

@@ -34,4 +34,9 @@ describe("Steps", () => {
   test("hydrates cleanly", async () => {
     await expectCleanHydration(<Steps items={items} />);
   });
+
+  test("does not take `reversed`: steps are done in order, and the drawn numbers would disagree with the list", () => {
+    // @ts-expect-error -- typecheck fails here if the prop comes back
+    render(<Steps items={items} reversed />);
+  });
 });
