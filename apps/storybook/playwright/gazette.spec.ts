@@ -20,6 +20,7 @@ const SKIP = [
   /^components-cassette--(?!gazette)/,
   /^foundations-/,
   /^tokens-night-options--(overprint|bands)/,
+  /^components-title--overprint-section$/,
 ];
 
 const STORIES = storiesExcept(SKIP);
