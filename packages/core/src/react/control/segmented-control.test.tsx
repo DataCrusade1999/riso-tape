@@ -43,6 +43,14 @@ describe("SegmentedControl", () => {
     expect(screen.getByRole("radio", { name: "Seats" }).querySelector("svg")).toBeTruthy();
   });
 
+  test.each([null, ""])("controlled: %o clears the choice, even after a click", async (none) => {
+    const user = userEvent.setup();
+    const { rerender } = render(<SegmentedControl label="Show" options={OPTIONS} value="votes" onValueChange={() => {}} />);
+    await user.click(screen.getByRole("radio", { name: "Seats" }));
+    rerender(<SegmentedControl label="Show" options={OPTIONS} value={none} onValueChange={() => {}} />);
+    for (const radio of screen.getAllByRole("radio")) expect(radio.getAttribute("aria-checked")).toBe("false");
+  });
+
   test("a hidden label still names the group", () => {
     render(<SegmentedControl label="Show" labelHidden options={OPTIONS} />);
     expect(screen.getByRole("radiogroup", { name: "Show" })).toBeTruthy();

@@ -27,7 +27,7 @@ export interface SegmentedControlProps extends Omit<ComponentPropsWithoutRef<typ
 export function SegmentedControl({ label, labelHidden = false, options, value, defaultValue, onValueChange, className, ...rest }: SegmentedControlProps): JSX.Element {
   const labelId = useId();
   const [own, setOwn] = useState(defaultValue ?? "");
-  const chosen = value ?? own;
+  const chosen = value !== undefined ? value : own; // null is a choice too: none
   return (
     <div className={cx("rt-segmented", className)}>
       {labelHidden ? null : (
