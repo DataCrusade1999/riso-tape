@@ -221,6 +221,29 @@
     display: none;
   }
 
+  /* The records' sort control (board B28): the header buttons are hidden with the table. */
+  .rt-data-table__sorter {
+    margin-block-end: var(--rt-space-16);
+  }
+
+  .rt-data-table__split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--rt-space-12);
+    align-items: end;
+  }
+
+  .rt-select__trigger.rt-data-table__direction {
+    justify-content: center;
+    inline-size: var(--_target);
+    padding: 0;
+  }
+
+  .rt-data-table__direction svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
   /* Stacked records */
   .rt-data-table__list {
     display: flex;

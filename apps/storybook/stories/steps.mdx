@@ -1,0 +1,30 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./steps.stories";
+
+<Meta of={Stories} />
+
+# Steps
+
+Numbered steps, each with a heading, a line of text and anything it shows (board B27). Server-safe.
+
+<Canvas of={Stories.Overprint} />
+
+## When to use
+
+- Things to do in order: getting started, a recipe, a runbook. For things in no order, use a plain list.
+- `content` sits beside the text once the list itself is 900px wide, and under it below that.
+- `look`: "filled" (default) squares, "track" for circles on a dotted line, "numeral" for big numbers with no box.
+- `start` carries on from an earlier list.
+
+<Canvas of={Stories.Narrow} />
+
+## When not to use
+
+- Showing how far someone has got: these numbers have no done or current state.
+
+## Accessibility
+
+- An ordered list. Each heading starts with a hidden "Step 1:", so a jump from heading to heading hears the number; the drawn number is silent. Pass `stepLabel` in another language.
+- `headingAs` fits the headings to the page's outline.
+
+<Controls />

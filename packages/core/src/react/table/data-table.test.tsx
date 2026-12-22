@@ -1,5 +1,5 @@
 // DataTable (plan 3.14, batch 9).
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
@@ -107,5 +107,45 @@ describe("DataTable", () => {
   test("hydrates cleanly", async () => {
     const { unmount } = await expectCleanHydration(<DataTable {...base} />);
     unmount();
+  });
+
+  test("sorting on a phone: one list above the records, in words that fit the column", () => {
+    const onSortChange = vi.fn();
+    const { container, rerender } = render(<DataTable {...base} onSortChange={onSortChange} />);
+    const records = container.querySelector<HTMLElement>(".rt-data-table__records")!;
+    const list = () => within(records).getByLabelText<HTMLSelectElement>("Sort by");
+    expect([...list().options].map((o) => o.text)).toEqual(["Not sorted", "Name, A to Z", "Name, Z to A", "Runs, lowest first", "Runs, highest first"]);
+    expect(list().selectedOptions[0]?.text).toBe("Not sorted");
+    fireEvent.change(list(), { target: { value: "runs:descending" } });
+    expect(onSortChange).toHaveBeenCalledWith({ columnId: "runs", direction: "descending" });
+    rerender(<DataTable {...base} sort={{ columnId: "runs", direction: "descending" }} onSortChange={onSortChange} />);
+    expect(list().selectedOptions[0]?.text).toBe("Runs, highest first");
+    expect(list().options).toHaveLength(4);
+  });
+
+  test("sorting on a phone: the column and its direction apart, or chips", () => {
+    const onSortChange = vi.fn();
+    const sort = { columnId: "runs", direction: "descending" } as const;
+    const { container, rerender } = render(<DataTable {...base} sort={sort} onSortChange={onSortChange} phoneSort="split" />);
+    const records = () => within(container.querySelector<HTMLElement>(".rt-data-table__records")!);
+    fireEvent.change(records().getByLabelText("Sort by"), { target: { value: "name" } });
+    expect(onSortChange).toHaveBeenLastCalledWith({ columnId: "name", direction: "ascending" });
+    fireEvent.click(records().getByRole("button", { name: "Highest first, sort ascending", hidden: true }));
+    expect(onSortChange).toHaveBeenLastCalledWith({ columnId: "runs", direction: "ascending" });
+
+    rerender(<DataTable {...base} sort={sort} onSortChange={onSortChange} phoneSort="chips" />);
+    const chips = within(records().getByRole("group", { name: "Sort by", hidden: true }));
+    expect(chips.getAllByRole("button", { hidden: true }).map((b) => [b.textContent, b.getAttribute("aria-pressed")])).toEqual([["Name", "false"], ["Runs, highest first", "true"]]);
+    fireEvent.click(chips.getByRole("button", { name: "Runs, highest first", hidden: true }));
+    expect(onSortChange).toHaveBeenLastCalledWith({ columnId: "runs", direction: "ascending" });
+  });
+
+  test("a column can say its own sort words, and nothing to sort shows no sort control", () => {
+    const columns = base.columns.map((c) => (c.id === "name" ? { ...c, sortWords: { ascending: "oldest first", descending: "newest first" } } : { ...c, sortable: false }));
+    const { container, rerender } = render(<DataTable {...base} columns={columns} sort={{ columnId: "name", direction: "ascending" }} onSortChange={() => {}} />);
+    const select = () => container.querySelector<HTMLSelectElement>(".rt-data-table__records select");
+    expect([...select()!.options].map((o) => o.text)).toEqual(["Name, oldest first", "Name, newest first"]);
+    rerender(<DataTable {...base} columns={columns} />);
+    expect(select()).toBeNull();
   });
 });

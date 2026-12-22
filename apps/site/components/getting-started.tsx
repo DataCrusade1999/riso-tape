@@ -1,4 +1,4 @@
-import { CodeBlock } from "@datacrusade1999/riso-tape/react";
+import { CodeBlock, Steps } from "@datacrusade1999/riso-tape/react";
 import type { SiteTheme } from "../lib/theme-layout";
 
 const CSS = `@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
@@ -46,23 +46,13 @@ export function GettingStarted({ theme }: { theme: SiteTheme }) {
         <h2 id="get-started">Get started</h2>
         <p className="site-sub">Each block copies as it is. React 19 for the components; the CSS works without React.</p>
       </div>
-      <ol className="site-steps__list">
-        {steps(theme).map((step, i) => (
-          <li className="site-step" key={step.caption}>
-            <span className="site-step__num" aria-hidden="true">
-              {i + 1}
-            </span>
-            <div>
-              <h3>
-                <span className="rt-visually-hidden">Step {i + 1}: </span>
-                {step.title}
-              </h3>
-              <p>{step.body}</p>
-            </div>
-            <CodeBlock caption={step.caption} code={step.code} />
-          </li>
-        ))}
-      </ol>
+      <Steps
+        items={steps(theme).map(({ title, body, caption, code }) => ({
+          title,
+          body,
+          content: <CodeBlock caption={caption} code={code} />,
+        }))}
+      />
     </section>
   );
 }

@@ -47,9 +47,6 @@ test("Bands dialogs cast the two panel layers", async ({ page }) => {
 
 const STORIES = storiesExcept([/--(dark|gazette|overprint)/, /-(dark|section)$/, /^examples-/, /^foundations-/, /^tokens-/]);
 
-/** Parts that still print blue in light Bands, until the owner picks their inks (#341). */
-const KNOWN = /^\.rt-(chart__(swatch|bar|plot)|table__(th|td|state-row|empty)|skeleton|log__(mark|empty)|field__busy|tracklist__row|tool-card__(header|skeleton)|progress__(track|fill)|empty-state)\b/;
-
 test("the Bands sweep found the stories", () => {
   expect(STORIES.length).toBeGreaterThan(40);
 });
@@ -58,5 +55,5 @@ for (const id of STORIES)
   test(`${id} in light Bands paints no Overprint blue`, async ({ page }) => {
     await openStory(page, id, { width: 1440, globals: "theme:bands" });
     const painted = await paintedInks(page, { [rgb("#0078bf")]: "Overprint blue" }, "");
-    expect(painted.filter((part) => !KNOWN.test(part))).toEqual([]);
+    expect(painted).toEqual([]);
   });

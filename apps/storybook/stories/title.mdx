@@ -1,0 +1,30 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./title.stories";
+
+<Meta of={Stories} />
+
+# Title
+
+The signature title: big type printed slightly out of register (`DESIGN.md` 2.5 and 2.6, board B26). Server-safe.
+
+<Canvas of={Stories.Overprint} />
+
+## When to use
+
+- The name of a page or product, and the few section titles that should be as loud. Six words or fewer.
+- `size`: "display" (52 to 112px), "name" (52 to 150px) or "heading" (40 to 56px). Nothing is under 40px, the smallest size that takes a second ink. Your own CSS can set another `font-size`; keep it at 40px or more, or pass `plain`.
+- `look="bright"` puts the theme's own colour on top. Blue is 4.2:1 on paper, which large type may use; keep it on paper and light washes.
+- `face="display"` uses the page's display face (`--rt-display-font`). Add `plain` for a face with its own shadow, such as Bungee Shade or Tilt Prism.
+
+<Canvas of={Stories.Bands} />
+
+Gazette prints its masthead in Grenze Gotisch with one ink; import `css/fonts/grenze-gotisch.css` for it.
+
+<Canvas of={Stories.Gazette} />
+
+## Accessibility
+
+- The second ink is an `aria-hidden` copy that cannot be selected, so the words are read and copied once. It is dropped in forced colours.
+- `as` sets the heading level: one `h1` per page.
+
+<Controls />

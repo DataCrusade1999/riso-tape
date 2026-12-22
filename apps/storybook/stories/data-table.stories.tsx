@@ -26,20 +26,24 @@ const COLUMNS: Column<Loop>[] = [
   { id: "owner", header: "Owner", cell: (r) => r.owner, priority: "low" },
 ];
 
-function Sorted({ variant }: { variant?: "plain" | "inked" }) {
+function Sorted({ variant, phoneSort }: { variant?: "plain" | "inked"; phoneSort?: "list" | "split" | "chips" }) {
   const [sort, setSort] = useState<TableSort>({ columnId: "runs", direction: "descending" });
   const rows = [...ROWS].sort((a, b) => {
     const k = sort.columnId as "name" | "runs";
     const d = a[k] < b[k] ? -1 : a[k] > b[k] ? 1 : 0;
     return sort.direction === "ascending" ? d : -d;
   });
-  return <DataTable caption="Loops" columns={COLUMNS} rows={rows} getRowId={(r) => r.id} sort={sort} onSortChange={setSort} selectedIds={new Set(["c"])} variant={variant} titleColumnId="name" />;
+  return <DataTable caption="Loops" columns={COLUMNS} rows={rows} getRowId={(r) => r.id} sort={sort} onSortChange={setSort} selectedIds={new Set(["c"])} variant={variant} phoneSort={phoneSort} titleColumnId="name" />;
 }
 
 const meta = preview.meta({ title: "Components/DataTable", parameters: { layout: "padded" } });
 
 /** Sortable (Name and Runs), one selected row. Below 600px: stacked records. */
 export const Default = meta.story({ render: () => <Sorted /> });
+/** On a phone, `phoneSort="split"`: the column in a picker, the direction on a button. */
+export const PhoneSortSplit = meta.story({ render: () => <Sorted phoneSort="split" /> });
+/** On a phone, `phoneSort="chips"`: a chip for each column. */
+export const PhoneSortChips = meta.story({ render: () => <Sorted phoneSort="chips" /> });
 export const Inked = meta.story({ render: () => <Sorted variant="inked" /> });
 export const Loading = meta.story({ render: () => <DataTable caption="Loops" columns={COLUMNS} rows={[]} getRowId={(r) => r.id} state="loading" /> });
 export const ErrorRow = meta.story({

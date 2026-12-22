@@ -1,6 +1,8 @@
 "use client";
 import { type JSX, type ReactNode, useId } from "react";
 import { Button } from "../button/button";
+import { FilterChip } from "../chip/filter-chip";
+import { Select } from "../control/select";
 import { Skeleton } from "../feedback/skeleton-block";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table";
 
@@ -14,6 +16,8 @@ export interface Column<T> {
   /** 14px mono, for ids and hosts. */
   mono?: boolean;
   sortable?: boolean;
+  /** The two orders in the phone's sort control. Default "lowest first" and "highest first" for a numeric column, else "A to Z" and "Z to A". */
+  sortWords?: { ascending: string; descending: string };
   /** low: moves under "More" in the stacked phone record. */
   priority?: "high" | "low";
   /** Text for the label in a stacked record and the sort button; defaults to the header when it is a string. */
@@ -54,11 +58,28 @@ export interface DataTableProps<T> {
   /** Hidden sort button suffixes. Defaults "sort ascending" and "sort descending". */
   sortAscendingLabel?: string;
   sortDescendingLabel?: string;
+  /**
+   * How stacked records are sorted, as they have no header buttons (board B28). "list" (default): one
+   * picker with every order. "split": the column in a picker, the direction on a button. "chips": a
+   * chip for each column; pressing the chosen one turns the order round.
+   */
+  phoneSort?: "list" | "split" | "chips";
+  /** Label of the phone's sort control. Default "Sort by". */
+  sortByLabel?: string;
+  /** What the phone's sort control says while `sort` is not set. Default "Not sorted". */
+  unsortedLabel?: string;
   className?: string;
 }
 
 const STACK_LIMIT = 100;
 const LOADING_ROWS = 5;
+
+type Direction = TableSort["direction"];
+
+const flip = (d: Direction): Direction => (d === "ascending" ? "descending" : "ascending");
+
+const orderWord = <T,>(c: Column<T>, d: Direction) =>
+  (c.sortWords ?? (c.numeric ? { ascending: "lowest first", descending: "highest first" } : { ascending: "A to Z", descending: "Z to A" }))[d];
 
 const textOf = <T,>(c: Column<T>) => c.label ?? (typeof c.header === "string" ? c.header : c.id);
 
@@ -88,6 +109,9 @@ export function DataTable<T>({
   selectedLabel = "Selected",
   sortAscendingLabel = "sort ascending",
   sortDescendingLabel = "sort descending",
+  phoneSort = "list",
+  sortByLabel = "Sort by",
+  unsortedLabel = "Not sorted",
   className,
 }: DataTableProps<T>): JSX.Element {
   const captionId = useId();
@@ -123,6 +147,64 @@ export function DataTable<T>({
       {empty.action}
     </div>
   ) : null;
+
+  // The records' own sort control. It stays through loading, so focus is not lost when a sort refetches.
+  let sorter: ReactNode = null;
+  const sortable = columns.filter((c) => c.sortable);
+  if (stacked && onSortChange && sortable.length && state !== "empty") {
+    const current = sortable.find((c) => c.id === sort?.columnId);
+    const order = (c: Column<T>, d: Direction) => `${textOf(c)}, ${orderWord(c, d)}`;
+    if (phoneSort === "chips") {
+      sorter = (
+        <div className="rt-chip-group" role="group" aria-label={sortByLabel}>
+          {sortable.map((c) => {
+            const on = c === current && sort;
+            return (
+              <FilterChip key={c.id} pressed={Boolean(on)} onPressedChange={() => onSortChange({ columnId: c.id, direction: on ? flip(on.direction) : "ascending" })}>
+                {on ? order(c, on.direction) : textOf(c)}
+              </FilterChip>
+            );
+          })}
+        </div>
+      );
+    } else if (phoneSort === "split") {
+      const word = current && sort ? orderWord(current, sort.direction) : "";
+      sorter = (
+        <div className="rt-data-table__split">
+          <Select
+            native
+            label={sortByLabel}
+            placeholder={current ? undefined : unsortedLabel}
+            options={sortable.map((c) => ({ value: c.id, label: textOf(c) }))}
+            value={current?.id ?? ""}
+            onValueChange={(columnId) => onSortChange({ columnId, direction: "ascending" })}
+          />
+          {current && sort ? (
+            <button type="button" className="rt-select__trigger rt-data-table__direction" onClick={() => onSortChange({ columnId: current.id, direction: flip(sort.direction) })}>
+              <span className="rt-visually-hidden">{`${word.charAt(0).toUpperCase()}${word.slice(1)}, ${sort.direction === "ascending" ? sortDescendingLabel : sortAscendingLabel}`}</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d={sort.direction === "ascending" ? "M10 17V3M4 9l6-6 6 6" : "M10 3v14M4 11l6 6 6-6"} fill="none" stroke="currentColor" strokeWidth="2.5" />
+              </svg>
+            </button>
+          ) : null}
+        </div>
+      );
+    } else {
+      sorter = (
+        <Select
+          native
+          label={sortByLabel}
+          placeholder={current ? undefined : unsortedLabel}
+          options={sortable.flatMap((c) => (["ascending", "descending"] as const).map((d) => ({ value: `${c.id}:${d}`, label: order(c, d) })))}
+          value={current && sort ? `${current.id}:${sort.direction}` : ""}
+          onValueChange={(v) => {
+            const at = v.lastIndexOf(":");
+            onSortChange({ columnId: v.slice(0, at), direction: v.slice(at + 1) as Direction });
+          }}
+        />
+      );
+    }
+  }
 
   let body: ReactNode;
   if (state === "loading") {
@@ -176,7 +258,7 @@ export function DataTable<T>({
         <tr>
           {columns.map((c) => {
             const active = sort?.columnId === c.id ? sort.direction : undefined;
-            const next = active === "ascending" ? "descending" : "ascending";
+            const next: Direction = active ? flip(active) : "ascending";
             return (
               <TableHeaderCell key={c.id} align={align(c)} aria-sort={c.sortable ? (active ?? "none") : undefined}>
                 {c.sortable && onSortChange ? (
@@ -215,6 +297,7 @@ export function DataTable<T>({
           <p id={`${captionId}-records`} className={captionHidden ? "rt-visually-hidden" : "rt-table__caption"}>
             {caption}
           </p>
+          {sorter ? <div className="rt-data-table__sorter">{sorter}</div> : null}
           {state === "loading" ? (
             <div aria-busy="true">
               {Array.from({ length: 3 }, (_, i) => (

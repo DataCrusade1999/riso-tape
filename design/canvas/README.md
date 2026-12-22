@@ -31,6 +31,9 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | Screens | B1 Liner, B2 Tracklist, B5 DNS tool, B5L Live DNS, B6 Cassette | The Overprint screens |
 | | Dark theme | N1 and N1m (front page and dashboard, at 1440 and on a phone), N2 Three choices and the components, N3 Six backgrounds, N4 Deploy and Delete, N5 Buttons on every background | Picked (2026-12-22, #115): Night stock with button look C; the pink panel shadow, pink cassette and flat pink hover bar are the defaults. N2's other options ship as opt-ins; so do the other backgrounds and button looks (#330) |
 | | Shadows | B25 Shadows on coloured grounds | Picked (2026-12-22, #103): the ground's own shadow ink, navy on the coarse screen (`DESIGN.md` 2.11) |
+| | Components | B26 Title | Picked (2026-12-22, #313): A in every theme, B and C opt-in (`DESIGN.md` 2.5) |
+| | | B27 Steps and Disclosure | Picked (2026-12-22, #325): filled squares and the full-width row, the rest opt-in (`DESIGN.md` 3.20 and 3.21) |
+| | | B28 Sorting a table on a phone | Picked (2026-12-22, #234): one list, the other two opt-in (`DESIGN.md` 3.13) |
 | Bands | At its best | S4 Launch, S5 First run, S6 Moments | Launches, onboarding and celebration, drops, toasts and friendly errors (Picked) |
 | | Colour | B16 Palette and six cuts, B17 Bands pushed further, B3 twin | Full bands, Nile night and Band rule picked; every B17 variant picked, used by context; the B3 twin works out every Bands text pair |
 | | Components | B21 Components on Aurora | Picked (2026-12-12): option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins. Status is teal OK, coral failure |
@@ -40,6 +43,7 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | Grounds | B20 Aurora, Lilac pop, Tangerine, Ultraviolet, Holo sheen, Full-band stripes | Aurora mesh picked; the other five stay opt-in |
 | | Dark | N6 Four backgrounds, N8 Components on Aurora night | Picked (2026-12-22, #333): Aurora night, with Cancel as an ultraviolet fill in a dotted lilac edge (`DESIGN.md` 13.6). The other backgrounds are opt-ins (#336) |
 | | Shadows | B24 Under dialogs and the command bar | Picked (2026-12-22, #339): the two panel layers (`DESIGN.md` 13.4) |
+| | Data | B29 Data inks, dots and rules | Picked (2026-12-22, #341): ultraviolet and bubblegum, dots and rules in Nile (`DESIGN.md` 13.4) |
 | Gazette | | G1 theme, G5 to G9 components, data primitives, tables, geography and motion | Private, not in this copy (`DESIGN.md` 14) |
 | | Dark | N7 Four backgrounds and two ways to hold data, N9 Components on night lilac | Picked (2026-12-22, #333): night lilac, with data on a light paper sheet (`DESIGN.md` 14.10). Made-up data, so these two are in this copy. The rest are opt-ins (#336) |
 | Showcase site | One row on each theme page | W1 and W1m (the page at 1440 and on a phone), W2 Cassette colourings (Bands, Gazette), W3 CodeBlock (all three) | The showcase site, one theme per route (2026-12-20). Picked: theme tabs set apart from the Docs links, no phone bottom bar; cassette defaults ultraviolet shell with gold outlines (Bands) and carbon shell (Gazette), the others opt-in (#304); CodeBlock option 1, label bar, in every theme, option 2 opt-in (#306). These Gazette boards show no real-world data, so they are in this copy |

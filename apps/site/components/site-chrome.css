@@ -16,38 +16,9 @@
   min-inline-size: 0;
 }
 
+/* Smaller than the kit's "name" size, so the word clears the cassette beside it. */
 .site-hero__title {
-  display: grid;
-  margin: 0;
-  font-family: var(--rt-font-family-text);
   font-size: clamp(48px, 13vw, 128px);
-  font-stretch: 75%;
-  font-weight: 800;
-  line-height: 0.9;
-}
-
-.site-hero__title > span {
-  grid-area: 1 / 1;
-}
-
-.site-hero__ghost {
-  color: var(--rt-ink-pink);
-  mix-blend-mode: multiply;
-  transform: translate(0.05em, 0.03em);
-}
-
-:where([data-theme="bands"]) .site-hero__ghost {
-  color: var(--rt-band-bubblegum);
-}
-
-/* The Gazette board has no misregistered ghost, and its title is Grenze Gotisch at full width. */
-:where([data-theme="gazette"]) .site-hero__ghost {
-  display: none;
-}
-
-:where([data-theme="gazette"]) .site-hero__title {
-  font-family: var(--rt-font-family-grenze-gotisch);
-  font-stretch: 100%;
 }
 
 .site-hero__lead {
@@ -108,71 +79,4 @@
 
 .site-screen > * {
   min-inline-size: 0;
-}
-
-.site-code {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--rt-space-16);
-  justify-items: start;
-}
-
-.site-code > div {
-  inline-size: 100%;
-}
-
-.site-steps__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rt-space-32);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-step {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: var(--rt-space-16) var(--rt-space-24);
-  align-items: start;
-}
-
-.site-step > :last-child {
-  grid-column: 1 / -1;
-  min-inline-size: 0;
-}
-
-.site-step__num {
-  display: grid;
-  place-items: center;
-  inline-size: 56px;
-  block-size: 56px;
-  border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
-  border-radius: var(--rt-component-button-radius);
-  background-color: var(--rt-color-fill-primary);
-  color: var(--rt-color-fill-on-primary);
-  font-size: 28px;
-  font-weight: 800;
-}
-
-.site-step h3 {
-  margin: var(--rt-space-4) 0 var(--rt-space-4);
-  font-size: 24px;
-  font-weight: 800;
-}
-
-.site-step p {
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.5;
-}
-
-@media (min-width: 1200px) {
-  .site-step {
-    grid-template-columns: 56px 380px minmax(0, 1fr);
-  }
-
-  .site-step > :last-child {
-    grid-column: auto;
-  }
 }

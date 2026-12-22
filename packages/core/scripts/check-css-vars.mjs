@@ -82,6 +82,10 @@ export function allowedQueryWidths(tokenCss) {
   return { min, max };
 }
 
+/** Leaves out rules for the second ink of an out-of-register title: an aria-hidden copy, so it may be pink (DESIGN.md 2.5). */
+const withoutGhosts = (css) =>
+  css.replace(/([^{};]+)\{[^{}]*\}/g, (rule, sel) => (sel.split(",").every((s) => /__ghost(\[[^\]]*\])*$/.test(s.trim())) ? "" : rule));
+
 // files: { "button/button.css": "<css>", ... } relative to src/react.
 export function checkCssVars({ files, tokenCss, groundsCss }) {
   const known = new Set([...declared(tokenCss), ...declared(groundsCss)]);
@@ -96,7 +100,7 @@ export function checkCssVars({ files, tokenCss, groundsCss }) {
     const css = stripComments(raw);
     const local = declared(css);
     const maps = [valuesOf(css), ...globalMaps];
-    for (const [, prop, value] of css.matchAll(TEXT_COLOUR)) {
+    for (const [, prop, value] of withoutGhosts(css).matchAll(TEXT_COLOUR)) {
       if (reachesPink(value, maps)) errors.push(`${rel}: ${prop}: ${value.trim()} sets pink as a text colour; pink never carries text (DESIGN.md 1 rule 2)`);
     }
     for (const [, name] of css.matchAll(/var\(\s*(--[\w-]+)/g)) {

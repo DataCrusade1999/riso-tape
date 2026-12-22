@@ -168,6 +168,8 @@ A second ink printed as an `aria-hidden` duplicate behind the real glyphs, offse
 
 Ratio for other sizes: 0.062em by 0.045em, derived from 7 by 5 at 112px and 6 by 4 at 92px. No ghost below 40px text and none on faces that carry their own shadow (Bungee Shade, Tilt Prism). The ghost never takes focus and is not read. It is static, so reduced motion changes nothing.
 
+**The Title component (owner, 2026-12-22, board B26; #313).** A heading of 40px or more with its second ink. The default in every theme is look A, `print`: the text ink over pink in Overprint, over bubblegum in Bands, and one ink in blackletter (Grenze Gotisch) in Gazette. Two more looks ship as opt-ins: `bright` puts the theme's own colour on top (blue; ultraviolet in Bands; the condensed face in Gazette) and `layered` prints two inks behind (blue then pink; gold then coral in Bands; the one pink in Gazette). The ghost follows the ground: multiply on light grounds, screen on dark ones. After dark the bright ink is sky, or lilac in Bands, whose ghost is ultraviolet. Forced colours drop the ghost.
+
 ### 2.6 Type
 
 Bricolage Grotesque is the text and UI face on every page. Mono is the system stack (`ui-monospace, "Cascadia Mono", Consolas, monospace`) for hostnames and code. Bricolage fallback is `'Trebuchet MS', sans-serif`. No letter-spacing on any role. No all-caps styling.
@@ -391,6 +393,9 @@ Shared rules:
 | Counter, heartbeat, page states, skeleton | none | |
 | Loading bar | `Progress` | Indeterminate |
 | Segmented nav, segmented control | none, `RadioGroup` | One row of two to five segments (14.8) |
+| Title | none | The out-of-register heading (2.5) |
+| Steps | none | `<ol>`, a heading per step (3.20) |
+| Disclosure | none | Native `<details>` (3.21) |
 | Code block, copy button | none | `<pre>` in a focusable region; the copy button is a plain `<button>` (3.19) |
 
 ### 3.2 Button
@@ -494,7 +499,7 @@ Phone bottom bar: fixed, paper, 3px blue top rule, 64px plus safe area, 5 equal 
 
 Native `<table>` with `<caption>` and `<th scope>`. Head has a 3px blue bottom rule, weight 800. Rows have 2px dotted blue separators, numbers right-aligned and tabular, ids and hosts in 14px mono. Inked variant (dashboards): blue head with 20% navy dots, paper 20px 800 text (section 11, item 10), 2px navy outer border. Sortable header is a button with `aria-sort`. L is 5 skeleton rows at real widths; E is one full-width row with the error block and Retry; M is a dot field saying what is missing and the next action. Selected row is pink-tint with a 6px navy bar.
 
-Phone (600px and below): each row is a stacked record (2px border, 12px padding, 18px 800 title, label and value pairs in a `dl`; low-priority columns move to "More"). Wide tabular tables scroll inside a `tabindex="0"` region with a sticky first column and a dither-dot edge, not a gradient.
+Phone (600px and below): each row is a stacked record (2px border, 12px padding, 18px 800 title, label and value pairs in a `dl`; low-priority columns move to "More"). A sortable table keeps its sorting there (owner, 2026-12-22, board B28; #234): above the records, one native picker holds every order in plain words ("Runs, highest first"). The column and its direction apart (`split`) and a chip for each column (`chips`) are opt-ins. Wide tabular tables scroll inside a `tabindex="0"` region with a sticky first column and a dither-dot edge, not a gradient.
 
 ### 3.14 Live chart
 
@@ -556,6 +561,14 @@ Tooltip (proposed): Radix Tooltip. Paper, 2px navy border, 6px radius, `4px 4px`
 | Select | No clipboard API, or a refused write: a dashed border, a dashed square and the word "Select"; pressing it selects the code so the reader can press Ctrl+C or Cmd+C |
 
 Contrast uses existing pairs only: text on the sunk well (navy on paper sunk, carbon on Gazette sunk), paper on navy and raised on carbon (the plate), navy on teal (Bands Copied). Reduced motion removes the bar's slide.
+
+### 3.20 Steps
+
+Things to do in order (owner, 2026-12-22, board B27; #325). An `<ol>` with a heading, a line of text and optional content for each step; the content sits beside the text once the list is 900px wide, and under it below that. The number is a 56px filled square in the primary fill. Opt-ins: `track`, 48px outlined circles on a 4px dotted line, and `numeral`, a 64px condensed number with no box. The drawn number is hidden from screen readers and each heading starts with a hidden "Step 1:". Only for lists with a real order.
+
+### 3.21 Disclosure
+
+A control that opens the block under it, on the native `<details>` element (owner, 2026-12-22, board B27; #325). The default is a full-width framed row, 52px high, with a plus that becomes a minus; the open block sits inside the same frame. Opt-ins: `button`, the secondary button with a chevron and its block in a frame of its own, and `link`, underlined words with a chevron and a 4px rule beside the block. The control's words do not change with its state; the mark's shape does. Several with one `name` keep one open at a time.
 
 ## 4. Platform
 
@@ -914,6 +927,7 @@ Unchanged in Bands: a word and a shape on every status (Down a square, danger a 
 - **Call to action (B18).** Lift and press: ultraviolet fill (or magenta), paper text, 3px navy border, shadow `4px 4px 0 coral, 8px 8px 0 teal`; hover lifts 2px and grows the shadow to 6 and 12; press moves 4px and drops the shadow. Optional **sticker**: a gold pill with navy text, tilted 9 degrees, that wiggles twice on hover (still under reduced motion). The other B18 looks (idle nudge, sheen, band slide with blended colours on hover, arrow, colour cycle, split) ship as opt-in.
 - **Loading (B19).** Progress fill with the sticker waiting: the button becomes a bar that fills with the bands while a percentage counts up and the sticker stays on its corner. Under reduced motion it shows a still 62% fill. The whole run: rest, pressed, loading, done ("You're in" with a tick), failed (coral fill, navy text, triangle).
 - **Panels.** Paper, 3px navy border, 10 to 14px radius, the two-layer bubblegum and ultraviolet shadow. Dialogs and the command bar cast the same two layers (owner, 2026-12-22, board B24). Opt-in (B21): one ultraviolet layer for dense dashboards, navy for a panel nested in a panel.
+- **Data, dots and rules (owner, 2026-12-22, board B29; #341).** The first data ink is ultraviolet (7.99:1 on paper) and the second bubblegum, printed flat: overprinted, it would be lost in the first (3.79:1 between them). Dots, dotted rules, table rules and skeletons are Nile, and an inked table head is ultraviolet with paper words. Light Bands prints no Overprint blue anywhere, which `shadows.spec.ts` checks on every component story.
 - **Buttons (B21).** Primary ultraviolet with paper text and a bubblegum shadow; secondary Nile with a navy shadow; outline navy; ghost a dotted Nile border; danger coral with a navy word and triangle; disabled dashed dim. Loading defaults to the **band-fill bar** (the five bands fill along the bottom edge; a still 62% under reduced motion); steps (teal, gold, coral squares) and the reels are opt-in.
 - **Fields and rows (B21).** Helper text Nile; an error is a coral shadow on the field and a coral label with a navy triangle, never coral text; selected row blush with an ultraviolet bar, rows ruled in dotted Nile.
 - **Switch (B23 Bands, Picked 2026-12-12).** Default, the sticker knob: a 68 by 34 track (10px radius, 3px navy border) with a 22px gold knob (6px radius, 2px navy border); on is ultraviolet with a `4px 4px` bubblegum shadow and the knob tilts -8 degrees as it slides; the word beside it as in Overprint. Opt-in A: the word in an ultraviolet pill with a bubblegum shadow. Opt-in B: the glyph knob on a Nile track with a navy shadow. Teal stays for OK status, so a switch never uses it. Reduced motion: no slide or tilt.

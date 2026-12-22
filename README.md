@@ -182,7 +182,7 @@ export default function Home() {
 }
 ```
 
-Server-safe components (layout, `StatusBadge`, `Chip`, `Panel` and the like) render on the server; interactive ones (`Button`, `CallToAction`, `Link`, fields, `FilterChip`, `Heartbeat`, `LiveStatusBadge`, `LiveLog`) carry `"use client"` themselves, so a Server Component page can import them directly.
+Server-safe components (layout, `StatusBadge`, `Chip`, `Panel`, `Title`, `Steps`, `Disclosure` and the like) render on the server; interactive ones (`Button`, `CallToAction`, `Link`, fields, `FilterChip`, `Heartbeat`, `LiveStatusBadge`, `LiveLog`) carry `"use client"` themselves, so a Server Component page can import them directly.
 
 ### Vite
 
@@ -236,7 +236,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
 | Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
-| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, EmptyState, Skeleton and more. Each has a Storybook docs page |
+| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, Title, Steps, Disclosure, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
 | Dark forms of all three themes: tokens, grounds and component styles | Built, in the next release |
 | Bands, the second theme: tokens, grounds and component styles | Shipped; the last items are tracked in [#191](https://github.com/DataCrusade1999/riso-tape/issues/191) |

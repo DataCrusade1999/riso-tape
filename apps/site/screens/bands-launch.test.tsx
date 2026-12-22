@@ -50,7 +50,7 @@ describe("BandsLaunch", () => {
 describe("the Bands page", () => {
   it("shows its own screen's source", () => {
     render(<BandsPage />);
-    fireEvent.click(screen.getByRole("button", { name: "See the code" }));
+    fireEvent.click(screen.getByText("See the code"));
     expect(within(screen.getByRole("region", { name: "bands-launch.tsx" })).getByText(/export function BandsLaunch/)).toBeVisible();
   });
 });

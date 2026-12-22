@@ -1,0 +1,113 @@
+/* Steps (board B27): numbered steps, their content beside the text once the list is 900px wide. */
+@layer riso-tape.components {
+  .rt-steps {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--rt-space-32);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-steps__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: var(--rt-space-16) var(--rt-space-24);
+    align-items: start;
+  }
+
+  .rt-steps__number {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-fill-primary);
+    color: var(--rt-color-fill-on-primary);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .rt-steps__title {
+    margin: var(--rt-space-4) 0;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .rt-steps__body {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .rt-steps__content {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  @container (min-width: 900px) {
+    .rt-steps__step {
+      grid-template-columns: 56px minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .rt-steps__content {
+      grid-column: 3;
+    }
+  }
+
+  /* Circles on a dotted line: the content stays right of the line. */
+  .rt-steps[data-look="track"] {
+    gap: 0;
+  }
+
+  .rt-steps[data-look="track"] > .rt-steps__step:not(:last-child) {
+    padding-block-end: var(--rt-space-32);
+  }
+
+  .rt-steps[data-look="track"] > .rt-steps__step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: 52px 4px;
+    inset-inline-start: 26px;
+    border-inline-start: 4px dotted var(--rt-ground-border, var(--rt-color-border-strong));
+  }
+
+  .rt-steps[data-look="track"] .rt-steps__number {
+    justify-self: center;
+    inline-size: 48px;
+    block-size: 48px;
+    border-width: var(--rt-border-width-thin);
+    border-radius: 50%;
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-size: 22px;
+  }
+
+  .rt-steps[data-look="track"] .rt-steps__content {
+    grid-column-start: 2;
+  }
+
+  @container (min-width: 900px) {
+    .rt-steps[data-look="track"] .rt-steps__content {
+      grid-column-start: 3;
+    }
+  }
+
+  .rt-steps[data-look="numeral"] .rt-steps__number {
+    place-items: start;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 64px;
+    font-stretch: 75%;
+    line-height: 0.8;
+  }
+}

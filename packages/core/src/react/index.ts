@@ -39,6 +39,11 @@ export { type LiveLogProps, LiveLog, type LogEntry, type LogResult, type LogResu
 // Panel (Bands, board B21), server-safe.
 export { Panel, type PanelProps } from "./panel/panel";
 
+// Title, Steps and Disclosure (boards B26 and B27), server-safe.
+export { Disclosure, type DisclosureProps } from "./disclosure/disclosure";
+export { type StepItem, Steps, type StepsProps } from "./steps/steps";
+export { Title, type TitleProps } from "./title/title";
+
 // Navigation (batch 10, plan 3.21): SkipLink, SiteHeader and Footer are server-safe; BottomBar is client.
 export { BottomBar, type BottomBarProps } from "./nav/bottom-bar";
 export { Footer, type FooterLink, type FooterProps } from "./nav/footer";

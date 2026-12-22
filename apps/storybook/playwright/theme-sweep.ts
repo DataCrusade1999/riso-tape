@@ -19,7 +19,7 @@ export const rgb = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.sli
  * Every colour a riso-tape part paints (its own element, its SVG children and its ::before and
  * ::after), checked against the inks a theme bans ("r, g, b" to a name). With `pink`, that ink is
  * allowed only as the live dot (and its ring), the current-page underline and the bottom bar's
- * current marker (DESIGN.md 14.1).
+ * current marker, and the second ink of a Title, a hidden copy (DESIGN.md 14.1).
  */
 export async function paintedInks(page: Page, banned: Record<string, string>, pink = "") {
   return page.evaluate(
@@ -37,6 +37,7 @@ export async function paintedInks(page: Page, banned: Record<string, string>, pi
         return cls ? `.${cls}` : `${el.tagName.toLowerCase()} in .${[...(el.closest('[class*="rt-"]')?.classList ?? [])].find((c) => c.startsWith("rt-"))}`;
       };
       const pinkAllowed = (el: Element, prop: string, pseudo: string) =>
+        (prop === "color" && el.matches(".rt-title__ghost")) ||
         (prop === "fill" && el.closest(".rt-glyph-dot") !== null) ||
         (el.matches(".rt-beat-dot") && (prop === "background-color" || prop === "box-shadow")) ||
         (prop === "text-decoration-color" && el.closest('[aria-current="page"]') !== null) ||

@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bands: data inks, dots and rules (B29)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+:root {
+  --rt-ink-blue: #0078bf;
+  --rt-ink-pink: #ff48b0;
+  --rt-ink-pink-tint: #ff8fcc;
+  --rt-ink-navy: #1d2340;
+  --rt-ink-deep: #00558a;
+  
+  
+  
+  
+  --rt-paper-base: #f1f2ee;
+  --rt-paper-sunk: #e6e8e2;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-band-teal: #03cea4;
+  --rt-band-gold: #eac435;
+  
+  --rt-band-magenta: #ca1551;
+  --rt-band-nile: #345995;
+  
+  --rt-band-ultraviolet: #5b21b6;
+  --rt-band-bubblegum: #ff7ac6;
+  --rt-band-peach: #ffb38a;
+  --rt-band-tangerine: #ff9a3c;
+  --rt-band-lilac: #a78bfa;
+  --rt-band-lilac-pale: #d9ccff;
+  --rt-band-blush: #ffd1ec;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-paper-surface: var(--rt-paper-base);
+  --rt-ground-paper-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-paper-shadow: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-aurora-surface: var(--rt-band-lilac-pale);
+  --rt-ground-aurora-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-aurora-shadow: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  --rt-color-text-secondary: var(--rt-ink-deep);
+  
+  
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  --rt-color-border-rule: var(--rt-ink-blue);
+  --rt-color-border-outline: var(--rt-ink-deep);
+  
+  
+  --rt-color-fill-primary: var(--rt-ink-navy);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  --rt-color-selected-row: var(--rt-ink-pink-tint);
+  --rt-color-selected-bar: var(--rt-ink-navy);
+  --rt-color-selected-text: var(--rt-ink-navy);
+  --rt-color-state-ok: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-dither-pitch-base: 6px;
+  
+  
+  
+  
+  
+  --rt-dither-dot-base: 1.3px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --rt-font-family-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-space-2: 2px;
+  --rt-space-4: 4px;
+  --rt-space-8: 8px;
+  --rt-space-12: 12px;
+  --rt-space-16: 16px;
+  
+  --rt-space-24: 24px;
+  --rt-space-32: 32px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-layout-grid-gap-md: 16px;
+  --rt-layout-grid-gap-lg: 20px;
+  --rt-layout-grid-gap-xl: 24px;
+  --rt-layout-grid-gap-2xl: 28px;
+  --rt-layout-grid-gap-3xl: 32px;
+  --rt-layout-grid-gap-4xl: 32px;
+  --rt-layout-section-gap-desktop: 56px;
+  --rt-layout-section-gap-mobile: 40px;
+  --rt-layout-section-gap-wide: 64px;
+  --rt-layout-section-gap-ultra: 72px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-target-min-desktop: 44px;
+  --rt-target-min-coarse: 48px;
+  
+  
+  
+  --rt-radius-sm: 4px;
+  --rt-radius-md: 6px;
+  --rt-radius-lg: 10px;
+  
+  --rt-radius-pill: 999px;
+  
+  --rt-border-width-thin: 2px;
+  --rt-border-width-strong: 3px;
+  
+  --rt-border-width-link-underline: 3px;
+  
+  --rt-border-style-solid: solid;
+  
+  --rt-border-style-dotted: dotted;
+  --rt-focus-width: 3px;
+  --rt-focus-offset-inline: 3px;
+  --rt-focus-offset-button: 4px;
+  
+  
+  
+  
+  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-panel: 5px 5px 0px 0px var(--rt-color-shadow-primary);
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  --rt-motion-duration-press: 80ms;
+  --rt-motion-duration-hover: 110ms;
+  --rt-motion-duration-state: 140ms;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-duration-skeleton: 900ms;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  
+  
+  
+  --rt-motion-distance-hover-lift: 2px;
+  --rt-motion-distance-press: 4px;
+  --rt-motion-distance-row-enter: 16px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-button-padding-x: 24px;
+  --rt-component-button-border-width: 2px;
+  --rt-component-button-radius: 6px;
+  --rt-component-button-font-size: 18px;
+  --rt-component-button-font-weight: 700;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-chip-font-size: 14px;
+  --rt-component-chip-padding-y: 3px;
+  --rt-component-chip-padding-x: 10px;
+  --rt-component-chip-radius: 6px;
+  --rt-component-badge-font-size: 18px;
+  --rt-component-badge-padding-x: 12px;
+  --rt-component-badge-padding-y: 3px;
+  --rt-component-badge-live-bg: var(--rt-color-state-ok);
+  --rt-component-badge-live-fg: var(--rt-color-state-on-ok);
+  
+  
+  --rt-component-card-border-width: 2px;
+  --rt-component-card-radius: 6px;
+  --rt-component-card-header-height: 84px;
+  --rt-component-card-header-height-mobile: 64px;
+  --rt-component-card-body-padding: 16px;
+  --rt-component-card-title-size: 24px;
+  --rt-component-card-dither-grid: 8px;
+  --rt-component-tracklist-name-size-max: 92px;
+  --rt-component-tracklist-name-size-min: 46px;
+  --rt-component-tracklist-name-size-min-mobile: 32px;
+  --rt-component-tracklist-name-size-cell-min: 40px;
+  --rt-component-tracklist-name-size-cell-max: 64px;
+  --rt-component-tracklist-name-line-height: 0.95;
+  --rt-component-tracklist-desc-size: 17px;
+  --rt-component-tracklist-row-padding-y: 14px;
+  --rt-component-tracklist-bar-opacity-hover: 0.45;
+  --rt-component-tracklist-bar-opacity-active: 0.6;
+  --rt-component-tracklist-bar-shift-x: -4px;
+  --rt-component-tracklist-bar-shift-y: 3px;
+  --rt-component-tracklist-name-shift-x: 4px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-table-head-rule: 3px;
+  --rt-component-table-row-rule: 2px;
+  --rt-component-table-cell-padding-y: 12px;
+  --rt-component-table-cell-padding-x: 8px;
+  --rt-component-table-head-size-inked: 20px;
+  
+  --rt-component-table-selected-bg: var(--rt-color-selected-row);
+  
+  --rt-component-chart-height: 240px;
+  --rt-component-chart-height-mobile: 200px;
+  
+  
+  --rt-component-chart-bar-gutter: 1px;
+  --rt-component-chart-bar-gutter-mobile: 2px;
+  --rt-component-chart-bar-min-width-mobile: 10px;
+  --rt-component-chart-bar-radius: 2px;
+  --rt-component-chart-baseline: 3px;
+  
+  
+  
+  
+  
+  
+  --rt-component-log-rows-desktop: 12;
+  --rt-component-log-rows-mobile: 8;
+  --rt-component-log-row-min-height: 48px;
+  --rt-component-log-row-min-height-mobile: 56px;
+  --rt-component-log-row-rule-opacity: 0.25;
+  --rt-component-log-time-width: 72px;
+  --rt-component-log-source-width: 96px;
+  --rt-component-log-chip-width: 112px;
+  --rt-component-log-mark-size: 24px;
+  --rt-component-log-mark-ink-size: 12px;
+  
+  
+  
+  
+  
+  --rt-component-heartbeat-scale-from: 1.35;
+  --rt-component-heartbeat-ring-spread: 12px;
+  --rt-component-heartbeat-ring-color: var(--rt-ink-pink);
+  
+  --rt-component-skeleton-dot-grid: 6px;
+  --rt-component-skeleton-dot-radius: 1.3px;
+  --rt-component-skeleton-dot-color: var(--rt-ink-blue);
+  
+  
+  
+  --rt-component-progress-height: 12px;
+  --rt-component-progress-border-width: 2px;
+  --rt-component-progress-radius: 6px;
+  
+}
+
+:where([data-theme]) {
+  
+  
+  
+  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-panel: 5px 5px 0px 0px var(--rt-color-shadow-primary);
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  --rt-component-badge-live-bg: var(--rt-color-state-ok);
+  --rt-component-badge-live-fg: var(--rt-color-state-on-ok);
+  
+  
+  
+  --rt-component-table-selected-bg: var(--rt-color-selected-row);
+  
+}
+
+[data-theme="bands"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  --rt-color-text-secondary: var(--rt-band-nile);
+  
+  
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  --rt-color-border-rule: var(--rt-band-nile);
+  --rt-color-border-outline: var(--rt-ink-navy);
+  
+  
+  --rt-color-fill-primary: var(--rt-band-ultraviolet);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-band-bubblegum);
+  --rt-color-shadow-secondary: var(--rt-band-ultraviolet);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  --rt-color-selected-row: var(--rt-band-blush);
+  --rt-color-selected-bar: var(--rt-band-ultraviolet);
+  --rt-color-selected-text: var(--rt-ink-navy);
+  --rt-color-state-ok: var(--rt-band-teal);
+  
+  
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+[data-theme] {
+  --_night-aurora-surface: initial;
+  --_night-aurora-text: initial;
+  --_night-aurora-link: initial;
+  --_night-aurora-border: initial;
+  --_night-aurora-shadow: initial;
+  --_night-aurora-blend: initial;
+  --_night-aurora-image: initial;
+  --_night-gazette-surface: initial;
+  --_night-gazette-text: initial;
+  --_night-gazette-link: initial;
+  --_night-gazette-border: initial;
+  --_night-gazette-shadow: initial;
+  --_night-gazette-blend: initial;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="bands"],
+[data-rt-ground="paper"],
+[data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-ground-paper-surface);
+  --rt-ground-text: var(--rt-ground-paper-text);
+  
+  
+  --rt-ground-shadow: var(--rt-ground-paper-shadow);
+  
+}
+
+[data-rt-ground],
+[data-rt-ground-label] {
+  background-color: var(--rt-ground-surface);
+  color: var(--rt-ground-text);
+}
+[data-rt-ground="aurora"] {
+  --rt-ground-surface: var(--_night-aurora-surface, var(--rt-ground-aurora-surface));
+  --rt-ground-text: var(--_night-aurora-text, var(--rt-ground-aurora-text));
+  
+  
+  --rt-ground-shadow: var(--_night-aurora-shadow, var(--rt-ground-aurora-shadow));
+  
+  background-image: var(--_night-aurora-image, radial-gradient(55% 45% at 8% 4%, var(--rt-band-bubblegum) 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, var(--rt-band-peach) 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, var(--rt-band-lilac) 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, var(--rt-band-tangerine) 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, var(--rt-band-blush) 0, transparent 70%));
+}
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root{--_target:var(--rt-target-min-desktop)}:root,[data-theme]{--_ring:var(--rt-focus-width) solid var(--rt-color-focus-ring);--_blend:multiply;--_bar-blend:multiply;--_dots:var(--rt-ink-blue);--_skeleton-dots:var(--rt-component-skeleton-dot-color);--_rule:var(--rt-ink-blue);--_gap-edge:var(--rt-ink-deep);--_hard-shadow:var(--rt-color-border-strong);--_on-shadow:var(--rt-paper-base);--_well:var(--rt-color-surface-raised);--_sheet:var(--rt-color-surface-page);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);--_data-1:initial;--_data-2:initial;--_mark-ink:initial;--_row-bar:initial;--_inked-fill:initial;--_inked-word:initial;--_loader-ink:initial;--_primary-shadow:initial;--_deep-fill:initial;--_deep-word:initial;--_deep-edge:initial;--_deep-shadow:initial;--_overlay-shadow:initial;--_panel-cast:initial;--_card-cast:initial;--_ghost-fill:initial;--_ghost-edge:initial;--_ghost-style:initial;--_ghost-hover-style:initial;--_danger-fill:initial;--_danger-word:initial;--_danger-edge:initial;--_danger-shadow:initial;--_danger-mark:initial;--_danger-mark-edge:initial;--_danger-mark-off:initial;--_danger-shape:initial;--_panel-surface:initial;--_panel-text:initial;--_panel-link:initial;--_panel-border:initial;--_panel-shadow:initial;--_error-frame:initial;--_error-bar:initial;--_live-dot-edge:initial;--_cassette-shell:initial;--_cassette-edge:initial;--_cassette-alt-shell:initial;--_cassette-alt-edge:initial;--_cassette-alt-tape:initial;--_cassette-alt-blend:initial}.rt-panel > *,[data-rt-ground],[data-rt-ground-label]{--_panel-cast:initial;--_card-cast:initial}[data-rt-ground]:not([data-rt-ground="paper"]){--_panel-cast:5px 5px 0 0 var(--rt-ground-shadow)}[data-theme="bands"]{--_overlay-shadow:var(--rt-shadow-stacked)}@media (pointer: coarse), (max-width: 600px){:root{--_target:var(--rt-target-min-coarse)}}:root{--_gap:var(--rt-layout-grid-gap-md);--_section-gap:var(--rt-layout-section-gap-mobile)}@media (min-width: 900px){:root{--_section-gap:var(--rt-layout-section-gap-desktop)}}@media (min-width: 1120px){:root{--_gap:var(--rt-layout-grid-gap-lg)}}@media (min-width: 1280px){:root{--_gap:var(--rt-layout-grid-gap-xl)}}@media (min-width: 1440px){:root{--_gap:var(--rt-layout-grid-gap-2xl);--_section-gap:var(--rt-layout-section-gap-wide)}}@media (min-width: 1680px){:root{--_gap:var(--rt-layout-grid-gap-3xl);--_section-gap:var(--rt-layout-section-gap-ultra)}}@media (min-width: 1920px){:root{--_gap:var(--rt-layout-grid-gap-4xl)}}.rt-visually-hidden{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@layer riso-tape.components{}@keyframes rt-band-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@layer riso-tape.components{}@keyframes rt-data-grow-x{from{transform:scaleX(0)}}@keyframes rt-data-grow-y{from{transform:scaleY(0)}}@keyframes rt-data-fill{from{opacity:0}}@keyframes rt-data-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-button{--_bg:var(--rt-color-surface-raised);--_fg:var(--rt-color-text-primary);--_border:var(--rt-color-border-strong);--_shadow-rest:var(--rt-shadow-rest-secondary);--_shadow-hover:var(--rt-shadow-hover-secondary);--_loader:var(--_loader-ink, var(--rt-ink-blue));box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-8);min-block-size:var(--_target);margin:0;padding:0 var(--rt-component-button-padding-x);overflow:hidden;border:var(--rt-component-button-border-width) var(--rt-border-style-solid) var(--_border);border-radius:var(--rt-component-button-radius);background-color:var(--_bg);box-shadow:var(--_shadow-rest);color:var(--_fg);font-family:var(--rt-font-family-text);font-size:var(--rt-component-button-font-size);font-weight:var(--rt-component-button-font-weight);line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}.rt-button[data-variant="primary"]{--_bg:var(--rt-color-fill-primary);--_fg:var(--rt-color-fill-on-primary);--_border:var(--rt-color-fill-primary);--_shadow-rest:4px 4px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));--_shadow-hover:6px 6px 0 0 var(--_primary-shadow, var(--rt-color-shadow-primary));--_loader:var(--_loader-ink, var(--rt-ink-pink))}.rt-button[data-variant="ghost"]{--_bg:var(--_ghost-fill, transparent);--_border:var(--_ghost-edge, transparent);--_shadow-rest:none;--_shadow-hover:none;border-style:var(--_ghost-style, var(--rt-border-style-solid))}.rt-button:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-button)}@media (hover: hover){.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):hover{transform:translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));box-shadow:var(--_shadow-hover)}.rt-button[data-variant="ghost"]:not([aria-disabled="true"]):hover{border-color:var(--rt-color-border-rule);border-style:var(--_ghost-hover-style, var(--rt-border-style-dotted))}}.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):active{transform:translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));box-shadow:none;transition-duration:var(--rt-motion-duration-press)}.rt-button[data-variant="ghost"]:not([aria-disabled="true"]):active{background-color:var(--rt-color-surface-sunk)}.rt-button__labels{display:inline-grid}.rt-button__label{grid-area:1 / 1}.rt-button-stack{display:contents}@media (prefers-reduced-motion: reduce){.rt-button{transition:none}}}@keyframes rt-button-bar{from{transform:translateX(-100%)}to{transform:translateX(286%)}}@keyframes rt-button-step{0%{opacity:0.25}33%{opacity:1}}@keyframes rt-button-reel{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}@keyframes rt-reel-turn{to{transform:rotate(360deg)}}
+@layer riso-tape.components{.rt-chart{display:flex;flex-direction:column;gap:var(--rt-space-8);margin:0;color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text)}.rt-chart__legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--rt-space-8) var(--rt-space-16)}.rt-chart__title{font-size:18px;font-weight:800}.rt-chart__keys{display:inline-flex;flex-wrap:wrap;gap:var(--rt-space-4) var(--rt-space-16)}.rt-chart__key{display:inline-flex;align-items:center;gap:var(--rt-space-8);font-weight:700}.rt-chart__swatch{position:relative;inline-size:14px;block-size:14px;background-color:var(--_data-1, var(--rt-ink-blue))}.rt-chart__swatch > .rt-chart__share{--_s:100%}.rt-chart__frame{padding:var(--rt-space-8) var(--rt-space-8) var(--rt-space-4);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);background-color:var(--_well)}.rt-chart__plot{position:relative;block-size:var(--rt-component-chart-height);border-block-end:var(--rt-component-chart-baseline) var(--rt-border-style-solid) var(--rt-color-border-strong)}.rt-chart__grid{position:absolute;inset-inline:0;inset-block-start:25%;border-block-start:1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-color-border-strong) 25%, transparent)}.rt-chart__bars{position:absolute;inset:0}.rt-chart__bars:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-inline)}.rt-chart__bars-inner,.rt-chart__plot[aria-busy] > .rt-chart__bars{display:flex;align-items:flex-end;block-size:100%}.rt-chart__slot{position:relative;display:flex;align-items:flex-end;flex:1 1 0;block-size:100%;padding-inline:var(--rt-component-chart-bar-gutter)}.rt-chart__bar{--_h:0%;position:relative;inline-size:100%;block-size:var(--_h);overflow:hidden;border-radius:var(--rt-component-chart-bar-radius) var(--rt-component-chart-bar-radius) 0 0;background-color:var(--_data-1, var(--rt-ink-blue))}.rt-chart__share{--_s:0%;position:absolute;inset-inline:0;inset-block-end:0;block-size:var(--_s);background-color:var(--_data-2, var(--rt-ink-pink));mix-blend-mode:var(--_blend)}.rt-chart__slot[data-gap] .rt-chart__bar{box-sizing:border-box;border:var(--rt-border-width-thin) dotted var(--_gap-edge);background-color:transparent;background-image:radial-gradient(color-mix(in srgb, var(--_dots) 30%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));background-size:var(--rt-dither-pitch-base) var(--rt-dither-pitch-base)}.rt-chart__axis{display:flex;justify-content:space-between;padding-block-start:var(--rt-space-4);color:var(--rt-color-text-secondary);font-size:14px;font-weight:700}.rt-chart__readout{min-block-size:1.5em;margin:0;font-variant-numeric:tabular-nums;font-weight:700}@media (max-width: 600px){.rt-chart__plot{block-size:var(--rt-component-chart-height-mobile)}.rt-chart__slot{min-inline-size:var(--rt-component-chart-bar-min-width-mobile);padding-inline:calc(var(--rt-component-chart-bar-gutter-mobile) / 2)}}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-cta-wiggle{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-6deg) scale(1.08)}}@keyframes rt-cta-nudge{0%,100%{transform:none;box-shadow:var(--_shadow-rest)}50%{transform:translate(-3px, -3px);box-shadow:7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2)}}@keyframes rt-cta-sheen{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-sheen-again{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-arrow{from{transform:translateX(0)}to{transform:translateX(5px)}}@keyframes rt-cta-cycle{0%{box-shadow:5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2)}33%{box-shadow:5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4)}66%{box-shadow:5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-dialog-fade{from{opacity:0}}@keyframes rt-dialog-in{from{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-out{to{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-sheet{from{transform:translateY(100%)}}@keyframes rt-dialog-sheet-out{to{transform:translateY(100%)}}
+@layer riso-tape.components{.rt-skeleton{box-sizing:border-box;min-block-size:1em;border-radius:var(--rt-radius-sm);background-image:radial-gradient(color-mix(in srgb, var(--_skeleton-dots) 35%, transparent) var(--rt-component-skeleton-dot-radius), transparent calc(var(--rt-component-skeleton-dot-radius) + 0.4px));background-size:var(--rt-component-skeleton-dot-grid) var(--rt-component-skeleton-dot-grid);animation:rt-skeleton-drift var(--rt-motion-duration-skeleton) linear infinite}.rt-progress{display:flex;flex-direction:column;gap:var(--rt-space-4);font-family:var(--rt-font-family-text);color:var(--rt-color-text-primary)}.rt-progress__label{font-weight:700}.rt-progress__row{display:flex;align-items:center;gap:var(--rt-space-8)}.rt-progress__track{position:relative;flex:1 1 auto;box-sizing:border-box;block-size:var(--rt-component-progress-height);overflow:hidden;border:var(--rt-component-progress-border-width) var(--rt-border-style-solid) var(--_dots);border-radius:var(--rt-component-progress-radius);background-color:var(--_well)}.rt-progress__fill{--_pct:100%;block-size:100%;inline-size:var(--_pct);background-color:var(--_data-1, var(--rt-ink-blue));background-image:radial-gradient(color-mix(in srgb, var(--rt-paper-base) 35%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));background-size:5px 5px;transition:inline-size var(--rt-motion-duration-state) var(--rt-motion-easing-standard)}.rt-progress__pct{min-inline-size:4ch;text-align:end;font-variant-numeric:tabular-nums;font-weight:700}@media (prefers-reduced-motion: reduce){.rt-skeleton,.rt-progress[data-state="indeterminate"] .rt-progress__fill,.rt-skeleton-region__content,.rt-tooltip{animation:none}.rt-progress__fill{transition:none}}}@keyframes rt-skeleton-drift{to{background-position:6px 0}}@keyframes rt-feedback-fade{from{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-beat-a{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-b{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-ring-a{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-ring-b{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-fill-a{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}@keyframes rt-beat-fill-b{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-log{box-sizing:border-box;display:grid;gap:var(--rt-space-8);margin:0;color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text)}.rt-log__bar{position:sticky;inset-block-start:0;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rt-space-8) var(--rt-space-16);background-color:var(--_sheet)}.rt-log__pause{box-sizing:border-box;min-block-size:var(--_target);margin:0;padding:0 var(--rt-space-16);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-component-button-radius);background-color:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font:inherit;font-size:16px;font-weight:800;cursor:pointer}.rt-log__pause:focus-visible,.rt-log__domain-toggle:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-inline)}.rt-log__frame{--_rows:var(--rt-component-log-rows-desktop);--_row:var(--rt-component-log-row-min-height);box-sizing:border-box;block-size:calc(var(--_rows) * var(--_row) + 2 * var(--rt-border-width-thin));overflow-x:hidden;overflow-y:auto;border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);background-color:var(--_well);container-type:inline-size}.rt-log__list{margin:0;padding:0;list-style:none}.rt-log__row{box-sizing:border-box;display:grid;grid-template-columns:var(--rt-component-log-time-width) var(--rt-component-log-source-width) minmax(0, 1fr) var(--rt-component-log-chip-width);align-items:center;gap:var(--rt-space-12);min-block-size:var(--_row);padding:var(--rt-space-4) var(--rt-space-12);border-block-end:1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-color-border-strong) calc(var(--rt-component-log-row-rule-opacity) * 100%), transparent)}.rt-log__time{font-family:var(--rt-font-family-mono);font-size:15px;font-variant-numeric:tabular-nums}.rt-log__source{overflow:hidden;font-size:15px;font-weight:700;text-overflow:ellipsis;white-space:nowrap}.rt-log__domain,.rt-log__domain-toggle{font-family:var(--rt-font-family-mono);font-size:16px;overflow-wrap:anywhere}.rt-log__domain-toggle{display:none;margin:0;padding:0;border:0;background:none;color:inherit;text-align:start;cursor:pointer}.rt-log__result{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-8);padding:var(--rt-space-2) var(--rt-space-8);border:var(--rt-border-width-thin) var(--rt-border-style-solid) transparent;border-radius:var(--rt-component-chip-radius);font-size:16px;font-weight:800}.rt-log__result[data-look="solid"]{border-color:var(--rt-color-border-strong)}.rt-log__result[data-look="dotted"]{border-color:var(--rt-color-border-outline);border-style:var(--rt-border-style-dotted)}.rt-log__mark{position:relative;inline-size:var(--rt-component-log-mark-size);block-size:var(--rt-component-log-mark-size);flex:none;background-color:var(--_data-1, var(--rt-ink-blue))}.rt-log__mark::after{content:"";position:absolute;inset:calc((var(--rt-component-log-mark-size) - var(--rt-component-log-mark-ink-size)) / 2);background-color:var(--_data-2, var(--rt-ink-pink));mix-blend-mode:var(--_blend)}@media (max-width: 600px){.rt-log__frame{--_rows:var(--rt-component-log-rows-mobile);--_row:var(--rt-component-log-row-min-height-mobile)}}@container (max-width: 439px){.rt-log__row{grid-template-columns:auto minmax(0, 1fr) auto;grid-template-areas:"time source result" "subject subject subject";row-gap:var(--rt-space-4)}.rt-log__time{grid-area:time}.rt-log__source{grid-area:source}.rt-log__result{grid-area:result}.rt-log__domain{display:none}.rt-log__domain-toggle{display:block;grid-area:subject;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rt-log__row{position:relative}.rt-log__domain-toggle::before{content:"";position:absolute;inset:0}}}@keyframes rt-log-row-in{from{opacity:0;transform:translateY(calc(-1 * var(--rt-motion-distance-row-enter)))}to{opacity:1;transform:none}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-panel{--_sheet:var(--rt-color-surface-raised);--rt-ground-surface:var(--_panel-surface, var(--rt-ground-paper-surface));--rt-ground-text:var(--_panel-text, var(--rt-ground-paper-text));--rt-ground-shadow:var(--_panel-shadow, var(--rt-ground-paper-shadow));box-sizing:border-box;padding:var(--rt-space-24);border:var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-radius-md);background-color:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);box-shadow:var(--_panel-cast, var(--rt-shadow-panel))}:where([data-theme="bands"],[data-theme="bands"] *):where(:not([data-theme="bands"] [data-theme]:not([data-theme="bands"]),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) *),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"],[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"] *).rt-panel{border-radius:var(--rt-radius-lg);box-shadow:var(--rt-shadow-stacked)}}
+@layer riso-tape.components{.rt-empty-state{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:var(--rt-space-12);padding:var(--rt-space-32) var(--rt-space-24);border:var(--rt-border-width-thin) dotted var(--_rule);border-radius:var(--rt-radius-md);background-color:var(--rt-color-surface-raised);background-image:radial-gradient(color-mix(in srgb, var(--_dots) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));background-size:var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text)}.rt-empty-state__title,.rt-error-state__title{margin:0;font-size:26px;font-weight:800;line-height:1.2}.rt-empty-state__body,.rt-error-state__body{font-size:18px;line-height:1.5}.rt-empty-state__action{margin-block-start:var(--rt-space-8)}@media (max-width: 899px){.rt-empty-state__action,.rt-empty-state__action .rt-button,.rt-error-state__actions .rt-button{inline-size:100%}}}
+@layer riso-tape.components{.rt-status{--_bg:var(--rt-color-surface-raised);--_fg:var(--rt-color-text-primary);--_edge:transparent;--_edge-style:var(--rt-border-style-solid);box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rt-space-8);margin:0;padding:var(--rt-component-badge-padding-y) var(--rt-component-badge-padding-x);border:var(--rt-border-width-thin) var(--_edge-style) var(--_edge);border-radius:var(--rt-component-chip-radius);background-color:var(--_bg);color:var(--_fg);font-family:var(--rt-font-family-text);font-size:var(--rt-component-badge-font-size);font-weight:800;line-height:1.2;white-space:nowrap}.rt-status[data-size="chip"]{padding:var(--rt-component-chip-padding-y) var(--rt-component-chip-padding-x);font-size:var(--rt-component-chip-font-size);font-weight:700}.rt-status[data-status="live"]{--_bg:var(--rt-component-badge-live-bg);--_fg:var(--rt-component-badge-live-fg);--_edge:var(--rt-component-badge-live-bg)}.rt-status__glyph{inline-size:0.8em;block-size:0.8em;flex:none}.rt-glyph-dot{fill:var(--rt-ink-pink);stroke:var(--rt-ink-navy)}.rt-glyph-tick{display:none}:where([data-theme="bands"],[data-theme="bands"] *):where(:not([data-theme="bands"] [data-theme]:not([data-theme="bands"]),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) *),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"],[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"] *).rt-status[data-status="live"] .rt-glyph-dot{display:none}:where([data-theme="bands"],[data-theme="bands"] *):where(:not([data-theme="bands"] [data-theme]:not([data-theme="bands"]),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) *),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"],[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"] *).rt-status[data-status="live"] .rt-glyph-tick{display:inline}:where([data-theme="bands"],[data-theme="bands"] *):where(:not([data-theme="bands"] [data-theme]:not([data-theme="bands"]),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) *),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"],[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"] *).rt-status{border-radius:var(--rt-radius-pill)}:where([data-theme="bands"],[data-theme="bands"] *):where(:not([data-theme="bands"] [data-theme]:not([data-theme="bands"]),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) *),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"],[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"] *).rt-status[data-status="live"],:where([data-theme="bands"],[data-theme="bands"] *):where(:not([data-theme="bands"] [data-theme]:not([data-theme="bands"]),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) *),[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"],[data-theme="bands"] [data-theme]:not([data-theme="bands"]) [data-theme="bands"] *).rt-status[data-status="down"]{--_edge:var(--rt-color-border-strong)}}
+@layer riso-tape.components{.rt-table{inline-size:100%;border-collapse:collapse;color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text);font-size:16px}.rt-table__caption{margin-block-end:var(--rt-space-8);font-size:20px;font-weight:800;text-align:start}.rt-table__th,.rt-table__td{padding:var(--rt-component-table-cell-padding-y) var(--rt-component-table-cell-padding-x);text-align:start;vertical-align:middle}.rt-table__th{border-block-end:var(--rt-component-table-head-rule) var(--rt-border-style-solid) var(--_rule);font-weight:800;white-space:nowrap}.rt-table__rowhead{font-weight:700}.rt-table tbody tr{border-block-end:var(--rt-component-table-row-rule) dotted var(--_rule)}.rt-table [data-align="end"]{text-align:end;font-variant-numeric:tabular-nums}.rt-table [data-mono]{font-family:var(--rt-font-family-mono);font-size:14px}.rt-table tr[data-selected="true"]{background-color:var(--rt-component-table-selected-bg);color:var(--rt-color-selected-text);box-shadow:inset 6px 0 0 0 var(--rt-color-selected-bar)}.rt-table[data-variant="inked"]{border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong)}.rt-table[data-variant="inked"] .rt-table__th{background-color:var(--_inked-fill, var(--rt-ink-blue));background-image:radial-gradient(color-mix(in srgb, var(--rt-ink-navy) 20%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));background-size:var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);color:var(--_inked-word, var(--rt-paper-base));font-size:var(--rt-component-table-head-size-inked);border-block-end-color:var(--rt-color-border-strong)}.rt-table__sort{display:inline-flex;align-items:center;gap:var(--rt-space-8);min-block-size:44px;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.rt-table__sort:hover{text-decoration:underline;text-decoration-thickness:var(--rt-border-width-link-underline)}.rt-table__sort:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-inline)}.rt-table__sort-glyph{inline-size:12px;block-size:12px;opacity:0.45}.rt-table__sort-glyph[data-direction="ascending"],.rt-table__sort-glyph[data-direction="descending"]{opacity:1}.rt-table__sort-glyph[data-direction="descending"]{clip-path:inset(50% 0 0 0)}.rt-data-table__records{display:none}.rt-data-table__list{display:flex;flex-direction:column;gap:var(--rt-space-12);margin:0;padding:0;list-style:none}.rt-data-table__record{padding:var(--rt-space-12);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text)}.rt-data-table__record[data-selected="true"]{background-color:var(--rt-component-table-selected-bg);color:var(--rt-color-selected-text);box-shadow:inset 6px 0 0 0 var(--rt-color-selected-bar)}.rt-data-table__title{margin:0 0 var(--rt-space-8);font-size:18px;font-weight:800}.rt-data-table__pairs{display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:var(--rt-space-4) var(--rt-space-12);margin:0}.rt-data-table__pairs > div{display:contents}.rt-data-table__pairs dt{font-weight:700}.rt-data-table__pairs dd{margin:0}.rt-data-table__pairs dd[data-numeric]{font-variant-numeric:tabular-nums}.rt-data-table__pairs dd[data-mono]{font-family:var(--rt-font-family-mono);font-size:14px;overflow-wrap:anywhere}.rt-data-table__more{margin-block-start:var(--rt-space-8)}.rt-data-table__more > summary{min-block-size:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.rt-data-table__more > summary:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-inline)}@media (max-width: 600px){.rt-data-table[data-stacked] > .rt-data-table__table{display:none}.rt-data-table[data-stacked] > .rt-data-table__records{display:block}}}
+@layer riso-tape.components{}@keyframes rt-toast-in{from{opacity:0;transform:translateX(var(--rt-space-24))}}@keyframes rt-toast-out{to{opacity:0}}
+@layer riso-tape.components{.rt-tool-card{box-sizing:border-box;display:flex;flex-direction:column;block-size:100%;overflow:hidden;border:var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-component-card-radius);background-color:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text);text-decoration:none;box-shadow:4px 4px 0 0 var(--_card-cast, var(--_hard-shadow));transition:transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}.rt-tool-card:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-button)}.rt-tool-card__header{display:block;flex:none;block-size:var(--rt-component-card-header-height);border-block-end:var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);background-color:var(--rt-color-surface-raised);background-image:radial-gradient(var(--_data-2, var(--rt-ink-pink)) 2px, transparent 2.4px),
+      radial-gradient(var(--_dots) 1.4px, transparent 1.8px);background-position:4px 4px,
+      0 0;background-size:var(--rt-component-card-dither-grid) var(--rt-component-card-dither-grid),
+      var(--rt-component-card-dither-grid) var(--rt-component-card-dither-grid)}.rt-tool-card__body{display:flex;flex-direction:column;align-items:flex-start;gap:var(--rt-space-8);padding:var(--rt-component-card-body-padding)}.rt-tool-card__title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--rt-space-8);inline-size:100%}.rt-tool-card__tag{flex:none}.rt-tool-card__title{font-size:var(--rt-component-card-title-size);font-weight:800;line-height:1.15}.rt-tool-card__description{font-size:16px;line-height:1.45}@media (hover: hover){.rt-tool-card:not([data-loading]):hover{transform:translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));box-shadow:6px 6px 0 0 var(--_card-cast, var(--_hard-shadow))}}.rt-tool-card:not([data-loading]):active{transform:translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));box-shadow:none}@container (min-width: 680px){.rt-tool-card{flex-direction:row}.rt-tool-card__header{inline-size:40%;block-size:auto;min-block-size:var(--rt-component-card-header-height);border-block-end:0;border-inline-end:var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong)}}@media (max-width: 600px){.rt-tool-card__header{block-size:var(--rt-component-card-header-height-mobile)}}@media (prefers-reduced-motion: reduce){.rt-tool-card{transition:none}}}
+@layer riso-tape.components{.rt-tracklist{margin:0;padding:0;list-style:none}.rt-tracklist__row{container-type:inline-size;border-block-end:var(--rt-border-width-thin) dotted var(--_rule)}.rt-tracklist__link{position:relative;display:grid;grid-template-columns:auto minmax(0, 1fr);align-items:baseline;column-gap:var(--rt-space-16);min-block-size:64px;padding-block:var(--rt-component-tracklist-row-padding-y);padding-inline:var(--rt-space-8);color:inherit;text-decoration:none}.rt-tracklist__link:focus-visible{outline:var(--_ring);outline-offset:calc(-1 * var(--rt-focus-width))}.rt-tracklist__bar{position:absolute;inset:0;background-color:var(--_row-bar, var(--rt-ink-pink));mix-blend-mode:var(--_bar-blend);opacity:0;transition:opacity var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}.rt-tracklist:not([data-ordered]) .rt-tracklist__link{grid-template-columns:minmax(0, 1fr)}.rt-tracklist__name{position:relative;font-family:var(--rt-display-font, var(--rt-font-family-text));font-size:clamp(var(--rt-component-tracklist-name-size-cell-min), 10cqi, var(--rt-component-tracklist-name-size-cell-max));font-weight:800;line-height:var(--rt-component-tracklist-name-line-height);white-space:nowrap;transition:transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}.rt-tracklist__row[data-full] .rt-tracklist__name{font-size:clamp(var(--rt-component-tracklist-name-size-min), 7vw, var(--rt-component-tracklist-name-size-max))}.rt-tracklist__meta{position:relative;grid-column:-2 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:var(--rt-space-4) var(--rt-space-12);margin-block-start:var(--rt-space-4);font-family:var(--rt-font-family-text);font-size:var(--rt-component-tracklist-desc-size)}.rt-tracklist__description{flex:1 1 auto}.rt-tracklist__locked,.rt-tool-card__locked{display:inline-flex;align-items:center;min-block-size:28px;padding:0 var(--rt-space-8);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-radius-pill);color:var(--rt-color-text-primary);font-size:14px;font-weight:700}@media (hover: hover){.rt-tracklist__link:hover .rt-tracklist__bar{opacity:var(--rt-component-tracklist-bar-opacity-hover);transform:translate(var(--rt-component-tracklist-bar-shift-x), var(--rt-component-tracklist-bar-shift-y))}.rt-tracklist__link:hover .rt-tracklist__name{transform:translateX(var(--rt-component-tracklist-name-shift-x))}}.rt-tracklist__link:active .rt-tracklist__bar{opacity:var(--rt-component-tracklist-bar-opacity-active)}@media (max-width: 600px){.rt-tracklist__name,.rt-tracklist__row[data-full] .rt-tracklist__name{font-size:clamp(var(--rt-component-tracklist-name-size-min-mobile), 9vw, var(--rt-component-tracklist-name-size-min))}.rt-tracklist__meta{flex-direction:column;align-items:flex-start}}@media (prefers-reduced-motion: reduce){.rt-tracklist__bar,.rt-tracklist__name{transition:none}.rt-tracklist__link:hover .rt-tracklist__name{transform:none}}}
+.wb{padding:44px 64px 64px;color:var(--rt-color-text-primary)}.wb h1{margin:0;font-size:44px;font-weight:800;font-stretch:75%;line-height:1}.wb>p{margin:12px 0 0;max-width:72ch}.wb h2{margin:0;font-size:24px;font-weight:800}.wb h2+p{margin:4px 0 20px;max-width:46ch;font-size:17px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
+.g4>.ink,.ink>*{min-width:0}.ink{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-content:start}.ink .rt-chart{max-width:100%}.ink .rt-table :is(th,td):is(:nth-child(2),:last-child){display:none}.k{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 4px;font-size:16px}.k i{display:inline-block;width:18px;height:18px;border:2px solid var(--rt-ink-navy);margin-right:6px;vertical-align:-4px}</style>
+</helmet>
+<div style="min-height: 2710px; font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<section class="wb" data-theme="bands" data-rt-ground="aurora"><h1>Bands: inks for charts, dots and rules</h1><p>These parts still print in Overprint's blue on a light Bands page. Coral stays for failures and teal for OK, so neither is a data ink. Dots and rules are Nile in all three, as the spec has for rows.</p><div class="g4"><div class="ink"><div><h2>Now</h2><p>Overprint's blue and pink.</p><p class="k"><span><i style="background:var(--rt-ink-blue)"></i>first</span><span><i style="background:var(--rt-ink-pink)"></i>second</span><span><i style="background:var(--rt-ink-blue)"></i>dots, rules</span></p></div><div class="rt-panel ink" style="padding:18px;"><figure class="rt-chart" data-height="fixed" data-status="live"><figcaption class="rt-chart__legend"><span class="rt-chart__title">Queries per second</span><span class="rt-chart__keys"><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"></span>queries</span><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"><span class="rt-chart__share"></span></span>blocked</span></span></figcaption><div class="rt-chart__frame"><div class="rt-chart__plot"><span class="rt-chart__grid" aria-hidden="true"></span><div class="rt-chart__bars" role="group" tabindex="0" aria-label="Queries per second: newest 48 queries, highest 93 in the last 24 reports" aria-describedby="_r_0_-00"><span aria-hidden="true" class="rt-chart__bars-inner"><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 26%;"><span class="rt-chart__share" style="--_s: 10.034104484104937%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 28.000000000000004%;"><span class="rt-chart__share" style="--_s: 10.664036148410776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 21%;"><span class="rt-chart__share" style="--_s: 12.064831673317059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 16%;"><span class="rt-chart__share" style="--_s: 14.180645761711661%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 16.92712758272776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 20.194783573186008%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 25%;"><span class="rt-chart__share" style="--_s: 23.853342600431613%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 39%;"><span class="rt-chart__share" style="--_s: 27.756949461298902%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 43%;"><span class="rt-chart__share" style="--_s: 31.749979668788924%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 59%;"><span class="rt-chart__share" style="--_s: 35.673243709264526%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 64%;"><span class="rt-chart__share" style="--_s: 39.37033342600754%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 68%;"><span class="rt-chart__share" style="--_s: 42.693857518852695%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 45.51131757020499%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 84%;"><span class="rt-chart__share" style="--_s: 47.71039033882638%;"></span></span></span><span class="rt-chart__slot" data-gap="" data-state="closed"><span class="rt-chart__bar" style="--_h: 100%;"></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 93%;"><span class="rt-chart__share" style="--_s: 49.93084194046435%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 89%;"><span class="rt-chart__share" style="--_s: 49.86369837516385%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 49.00465183917059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 85%;"><span class="rt-chart__share" style="--_s: 47.3879498069965%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 75%;"><span class="rt-chart__share" style="--_s: 45.07804508686609%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 74%;"><span class="rt-chart__share" style="--_s: 42.16702629064509%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 62%;"><span class="rt-chart__share" style="--_s: 38.7709465514878%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 49%;"><span class="rt-chart__share" style="--_s: 35.02519685164511%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 48%;"><span class="rt-chart__share" style="--_s: 31.079108411252992%;"></span></span></span></span></div></div><div class="rt-chart__axis" aria-hidden="true"><span>Older</span><span>Newest</span></div></div><p id="_r_0_-00" class="rt-chart__readout" aria-live="off">Newest: 48 queries at 19:30:39, 31% blocked</p><span class="rt-visually-hidden" aria-live="polite"></span><div data-state="closed" class="rt-chart__table"><span class="rt-button-stack"><button aria-expanded="false" data-state="closed" class="rt-button" data-variant="ghost" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Show as table</span></span></button><span role="status" class="rt-visually-hidden"></span></span><div data-state="closed" id="radix-_r_p_-00" hidden="" style=""></div></div></figure><div class="rt-data-table" data-stacked="" data-variant="inked"><table class="rt-table rt-data-table__table" data-variant="inked"><caption id="_r_0_-01" class="rt-table__caption">Loops</caption><thead><tr><th aria-sort="none" scope="col" class="rt-table__th" data-align="start"><button type="button" class="rt-table__sort">Name<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="none"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Host</th><th aria-sort="descending" scope="col" class="rt-table__th" data-align="end"><button type="button" class="rt-table__sort">Runs<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="descending"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Status</th><th scope="col" class="rt-table__th" data-align="start">Owner</th></tr></thead><tbody><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-prod</th><td class="rt-table__td" data-align="start" data-mono="">prod.example.com</td><td class="rt-table__td" data-align="end">1,204</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-canary</th><td class="rt-table__td" data-align="start" data-mono="">canary.example.com</td><td class="rt-table__td" data-align="end">412</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-stage</th><td class="rt-table__td" data-align="start" data-mono="">stage.example.com</td><td class="rt-table__td" data-align="end">88</td><td class="rt-table__td" data-align="start">Paused</td><td class="rt-table__td" data-align="start">QA</td></tr><tr data-selected="true"><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start"><span class="rt-visually-hidden">Selected </span>loop-nightly</th><td class="rt-table__td" data-align="start" data-mono="">ci.example.com</td><td class="rt-table__td" data-align="end">31</td><td class="rt-table__td" data-align="start">Down</td><td class="rt-table__td" data-align="start">Build</td></tr></tbody></table><div class="rt-data-table__records"><p id="_r_0_-records-01" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-01"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div><div class="rt-progress" data-state="determinate"><span class="rt-progress__label">Uploading 3 files</span><div class="rt-progress__row"><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="0%" role="progressbar" data-state="loading" data-value="0" data-max="100" class="rt-progress__track" aria-label="Uploading 3 files"><div data-state="loading" data-value="0" data-max="100" class="rt-progress__fill" style="--_pct:62%;"></div></div><span class="rt-progress__pct" aria-hidden="true">62%</span></div></div><div aria-hidden="true" class="rt-skeleton" style="inline-size: 60%; block-size: 28px;"></div><section class="rt-empty-state" aria-label="No loops yet"><h2 class="rt-empty-state__title">No loops yet</h2><div class="rt-empty-state__body">Loops you start show here, newest first.</div><div class="rt-empty-state__action"><span class="rt-button-stack"><button class="rt-button" data-variant="primary" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Start a loop</span></span></button><span role="status" class="rt-visually-hidden"></span></span></div></section><div data-testid="log-05" class="rt-log" data-status="live"><div class="rt-log__bar"><button type="button" aria-pressed="false" data-state="off" class="rt-log__pause">Pause</button></div><div role="log" aria-live="off" aria-label="Recent queries" class="rt-log__frame" style="--_rows: 8;"><ul class="rt-log__list"><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:15.000Z">14:02:15</time><span class="rt-log__source">printer</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:14.000Z">14:02:14</time><span class="rt-log__source">tv</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:13.000Z">14:02:13</time><span class="rt-log__source">phone</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:12.000Z">14:02:12</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">api.example.org</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">api.example.org</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:11.000Z">14:02:11</time><span class="rt-log__source">printer</span><span class="rt-log__domain">cdn.example.net</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">cdn.example.net</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:10.000Z">14:02:10</time><span class="rt-log__source">tv</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:09.000Z">14:02:09</time><span class="rt-log__source">phone</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:08.000Z">14:02:08</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li></ul></div><span role="status" class="rt-visually-hidden"></span></div><ul role="list" class="rt-tracklist"><li class="rt-tracklist__row" data-full=""><a href="#loops" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Loops</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">Background music that never repeats.</span> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#sign-in" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Ports</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">What a host leaves open.</span><span class="rt-tracklist__locked"> Sign in</span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#headers" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Headers</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">HTTP headers, explained.</span></span></a></li></ul><a href="#dns" class="rt-tool-card" data-status="live"><span class="rt-tool-card__header"></span><span class="rt-tool-card__body"><span class="rt-tool-card__title-row"><span class="rt-tool-card__title">DNS lookup</span><span class="rt-tool-card__tag"> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></span><span class="rt-tool-card__description">Every record for a domain, with the TTLs.</span></span></a></div></div><div class="ink"><div><h2>A. Ultraviolet and bubblegum</h2><p>The primary button's pair. The second ink prints flat, so it stays pink.</p><p class="k"><span><i style="background:var(--rt-band-ultraviolet)"></i>first</span><span><i style="background:var(--rt-band-bubblegum)"></i>second</span><span><i style="background:var(--rt-band-nile)"></i>dots, rules</span></p></div><div class="rt-panel ink" style="padding:18px;--_data-1:var(--rt-band-ultraviolet);--_data-2:var(--rt-band-bubblegum);--_dots:var(--rt-band-nile);--_skeleton-dots:var(--rt-band-nile);--_rule:var(--rt-band-nile);--_inked-fill:var(--rt-band-ultraviolet);--_inked-word:var(--rt-paper-base);--_blend:normal"><figure class="rt-chart" data-height="fixed" data-status="live"><figcaption class="rt-chart__legend"><span class="rt-chart__title">Queries per second</span><span class="rt-chart__keys"><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"></span>queries</span><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"><span class="rt-chart__share"></span></span>blocked</span></span></figcaption><div class="rt-chart__frame"><div class="rt-chart__plot"><span class="rt-chart__grid" aria-hidden="true"></span><div class="rt-chart__bars" role="group" tabindex="0" aria-label="Queries per second: newest 48 queries, highest 93 in the last 24 reports" aria-describedby="_r_0_-10"><span aria-hidden="true" class="rt-chart__bars-inner"><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 26%;"><span class="rt-chart__share" style="--_s: 10.034104484104937%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 28.000000000000004%;"><span class="rt-chart__share" style="--_s: 10.664036148410776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 21%;"><span class="rt-chart__share" style="--_s: 12.064831673317059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 16%;"><span class="rt-chart__share" style="--_s: 14.180645761711661%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 16.92712758272776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 20.194783573186008%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 25%;"><span class="rt-chart__share" style="--_s: 23.853342600431613%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 39%;"><span class="rt-chart__share" style="--_s: 27.756949461298902%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 43%;"><span class="rt-chart__share" style="--_s: 31.749979668788924%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 59%;"><span class="rt-chart__share" style="--_s: 35.673243709264526%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 64%;"><span class="rt-chart__share" style="--_s: 39.37033342600754%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 68%;"><span class="rt-chart__share" style="--_s: 42.693857518852695%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 45.51131757020499%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 84%;"><span class="rt-chart__share" style="--_s: 47.71039033882638%;"></span></span></span><span class="rt-chart__slot" data-gap="" data-state="closed"><span class="rt-chart__bar" style="--_h: 100%;"></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 93%;"><span class="rt-chart__share" style="--_s: 49.93084194046435%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 89%;"><span class="rt-chart__share" style="--_s: 49.86369837516385%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 49.00465183917059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 85%;"><span class="rt-chart__share" style="--_s: 47.3879498069965%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 75%;"><span class="rt-chart__share" style="--_s: 45.07804508686609%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 74%;"><span class="rt-chart__share" style="--_s: 42.16702629064509%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 62%;"><span class="rt-chart__share" style="--_s: 38.7709465514878%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 49%;"><span class="rt-chart__share" style="--_s: 35.02519685164511%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 48%;"><span class="rt-chart__share" style="--_s: 31.079108411252992%;"></span></span></span></span></div></div><div class="rt-chart__axis" aria-hidden="true"><span>Older</span><span>Newest</span></div></div><p id="_r_0_-10" class="rt-chart__readout" aria-live="off">Newest: 48 queries at 19:30:39, 31% blocked</p><span class="rt-visually-hidden" aria-live="polite"></span><div data-state="closed" class="rt-chart__table"><span class="rt-button-stack"><button aria-expanded="false" data-state="closed" class="rt-button" data-variant="ghost" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Show as table</span></span></button><span role="status" class="rt-visually-hidden"></span></span><div data-state="closed" id="radix-_r_p_-10" hidden="" style=""></div></div></figure><div class="rt-data-table" data-stacked="" data-variant="inked"><table class="rt-table rt-data-table__table" data-variant="inked"><caption id="_r_0_-11" class="rt-table__caption">Loops</caption><thead><tr><th aria-sort="none" scope="col" class="rt-table__th" data-align="start"><button type="button" class="rt-table__sort">Name<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="none"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Host</th><th aria-sort="descending" scope="col" class="rt-table__th" data-align="end"><button type="button" class="rt-table__sort">Runs<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="descending"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Status</th><th scope="col" class="rt-table__th" data-align="start">Owner</th></tr></thead><tbody><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-prod</th><td class="rt-table__td" data-align="start" data-mono="">prod.example.com</td><td class="rt-table__td" data-align="end">1,204</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-canary</th><td class="rt-table__td" data-align="start" data-mono="">canary.example.com</td><td class="rt-table__td" data-align="end">412</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-stage</th><td class="rt-table__td" data-align="start" data-mono="">stage.example.com</td><td class="rt-table__td" data-align="end">88</td><td class="rt-table__td" data-align="start">Paused</td><td class="rt-table__td" data-align="start">QA</td></tr><tr data-selected="true"><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start"><span class="rt-visually-hidden">Selected </span>loop-nightly</th><td class="rt-table__td" data-align="start" data-mono="">ci.example.com</td><td class="rt-table__td" data-align="end">31</td><td class="rt-table__td" data-align="start">Down</td><td class="rt-table__td" data-align="start">Build</td></tr></tbody></table><div class="rt-data-table__records"><p id="_r_0_-records-11" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-11"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div><div class="rt-progress" data-state="determinate"><span class="rt-progress__label">Uploading 3 files</span><div class="rt-progress__row"><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="0%" role="progressbar" data-state="loading" data-value="0" data-max="100" class="rt-progress__track" aria-label="Uploading 3 files"><div data-state="loading" data-value="0" data-max="100" class="rt-progress__fill" style="--_pct:62%;"></div></div><span class="rt-progress__pct" aria-hidden="true">62%</span></div></div><div aria-hidden="true" class="rt-skeleton" style="inline-size: 60%; block-size: 28px;"></div><section class="rt-empty-state" aria-label="No loops yet"><h2 class="rt-empty-state__title">No loops yet</h2><div class="rt-empty-state__body">Loops you start show here, newest first.</div><div class="rt-empty-state__action"><span class="rt-button-stack"><button class="rt-button" data-variant="primary" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Start a loop</span></span></button><span role="status" class="rt-visually-hidden"></span></span></div></section><div data-testid="log-15" class="rt-log" data-status="live"><div class="rt-log__bar"><button type="button" aria-pressed="false" data-state="off" class="rt-log__pause">Pause</button></div><div role="log" aria-live="off" aria-label="Recent queries" class="rt-log__frame" style="--_rows: 8;"><ul class="rt-log__list"><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:15.000Z">14:02:15</time><span class="rt-log__source">printer</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:14.000Z">14:02:14</time><span class="rt-log__source">tv</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:13.000Z">14:02:13</time><span class="rt-log__source">phone</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:12.000Z">14:02:12</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">api.example.org</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">api.example.org</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:11.000Z">14:02:11</time><span class="rt-log__source">printer</span><span class="rt-log__domain">cdn.example.net</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">cdn.example.net</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:10.000Z">14:02:10</time><span class="rt-log__source">tv</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:09.000Z">14:02:09</time><span class="rt-log__source">phone</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:08.000Z">14:02:08</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li></ul></div><span role="status" class="rt-visually-hidden"></span></div><ul role="list" class="rt-tracklist"><li class="rt-tracklist__row" data-full=""><a href="#loops" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Loops</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">Background music that never repeats.</span> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#sign-in" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Ports</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">What a host leaves open.</span><span class="rt-tracklist__locked"> Sign in</span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#headers" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Headers</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">HTTP headers, explained.</span></span></a></li></ul><a href="#dns" class="rt-tool-card" data-status="live"><span class="rt-tool-card__header"></span><span class="rt-tool-card__body"><span class="rt-tool-card__title-row"><span class="rt-tool-card__title">DNS lookup</span><span class="rt-tool-card__tag"> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></span><span class="rt-tool-card__description">Every record for a domain, with the TTLs.</span></span></a></div></div><div class="ink"><div><h2>B. Nile and gold</h2><p>The calmest. Gold prints flat; overprinted on Nile it would turn green.</p><p class="k"><span><i style="background:var(--rt-band-nile)"></i>first</span><span><i style="background:var(--rt-band-gold)"></i>second</span><span><i style="background:var(--rt-band-nile)"></i>dots, rules</span></p></div><div class="rt-panel ink" style="padding:18px;--_data-1:var(--rt-band-nile);--_data-2:var(--rt-band-gold);--_dots:var(--rt-band-nile);--_skeleton-dots:var(--rt-band-nile);--_rule:var(--rt-band-nile);--_inked-fill:var(--rt-band-nile);--_inked-word:var(--rt-paper-base);--_blend:normal"><figure class="rt-chart" data-height="fixed" data-status="live"><figcaption class="rt-chart__legend"><span class="rt-chart__title">Queries per second</span><span class="rt-chart__keys"><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"></span>queries</span><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"><span class="rt-chart__share"></span></span>blocked</span></span></figcaption><div class="rt-chart__frame"><div class="rt-chart__plot"><span class="rt-chart__grid" aria-hidden="true"></span><div class="rt-chart__bars" role="group" tabindex="0" aria-label="Queries per second: newest 48 queries, highest 93 in the last 24 reports" aria-describedby="_r_0_-20"><span aria-hidden="true" class="rt-chart__bars-inner"><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 26%;"><span class="rt-chart__share" style="--_s: 10.034104484104937%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 28.000000000000004%;"><span class="rt-chart__share" style="--_s: 10.664036148410776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 21%;"><span class="rt-chart__share" style="--_s: 12.064831673317059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 16%;"><span class="rt-chart__share" style="--_s: 14.180645761711661%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 16.92712758272776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 20.194783573186008%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 25%;"><span class="rt-chart__share" style="--_s: 23.853342600431613%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 39%;"><span class="rt-chart__share" style="--_s: 27.756949461298902%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 43%;"><span class="rt-chart__share" style="--_s: 31.749979668788924%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 59%;"><span class="rt-chart__share" style="--_s: 35.673243709264526%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 64%;"><span class="rt-chart__share" style="--_s: 39.37033342600754%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 68%;"><span class="rt-chart__share" style="--_s: 42.693857518852695%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 45.51131757020499%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 84%;"><span class="rt-chart__share" style="--_s: 47.71039033882638%;"></span></span></span><span class="rt-chart__slot" data-gap="" data-state="closed"><span class="rt-chart__bar" style="--_h: 100%;"></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 93%;"><span class="rt-chart__share" style="--_s: 49.93084194046435%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 89%;"><span class="rt-chart__share" style="--_s: 49.86369837516385%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 49.00465183917059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 85%;"><span class="rt-chart__share" style="--_s: 47.3879498069965%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 75%;"><span class="rt-chart__share" style="--_s: 45.07804508686609%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 74%;"><span class="rt-chart__share" style="--_s: 42.16702629064509%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 62%;"><span class="rt-chart__share" style="--_s: 38.7709465514878%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 49%;"><span class="rt-chart__share" style="--_s: 35.02519685164511%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 48%;"><span class="rt-chart__share" style="--_s: 31.079108411252992%;"></span></span></span></span></div></div><div class="rt-chart__axis" aria-hidden="true"><span>Older</span><span>Newest</span></div></div><p id="_r_0_-20" class="rt-chart__readout" aria-live="off">Newest: 48 queries at 19:30:39, 31% blocked</p><span class="rt-visually-hidden" aria-live="polite"></span><div data-state="closed" class="rt-chart__table"><span class="rt-button-stack"><button aria-expanded="false" data-state="closed" class="rt-button" data-variant="ghost" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Show as table</span></span></button><span role="status" class="rt-visually-hidden"></span></span><div data-state="closed" id="radix-_r_p_-20" hidden="" style=""></div></div></figure><div class="rt-data-table" data-stacked="" data-variant="inked"><table class="rt-table rt-data-table__table" data-variant="inked"><caption id="_r_0_-21" class="rt-table__caption">Loops</caption><thead><tr><th aria-sort="none" scope="col" class="rt-table__th" data-align="start"><button type="button" class="rt-table__sort">Name<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="none"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Host</th><th aria-sort="descending" scope="col" class="rt-table__th" data-align="end"><button type="button" class="rt-table__sort">Runs<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="descending"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Status</th><th scope="col" class="rt-table__th" data-align="start">Owner</th></tr></thead><tbody><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-prod</th><td class="rt-table__td" data-align="start" data-mono="">prod.example.com</td><td class="rt-table__td" data-align="end">1,204</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-canary</th><td class="rt-table__td" data-align="start" data-mono="">canary.example.com</td><td class="rt-table__td" data-align="end">412</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-stage</th><td class="rt-table__td" data-align="start" data-mono="">stage.example.com</td><td class="rt-table__td" data-align="end">88</td><td class="rt-table__td" data-align="start">Paused</td><td class="rt-table__td" data-align="start">QA</td></tr><tr data-selected="true"><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start"><span class="rt-visually-hidden">Selected </span>loop-nightly</th><td class="rt-table__td" data-align="start" data-mono="">ci.example.com</td><td class="rt-table__td" data-align="end">31</td><td class="rt-table__td" data-align="start">Down</td><td class="rt-table__td" data-align="start">Build</td></tr></tbody></table><div class="rt-data-table__records"><p id="_r_0_-records-21" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-21"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div><div class="rt-progress" data-state="determinate"><span class="rt-progress__label">Uploading 3 files</span><div class="rt-progress__row"><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="0%" role="progressbar" data-state="loading" data-value="0" data-max="100" class="rt-progress__track" aria-label="Uploading 3 files"><div data-state="loading" data-value="0" data-max="100" class="rt-progress__fill" style="--_pct:62%;"></div></div><span class="rt-progress__pct" aria-hidden="true">62%</span></div></div><div aria-hidden="true" class="rt-skeleton" style="inline-size: 60%; block-size: 28px;"></div><section class="rt-empty-state" aria-label="No loops yet"><h2 class="rt-empty-state__title">No loops yet</h2><div class="rt-empty-state__body">Loops you start show here, newest first.</div><div class="rt-empty-state__action"><span class="rt-button-stack"><button class="rt-button" data-variant="primary" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Start a loop</span></span></button><span role="status" class="rt-visually-hidden"></span></span></div></section><div data-testid="log-25" class="rt-log" data-status="live"><div class="rt-log__bar"><button type="button" aria-pressed="false" data-state="off" class="rt-log__pause">Pause</button></div><div role="log" aria-live="off" aria-label="Recent queries" class="rt-log__frame" style="--_rows: 8;"><ul class="rt-log__list"><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:15.000Z">14:02:15</time><span class="rt-log__source">printer</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:14.000Z">14:02:14</time><span class="rt-log__source">tv</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:13.000Z">14:02:13</time><span class="rt-log__source">phone</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:12.000Z">14:02:12</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">api.example.org</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">api.example.org</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:11.000Z">14:02:11</time><span class="rt-log__source">printer</span><span class="rt-log__domain">cdn.example.net</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">cdn.example.net</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:10.000Z">14:02:10</time><span class="rt-log__source">tv</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:09.000Z">14:02:09</time><span class="rt-log__source">phone</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:08.000Z">14:02:08</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li></ul></div><span role="status" class="rt-visually-hidden"></span></div><ul role="list" class="rt-tracklist"><li class="rt-tracklist__row" data-full=""><a href="#loops" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Loops</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">Background music that never repeats.</span> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#sign-in" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Ports</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">What a host leaves open.</span><span class="rt-tracklist__locked"> Sign in</span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#headers" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Headers</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">HTTP headers, explained.</span></span></a></li></ul><a href="#dns" class="rt-tool-card" data-status="live"><span class="rt-tool-card__header"></span><span class="rt-tool-card__body"><span class="rt-tool-card__title-row"><span class="rt-tool-card__title">DNS lookup</span><span class="rt-tool-card__tag"> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></span><span class="rt-tool-card__description">Every record for a domain, with the TTLs.</span></span></a></div></div><div class="ink"><div><h2>C. Magenta and gold</h2><p>The warmest. Magenta sits closest to coral, the failure ink.</p><p class="k"><span><i style="background:var(--rt-band-magenta)"></i>first</span><span><i style="background:var(--rt-band-gold)"></i>second</span><span><i style="background:var(--rt-band-nile)"></i>dots, rules</span></p></div><div class="rt-panel ink" style="padding:18px;--_data-1:var(--rt-band-magenta);--_data-2:var(--rt-band-gold);--_dots:var(--rt-band-nile);--_skeleton-dots:var(--rt-band-nile);--_rule:var(--rt-band-nile);--_inked-fill:var(--rt-band-magenta);--_inked-word:var(--rt-paper-base);--_blend:normal"><figure class="rt-chart" data-height="fixed" data-status="live"><figcaption class="rt-chart__legend"><span class="rt-chart__title">Queries per second</span><span class="rt-chart__keys"><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"></span>queries</span><span class="rt-chart__key"><span class="rt-chart__swatch" aria-hidden="true"><span class="rt-chart__share"></span></span>blocked</span></span></figcaption><div class="rt-chart__frame"><div class="rt-chart__plot"><span class="rt-chart__grid" aria-hidden="true"></span><div class="rt-chart__bars" role="group" tabindex="0" aria-label="Queries per second: newest 48 queries, highest 93 in the last 24 reports" aria-describedby="_r_0_-30"><span aria-hidden="true" class="rt-chart__bars-inner"><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 26%;"><span class="rt-chart__share" style="--_s: 10.034104484104937%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 28.000000000000004%;"><span class="rt-chart__share" style="--_s: 10.664036148410776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 21%;"><span class="rt-chart__share" style="--_s: 12.064831673317059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 16%;"><span class="rt-chart__share" style="--_s: 14.180645761711661%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 16.92712758272776%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 24%;"><span class="rt-chart__share" style="--_s: 20.194783573186008%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 25%;"><span class="rt-chart__share" style="--_s: 23.853342600431613%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 39%;"><span class="rt-chart__share" style="--_s: 27.756949461298902%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 43%;"><span class="rt-chart__share" style="--_s: 31.749979668788924%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 59%;"><span class="rt-chart__share" style="--_s: 35.673243709264526%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 64%;"><span class="rt-chart__share" style="--_s: 39.37033342600754%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 68%;"><span class="rt-chart__share" style="--_s: 42.693857518852695%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 45.51131757020499%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 84%;"><span class="rt-chart__share" style="--_s: 47.71039033882638%;"></span></span></span><span class="rt-chart__slot" data-gap="" data-state="closed"><span class="rt-chart__bar" style="--_h: 100%;"></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 93%;"><span class="rt-chart__share" style="--_s: 49.93084194046435%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 89%;"><span class="rt-chart__share" style="--_s: 49.86369837516385%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 82%;"><span class="rt-chart__share" style="--_s: 49.00465183917059%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 85%;"><span class="rt-chart__share" style="--_s: 47.3879498069965%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 75%;"><span class="rt-chart__share" style="--_s: 45.07804508686609%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 74%;"><span class="rt-chart__share" style="--_s: 42.16702629064509%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 62%;"><span class="rt-chart__share" style="--_s: 38.7709465514878%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 49%;"><span class="rt-chart__share" style="--_s: 35.02519685164511%;"></span></span></span><span class="rt-chart__slot" data-state="closed"><span class="rt-chart__bar" style="--_h: 48%;"><span class="rt-chart__share" style="--_s: 31.079108411252992%;"></span></span></span></span></div></div><div class="rt-chart__axis" aria-hidden="true"><span>Older</span><span>Newest</span></div></div><p id="_r_0_-30" class="rt-chart__readout" aria-live="off">Newest: 48 queries at 19:30:39, 31% blocked</p><span class="rt-visually-hidden" aria-live="polite"></span><div data-state="closed" class="rt-chart__table"><span class="rt-button-stack"><button aria-expanded="false" data-state="closed" class="rt-button" data-variant="ghost" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Show as table</span></span></button><span role="status" class="rt-visually-hidden"></span></span><div data-state="closed" id="radix-_r_p_-30" hidden="" style=""></div></div></figure><div class="rt-data-table" data-stacked="" data-variant="inked"><table class="rt-table rt-data-table__table" data-variant="inked"><caption id="_r_0_-31" class="rt-table__caption">Loops</caption><thead><tr><th aria-sort="none" scope="col" class="rt-table__th" data-align="start"><button type="button" class="rt-table__sort">Name<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="none"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Host</th><th aria-sort="descending" scope="col" class="rt-table__th" data-align="end"><button type="button" class="rt-table__sort">Runs<svg class="rt-table__sort-glyph" viewBox="0 0 12 12" aria-hidden="true" focusable="false" data-direction="descending"><path d="M6 1 10 5H2zM6 11 2 7h8z" fill="currentColor"></path></svg><span class="rt-visually-hidden">, sort ascending</span></button></th><th scope="col" class="rt-table__th" data-align="start">Status</th><th scope="col" class="rt-table__th" data-align="start">Owner</th></tr></thead><tbody><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-prod</th><td class="rt-table__td" data-align="start" data-mono="">prod.example.com</td><td class="rt-table__td" data-align="end">1,204</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-canary</th><td class="rt-table__td" data-align="start" data-mono="">canary.example.com</td><td class="rt-table__td" data-align="end">412</td><td class="rt-table__td" data-align="start">Live</td><td class="rt-table__td" data-align="start">Ops</td></tr><tr><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start">loop-stage</th><td class="rt-table__td" data-align="start" data-mono="">stage.example.com</td><td class="rt-table__td" data-align="end">88</td><td class="rt-table__td" data-align="start">Paused</td><td class="rt-table__td" data-align="start">QA</td></tr><tr data-selected="true"><th scope="row" class="rt-table__td rt-table__rowhead" data-align="start"><span class="rt-visually-hidden">Selected </span>loop-nightly</th><td class="rt-table__td" data-align="start" data-mono="">ci.example.com</td><td class="rt-table__td" data-align="end">31</td><td class="rt-table__td" data-align="start">Down</td><td class="rt-table__td" data-align="start">Build</td></tr></tbody></table><div class="rt-data-table__records"><p id="_r_0_-records-31" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-31"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div><div class="rt-progress" data-state="determinate"><span class="rt-progress__label">Uploading 3 files</span><div class="rt-progress__row"><div aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" aria-valuetext="0%" role="progressbar" data-state="loading" data-value="0" data-max="100" class="rt-progress__track" aria-label="Uploading 3 files"><div data-state="loading" data-value="0" data-max="100" class="rt-progress__fill" style="--_pct:62%;"></div></div><span class="rt-progress__pct" aria-hidden="true">62%</span></div></div><div aria-hidden="true" class="rt-skeleton" style="inline-size: 60%; block-size: 28px;"></div><section class="rt-empty-state" aria-label="No loops yet"><h2 class="rt-empty-state__title">No loops yet</h2><div class="rt-empty-state__body">Loops you start show here, newest first.</div><div class="rt-empty-state__action"><span class="rt-button-stack"><button class="rt-button" data-variant="primary" type="button"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Start a loop</span></span></button><span role="status" class="rt-visually-hidden"></span></span></div></section><div data-testid="log-35" class="rt-log" data-status="live"><div class="rt-log__bar"><button type="button" aria-pressed="false" data-state="off" class="rt-log__pause">Pause</button></div><div role="log" aria-live="off" aria-label="Recent queries" class="rt-log__frame" style="--_rows: 8;"><ul class="rt-log__list"><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:15.000Z">14:02:15</time><span class="rt-log__source">printer</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:14.000Z">14:02:14</time><span class="rt-log__source">tv</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:13.000Z">14:02:13</time><span class="rt-log__source">phone</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:12.000Z">14:02:12</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">api.example.org</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">api.example.org</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:11.000Z">14:02:11</time><span class="rt-log__source">printer</span><span class="rt-log__domain">cdn.example.net</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">cdn.example.net</button><span class="rt-log__result" data-result="blocked" data-look="mark"><span class="rt-log__mark" aria-hidden="true"></span>Blocked</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:10.000Z">14:02:10</time><span class="rt-log__source">tv</span><span class="rt-log__domain">example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">example.com</button><span class="rt-log__result" data-result="cached" data-look="dotted">Cached</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:09.000Z">14:02:09</time><span class="rt-log__source">phone</span><span class="rt-log__domain">a-very-long-subdomain.of.an.example-domain.example.com</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">a-very-long-subdomain.of.an.example-domain.example.com</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li><li class="rt-log__row"><time class="rt-log__time" datetime="2026-12-10T08:32:08.000Z">14:02:08</time><span class="rt-log__source">laptop</span><span class="rt-log__domain">tracker.example.io</span><button type="button" class="rt-log__domain-toggle" aria-expanded="false">tracker.example.io</button><span class="rt-log__result" data-result="allowed" data-look="solid">Allowed</span></li></ul></div><span role="status" class="rt-visually-hidden"></span></div><ul role="list" class="rt-tracklist"><li class="rt-tracklist__row" data-full=""><a href="#loops" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Loops</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">Background music that never repeats.</span> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#sign-in" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Ports</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">What a host leaves open.</span><span class="rt-tracklist__locked"> Sign in</span></span></a></li><li class="rt-tracklist__row" data-full=""><a href="#headers" class="rt-tracklist__link"><span class="rt-tracklist__bar" aria-hidden="true"></span><span class="rt-tracklist__name">Headers</span><span class="rt-tracklist__meta"><span class="rt-tracklist__description">HTTP headers, explained.</span></span></a></li></ul><a href="#dns" class="rt-tool-card" data-status="live"><span class="rt-tool-card__header"></span><span class="rt-tool-card__body"><span class="rt-tool-card__title-row"><span class="rt-tool-card__title">DNS lookup</span><span class="rt-tool-card__tag"> <span class="rt-status" data-status="live" data-size="chip"><svg class="rt-status__glyph" data-glyph="live" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="rt-glyph-dot" cx="7" cy="7" r="5.5" stroke-width="2"></circle><path class="rt-glyph-tick" d="M2 7.5 5.5 11 12 3" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg><span class="rt-status__word">Live</span></span></span></span><span class="rt-tool-card__description">Every record for a domain, with the TTLs.</span></span></a></div></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2000,"height":2710}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

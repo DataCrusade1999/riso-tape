@@ -19,6 +19,14 @@ Plan 3.14. A native table: a required caption, a 3px blue rule under the head, d
 
 At 600px and below each row is a stacked record: the `titleColumnId` cell as its title, then label and value pairs; `priority: "low"` columns sit under "More". Both forms are rendered and CSS shows one, so nothing swaps on hydration. Over 100 rows, or with `stack={false}`, the table scrolls sideways in a focusable region named by the caption, with a sticky first column.
 
+Sorting stays on a phone: with `onSortChange` and a sortable column, a "Sort by" control sits above the records (board B28).
+
+- `phoneSort="list"` (default): one native picker with every order, such as "Runs, highest first".
+- `phoneSort="split"`: the column in a picker, the direction on a button beside it.
+- `phoneSort="chips"`: a chip for each column. Best with three or fewer.
+
+A numeric column offers "lowest first" and "highest first", any other "A to Z" and "Z to A". Give a column its own words with `sortWords`, such as "oldest first" and "newest first" for a date.
+
 <Canvas of={Stories.Scroll} />
 
 ## Accessibility

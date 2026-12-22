@@ -539,6 +539,8 @@ interface DataTableProps<T> {
 - A11y: caption required (TypeScript), `scope` set, sort button name includes the column and the next direction through `aria-label`-free text plus a visually hidden suffix, loading region `aria-busy`, state rows use `role` free table cells.
 - Reduced motion: skeleton drift stops.
 
+Sorting on a phone (board B28, #234): with `onSortChange` and a sortable column, the stacked records open with a sort control. `phoneSort` is "list" (default: one native `Select` with every order), "split" (the column in a `Select`, the direction on a button) or "chips" (`FilterChip`s; pressing the chosen one turns the order round). A column's words come from `sortWords`, else "lowest first" and "highest first" when `numeric`, "A to Z" and "Z to A" when not; `sortByLabel` and `unsortedLabel` translate the rest. It stays through loading, so focus is not lost when a sort refetches.
+
 ### 3.15 LiveChart
 
 ```ts
@@ -713,6 +715,16 @@ interface CassetteProps extends ComponentPropsWithoutRef<"svg"> {
 - Server-safe (no hooks, no state).
 - A11y: default decorative with `aria-hidden="true"` and `focusable="false"`; when not decorative, `role="img"` and `<title>`. The hero text carries the name regardless.
 - Phone: static (`reels` forced to `off` below 600px unless live feed? spec: phone 2D only, reels may turn; keep CSS turning at idle speed, off under reduced motion).
+
+### 3.23 Title, Steps and Disclosure (boards B26 and B27, #313, #325)
+
+All three are server-safe: no hooks, no `"use client"`.
+
+- `Title`: `children` is a string, because the words are printed again in `aria-hidden` copies (`.rt-title__ghost`). `as` ("h1" to "h3"), `size` ("display", "name", "heading"; none under 40px), `look` ("print", "bright", "layered"), `face="display"` for the page's `--rt-display-font`, and `plain` for a face with its own shadow. The two pink checks (`check-css-vars.mjs`, `check-react-dist.mjs`) let only a selector that ends in `__ghost` set pink as its colour.
+- `Steps`: `items` of `{ title, body?, content? }`, `start`, `headingAs`, `stepLabel`, `look` ("filled", "track", "numeral"). The content moves beside the text by a container query at 900px, so it follows the list's width and not the window's.
+- `Disclosure`: `summary`, `children`, `look` ("row", "button", "link") and every `<details>` attribute (`open` for how it starts, `onToggle`, `name` for a group).
+
+Tests: `title.test.tsx`, `steps.test.tsx`, `disclosure.test.tsx`; `title-steps-disclosure.spec.ts` in a browser.
 
 ## 4. Cross-cutting rules the implementation must enforce
 

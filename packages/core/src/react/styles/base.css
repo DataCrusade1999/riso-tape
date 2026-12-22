@@ -42,6 +42,11 @@
     --_overlay-shadow: initial;
     --_panel-cast: initial;
     --_card-cast: initial;
+
+    /* Title: the second ink, how it prints, and the "bright" look's ink. */
+    --_title-ghost: initial;
+    --_title-blend: initial;
+    --_title-bright: initial;
     --_ghost-fill: initial;
     --_ghost-edge: initial;
     --_ghost-style: initial;
@@ -91,9 +96,19 @@
     --_card-cast: var(--rt-ground-shadow);
   }
 
-  /* Bands: what opens over the page casts the two panel layers (13.4, board B24). */
+  /* Bands: what opens over the page casts the two panel layers (13.4, board B24). Data prints
+     ultraviolet with flat bubblegum, dots and rules Nile (board B29): overprinted, the second ink
+     would be lost in the first. */
   [data-theme="bands"] {
     --_overlay-shadow: var(--rt-shadow-stacked);
+    --_blend: normal;
+    --_dots: var(--rt-band-nile);
+    --_skeleton-dots: var(--rt-band-nile);
+    --_rule: var(--rt-band-nile);
+    --_data-1: var(--rt-band-ultraviolet);
+    --_data-2: var(--rt-band-bubblegum);
+    --_inked-fill: var(--rt-band-ultraviolet);
+    --_inked-word: var(--rt-paper-base);
   }
 
   /* Gazette: a carbon scrim (14.1, board G5). */
@@ -140,6 +155,8 @@
      red square. */
   [data-theme="dark"] {
     --_blend: screen;
+    --_title-blend: screen;
+    --_title-bright: var(--rt-ink-sky);
     --_dots: var(--rt-ink-sky);
     --_skeleton-dots: var(--rt-ink-sky);
     --_on-shadow: var(--rt-ink-navy);
@@ -157,6 +174,9 @@
      shadow and the lilac deep button a bubblegum one; failures keep coral and the triangle. */
   [data-theme="bands"][data-scheme="dark"] {
     --_blend: normal;
+    --_title-ghost: var(--rt-band-ultraviolet);
+    --_title-blend: screen;
+    --_title-bright: var(--rt-band-lilac);
     --_dots: var(--rt-band-lilac);
     --_skeleton-dots: var(--rt-band-lilac);
     --_on-shadow: var(--rt-ink-navy);
@@ -184,6 +204,7 @@
      share; the cassette's shell is the raised sheet in a paper frame. */
   [data-theme="gazette"][data-scheme="dark"] {
     --_blend: normal;
+    --_title-blend: screen;
     --_dots: var(--rt-gazette-night-dim);
     --_skeleton-dots: var(--rt-gazette-night-dim);
     --_on-shadow: var(--rt-gazette-carbon);

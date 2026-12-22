@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steps and Disclosure (B27)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+:root {
+  --rt-ink-blue: #0078bf;
+  --rt-ink-pink: #ff48b0;
+  
+  --rt-ink-navy: #1d2340;
+  --rt-ink-deep: #00558a;
+  
+  
+  
+  
+  --rt-paper-base: #f1f2ee;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-band-nile: #345995;
+  
+  --rt-band-ultraviolet: #5b21b6;
+  --rt-band-bubblegum: #ff7ac6;
+  --rt-band-peach: #ffb38a;
+  --rt-band-tangerine: #ff9a3c;
+  --rt-band-lilac: #a78bfa;
+  --rt-band-lilac-pale: #d9ccff;
+  --rt-band-blush: #ffd1ec;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-gazette-lilac: #e6ddf8;
+  --rt-gazette-raised: #f7f5ef;
+  
+  --rt-gazette-carbon: #1f1d1a;
+  
+  
+  --rt-gazette-press-blue: #1e4e8c;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-paper-surface: var(--rt-paper-base);
+  --rt-ground-paper-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-paper-shadow: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-aurora-surface: var(--rt-band-lilac-pale);
+  --rt-ground-aurora-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-aurora-shadow: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-gazette-surface: var(--rt-gazette-lilac);
+  --rt-ground-gazette-text: var(--rt-gazette-carbon);
+  
+  
+  --rt-ground-gazette-shadow: var(--rt-gazette-carbon);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-ink-deep);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  
+  --rt-color-fill-primary: var(--rt-ink-navy);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-space-8: 8px;
+  
+  
+  
+  --rt-space-24: 24px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-layout-grid-gap-md: 16px;
+  --rt-layout-grid-gap-lg: 20px;
+  --rt-layout-grid-gap-xl: 24px;
+  --rt-layout-grid-gap-2xl: 28px;
+  --rt-layout-grid-gap-3xl: 32px;
+  --rt-layout-grid-gap-4xl: 32px;
+  --rt-layout-section-gap-desktop: 56px;
+  --rt-layout-section-gap-mobile: 40px;
+  --rt-layout-section-gap-wide: 64px;
+  --rt-layout-section-gap-ultra: 72px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-target-min-desktop: 44px;
+  --rt-target-min-coarse: 48px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-border-style-solid: solid;
+  
+  
+  --rt-focus-width: 3px;
+  
+  --rt-focus-offset-button: 4px;
+  
+  
+  
+  
+  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  --rt-motion-duration-press: 80ms;
+  --rt-motion-duration-hover: 110ms;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  
+  
+  
+  --rt-motion-distance-hover-lift: 2px;
+  --rt-motion-distance-press: 4px;
+  --rt-motion-distance-row-enter: 16px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-button-padding-x: 24px;
+  --rt-component-button-border-width: 2px;
+  --rt-component-button-radius: 6px;
+  --rt-component-button-font-size: 18px;
+  --rt-component-button-font-weight: 700;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-heartbeat-scale-from: 1.35;
+  --rt-component-heartbeat-ring-spread: 12px;
+  --rt-component-heartbeat-ring-color: var(--rt-ink-pink);
+  
+  
+  
+  --rt-component-skeleton-dot-color: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+}
+
+:where([data-theme]) {
+  
+  
+  
+  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary);
+  --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-ink-deep);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  
+  --rt-color-fill-primary: var(--rt-ink-navy);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="bands"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-band-nile);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  
+  --rt-color-fill-primary: var(--rt-band-ultraviolet);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-band-bubblegum);
+  --rt-color-shadow-secondary: var(--rt-band-ultraviolet);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="gazette"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-ground-gazette-surface);
+  --rt-color-surface-raised: var(--rt-gazette-raised);
+  
+  --rt-color-text-primary: var(--rt-gazette-carbon);
+  
+  
+  --rt-color-link-default: var(--rt-gazette-press-blue);
+  
+  
+  --rt-color-border-strong: var(--rt-gazette-carbon);
+  
+  
+  
+  
+  --rt-color-fill-primary: var(--rt-gazette-carbon);
+  --rt-color-fill-on-primary: var(--rt-gazette-raised);
+  
+  
+  --rt-color-shadow-primary: var(--rt-gazette-press-blue);
+  --rt-color-shadow-secondary: var(--rt-gazette-carbon);
+  
+  --rt-color-focus-ring: var(--rt-gazette-press-blue);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+[data-theme] {
+  --_night-aurora-surface: initial;
+  --_night-aurora-text: initial;
+  --_night-aurora-link: initial;
+  --_night-aurora-border: initial;
+  --_night-aurora-shadow: initial;
+  --_night-aurora-blend: initial;
+  --_night-aurora-image: initial;
+  --_night-gazette-surface: initial;
+  --_night-gazette-text: initial;
+  --_night-gazette-link: initial;
+  --_night-gazette-border: initial;
+  --_night-gazette-shadow: initial;
+  --_night-gazette-blend: initial;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="bands"],
+[data-rt-ground="paper"],
+[data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-ground-paper-surface);
+  --rt-ground-text: var(--rt-ground-paper-text);
+  
+  
+  --rt-ground-shadow: var(--rt-ground-paper-shadow);
+  
+}
+
+[data-rt-ground],
+[data-rt-ground-label] {
+  background-color: var(--rt-ground-surface);
+  color: var(--rt-ground-text);
+}
+[data-theme="gazette"],
+[data-theme="gazette"] [data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+[data-rt-ground="aurora"] {
+  --rt-ground-surface: var(--_night-aurora-surface, var(--rt-ground-aurora-surface));
+  --rt-ground-text: var(--_night-aurora-text, var(--rt-ground-aurora-text));
+  
+  
+  --rt-ground-shadow: var(--_night-aurora-shadow, var(--rt-ground-aurora-shadow));
+  
+  background-image: var(--_night-aurora-image, radial-gradient(55% 45% at 8% 4%, var(--rt-band-bubblegum) 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, var(--rt-band-peach) 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, var(--rt-band-lilac) 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, var(--rt-band-tangerine) 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, var(--rt-band-blush) 0, transparent 70%));
+}
+[data-rt-ground="gazette"] {
+  --rt-ground-surface: var(--_night-gazette-surface, var(--rt-ground-gazette-surface));
+  --rt-ground-text: var(--_night-gazette-text, var(--rt-ground-gazette-text));
+  
+  
+  --rt-ground-shadow: var(--_night-gazette-shadow, var(--rt-ground-gazette-shadow));
+  
+}
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root{--_target:var(--rt-target-min-desktop)}:root,[data-theme]{--_ring:var(--rt-focus-width) solid var(--rt-color-focus-ring);--_blend:multiply;--_bar-blend:multiply;--_dots:var(--rt-ink-blue);--_skeleton-dots:var(--rt-component-skeleton-dot-color);--_rule:var(--rt-ink-blue);--_gap-edge:var(--rt-ink-deep);--_hard-shadow:var(--rt-color-border-strong);--_on-shadow:var(--rt-paper-base);--_well:var(--rt-color-surface-raised);--_sheet:var(--rt-color-surface-page);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);--_data-1:initial;--_data-2:initial;--_mark-ink:initial;--_row-bar:initial;--_inked-fill:initial;--_inked-word:initial;--_loader-ink:initial;--_primary-shadow:initial;--_deep-fill:initial;--_deep-word:initial;--_deep-edge:initial;--_deep-shadow:initial;--_overlay-shadow:initial;--_panel-cast:initial;--_card-cast:initial;--_ghost-fill:initial;--_ghost-edge:initial;--_ghost-style:initial;--_ghost-hover-style:initial;--_danger-fill:initial;--_danger-word:initial;--_danger-edge:initial;--_danger-shadow:initial;--_danger-mark:initial;--_danger-mark-edge:initial;--_danger-mark-off:initial;--_danger-shape:initial;--_panel-surface:initial;--_panel-text:initial;--_panel-link:initial;--_panel-border:initial;--_panel-shadow:initial;--_error-frame:initial;--_error-bar:initial;--_live-dot-edge:initial;--_cassette-shell:initial;--_cassette-edge:initial;--_cassette-alt-shell:initial;--_cassette-alt-edge:initial;--_cassette-alt-tape:initial;--_cassette-alt-blend:initial}.rt-panel > *,[data-rt-ground],[data-rt-ground-label]{--_panel-cast:initial;--_card-cast:initial}[data-rt-ground]:not([data-rt-ground="paper"]){--_panel-cast:5px 5px 0 0 var(--rt-ground-shadow)}[data-theme="bands"]{--_overlay-shadow:var(--rt-shadow-stacked)}[data-theme="gazette"]{--_scrim:color-mix(in srgb, var(--rt-gazette-carbon) 60%, transparent)}[data-theme="dark"],[data-theme="gazette"],[data-theme="bands"][data-scheme="dark"]{--_panel-surface:var(--rt-color-surface-raised);--_panel-text:var(--rt-color-text-primary);--_panel-link:var(--rt-color-link-default);--_panel-border:var(--rt-color-border-strong);--_panel-shadow:var(--rt-color-shadow-secondary)}@media (pointer: coarse), (max-width: 600px){:root{--_target:var(--rt-target-min-coarse)}}:root{--_gap:var(--rt-layout-grid-gap-md);--_section-gap:var(--rt-layout-section-gap-mobile)}@media (min-width: 900px){:root{--_section-gap:var(--rt-layout-section-gap-desktop)}}@media (min-width: 1120px){:root{--_gap:var(--rt-layout-grid-gap-lg)}}@media (min-width: 1280px){:root{--_gap:var(--rt-layout-grid-gap-xl)}}@media (min-width: 1440px){:root{--_gap:var(--rt-layout-grid-gap-2xl);--_section-gap:var(--rt-layout-section-gap-wide)}}@media (min-width: 1680px){:root{--_gap:var(--rt-layout-grid-gap-3xl);--_section-gap:var(--rt-layout-section-gap-ultra)}}@media (min-width: 1920px){:root{--_gap:var(--rt-layout-grid-gap-4xl)}}}
+@layer riso-tape.components{}@keyframes rt-band-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@layer riso-tape.components{}@keyframes rt-data-grow-x{from{transform:scaleX(0)}}@keyframes rt-data-grow-y{from{transform:scaleY(0)}}@keyframes rt-data-fill{from{opacity:0}}@keyframes rt-data-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-button{--_bg:var(--rt-color-surface-raised);--_fg:var(--rt-color-text-primary);--_border:var(--rt-color-border-strong);--_shadow-rest:var(--rt-shadow-rest-secondary);--_shadow-hover:var(--rt-shadow-hover-secondary);--_loader:var(--_loader-ink, var(--rt-ink-blue));box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:var(--rt-space-8);min-block-size:var(--_target);margin:0;padding:0 var(--rt-component-button-padding-x);overflow:hidden;border:var(--rt-component-button-border-width) var(--rt-border-style-solid) var(--_border);border-radius:var(--rt-component-button-radius);background-color:var(--_bg);box-shadow:var(--_shadow-rest);color:var(--_fg);font-family:var(--rt-font-family-text);font-size:var(--rt-component-button-font-size);font-weight:var(--rt-component-button-font-weight);line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}:where([data-theme="gazette"],[data-theme="gazette"] *):where(:not([data-theme="gazette"] [data-theme]:not([data-theme="gazette"]),[data-theme="gazette"] [data-theme]:not([data-theme="gazette"]) *),[data-theme="gazette"] [data-theme]:not([data-theme="gazette"]) [data-theme="gazette"],[data-theme="gazette"] [data-theme]:not([data-theme="gazette"]) [data-theme="gazette"] *).rt-button{--_loader:var(--_loader-ink, var(--rt-color-shadow-primary))}.rt-button:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-button)}@media (hover: hover){.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):hover{transform:translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));box-shadow:var(--_shadow-hover)}}.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):active{transform:translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));box-shadow:none;transition-duration:var(--rt-motion-duration-press)}@media (prefers-reduced-motion: reduce){.rt-button{transition:none}}}@keyframes rt-button-bar{from{transform:translateX(-100%)}to{transform:translateX(286%)}}@keyframes rt-button-step{0%{opacity:0.25}33%{opacity:1}}@keyframes rt-button-reel{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}@keyframes rt-reel-turn{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-cta-wiggle{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-6deg) scale(1.08)}}@keyframes rt-cta-nudge{0%,100%{transform:none;box-shadow:var(--_shadow-rest)}50%{transform:translate(-3px, -3px);box-shadow:7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2)}}@keyframes rt-cta-sheen{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-sheen-again{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-arrow{from{transform:translateX(0)}to{transform:translateX(5px)}}@keyframes rt-cta-cycle{0%{box-shadow:5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2)}33%{box-shadow:5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4)}66%{box-shadow:5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-dialog-fade{from{opacity:0}}@keyframes rt-dialog-in{from{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-out{to{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-sheet{from{transform:translateY(100%)}}@keyframes rt-dialog-sheet-out{to{transform:translateY(100%)}}
+@layer riso-tape.components{}@keyframes rt-skeleton-drift{to{background-position:6px 0}}@keyframes rt-feedback-fade{from{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-beat-a{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-b{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-ring-a{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-ring-b{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-fill-a{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}@keyframes rt-beat-fill-b{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-log-row-in{from{opacity:0;transform:translateY(calc(-1 * var(--rt-motion-distance-row-enter)))}to{opacity:1;transform:none}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-toast-in{from{opacity:0;transform:translateX(var(--rt-space-24))}}@keyframes rt-toast-out{to{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+.wb{padding:44px 64px 64px;color:var(--rt-color-text-primary)}.wb h1{margin:0;font-size:44px;font-weight:800;font-stretch:75%;line-height:1}.wb>p{margin:12px 0 0;max-width:72ch}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:36px}.g3>div{min-width:0}.band{padding:44px 64px 56px;color:var(--rt-color-text-primary)}.band>h2{font-size:30px;margin-bottom:4px}
+.st{list-style:none;margin:0;padding:0;display:grid;gap:28px}.st li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start}.st h3{margin:4px 0 4px;font-size:22px;font-weight:800;line-height:1.15}.st p{margin:0;font-size:17px;line-height:1.45}
+.sa b{display:grid;place-items:center;width:50px;height:50px;border:3px solid var(--rt-color-border-strong);border-radius:var(--rt-component-button-radius);background:var(--rt-color-fill-primary);color:var(--rt-color-fill-on-primary);font-size:26px;font-weight:800}
+.sb2{gap:0}.sb2 li{padding-bottom:28px;position:relative}.sb2 li:last-child{padding-bottom:0}.sb2 b{display:grid;place-items:center;width:40px;height:40px;border:2px solid var(--rt-color-border-strong);border-radius:50%;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font-size:20px;font-weight:800}.sb2 li:not(:last-child)::before{content:"";position:absolute;left:20px;top:44px;bottom:0;border-left:4px dotted var(--rt-color-border-strong)}
+.sc2 b{font-size:64px;line-height:.8;font-weight:800;font-stretch:75%;min-width:44px;color:var(--rt-color-text-primary)}
+.dv{display:grid;gap:14px;justify-items:start}.dv svg{width:20px;height:20px}.row{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:0 16px;border:2px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font:800 18px/1.2 var(--rt-font-family-text);border-radius:var(--rt-component-button-radius)}.row[aria-expanded=true]{border-radius:var(--rt-component-button-radius) var(--rt-component-button-radius) 0 0}.bd{width:100%;box-sizing:border-box;padding:16px;border:2px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font-size:17px}.row+.bd{margin-top:-16px;border-top:0;border-radius:0 0 var(--rt-component-button-radius) var(--rt-component-button-radius)}.bd p{margin:0}.lk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--rt-color-link-default);font:700 18px/1.2 var(--rt-font-family-text);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}.lk+.bd{border-width:0 0 0 4px}</style>
+</helmet>
+<div style="min-height: 3100px; font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<section class="wb" style="padding-bottom:36px;background:var(--rt-color-surface-page)"><h1>Steps, and a block that opens</h1><p>Steps is a numbered list; a screen reader hears each number once. Disclosure is a button that opens the block below it, drawn closed and then open.</p></section><section class="band" data-theme="light" data-rt-ground="paper"><h2>Overprint</h2><div class="g3"><div><h2>A. Filled squares</h2><p>What the showcase site has now.</p><ol class="st sa"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>B. Circles on a dotted line</h2><p>Shows that the steps follow on from each other.</p><ol class="st sb2"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>C. Big numerals</h2><p>No box, only heavy condensed type.</p><ol class="st sc2"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>1. A button</h2><p>What the showcase site has now.</p><div class="dv"><button type="button" class="rt-button" data-variant="secondary" aria-expanded="false">See the code <span aria-hidden="true" style="display:inline-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></button><span></span><button type="button" class="rt-button" data-variant="secondary" aria-expanded="true">See the code <span aria-hidden="true" style="display:inline-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div><div><h2>2. A full-width row</h2><p>Plus and minus; rows stack into a list of questions.</p><div class="dv"><button type="button" class="row" aria-expanded="false"><span>See the code</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><span></span><button type="button" class="row" aria-expanded="true"><span>See the code</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div><div><h2>3. A link-like toggle</h2><p>The quietest, for inside text.</p><div class="dv"><button type="button" class="lk" aria-expanded="false">See the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><span></span><button type="button" class="lk" aria-expanded="true">See the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div></div></section><section class="band" data-theme="bands" data-rt-ground="aurora"><h2>Bands</h2><div class="g3"><div><h2>A. Filled squares</h2><p>What the showcase site has now.</p><ol class="st sa"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>B. Circles on a dotted line</h2><p>Shows that the steps follow on from each other.</p><ol class="st sb2"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>C. Big numerals</h2><p>No box, only heavy condensed type.</p><ol class="st sc2"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>1. A button</h2><p>What the showcase site has now.</p><div class="dv"><button type="button" class="rt-button" data-variant="secondary" aria-expanded="false">See the code <span aria-hidden="true" style="display:inline-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></button><span></span><button type="button" class="rt-button" data-variant="secondary" aria-expanded="true">See the code <span aria-hidden="true" style="display:inline-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div><div><h2>2. A full-width row</h2><p>Plus and minus; rows stack into a list of questions.</p><div class="dv"><button type="button" class="row" aria-expanded="false"><span>See the code</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><span></span><button type="button" class="row" aria-expanded="true"><span>See the code</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div><div><h2>3. A link-like toggle</h2><p>The quietest, for inside text.</p><div class="dv"><button type="button" class="lk" aria-expanded="false">See the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><span></span><button type="button" class="lk" aria-expanded="true">See the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div></div></section><section class="band" data-theme="gazette" data-rt-ground="gazette"><h2>Gazette</h2><div class="g3"><div><h2>A. Filled squares</h2><p>What the showcase site has now.</p><ol class="st sa"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>B. Circles on a dotted line</h2><p>Shows that the steps follow on from each other.</p><ol class="st sb2"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>C. Big numerals</h2><p>No box, only heavy condensed type.</p><ol class="st sc2"><li><b>1</b><div><h3>Install it</h3><p>One package, one stylesheet.</p></div></li><li><b>2</b><div><h3>Pick a theme</h3><p>Set it on the page or on one section.</p></div></li><li><b>3</b><div><h3>Print something</h3><p>Start with a button and a panel.</p></div></li></ol></div><div><h2>1. A button</h2><p>What the showcase site has now.</p><div class="dv"><button type="button" class="rt-button" data-variant="secondary" aria-expanded="false">See the code <span aria-hidden="true" style="display:inline-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></button><span></span><button type="button" class="rt-button" data-variant="secondary" aria-expanded="true">See the code <span aria-hidden="true" style="display:inline-grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div><div><h2>2. A full-width row</h2><p>Plus and minus; rows stack into a list of questions.</p><div class="dv"><button type="button" class="row" aria-expanded="false"><span>See the code</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><span></span><button type="button" class="row" aria-expanded="true"><span>See the code</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div><div><h2>3. A link-like toggle</h2><p>The quietest, for inside text.</p><div class="dv"><button type="button" class="lk" aria-expanded="false">See the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><span></span><button type="button" class="lk" aria-expanded="true">See the code <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></button><div class="bd"><p>The block below its button. It pushes the page down and stays until it is closed.</p></div></div></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
