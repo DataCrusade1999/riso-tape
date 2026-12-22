@@ -1,4 +1,4 @@
-// Issue #322: rules jsdom can't show, found on the built showcase site.
+// Issues #322 and #324: rules jsdom can't show, found on the built showcase site.
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
 
@@ -16,4 +16,8 @@ test("the header's and the Footer's text take the ink of the ground it sits on",
   expect(css).toMatch(/\.rt-site-header,\s*\.rt-footer \{[^}]*color:\s*var\(--rt-ground-text, var\(--rt-color-text-primary\)\);/);
   expect(css).toMatch(/\.rt-site-header__wordmark \{[^}]*color:\s*var\(--rt-ground-text, var\(--rt-color-text-primary\)\);/);
   expect(css).toMatch(/\.rt-footer__note \{[^}]*color:\s*var\(--rt-ground-text, var\(--rt-color-text-secondary\)\);/);
+});
+
+test("LiveChart shows a phone its newest 24 bars before JavaScript picks the count", () => {
+  expect(read("chart/chart.css")).toMatch(/@media \(max-width: 600px\) \{\s*\.rt-chart__slot:nth-last-child\(n \+ 25\) \{\s*display:\s*none;/);
 });

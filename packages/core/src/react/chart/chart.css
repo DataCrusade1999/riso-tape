@@ -95,6 +95,14 @@
     padding-inline: var(--rt-component-chart-bar-gutter);
   }
 
+  /* The server can't know the width, so it sends 40 bars. A phone shows the newest 24, as the
+     component does once it has hydrated; 40 at their least width would push the page sideways. */
+  @media (max-width: 600px) {
+    .rt-chart__slot:nth-last-child(n + 25) {
+      display: none;
+    }
+  }
+
   .rt-chart__bar {
     --_h: 0%;
     position: relative;

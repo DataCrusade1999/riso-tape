@@ -34,6 +34,15 @@ for (const path of PAGES) {
       await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
     });
 
+    // The server's HTML has to fit a phone by itself: hydration comes later, or never.
+    test("has no sideways scroll at 390px with JavaScript off", async ({ browser }) => {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+      const page = await context.newPage();
+      await page.goto(path);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+      await context.close();
+    });
+
     test("sets the page's own face, ground and margin", async ({ page }) => {
       await page.goto(path);
       const css = await page.evaluate(() => {
