@@ -12,7 +12,7 @@ Root (npm workspaces: `packages/*` and `apps/*`):
 npm ci
 npm run build      # tokens, fonts, the React build, then ./three -> packages/core/dist
 npm test           # vitest; its global setup rebuilds dist first
-npm run check      # build + contrast + CSS-var lint + publint/attw + tests (what CI and the release run)
+npm run check      # typecheck + build + contrast + CSS-var lint + publint/attw + tests (what CI and the release run)
 npm run contrast -w @datacrusade1999/riso-tape
 ```
 

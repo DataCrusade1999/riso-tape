@@ -48,7 +48,7 @@ The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, B
 
 ## Use it today
 
-The tokens ship now: **922 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **957 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
@@ -213,7 +213,7 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 ## What every theme gets
 
-**Accessible by construction.** CI checks all 69 text and ink pairings in the spec for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
+**Accessible by construction.** CI checks every text and ink pairing in the spec, in all six looks, for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.
 

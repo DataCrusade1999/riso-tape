@@ -35,9 +35,13 @@
     /* Buttons: loader ink, the shadow under a primary fill, the deep button, the destructive one. */
     --_loader-ink: initial;
     --_primary-shadow: initial;
+    --_deep-fill: initial;
+    --_deep-word: initial;
     --_deep-edge: initial;
     --_deep-shadow: initial;
     --_overlay-shadow: initial;
+    --_panel-cast: initial;
+    --_card-cast: initial;
     --_ghost-fill: initial;
     --_ghost-edge: initial;
     --_ghost-style: initial;
@@ -45,6 +49,7 @@
     --_danger-fill: initial;
     --_danger-word: initial;
     --_danger-edge: initial;
+    --_danger-shadow: initial;
     --_danger-mark: initial;
     --_danger-mark-edge: initial;
     --_danger-mark-off: initial;
@@ -65,6 +70,30 @@
     --_cassette-alt-edge: initial;
     --_cassette-alt-tape: initial;
     --_cassette-alt-blend: initial;
+  }
+
+  /* On a coloured ground a panel casts that ground's own shadow ink, as blue is lost on the blue one
+     (DESIGN.md 2.11, board B25). A card keeps its navy, which only the overprint grounds hide. The
+     paper ground, a paper label and the inside of a panel are paper again. */
+  .rt-panel > *,
+  [data-rt-ground],
+  [data-rt-ground-label] {
+    --_panel-cast: initial;
+    --_card-cast: initial;
+  }
+
+  [data-rt-ground]:not([data-rt-ground="paper"]) {
+    --_panel-cast: 5px 5px 0 0 var(--rt-ground-shadow);
+  }
+
+  [data-rt-ground="overprint"],
+  [data-rt-ground="custom-dark"] {
+    --_card-cast: var(--rt-ground-shadow);
+  }
+
+  /* Bands: what opens over the page casts the two panel layers (13.4, board B24). */
+  [data-theme="bands"] {
+    --_overlay-shadow: var(--rt-shadow-stacked);
   }
 
   /* Gazette: a carbon scrim (14.1, board G5). */
@@ -163,6 +192,42 @@
     --_deep-shadow: var(--rt-gazette-night-edge);
     --_cassette-shell: var(--rt-gazette-night-raised);
     --_cassette-edge: var(--rt-gazette-raised);
+  }
+
+  /* The button looks that were drawn and not picked (boards N4 and N5; 13.6), asked for on the element
+     that holds the theme. "deep": the light theme's deep fill in a sky edge. "sky": no paper edge. */
+  [data-theme="dark"][data-rt-night-deep="deep"] {
+    --_deep-fill: var(--rt-ink-deep);
+    --_deep-word: var(--rt-paper-base);
+    --_deep-edge: var(--rt-ink-sky);
+    --_deep-shadow: var(--rt-ink-sky);
+  }
+
+  [data-theme="dark"][data-rt-night-deep="sky"] {
+    --_deep-edge: var(--rt-ink-sky);
+  }
+
+  /* Destructive, filled. "red": dark red in a red edge. "coral": the light theme's red, no edge, on a
+     paper shadow. */
+  [data-theme="dark"][data-rt-night-danger="red"] {
+    --_danger-fill: var(--rt-night-red);
+    --_danger-mark: initial;
+  }
+
+  [data-theme="dark"][data-rt-night-danger="coral"] {
+    --_danger-fill: var(--rt-color-state-danger);
+    --_danger-word: var(--rt-color-state-on-danger);
+    --_danger-shadow: var(--rt-paper-base);
+    --_danger-mark: initial;
+  }
+
+  /* Ghost buttons in dark Bands: only the dotted edge, or only the fill. */
+  [data-theme="bands"][data-scheme="dark"][data-rt-night-ghost="dots"] {
+    --_ghost-fill: transparent;
+  }
+
+  [data-theme="bands"][data-scheme="dark"][data-rt-night-ghost="fill"] {
+    --_ghost-edge: transparent;
   }
 
   @media (pointer: coarse), (max-width: 600px) {

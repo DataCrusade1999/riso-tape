@@ -8,7 +8,7 @@ const src = (p) => readFileSync(new URL(`../src/react/${p}`, import.meta.url), "
 describe("Bands component CSS", () => {
   it("Panel: one panel shadow in Overprint, the two-layer stack in Bands", () => {
     const css = src("panel/panel.css");
-    expect(css).toMatch(/\.rt-panel \{[^}]*box-shadow: var\(--rt-shadow-panel\)/);
+    expect(css).toMatch(/\.rt-panel \{[^}]*box-shadow: var\(--_panel-cast, var\(--rt-shadow-panel\)\)/);
     expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-panel \{[^}]*box-shadow: var\(--rt-shadow-stacked\)/);
   });
 

@@ -120,13 +120,18 @@ describe("LiveChart", () => {
     expect(table.textContent).toContain("No report");
   });
 
-  test("hover opens the tooltip", async () => {
-    const { container } = render(<LiveChart {...base} points={pts([10, 20])} />);
+  test("hover opens the tooltip, in the theme of the chart's section", async () => {
+    const { container } = render(
+      <section data-theme="gazette">
+        <LiveChart {...base} points={pts([10, 20])} />
+      </section>,
+    );
     const slot = container.querySelectorAll(".rt-chart__slot")[0] as HTMLElement;
     await act(async () => {
       fireEvent.pointerEnter(slot);
     });
     expect((await screen.findByRole("tooltip")).textContent).toContain("10 queries at t0");
+    expect(document.querySelector(".rt-tooltip")?.getAttribute("data-theme")).toBe("gazette");
   });
 
   test("a tapped bar stays in the readout after the finger lifts; Esc, blur, a tap outside or a mouse leaving clears", () => {

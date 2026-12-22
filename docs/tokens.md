@@ -34,7 +34,7 @@ Rules:
 
 ## A theme on one section
 
-`data-theme` works on any element. The section starts its theme afresh: every colour role, and every token that follows one (the shadows, the badges), is declared again there. So a value you set on `:root` for such a token, for example `--rt-shadow-panel`, reaches the page but not the section. Set it on the section too; any selector of yours wins there. The section also needs its own background and text colour, for example `background: var(--rt-color-surface-page); color: var(--rt-color-text-primary)`. Parts that open over the page (dialogs, the command bar, select lists, tooltips) take the page's theme, not the section's ([#332](https://github.com/DataCrusade1999/riso-tape/issues/332)).
+`data-theme` works on any element, a component included (`<Panel data-theme="gazette">`), and the nearest one wins: colours at any depth, a theme's own shapes (corners, stacked shadows, marks) up to three themes deep. The section starts its theme afresh: every colour role, and every token that follows one (the shadows, the badges), is declared again there. So a value you set on `:root` for such a token, for example `--rt-shadow-panel`, reaches the page but not the section. Set it on the section too; any selector of yours wins there. The section also needs its own background and text colour, for example `background: var(--rt-color-surface-page); color: var(--rt-color-text-primary)`. A select list and a tooltip (a chart's too) open at the end of `<body>`, but take the theme of the section they were opened from. Dialogs and the command bar cover the whole page, so they keep the page's theme; `DialogContent` takes a `data-theme` of its own if one should differ. Toasts belong to the page too.
 
 ## The dark theme
 
@@ -47,6 +47,24 @@ Every theme has a dark form. It covers native controls and scrollbars too, and n
 | Gazette (14.10) | `data-theme="gazette"` | `data-theme="gazette" data-scheme="dark"` |
 
 Both attributes go on the same element. A section inside a dark page goes light again with the light column's attributes; `data-scheme` is not inherited by an inner `data-theme`. The page grounds `data-rt-ground="aurora"` and `"gazette"` have night forms and turn by themselves.
+
+### Other dark backgrounds and button looks
+
+Each dark form has a default background and a few others. Ask for one with `data-rt-night` on the element that has the dark theme:
+
+```html
+<html data-theme="bands" data-scheme="dark" data-rt-night="berry">
+```
+
+| Theme | `data-rt-night` | Buttons |
+|---|---|---|
+| Overprint (`DESIGN.md` 2.2) | `navy-ink`, `black-card`, `charcoal`, `deep-blue`, `plum` | `data-rt-night-deep="deep"` or `"sky"`, `data-rt-night-danger="red"` or `"coral"` |
+| Bands (13.6) | `ultraviolet`, `berry`, `violet-blue` (without `data-rt-ground="aurora"`) | `data-rt-night-ghost="dots"` or `"fill"` |
+| Gazette (14.10) | `mulberry`, `deep-teal`, `carbon` | |
+
+Every pair of colours on them is in the contrast gate. A dark section of the same theme further down keeps the page's background; the button attributes are not inherited by an inner `data-theme`. Storybook shows them all under Tokens, Night options.
+
+### Following the device
 
 To follow the device, put this in `<head>`, before the styles, so the page does not flash. For Overprint:
 

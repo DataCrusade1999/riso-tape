@@ -14,7 +14,7 @@ The board is the live view: <https://github.com/users/DataCrusade1999/projects/5
 | 3D building blocks | [#130](https://github.com/DataCrusade1999/riso-tape/issues/130) | STATUS item 7: the core package's optional `./three` export (#160; the separate `riso-tape-3d` package was dropped 2026-12-10), the playground's untested 3D paths, runtime cost |
 | Bands theme | [#191](https://github.com/DataCrusade1999/riso-tape/issues/191) | STATUS item 7a: the second theme's tokens, grounds, components and Storybook switch |
 | Gazette theme | [#257](https://github.com/DataCrusade1999/riso-tape/issues/257) | STATUS item 7b: the third theme's spec (#258), tokens, shared data inks, grounds, fonts, data components and motion |
-| After 1.0 | none | The site integration (#118), moved out of 1.0 on 2026-12-10, and the dark forms' opt-in looks (#330 for Overprint, #336 for Bands and Gazette). The dark forms of all three themes (#115, #116, #333) are done, 2026-12-22 |
+| After 1.0 | none | The site integration (#118), moved out of 1.0 on 2026-12-10. The dark forms of all three themes (#115, #116, #333) and their opt-in looks (#330, #336) are done, 2026-12-22 |
 
 Order inside a milestone comes from the "blocked by" links on each issue and from Priority. Issues labelled `needs board` wait for their `design board` issue; issues labelled `needs decision` wait for the owner.
 

@@ -852,7 +852,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 
 **Batch 12: Release hardening**
 - Done (2026-12-10, #113) for the release side: the size budget and per-component JS sizes (`scripts/size-report.mjs`), the packed-content check (`scripts/check-pack.mjs`), and the smokes run against the release tarball itself. The README usage guide is still to do.
-- Re-run the Next 16 smoke app against the real package (batch 0 ran it against stubs), size budget check (CSS under 20 KB gzip and 144 KB raw, raised from 128 KB on 2026-12-20 (#306), JS per component reported), README usage guide with the import order (tokens.css, optional grounds.css, then react styles.css, and the layer order block for Tailwind), and `npm pack --dry-run`. There is no CHANGELOG: `release.yml` writes the release notes from Conventional Commit subjects, and publishing is automatic on promotion to `main` (staged on npm until the owner approves it). See open item 15 for when `./react` first ships.
+- Re-run the Next 16 smoke app against the real package (batch 0 ran it against stubs), size budget check (CSS under 28 KB gzip and 240 KB raw, raised from 20 KB and 144 KB on 2026-12-22 (#337), JS per component reported), README usage guide with the import order (tokens.css, optional grounds.css, then react styles.css, and the layer order block for Tailwind), and `npm pack --dry-run`. There is no CHANGELOG: `release.yml` writes the release notes from Conventional Commit subjects, and publishing is automatic on promotion to `main` (staged on npm until the owner approves it). See open item 15 for when `./react` first ships.
 
 ## 8. Open items and risks
 
@@ -869,7 +869,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 11. Barrel versus Server Components: whether Next pulls unused client chunks for a barrel import is settled by the batch-0 smoke build, with `./react/layout` as the prepared remedy.
 12. The spec says Error toasts are `role="alert"`; Radix uses `role="status"` with `aria-live="assertive"`. Treat the spec text as describing the behaviour and update the wording.
 13. Fonts: decided in STATUS item 6a (core ships `css/fonts.css`). Until it lands, the README states the `@font-face` requirement and Storybook loads Google Fonts like the playground.
-14. Grounds and components (1.3): **decided (owner, 2026-12-09)**: the proposal in 1.3 stands. Components with no surface follow the section ground; surface components keep their own paper roles without `data-rt-ground-label`. Still open: which shadow a surface component uses on a non-paper ground, decided on a board.
+14. Grounds and components (1.3): **decided (owner, 2026-12-09)**: the proposal in 1.3 stands. Components with no surface follow the section ground; surface components keep their own paper roles without `data-rt-ground-label`. Which shadow a surface component casts on a non-paper ground was decided on board B25 (owner, 2026-12-22, #103): the ground's own shadow ink (`DESIGN.md` 2.11).
 15. Release timing for `./react`: **decided (owner, 2026-12-09)**: option (c), held `dev` until batch 1 was complete. **Revised the same day:** the owner promotes when they ask for a release, whatever batch `dev` is on; component work merges into `dev` as usual, so a release can carry a partial `./react` export (v0.3.0 carried an empty one).
 
 ## 9. Revision notes (adversarial review, 2026-12-07)

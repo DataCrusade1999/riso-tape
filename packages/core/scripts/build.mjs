@@ -131,12 +131,31 @@ function tokensCss({ dictionary }) {
   const rootLines = declarations(light).map((l) => [l.trim().split(":")[0], l]);
   const following = new Set(rootLines.map(([name]) => name).filter((n) => n.startsWith("--rt-color-")));
   const again = [];
-  for (let size = -1; size !== following.size; ) {
-    size = following.size;
-    for (const [name, line] of rootLines)
-      if (!following.has(name) && [...line.matchAll(/var\((--rt-[\w-]+)/g)].some((m) => following.has(m[1]))) following.add(name);
-  }
+  const follow = (names) => {
+    for (let size = -1; size !== names.size; ) {
+      size = names.size;
+      for (const [name, line] of rootLines)
+        if (!names.has(name) && [...line.matchAll(/var\((--rt-[\w-]+)/g)].some((m) => names.has(m[1]))) names.add(name);
+    }
+  };
+  follow(following);
   for (const [name, line] of rootLines) if (following.has(name) && !name.startsWith("--rt-color-")) again.push(line);
+  // Another dark background (data-rt-night): the theme's own night colours point at the option's, so
+  // its roles, its ground and everything drawn from them follow.
+  const nightOptions = (theme, prim) => {
+    const options = new Map();
+    for (const t of light) {
+      if (!t.path.join(".").startsWith(`${prim}.option.`)) continue;
+      const [name, leaf] = t.path.slice(-2);
+      options.set(name, [...(options.get(name) ?? []), [varName([...prim.split("."), leaf]), varName(t.path)]]);
+    }
+    return [...options].flatMap(([name, swaps]) => {
+      const names = new Set(swaps.map(([own]) => own));
+      follow(names);
+      const rest = rootLines.filter(([n]) => names.has(n) && !swaps.some(([own]) => own === n)).map(([, line]) => line);
+      return [`${DARK_SCOPES[theme]}:where([data-rt-night="${name}"]) {`, ...swaps.map(([own, option]) => `  ${own}: var(${option});`), ...rest, "}", ""];
+    });
+  };
   lines.push(
     "}",
     "",
@@ -158,6 +177,7 @@ function tokensCss({ dictionary }) {
     ...declarations(dark),
     "}",
     "",
+    ...nightOptions("dark", "night"),
     '[data-theme="bands"] {',
     "  /* Bands (DESIGN.md 13): the loud five-colour theme. Content sits on paper panels; the Aurora",
     "     and the other Bands grounds come from grounds.css. */",
@@ -167,6 +187,7 @@ function tokensCss({ dictionary }) {
     "",
     "/* Bands after dark (DESIGN.md 13.6): only where a site asks for it. */",
     ...night("bands-dark"),
+    ...nightOptions("bands-dark", "band.night"),
     '[data-theme="gazette"] {',
     "  /* Gazette (DESIGN.md 14): carbon chrome for dense data. The page is lilac for now and content sits on",
     "     raised paper; the Gazette grounds come from grounds.css. */",
@@ -176,6 +197,7 @@ function tokensCss({ dictionary }) {
     "",
     "/* Gazette after dark (DESIGN.md 14.10): only where a site asks for it. Data keeps its inks. */",
     ...night("gazette-dark"),
+    ...nightOptions("gazette-dark", "gazette.night"),
   );
   return lines.join("\n");
 }

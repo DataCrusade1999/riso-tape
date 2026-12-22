@@ -166,7 +166,7 @@
     border-color: var(--_plate);
     background-color: var(--_plate);
     color: var(--_plate-fg);
-    box-shadow: var(--rt-shadow-panel);
+    box-shadow: var(--_panel-cast, var(--rt-shadow-panel));
   }
 
   :where([data-theme="bands"]) .rt-code[data-variant="alt"] {

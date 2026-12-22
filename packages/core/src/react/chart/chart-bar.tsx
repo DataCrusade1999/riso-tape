@@ -1,6 +1,7 @@
 "use client";
 import { Tooltip as RadixTooltip } from "radix-ui";
-import { type CSSProperties, type JSX, memo, type NamedExoticComponent } from "react";
+import { type CSSProperties, type JSX, memo, type NamedExoticComponent, useRef } from "react";
+import { useAnchorTheme } from "../internal/use-anchor-theme";
 
 /** Render counts per bar key, read by the tests to prove only changed bars re-render. */
 export const barRenders: Map<number, number> = new Map();
@@ -24,6 +25,8 @@ export interface ChartBarProps {
  */
 export const ChartBar: NamedExoticComponent<ChartBarProps> = memo(function ChartBar({ at, value, share, yMax, active, text, tooltip, onHover }: ChartBarProps): JSX.Element {
   barRenders.set(at, (barRenders.get(at) ?? 0) + 1);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popup = useAnchorTheme(trigger);
   const gap = value === null;
   const h = gap ? 100 : Math.min(100, Math.max(0, (value / yMax) * 100));
   const bar = (
@@ -50,9 +53,9 @@ export const ChartBar: NamedExoticComponent<ChartBarProps> = memo(function Chart
   if (!tooltip) return bar;
   return (
     <RadixTooltip.Root open={active}>
-      <RadixTooltip.Trigger asChild>{bar}</RadixTooltip.Trigger>
+      <RadixTooltip.Trigger ref={trigger} asChild>{bar}</RadixTooltip.Trigger>
       <RadixTooltip.Portal>
-        <RadixTooltip.Content className="rt-tooltip" side="top" sideOffset={8} collisionPadding={8}>
+        <RadixTooltip.Content ref={popup} className="rt-tooltip" side="top" sideOffset={8} collisionPadding={8}>
           {text}
         </RadixTooltip.Content>
       </RadixTooltip.Portal>
