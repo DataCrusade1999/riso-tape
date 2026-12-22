@@ -61,18 +61,17 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             playground/package-lock.json
-      # The playground imports the core package's self-hosted faces and its ./three build, so build those first.
-      - name: Build the core fonts and ./three
+      # The playground is a consumer: it imports the package's built CSS, faces, ./react and ./three.
+      - name: Build the core package
         working-directory: .
         run: |
           npm ci -w packages/core --include-workspace-root --ignore-scripts
-          node packages/core/scripts/build-fonts.mjs
-          npm run build:three -w packages/core
+          npm run build -w packages/core
       # The playground's three matches the root lockfile's, which the core tests use (#164).
       - run: node scripts/check-three-version.mjs
       - run: npm ci
       - run: npm run build
-      # The lazy Scene chunk stays under three.chunk-gzip-kb (#163).
+      # Each page's lazy 3D code stays under three.chunk-gzip-kb (#163).
       - run: node scripts/check-scene-budget.mjs
       - run: npm run lint
 

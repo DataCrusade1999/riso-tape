@@ -34,8 +34,8 @@ export const MAJORITY = Math.floor(SEATS / 2) + 1
 
 /** The five largest regions. The group with the most seats comes first. */
 export const REGIONS = [
-  { label: 'Northmoor', segments: [{ ...KITES, value: 31 }, { ...HERONS, value: 9 }, { ...FERNS, value: 8 }] },
-  { label: 'Saltcoast', segments: [{ ...HERONS, value: 15 }, { ...FRIENDS, value: 14 }, { ...KITES, value: 10 }] },
+  { label: 'Northmoor', segments: [{ ...KITES, value: 27 }, { ...HERONS, value: 9 }, { ...FERNS, value: 8 }] },
+  { label: 'Saltcoast', segments: [{ ...HERONS, value: 15 }, { ...FRIENDS, value: 14 }, { ...KITES, value: 8 }] },
   { label: 'Midvale', segments: [{ ...KITES, value: 19 }, { ...ALLIES, value: 12 }, { ...LARKS, value: 5 }] },
   { label: 'Southfen', segments: [{ ...OTTERS, value: 15 }, { ...KITES, value: 6 }, { ...PLUMS, value: 4 }] },
   { label: 'Eastry', segments: [{ ...KITES, value: 8 }, { ...HERONS, value: 6 }, { ...OTHERS, value: 6 }] },

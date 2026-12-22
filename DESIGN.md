@@ -503,7 +503,7 @@ Phone (600px and below): each row is a stacked record (2px border, 12px padding,
 
 ### 3.14 Live chart
 
-2px navy frame, plot 240px high (on a dashboard at lg and up it grows to fill the row beside the log, up to 520px, proposed), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. When the caller names the share, the legend shows a second key for it and the readout, tooltips and table use that word (#315). 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
+2px navy frame, plot 240px high (with `height="fill"`, alone in a grid cell at lg and up, it grows to fill the row beside the log, up to 520px), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars are blue with 2px top radius and 1px of padding on each side; a pink second ink on the lower part overprints to `#002284`, and the share is also printed as a number. When the caller names the share, the legend shows a second key for it and the readout, tooltips and table use that word (#315). 40 bars, newest on the right. A report shifts the row left one slot and the new bar appears at its height with no animation, as on B5L. The Y scale is fixed per chart.
 
 A missing report is a gap, never zero and never interpolated: full-height ghost with a 2px dotted deep outline and 30% blue dither fill, shown as "No report" in the table view. A real zero is a 2px bar. Three gaps in a row set the Stale badge.
 
@@ -600,7 +600,21 @@ No 3D in forms, tables, the command bar or any text area.
 
 Rendering: unlit flat materials, one colour per ink, no PBR, no shadow maps. Overprint by separate ink passes with multiply. Pink pass offset 2px in screen space. One post pass: Bayer 4x4 ordered dither or 45 degree halftone, cell 6 CSS px times DPR, quantised to the ink palette. No bloom, blur or SSAO. Under 5k triangles per object; one 256px label atlas for the cassette.
 
-Budget (targets; only the chunk size is measured): 200 KB gzip for three, R3F and drei in one lazy chunk (the playground measures 199 KB; most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; 8 ms GPU and 4 ms JS per frame at 60 fps (drop to 30 when missed for 2s); DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
+Budget, for each page: 200 KB gzip for three, R3F, drei and the scene, lazy-loaded (most of it is three's WebGLRenderer, which cannot be tree-shaken, so register only the classes used with R3F `createRoot` and `extend` instead of `<Canvas>`); 200 KB of models; under 30 draw calls; under 5k triangles per mesh; 8 ms GPU and 4 ms JS per frame at 60 fps (medians; drop to 30 fps when missed for 2s); 10 MB of buffers and textures, beside the canvas's own frame; nothing drawn while every slot is off-screen or the tab is hidden; DPR capped at 1.5, dropping to 1 under 40 fps for 2s; one canvas per viewport, others use `frameloop="demand"`. First-load JS on any route is unchanged: the 3D chunk loads after LCP and idle, behind an IntersectionObserver when the host is within one viewport.
+
+Measured (#123, 2026-12-23) in the playground on a laptop's integrated GPU (Intel UHD 630 with a Core i5-8300H, Windows 11, Chromium on Direct3D 11, 1440 by 900 at 1.5 device pixels, 5 s a slot):
+
+| | Cassette | Reels | Hemicycle and towers |
+|---|---|---|---|
+| Frames a second | 60 | 60 | 60 |
+| GPU ms a frame, median | 4.2 | 2.2 | 4.7 to 5.0 |
+| JS ms a frame, median | 1.0 | 0.8 | 0.5 |
+| Draw calls | 24 | 12 | 21 for both |
+| Triangles a frame | 3,888 | 1,112 | 4,832 for both |
+| Buffers and textures | 5.4 MB for the page | | 0.3 MB for the page |
+| Code, gzip | 198.4 KB for the page | | 197.3 KB for the page |
+
+Off-screen and in a hidden tab nothing is drawn. Phones and touch tablets never request the code. Loading blocks the main thread in tasks of 50 to 190 ms on that machine; that has no budget yet. Recheck with `npm run measure` in `playground/` while `npm run preview` runs: it wraps WebGL and `requestAnimationFrame` in the page, times the GPU with `EXT_disjoint_timer_query_webgl2`, and fails over budget. It needs a real GPU, so CI checks only the code size.
 
 Loading: the server renders the 2D SVG build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
 
@@ -1147,6 +1161,8 @@ Two three.js scenes restate the results on desktop (owner, 2026-12-13: both stay
 - **Region towers:** the largest regions as prisms, height for seats, ink for the group with most seats; the sides are dot-screened, not shaded, and the towers `rise` in 600ms (proposed). They are decorative: the table beside them is what people read.
 
 Inks are unlit and flat, never shaded, so one group's ink never drifts toward another's. Every number is also in the HTML beside the scene. The gate, the fallbacks and the budget are section 4.1's, unchanged: phones, no WebGL, reduced motion or a failed gate get a flat SVG of the same data in the same place, server-rendered at the same size, with the 3D cross-fading in over 180ms. Under 4.1 and 10.1 the scenes belong to the consuming app; riso-tape provides `RisoMaterial` and `canRender3D`. G9 draws them in CSS: they show the look, not the build.
+
+Built (#271) as a playground example, `playground/gazette.html`, on made-up data: `UnitGrid` and a bar list are the flat versions, and tables hold every number. An ally is a ring, as in `UnitGrid`. The majority is a flat line laid over the tiers. The sway, the parallax and the rise run at the proposed values. `RisoMaterial` takes the data inks as they are.
 
 ### 14.8 Components
 

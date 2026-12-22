@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 const { chromium } = createRequire(new URL("../../package.json", import.meta.url))("playwright");
 const base = process.env.URL ?? "http://localhost:4173";
 const SECONDS = 5;
-const BUDGET = { calls: 30, triangles: 5000, js: 4, gpu: 8 };
+const BUDGET = { calls: 30, triangles: 5000, js: 4, gpu: 8, megabytes: 10 };
 
 function instrument() {
   const m = (window.__m = { frames: [], calls: 0, triangles: 0, biggest: 0, bytes: 0, long: [], gpu: [], renderer: "" });
@@ -104,7 +104,7 @@ for (const name of ["index", "gazette"]) {
   }
   const m = await page.evaluate(() => window.__m);
   console.log(`  Renderer: ${m.renderer}`);
-  console.log(`  Buffers and textures: ${(m.bytes / 1e6).toFixed(1)} MB. Long tasks until the first 3D frame: ${load.join(", ") || "none"} ms`);
+  console.log(`  Buffers and textures: ${(m.bytes / 1e6).toFixed(1)} MB  ${check("memory", m.bytes / 1e6, BUDGET.megabytes)}. Long tasks until the first 3D frame: ${load.join(", ") || "none"} ms`);
   // Off-screen: room under the page, scrolled into. Then a hidden tab, as the page sees one.
   await page.evaluate(() => {
     document.body.style.paddingBlockEnd = "3000px";

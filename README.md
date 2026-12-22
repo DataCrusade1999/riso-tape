@@ -134,7 +134,7 @@ Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on
 
 Overprint also has a dark form, `data-theme="dark"`: paper and sky words on a deep overprint blue. It turns on only where you ask for it, `data-theme="light"` turns a section of a dark page back, and [docs/tokens.md](docs/tokens.md#the-dark-theme) has the few lines that follow the device's setting.
 
-Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion, the data charts and the research table have shipped. The Indian-script fonts have not ([#263](https://github.com/DataCrusade1999/riso-tape/issues/263)).
+Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion, the data charts, the research table and the Indian-script faces have shipped.
 
 Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on a night lilac page. Like Overprint's, it is on only where you ask for it.
 
@@ -235,7 +235,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | | Status |
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
-| Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
+| Playground: 3D cassette hero, streaming dashboard, and a Gazette results page in 3D, built from the public components | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, data charts (ShareBar, CompareBar, DeltaBar, UnitGrid, SmallMultiples, TimeSeries, ShapeMap), Counter, CommandBar, Cassette, Tracklist, ToolCard, Title, Steps, Disclosure, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
 | Dark forms of all three themes: tokens, grounds and component styles | Built, in the next release |
