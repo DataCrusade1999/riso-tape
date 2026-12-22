@@ -430,7 +430,7 @@ Cassette, two builds with the same footprint (520 by 330, depth 56) so swapping 
 
 ### 3.9 Toast
 
-Radix Toast (board B22 and its Bands twin, Picked 2026-12-12). Desktop: top right, 24px inset, 400px wide, newest on top, at most 3 (overflow drops the oldest that is not an error), `F8` to focus, swipe right to dismiss. Phone: bottom, full width less 16px each side, above the bottom bar and the home indicator, swipe down. Every toast has a visible Close button (44px).
+Radix Toast (board B22 and its Bands twin, Picked 2026-12-12). Desktop: top right, 24px inset, 400px wide, newest on top, at most 3 (overflow drops the oldest that is not an error; errors are never dropped, so with three open the stack grows past 3 instead: owner, 2026-12-22, #250), `F8` to focus, swipe right to dismiss. Phone: bottom, full width less 16px each side, above the bottom bar and the home indicator, swipe down. Every toast has a visible Close button (44px).
 
 | Kind | Look | Behaviour |
 |---|---|---|

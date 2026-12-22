@@ -151,6 +151,10 @@
       border-inline-start: 0;
     }
 
+    .rt-site-header[data-phone-links="stacked"] .rt-site-header__nav {
+      inline-size: 100%;
+    }
+
     .rt-site-header[data-phone-links="stacked"] .rt-site-header__box {
       padding-block: var(--rt-space-8);
     }
