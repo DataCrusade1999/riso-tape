@@ -58,8 +58,10 @@ export function DeltaBar({ rows, ...props }: DeltaBarProps): JSX.Element {
               ) : (
                 <>
                   {r.value ? <Ink slot={r.slot} screen={r.screen} data-rt-motion="grow-x" style={{ "--_r": Math.abs(r.value) / max, "--_order": i } as CSSProperties} /> : null}
-                  {r.value ? <Triangle up={r.value > 0} /> : null}
-                  <span className="rt-delta__value">{format(r.value)}</span>
+                  <span className="rt-delta__value">
+                    {r.value ? <Triangle up={r.value > 0} /> : null}
+                    <span>{format(r.value)}</span>
+                  </span>
                 </>
               )}
             </span>

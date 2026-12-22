@@ -1194,7 +1194,7 @@ Every component is drawn with its loading, empty, error and no-data states.
 - **Frame:** a `figure` named by its title, then the chart, a note, and "Show as table", a `Disclosure` in its link look. Loading is a skeleton at the chart's height, an error sits over the last data, and a missing number is said, never drawn as zero.
 - **One tab stop** for ShareBar, TimeSeries and ShapeMap: arrows, Home and End move, Escape closes, Enter picks. Only what the keys reach is announced.
 - **Narrow form**, by the frame's own width (under 400px), not the screen's: ShareBar moves its labels into a key and its sides over the bar, TimeSeries thins its dates and names its lines in the key alone, ShapeMap gives its place to a ranked list.
-- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison.
+- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; a number that needs more goes under its bar.
 - **Not about groups:** `plain` and `plain-2` are the theme's own two chart inks (press blue and graphite in Gazette).
 - **Dark grounds:** every mark and key has a 1px edge in the theme's light ink, because the darkest inks come close to a dark panel.
 - **Geography:** ShapeMap takes SVG paths. It bundles no outlines.

@@ -351,6 +351,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     min-block-size: 30px;
+    padding-block: var(--rt-space-4);
   }
 
   .rt-delta > li::before {
@@ -369,8 +370,9 @@
 
   .rt-delta__end {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--rt-space-4);
+    gap: 0 var(--rt-space-4);
     padding-inline-start: 1.5px;
   }
 
@@ -379,14 +381,19 @@
     text-align: start;
   }
 
-  .rt-delta [data-side="down"] > .rt-delta__end {
+  .rt-delta [data-side="down"] > .rt-delta__end,
+  .rt-delta [data-side="down"] .rt-delta__value {
     flex-direction: row-reverse;
+  }
+
+  .rt-delta [data-side="down"] > .rt-delta__end {
     padding-inline: 0 1.5px;
   }
 
+  /* The number never takes more than half the side: past that it goes under its bar. */
   .rt-delta .rt-ink {
     flex: none;
-    inline-size: calc((100% - max(88px, 24px + var(--_len) * 0.62em)) * var(--_r));
+    inline-size: calc((100% - min(50%, max(88px, 24px + var(--_len) * 0.62em))) * var(--_r));
     min-inline-size: 3px;
     block-size: 20px;
     margin-inline-end: var(--rt-space-4);
@@ -403,6 +410,9 @@
   }
 
   .rt-delta__value {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-4);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
