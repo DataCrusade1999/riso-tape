@@ -136,13 +136,27 @@
     font-weight: 800;
   }
 
-  .rt-log__result[data-result="allowed"] {
+  .rt-log__result[data-look="solid"] {
     border-color: var(--rt-color-border-strong);
   }
 
-  .rt-log__result[data-result="cached"] {
+  .rt-log__result[data-look="dotted"] {
     border-color: var(--rt-color-border-outline);
     border-style: var(--rt-border-style-dotted);
+  }
+
+  /* A failure: the failed Chip's fill and square. */
+  .rt-log__result[data-look="failed"] {
+    border-color: var(--rt-color-state-down);
+    background-color: var(--rt-color-state-down);
+    color: var(--rt-color-state-on-down);
+  }
+
+  .rt-log__square {
+    inline-size: 8px;
+    block-size: 8px;
+    flex: none;
+    background-color: currentColor;
   }
 
   /* Blocked: a 24px blue square with a 12px pink square overprinted. */
@@ -265,7 +279,9 @@
     }
 
     .rt-log__mark,
-    .rt-log__mark::after {
+    .rt-log__mark::after,
+    .rt-log__square {
+      forced-color-adjust: none;
       background-color: CanvasText;
     }
 

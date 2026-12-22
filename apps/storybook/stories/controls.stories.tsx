@@ -1,4 +1,4 @@
-import { Checkbox, Panel, RadioGroup, Switch, type SwitchLook } from "@datacrusade1999/riso-tape/react";
+import { Checkbox, Panel, RadioGroup, SegmentedControl, Switch, type SwitchLook } from "@datacrusade1999/riso-tape/react";
 import { type CSSProperties, type JSX, useState } from "react";
 import preview from "../.storybook/preview";
 
@@ -79,6 +79,15 @@ function AsyncDemo(): JSX.Element {
   );
 }
 
+function Segments(): JSX.Element {
+  return (
+    <div style={stack} data-testid="segments">
+      <SegmentedControl label="Show" options={[{ value: "votes", label: "Votes" }, { value: "seats", label: "Seats" }, { value: "change", label: "Change" }]} defaultValue="votes" />
+      <SegmentedControl label="Range" labelHidden options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "year", label: "Year", disabled: true }]} defaultValue="week" />
+    </div>
+  );
+}
+
 const meta = preview.meta({ title: "Components/Form controls", component: Switch, parameters: { layout: "padded" } });
 
 export const Checkboxes = meta.story({ render: () => <CheckStates /> });
@@ -101,3 +110,5 @@ export const BandsCheckboxes = meta.story({
     </Panel>
   ),
 });
+/** One row of segments: arrow keys choose, a tick marks the choice. */
+export const SegmentedControls = meta.story({ render: () => <Segments /> });

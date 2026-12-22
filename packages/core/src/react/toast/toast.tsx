@@ -27,6 +27,8 @@ export interface ToastUndo {
   label?: string;
   /** The inverse action. When it settles, an "Undone." toast shows for 3s. */
   run: () => void | Promise<void>;
+  /** Called with the error when `run` throws or rejects; an error toast with Retry shows either way. */
+  onError?: (error: unknown) => void;
 }
 
 export interface ToastOptions {
@@ -161,6 +163,8 @@ export interface ToastProviderProps {
   retryLabel?: string;
   /** Shown for 3s after an undo runs. Default "Undone." */
   undoneTitle?: string;
+  /** The error toast after an undo fails. Default "Couldn't undo that." */
+  undoFailedTitle?: string;
 }
 
 /**
@@ -177,6 +181,7 @@ export function ToastProvider({
   failedLabel = "Failed",
   retryLabel = "Retry",
   undoneTitle = "Undone.",
+  undoFailedTitle = "Couldn't undo that.",
 }: ToastProviderProps): JSX.Element {
   const store = useMemo(createStore, []);
   const entries = useSyncExternalStore(store.subscribe, store.get, store.get);
@@ -202,12 +207,18 @@ export function ToastProvider({
   }, [entries]);
 
   const runUndo = useCallback(
-    async (e: Entry) => {
-      store.api.dismiss(e.id);
-      await e.undo?.run();
+    async (id: string, undo: ToastUndo) => {
+      store.api.dismiss(id);
+      try {
+        await undo.run();
+      } catch (error) {
+        store.api.show({ kind: "error", title: undoFailedTitle, retry: (failedId) => void runUndo(failedId, undo) });
+        undo.onError?.(error);
+        return;
+      }
       store.undone(undoneTitle);
     },
-    [store, undoneTitle],
+    [store, undoneTitle, undoFailedTitle],
   );
 
   return (
@@ -276,7 +287,7 @@ export function ToastProvider({
               </div>
               {e.kind === "done" && e.undo ? (
                 <RadixToast.Action asChild altText={`${e.undo.label ?? "Undo"}: ${e.title}`}>
-                  <button type="button" className="rt-toast__undo" onClick={() => void runUndo(e)}>
+                  <button type="button" className="rt-toast__undo" onClick={() => e.undo && void runUndo(e.id, e.undo)}>
                     {e.undo.label ?? "Undo"}
                   </button>
                 </RadixToast.Action>

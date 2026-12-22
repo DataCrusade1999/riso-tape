@@ -23,6 +23,12 @@
     font-weight: 800;
   }
 
+  .rt-chart__keys {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--rt-space-4) var(--rt-space-16);
+  }
+
   .rt-chart__key {
     display: inline-flex;
     align-items: center;
@@ -31,9 +37,15 @@
   }
 
   .rt-chart__swatch {
+    position: relative;
     inline-size: 14px;
     block-size: 14px;
     background-color: var(--rt-ink-blue);
+  }
+
+  /* The second key prints exactly what the bars print: the share over the bar's own ink. */
+  .rt-chart__swatch > .rt-chart__share {
+    --_s: 100%;
   }
 
   .rt-chart__frame {

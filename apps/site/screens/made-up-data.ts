@@ -2,7 +2,7 @@
 // every fifth a chart report. Nothing here reads the clock or rolls a die, so the server and the
 // browser draw the same first screen.
 import { useEffect, useState } from "react";
-import type { ChartPoint, LogEntry, LogResult, Status } from "@datacrusade1999/riso-tape/react";
+import type { ChartPoint, LogResult, LogRow, Status } from "@datacrusade1999/riso-tape/react";
 
 const STEP_MS = 2000;
 const STEPS_PER_REPORT = 5;
@@ -18,7 +18,7 @@ export const services: { name: string; status: Status; label?: string }[] = [
   { name: "Docs", status: "cached" },
 ];
 
-const REQUESTS: [source: string, domain: string, result: LogResult][] = [
+const REQUESTS: [source: string, subject: string, result: LogResult][] = [
   ["Laptop", "api.example.com", "allowed"],
   ["Phone", "ads.example.net", "blocked"],
   ["TV", "cdn.example.org", "cached"],
@@ -29,9 +29,9 @@ const REQUESTS: [source: string, domain: string, result: LogResult][] = [
   ["Laptop", "docs.example.com", "allowed"],
 ];
 
-const entry = (step: number): LogEntry => {
-  const [source, domain, result] = REQUESTS[(step * 3 + REQUESTS.length * KEEP) % REQUESTS.length]!;
-  return { id: `query-${step}`, at: START + step * STEP_MS, source, domain, result };
+const entry = (step: number): LogRow => {
+  const [source, subject, result] = REQUESTS[(step * 3 + REQUESTS.length * KEEP) % REQUESTS.length]!;
+  return { id: `query-${step}`, at: START + step * STEP_MS, source, subject, result };
 };
 
 const report = (n: number): ChartPoint & { value: number } => ({
@@ -43,7 +43,7 @@ const report = (n: number): ChartPoint & { value: number } => ({
 export interface Feed {
   step: number;
   /** Newest first. */
-  entries: LogEntry[];
+  entries: LogRow[];
   /** Newest last. */
   points: ChartPoint[];
   queries: number;

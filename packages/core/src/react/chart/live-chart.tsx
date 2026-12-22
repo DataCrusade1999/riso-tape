@@ -26,6 +26,12 @@ export interface LiveChartProps {
   unit: string;
   /** The chart's name: "Queries per second". */
   title: string;
+  /**
+   * What the second ink means, such as "blocked": gives the legend a second key and names the
+   * share in the readout, tooltips and table. Set it whenever points carry a share; without it
+   * they say "overprint".
+   */
+  shareLabel?: string;
   status: "live" | "paused" | "stale" | "error" | "loading" | "empty";
   /** "14:32", shown when paused. */
   pausedSince?: string;
@@ -73,6 +79,7 @@ export function LiveChart({
   yMax,
   unit,
   title,
+  shareLabel,
   status,
   pausedSince,
   intervalSeconds,
@@ -130,7 +137,7 @@ export function LiveChart({
   const describe = (p: { at: number; value: number | null; share?: number }) =>
     p.value === null
       ? `${noReportLabel} at ${formatTime(new Date(p.at))}`
-      : `${formatValue(p.value)} ${unit} at ${formatTime(new Date(p.at))}${p.share !== undefined ? `, ${Math.round(p.share * 100)}% overprint` : ""}`;
+      : `${formatValue(p.value)} ${unit} at ${formatTime(new Date(p.at))}${p.share !== undefined ? `, ${Math.round(p.share * 100)}% ${shareLabel ?? "overprint"}` : ""}`;
 
   // The accessible summary changes at most every 30 seconds, never per tick.
   const summaryNow = useMemo(() => {
@@ -254,9 +261,19 @@ export function LiveChart({
       <figure className={cx("rt-chart", className)} data-height={height} data-status={status}>
         <figcaption className="rt-chart__legend">
           <span className="rt-chart__title">{title}</span>
-          <span className="rt-chart__key">
-            <span className="rt-chart__swatch" aria-hidden="true" />
-            {unit}
+          <span className="rt-chart__keys">
+            <span className="rt-chart__key">
+              <span className="rt-chart__swatch" aria-hidden="true" />
+              {unit}
+            </span>
+            {shareLabel ? (
+              <span className="rt-chart__key">
+                <span className="rt-chart__swatch" aria-hidden="true">
+                  <span className="rt-chart__share" />
+                </span>
+                {shareLabel}
+              </span>
+            ) : null}
           </span>
         </figcaption>
         <div className="rt-chart__frame">
@@ -288,7 +305,7 @@ export function LiveChart({
                   { id: "at", header: "Time", cell: (p) => formatTime(new Date(p.at)) },
                   { id: "value", header: unit, numeric: true, cell: (p) => (p.value === null ? noReportLabel : formatValue(p.value)) },
                   ...(shown.some((p) => p.share !== undefined)
-                    ? [{ id: "share", header: "Overprint", numeric: true, cell: (p: (typeof shown)[number]) => (p.share === undefined || p.value === null ? "" : `${Math.round(p.share * 100)}%`) }]
+                    ? [{ id: "share", header: shareLabel ?? "Overprint", numeric: true, cell: (p: (typeof shown)[number]) => (p.share === undefined || p.value === null ? "" : `${Math.round(p.share * 100)}%`) }]
                     : []),
                 ]}
               />

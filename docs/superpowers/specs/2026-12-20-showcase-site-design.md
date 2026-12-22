@@ -99,6 +99,7 @@ Rough shape (each route):
 
 - **Tarball:** in local work `apps/site` uses the workspace package. `scripts/build-site.sh` builds core, runs `npm pack`, and installs that tarball into `apps/site` before `next build`, so the production site runs on exactly what users install.
 - **Missing pieces:** the screens use only what ships today. The Bands screen's sticker comes from `CallToAction`'s own look. The Gazette screen uses `Legend`, `Swatch`, `DataTable` and `LiveChart`; the share bar is added when #268 ships it, not built in the site.
+- **Header:** since #312 the site uses `SiteHeader` with a `SegmentedNav` and `phoneLinks="stacked"`; nothing in it is hand-built.
 - **Redirects:** only Storybook's own root entry points redirect to `/storybook/`: `/?path=...` (matched on the `path` query) and `/iframe.html`, `/index.json`. `/type/`, `/grounds/`, `/playground/` and `/` itself are untouched. The Storybook story checks run against `/storybook/`.
 - **Docs link** goes to the repo README's "Use it today" section until #175's docs exist. **"See the code"** shows the screen's source file (imports plus JSX); screens are kept short enough for that.
 - **Canvas gate:** the skeleton and the Storybook move (step 2) change no look, so they may start before the board is approved; the hero and screens (step 3) wait for the owner's opinion.

@@ -440,7 +440,7 @@ interface ToastProviderProps { children: ReactNode; max?: 3; }          // wraps
 interface ToastApi {
   working(opts: { title: string; id?: string }): string;                              // returns id, no auto-dismiss
   done(id: string, opts: { title: string; undo?: { label?: string; run: () => void | Promise<void> } }): void;  // in-place transition
-  show(opts: { kind: "done" | "error"; title: string; description?: string; retry?: () => void; undo?: UndoOpts; id?: string }): string;
+  show(opts: { kind: "done" | "error"; title: string; description?: string; retry?: () => void; undo?: UndoOpts; id?: string }): string;       // UndoOpts adds onError?(error); a failed undo shows an error toast with Retry (#299)
   dismiss(id: string): void;
 }
 function useToast(): ToastApi;
@@ -547,6 +547,7 @@ interface LiveChartProps {
   points: ChartPoint[];                      // newest last; the component renders the last N (40 desktop, 24 phone)
   yMax: number;                              // fixed Y scale per chart
   unit: string;                              // "queries", used in text
+  shareLabel?: string;                       // "blocked": names the share in the legend, readout, tooltips and table (#315)
   title: string;                             // accessible name base
   status: "live" | "paused" | "stale" | "error" | "loading" | "empty";
   pausedSince?: string;
@@ -570,14 +571,18 @@ function deriveStatus(points: ChartPoint[], opts: { paused?: boolean; staleAfter
 ### 3.16 LiveLog
 
 ```ts
-interface LogEntry { id: string; at: Date | number; source: string; domain: string; result: "allowed" | "cached" | "blocked" }
+// #316: LogRow takes any log. LogEntry (`domain` for `subject`, the three DNS results) is deprecated and goes in 1.0.
+interface LogRow { id: string; at: Date | number; source: string; subject: string; result: string }
+interface LogResultStyle { label: string; look?: "solid" | "dotted" | "mark" | "failed" }
 interface LiveLogProps {
-  entries: LogEntry[];                       // newest first; may arrive faster than the tick
+  entries: readonly (LogRow | LogEntry)[];   // newest first; may arrive faster than the tick
   label: string;                             // accessible name
   status?: "live" | "paused" | "empty" | "error";
   onRetry?: () => void;
   maxRows?: number;                          // 12 desktop, 8 phone by default
   emptyLabel?: string;                       // "Waiting for the first query"
+  results?: Record<string, LogResultStyle>;  // default: the DNS words
+  newLabel?: (n: number) => string;          // "3 new queries"; the other fixed words have props too
   paused?: boolean; onPausedChange?: (p: boolean) => void;   // controlled pause (Toggle)
 }
 ```
@@ -671,9 +676,11 @@ interface OfflineBarProps { since: string /* "14:02" */; }       // persistent s
 ### 3.21 SiteHeader, BottomBar, Footer, SkipLink
 
 ```ts
-interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean }
+interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean; external?: boolean }
 // SiteHeader and Footer are server-safe: no function props, so a Server Component can render them.
-interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */ }
+interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ }
+// Server-safe: links in one row of segments; the current one is filled and ticked.
+interface SegmentedNavProps { label: string; labelHidden?: boolean; items: NavItem[]; linkComponent?: ElementType }
 // BottomBar is a client component (visualViewport, keyboard hide); it takes data and a component reference, never a render function.
 interface BottomBarProps { items: NavItem[] /* four destinations */; search?: { onOpen: () => void }; more?: ReactNode /* Dialog sheet content */; linkComponent?: ElementType }   // max five slots
 interface FooterProps { wordmark: ReactNode; links: { label: string; href: string; external?: boolean }[] }

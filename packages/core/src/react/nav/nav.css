@@ -63,6 +63,16 @@
     outline-offset: var(--rt-focus-offset-inline);
   }
 
+  /* The second group takes the middle; a dotted rule sets it apart from the links (board W1). */
+  .rt-site-header__secondary {
+    margin-inline-end: auto;
+  }
+
+  .rt-site-header__secondary + .rt-site-header__nav {
+    padding-inline-start: var(--rt-component-nav-header-link-gap);
+    border-inline-start: var(--rt-border-width-strong) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+  }
+
   .rt-site-header__list,
   .rt-footer__links,
   .rt-bottom-bar__list {
@@ -110,9 +120,43 @@
   }
 
   @media (max-width: 899px) {
-    .rt-site-header__nav,
+    .rt-site-header:not([data-phone-links="stacked"]) .rt-site-header__nav,
     .rt-site-header__search {
       display: none;
+    }
+
+    /* Stacked (board W1m): the wordmark, the second group at full width, then the links. */
+    .rt-site-header__secondary {
+      inline-size: 100%;
+      margin-inline-end: 0;
+      padding-block-end: var(--rt-space-8);
+    }
+
+    .rt-site-header__secondary > .rt-segmented {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .rt-site-header__secondary .rt-segmented__row > li {
+      flex: 1 1 auto;
+    }
+
+    .rt-site-header__secondary .rt-segmented__segment {
+      inline-size: 100%;
+    }
+
+    .rt-site-header__secondary + .rt-site-header__nav {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .rt-site-header[data-phone-links="stacked"] .rt-site-header__box {
+      padding-block: var(--rt-space-8);
+    }
+
+    .rt-site-header[data-phone-links="stacked"] .rt-site-header__secondary {
+      padding-block-end: 0;
     }
 
     .rt-footer__links {

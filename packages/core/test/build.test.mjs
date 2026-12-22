@@ -232,6 +232,25 @@ describe("css/page.css", () => {
   });
 });
 
+// var() resolves where it is declared, so a token that follows a colour role has to be declared
+// again where a theme starts, or a themed section keeps the page's shadows and badge.
+describe("a theme on one section", () => {
+  it("declares every token that follows a colour role again, and nothing else", () => {
+    const css = readFileSync(join(PKG, "dist/css/tokens.css"), "utf8");
+    const block = (sel) => {
+      const from = css.indexOf(`${sel} {`);
+      expect(from, sel).toBeGreaterThanOrEqual(0);
+      return new Map([...css.slice(from, css.indexOf("\n}", from)).matchAll(/^\s+(--rt-[\w-]+): ([^;]+);/gm)].map((m) => [m[1], m[2]]));
+    };
+    const root = block(":root");
+    const follows = (name) => name.startsWith("--rt-color-") || [...(root.get(name) ?? "").matchAll(/var\((--rt-[\w-]+)/g)].some((m) => follows(m[1]));
+    const expected = [...root].filter(([name]) => !name.startsWith("--rt-color-") && follows(name));
+    expect(expected.map(([n]) => n)).toContain("--rt-shadow-panel");
+    expect(expected.map(([n]) => n)).toContain("--rt-component-badge-live-bg");
+    expect([...block(":where([data-theme])")]).toEqual(expected);
+  });
+});
+
 describe("css/grounds.css", () => {
   const root = postcss.parse(groundsCss);
   const ROLES = ["surface", "text", "link", "border", "shadow", "blend"].map((r) => `--rt-ground-${r}`);

@@ -1,4 +1,4 @@
-import { BottomBar, Button, Footer, type NavItem, Page, Section, SiteHeader, SkipLink } from "@datacrusade1999/riso-tape/react";
+import { BottomBar, Button, Footer, type NavItem, Page, Section, SegmentedNav, SiteHeader, SkipLink } from "@datacrusade1999/riso-tape/react";
 import type { JSX } from "react";
 import preview from "../.storybook/preview";
 
@@ -44,5 +44,17 @@ const meta = preview.meta({ title: "Components/Navigation", parameters: { layout
 
 /** A whole page frame: SkipLink, SiteHeader, Page, Footer and BottomBar. Resize below 900px for the bottom bar. */
 export const Site = meta.story({ render: () => <SiteDemo /> });
+/** A second group beside the links, and links that stay on phones: for a site without a BottomBar. */
+export const SecondGroup = meta.story({
+  render: () => (
+    <SiteHeader
+      wordmark="Your Name"
+      wordmarkHref="#home"
+      secondaryNav={<SegmentedNav label="Edition" items={[{ label: "Daily", href: "#daily", current: true }, { label: "Weekly", href: "#weekly" }, { label: "Archive", href: "#archive" }]} />}
+      items={[{ label: "Writing", href: "#writing" }, { label: "Source", href: "https://example.com", external: true }]}
+      phoneLinks="stacked"
+    />
+  ),
+});
 /** The same under Bands. */
 export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <SiteDemo /> });

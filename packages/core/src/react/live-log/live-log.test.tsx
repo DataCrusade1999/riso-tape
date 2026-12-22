@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from "../../../test/react/axe";
 import { setMedia } from "../../../test/react/media";
 import { expectCleanHydration } from "../../../test/react/ssr";
 import { useFakeTimers } from "../../../test/react/timers";
-import { type LogEntry, LiveLog } from "./live-log";
+import { type LogEntry, LiveLog, type LogRow } from "./live-log";
 
 const T0 = new Date(2026, 11, 10, 14, 2, 3).getTime();
 const make = (n: number, from = 0): LogEntry[] =>
@@ -265,5 +265,77 @@ describe("LiveLog", () => {
     unmount();
     const ssr = await expectCleanHydration(<LiveLog label="Queries" entries={make(4)} />);
     ssr.unmount();
+  });
+});
+
+describe("LiveLog for any log (#316)", () => {
+  test("rows that still use domain are drawn, and say once in development what to change", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { rerender } = render(<LiveLog label="Queries" entries={make(2)} />);
+    rerender(<LiveLog label="Queries" entries={make(3)} />);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0]![0]).toMatch(/LiveLog.*subject.*domain/);
+    warn.mockClear();
+    render(<LiveLog label="Deploys" entries={[{ id: "1", at: T0, source: "shop", subject: "Add gift cards", result: "allowed" }]} />);
+    expect(warn).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  const RESULTS = { shipped: { label: "Shipped" }, queued: { label: "Queued", look: "dotted" }, failed: { label: "Failed", look: "failed" }, held: { label: "Held", look: "mark" } } as const;
+  const at = (s: number) => T0 + s * 1000;
+  const deploys: LogRow[] = (["held", "failed", "queued", "shipped"] as const).map((result, i) => ({ id: `r${i}`, at: at(4 - i), source: "web", subject: `Release ${4 - i}`, result }));
+
+  test("rows take a neutral subject, and results the caller's words and looks", async () => {
+    const { container } = render(<LiveLog label="Deploys" entries={deploys} results={RESULTS} />);
+    expect(rows().map((r) => r.querySelector(".rt-log__domain")!.textContent)).toEqual(["Release 4", "Release 3", "Release 2", "Release 1"]);
+    const results = rows().map((r) => r.querySelector(".rt-log__result")!);
+    expect(results.map((r) => r.textContent)).toEqual(["Held", "Failed", "Queued", "Shipped"]);
+    expect(results.map((r) => r.getAttribute("data-look"))).toEqual(["mark", "failed", "dotted", "solid"]);
+    // A shape as well as the word: the failure and the mark draw one.
+    expect(results.map((r) => r.children.length)).toEqual([1, 1, 0, 0]);
+    await expectNoA11yViolations(container);
+  });
+
+  test("a result with no entry in results shows its own word", () => {
+    render(<LiveLog label="Deploys" entries={[{ ...deploys[0]!, result: "Skipped" }]} results={RESULTS} />);
+    expect(rows()[0]!.querySelector(".rt-log__result")!.textContent).toBe("Skipped");
+  });
+
+  test("the old field and words still work, unchanged", () => {
+    render(<LiveLog label="Queries" entries={make(3)} />);
+    expect(firstDomain()).toBe("d2.example.com");
+    expect(rows().map((r) => r.querySelector(".rt-log__result")!.getAttribute("data-look"))).toEqual(["mark", "dotted", "solid"]);
+    expect(rows().map((r) => r.querySelector(".rt-log__result")!.getAttribute("data-result"))).toEqual(["blocked", "cached", "allowed"]);
+  });
+
+  test("every fixed word has a prop", async () => {
+    const { advance } = useFakeTimers();
+    const words = {
+      label: "Livraisons",
+      results: RESULTS,
+      pauseLabel: "Pause",
+      resumeLabel: "Reprendre",
+      catchUpLabel: "Rattraper",
+      retryLabel: "Réessayer",
+      loadingLabel: "Chargement",
+      newLabel: (n: number) => `${n} nouvelles`,
+      waitingLabel: (n: number, paused: boolean) => `${paused ? "En pause" : "Vous lisez"}: ${n}`,
+      errorLabel: "Arrêté",
+    };
+    const { container, rerender } = render(<LiveLog {...words} entries={deploys} />);
+    const more = [{ ...deploys[0]!, id: "r9", subject: "Release 5" }, ...deploys];
+    rerender(<LiveLog {...words} entries={more} />);
+    await advance(500);
+    await advance(100); // the region is refilled 50ms after it is cleared
+    expect(container.querySelector('[role="status"]')!.textContent).toBe("1 nouvelles");
+    fireEvent.click(screen.getByRole("button", { name: "Pause" }));
+    expect(screen.getByRole("button", { name: "Reprendre" })).toBeTruthy();
+    rerender(<LiveLog {...words} entries={[{ ...deploys[0]!, id: "r10" }, ...more]} />);
+    await advance(600);
+    expect(container.querySelector(".rt-log__waiting")!.textContent).toBe("En pause: 1Rattraper");
+    rerender(<LiveLog {...words} entries={more} status="loading" />);
+    expect(screen.getByText("Chargement")).toBeTruthy();
+    rerender(<LiveLog {...words} entries={more} status="error" onRetry={() => {}} />);
+    expect(screen.getByRole("button", { name: "Réessayer" })).toBeTruthy();
   });
 });

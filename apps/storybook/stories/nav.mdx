@@ -3,7 +3,7 @@ import * as Stories from "./nav.stories";
 
 <Meta of={Stories} />
 
-# SiteHeader, BottomBar, Footer and SkipLink
+# SiteHeader, SegmentedNav, BottomBar, Footer and SkipLink
 
 The page frame (plan 3.21). Items, titles and links arrive as props; nothing here knows a site.
 
@@ -13,15 +13,20 @@ The page frame (plan 3.21). Items, titles and links arrive as props; nothing her
 
 - `SkipLink` first in `body`, pointing at the `main` element's id.
 - `SiteHeader` at the top: wordmark left, links right, a search node at the far right (from 900px). Below 900px it shows only the wordmark.
+- `SiteHeader secondaryNav` for a second group, such as a `SegmentedNav`. It sits between the wordmark and the links and stays at every width.
+- `SiteHeader phoneLinks="stacked"` for a site without a `BottomBar`: the links stay below 900px, on their own row.
+- `SegmentedNav` for two to five views that each have their own page. The current one has the primary fill and a tick. When the choice changes only how the same page is shown, use `SegmentedControl`.
 - `BottomBar` below 900px: up to four destinations plus an optional search slot, a glyph over an always-visible label. Pair it with `SiteHeader`, and give the page `Page bottomBar` so content is never hidden under it. It hides while the on-screen keyboard is up.
 - `Footer` at the bottom: a rule above, the wordmark and the links, a note line.
 - `linkComponent` takes a router link such as `next/link`.
+
+<Canvas of={Stories.SecondGroup} />
 
 ## Accessibility
 
 - Exactly one navigation named "Primary" exists at any width: the header's from 900px, the bottom bar's below (the other is `display: none`, so out of the accessibility tree).
 - The current page carries `aria-current="page"`, weight 800 and the current marker (never the marker alone).
-- `SiteHeader`, `Footer` and `SkipLink` are server-safe; `BottomBar` is a client component.
+- `SiteHeader`, `SegmentedNav`, `Footer` and `SkipLink` are server-safe; `BottomBar` is a client component.
 
 ## When not to use
 

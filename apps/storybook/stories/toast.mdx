@@ -12,7 +12,7 @@ import * as Stories from "./toast.stories";
 ## Kinds
 
 - **Working**: paper, a blue shadow and a 12px bar of drifting dots (Bands: the band fill). It stays until it resolves.
-- **Done**: navy with a paper word and a pink shadow (Bands: teal with a navy word and a tick). It leaves after 5s, paused while hovered or focused. With `undo` it stays 8s; Undo runs the inverse and shows "Undone." for 3s.
+- **Done**: navy with a paper word and a pink shadow (Bands: teal with a navy word and a tick). It leaves after 5s, paused while hovered or focused. With `undo` it stays 8s; Undo runs the inverse and shows "Undone." for 3s. If the inverse fails, an error toast says so with a Retry that runs it again, and `undo.onError` gets the error.
 - **Error**: never times out. A triangle and "Failed", the sentence, the reason and Retry. Retry calls `retry(id)` and leaves the toast open, so the handler can turn the same toast into Working, then Done or the error again.
 
 Turn one toast into another with the same `id`: there is never a Working and a Done for the same job.
