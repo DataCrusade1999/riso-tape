@@ -52,7 +52,7 @@
 
   .rt-site-header__wordmark {
     margin-inline-end: auto;
-    color: var(--rt-color-text-primary);
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
     font-size: 22px;
     font-weight: 800;
     text-decoration: none;

@@ -36,10 +36,11 @@ test(`${SITE}: bottom bar slots are at least 64px wide and tall`, async ({ page 
   }
 });
 
-test(`${SITE}: the footer's note takes the ground's ink`, async ({ page }) => {
-  await openStory(page, SITE, { width: 1280, globals: "theme:bands;ground:aurora" });
-  const colours = await page.locator(".rt-footer__note").evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el.closest("[data-rt-ground]")!).color]);
-  expect(colours[0]).toBe(colours[1]);
+test(`${SITE}: the header's wordmark and the footer's note take a dark ground's ink`, async ({ page }) => {
+  await openStory(page, SITE, { width: 1280, globals: "theme:bands;ground:ultraviolet" });
+  const ground = await page.locator("[data-rt-ground]").first().evaluate((el) => getComputedStyle(el).color);
+  for (const part of [".rt-site-header__wordmark", ".rt-footer__wordmark", ".rt-footer__note"])
+    expect(await page.locator(part).evaluate((el) => getComputedStyle(el).color), part).toBe(ground);
 });
 
 test(`${SITE}: axe with colour contrast on`, async ({ page }) => {

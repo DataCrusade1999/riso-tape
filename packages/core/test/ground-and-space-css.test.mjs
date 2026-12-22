@@ -14,5 +14,6 @@ test("Counter keeps the spaces of a formatted value: each character is a flex it
 test("the header's and the Footer's text take the ink of the ground it sits on", () => {
   const css = read("nav/nav.css");
   expect(css).toMatch(/\.rt-site-header,\s*\.rt-footer \{[^}]*color:\s*var\(--rt-ground-text, var\(--rt-color-text-primary\)\);/);
+  expect(css).toMatch(/\.rt-site-header__wordmark \{[^}]*color:\s*var\(--rt-ground-text, var\(--rt-color-text-primary\)\);/);
   expect(css).toMatch(/\.rt-footer__note \{[^}]*color:\s*var\(--rt-ground-text, var\(--rt-color-text-secondary\)\);/);
 });
