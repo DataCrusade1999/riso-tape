@@ -1,137 +1,79 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
-// The package's gate (DESIGN.md 4.1). support.js imports no three, so it stays in the main chunk.
-import { canRender3D } from '../../packages/core/dist/three/support.js'
+import { lazy, Suspense, useState } from 'react'
+import { Cassette, Footer, Grid, GridItem, Measure, Page, Section, SiteHeader, SkipLink, Title, ToolCard } from '../../packages/core/dist/react/index.js'
 import { useMedia } from './capability'
+import { useScene3D } from './scene3d'
 import { useSim } from './sim'
 import ThreeBoundary from './ThreeBoundary'
-import HeroFallback from './fallbacks/HeroFallback'
 import DnsPanel from './DnsPanel'
 
 // The whole 3D module (three, R3F, drei) lives behind this import.
 const Scene3D = lazy(() => import('./three/Scene'))
 
 const TOOLS = [
-  { name: 'BGM Looper', desc: 'Upload a background-music track and get back a seamless, loudness-normalized loop.', state: 'Open' },
-  { name: 'News Desk', desc: "Headlines and India's economic indicators, with questions you can ask about them.", state: 'Sign in' },
-  { name: 'Money Planner', desc: 'Monthly expenses, planned ahead.', state: 'Sign in' },
-  { name: 'DNS', desc: 'Private, encrypted DNS for my own devices.', state: 'Sign in' },
-  { name: 'VPN', desc: 'Server status and new peer configs.', state: 'Sign in' },
-]
+  { title: 'BGM Looper', description: 'Upload a background-music track and get back a seamless, loudness-normalized loop.', status: 'live' },
+  { title: 'News Desk', description: "Headlines and India's economic indicators, with questions you can ask about them.", status: 'locked' },
+  { title: 'Money Planner', description: 'Monthly expenses, planned ahead.', status: 'locked' },
+  { title: 'DNS', description: 'Private, encrypted DNS for my own devices.', status: 'locked' },
+  { title: 'VPN', description: 'Server status and new peer configs.', status: 'locked' },
+] as const
 
-const ENVS = ['dev', 'stage', 'main']
+const NAV = ['Projects', 'Blog', 'Resume', 'Tools'].map((label) => ({ label, href: '#' }))
+const LINKS = [
+  { label: 'Resume', href: '#' },
+  { label: 'Gazette in 3D', href: './gazette.html' },
+]
 
 export default function App() {
   const [root, setRoot] = useState<HTMLDivElement | null>(null)
   const [heroSlot, setHeroSlot] = useState<HTMLDivElement | null>(null)
   const [reelsSlot, setReelsSlot] = useState<HTMLDivElement | null>(null)
-  const [allowed, setAllowed] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const [ready, setReady] = useState({ hero: false, reels: false })
-  const reduced = useMedia('(prefers-reduced-motion: reduce)')
-  const narrow = useMedia('(max-width: 767px)')
-  // The media half of canRender3D, kept live: a window resized under 900px goes back to the SVGs.
-  const desktop = useMedia('(min-width: 900px) and (pointer: fine) and (hover: hover)')
-  const sim = useSim(narrow, reduced)
-
-  // Decide once, after first paint, so the 3D chunk never competes with it.
-  useEffect(() => {
-    let t = 0
-    const raf = requestAnimationFrame(() => {
-      t = window.setTimeout(() => setAllowed(canRender3D()), 0)
-    })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.clearTimeout(t)
-    }
-  }, [])
-
-  const enabled = allowed && !failed && desktop && root !== null && heroSlot !== null && reelsSlot !== null
-  const onReady = useCallback((slot: 'hero' | 'reels') => setReady((r) => ({ ...r, [slot]: true })), [])
-  const onFail = useCallback(() => setFailed(true), [])
+  const { enabled, reduced, ready, onReady, onFail } = useScene3D()
+  const sim = useSim(useMedia('(max-width: 600px)'), reduced)
 
   return (
-    <div className="page" ref={setRoot}>
-      <header className="top">
-        <a href="#" className="logo">Ashutosh Pandey</a>
-        <nav aria-label="Main">
-          <a href="#">Projects</a>
-          <a href="#">Blog</a>
-          <a href="#">Resume</a>
-          <a href="#">Tools</a>
-        </nav>
-      </header>
+    <div ref={setRoot}>
+      <SkipLink targetId="main" />
+      <SiteHeader wordmark="Ashutosh Pandey" wordmarkHref="#" items={NAV} phoneLinks="stacked" />
 
-      <main>
-        <section className="hero">
-          <div className="hero-art" aria-hidden="true">
-            <div className="slot slot-hero" ref={setHeroSlot} data-ready={enabled && ready.hero}>
-              <HeroFallback />
-            </div>
-          </div>
-          <div className="hero-text">
-            <h1>
-              <span aria-hidden="true" className="ink-pink">Ashutosh<br />Pandey</span>
-              <span className="ink-blue">Ashutosh<br />Pandey</span>
-            </h1>
-            <p className="role">QA engineer, growing into DevOps.</p>
-            <p className="intro">
-              I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with
-              Terraform, and a dev, stage, main pipeline that tests every change before it ships.
-            </p>
-            <ol className="ship" aria-label="Ship path">
-              {ENVS.map((e, i) => (
-                <li key={e}>
-                  {e}
-                  {i < ENVS.length - 1 && (
-                    <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="#1d2340" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 6h19M15 1l5 5-5 5" />
-                    </svg>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+      <Page as="main" id="main">
+        <Section gap={false}>
+          <Grid className="hero">
+            <GridItem span={{ md: 12, lg: 6, xl: 5 }}>
+              <div className="slot slot-hero" ref={setHeroSlot} data-ready={ready('hero')} aria-hidden="true">
+                <Cassette name="Ashutosh Pandey" className="fallback" />
+              </div>
+            </GridItem>
+            <GridItem span={{ md: 12, lg: 6, xl: 7 }}>
+              <Title size="name">Ashutosh Pandey</Title>
+              <Measure>
+                <p className="role">QA engineer, growing into DevOps.</p>
+                <p>
+                  I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with
+                  Terraform, and a dev, stage, main pipeline that tests every change before it ships.
+                </p>
+              </Measure>
+            </GridItem>
+          </Grid>
+        </Section>
 
-        <section className="tools" aria-labelledby="tools-h">
-          <h2 id="tools-h">Tools</h2>
-          <ol>
-            {TOOLS.map((t) => (
-              <li key={t.name}>
-                <a href="#" className="press track">
-                  <span className="track-head">
-                    <span className="track-name">{t.name}</span>
-                    <span className="leader" aria-hidden="true" />
-                    <span className={t.state === 'Open' ? 'chip chip-open' : 'chip chip-sign'}>{t.state}</span>
-                  </span>
-                  <span className="track-desc">{t.desc}</span>
-                </a>
-              </li>
+        <Section aria-labelledby="tools-h">
+          <Title as="h2" size="heading" id="tools-h">Tools</Title>
+          <Grid as="ul">
+            {TOOLS.map((tool) => (
+              <GridItem as="li" key={tool.title} span={{ md: 6, xl: 4 }}>
+                <ToolCard href="#" {...tool} />
+              </GridItem>
             ))}
-          </ol>
-        </section>
+          </Grid>
+        </Section>
 
-        <section className="dns" aria-labelledby="dns-h">
-          <h2 id="dns-h">DNS, live</h2>
-          <DnsPanel
-            state={sim.state}
-            cfg={sim.cfg}
-            paused={sim.state.paused}
-            onToggle={sim.toggle}
-            reelsSlotRef={setReelsSlot}
-            reelsReady={enabled && ready.reels}
-          />
-        </section>
-      </main>
+        <Section aria-labelledby="dns-h">
+          <Title as="h2" size="heading" id="dns-h">DNS, live</Title>
+          <DnsPanel state={sim.state} cfg={sim.cfg} onPausedChange={sim.setPaused} reelsSlotRef={setReelsSlot} reelsReady={ready('reels')} />
+        </Section>
+      </Page>
 
-      <footer>
-        <span className="foot-name">Ashutosh Pandey</span>
-        <nav aria-label="Footer">
-          <a href="#">Resume</a>
-          <a href="#">GitHub</a>
-          <a href="#">Email</a>
-        </nav>
-      </footer>
+      <Footer wordmark="Ashutosh Pandey" links={LINKS} />
 
       {enabled && root && heroSlot && reelsSlot && (
         <ThreeBoundary onFail={onFail}>
@@ -140,6 +82,7 @@ export default function App() {
               eventSource={root}
               heroSlot={heroSlot}
               reelsSlot={reelsSlot}
+              shown={ready('hero') || ready('reels')}
               sim={sim.shared}
               reduced={reduced}
               onReady={onReady}

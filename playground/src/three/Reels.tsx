@@ -3,7 +3,7 @@ import { CircleGeometry, RingGeometry, type Group, type Mesh } from 'three'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { SimShared } from '../sim'
 import { INK, useRiso } from './RisoMaterial'
-import { roundedRect } from './shapes'
+import { merge, roundedRect } from './shapes'
 
 const CIRCLE = new CircleGeometry(1, 48)
 const SPOKES = 6
@@ -25,23 +25,12 @@ export function Reel({ hub, pack, position, spinRef, packRef }: ReelProps) {
   const blue = useRiso({ ink: INK.blue, shade: INK.navy, tone: 0.2, multiply: true })
   const pink = useRiso({ ink: INK.pink, multiply: true, offset: [4, -3] })
 
-  const blades = useMemo(() => {
-    const out: RingGeometry[] = []
-    for (let i = 0; i < SPOKES; i++) {
-      out.push(new RingGeometry(hub * 0.42, hub * 0.9, 6, 1, (i * Math.PI * 2) / SPOKES, Math.PI / 10))
-    }
-    return out
+  // The spokes, the rim and the core print in one ink, so they are one mesh and one draw call.
+  const wheel = useMemo(() => {
+    const spokes = Array.from({ length: SPOKES }, (_, i) => new RingGeometry(hub * 0.42, hub * 0.9, 6, 1, (i * Math.PI * 2) / SPOKES, Math.PI / 10))
+    return merge([...spokes, new RingGeometry(hub * 0.86, hub, 40), new RingGeometry(hub * 0.3, hub * 0.42, 32)])
   }, [hub])
-  const rim = useMemo(() => new RingGeometry(hub * 0.86, hub, 40), [hub])
-  const core = useMemo(() => new RingGeometry(hub * 0.3, hub * 0.42, 32), [hub])
-  useEffect(
-    () => () => {
-      blades.forEach((g) => g.dispose())
-      rim.dispose()
-      core.dispose()
-    },
-    [blades, rim, core],
-  )
+  useEffect(() => () => wheel.dispose(), [wheel])
 
   return (
     <group position={position}>
@@ -51,11 +40,7 @@ export function Reel({ hub, pack, position, spinRef, packRef }: ReelProps) {
       </group>
       <group ref={spinRef} position={[0, 0, 0.012]}>
         <mesh geometry={CIRCLE} material={paper} scale={[hub * 0.42, hub * 0.42, 1]} />
-        {blades.map((g, i) => (
-          <mesh key={i} geometry={g} material={navy} position={[0, 0, 0.002]} />
-        ))}
-        <mesh geometry={rim} material={navy} position={[0, 0, 0.002]} />
-        <mesh geometry={core} material={navy} position={[0, 0, 0.002]} />
+        <mesh geometry={wheel} material={navy} position={[0, 0, 0.002]} />
       </group>
     </group>
   )

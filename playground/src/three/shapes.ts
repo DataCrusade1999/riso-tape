@@ -1,4 +1,15 @@
-import { Float32BufferAttribute, Shape, ShapeGeometry } from 'three'
+import { BufferGeometry, Float32BufferAttribute, Shape, ShapeGeometry } from 'three'
+
+/** One geometry from several, which it disposes. Positions and normals only: the inks need no more. */
+export function merge(parts: BufferGeometry[]): BufferGeometry {
+  const flat = parts.map((g) => g.toNonIndexed())
+  const out = new BufferGeometry()
+  for (const name of ['position', 'normal']) {
+    out.setAttribute(name, new Float32BufferAttribute(flat.flatMap((g) => Array.from(g.getAttribute(name).array)), 3))
+  }
+  parts.forEach((g) => g.dispose())
+  return out
+}
 
 export function roundedRect(w: number, h: number, r: number): ShapeGeometry {
   const x = -w / 2
