@@ -26,7 +26,7 @@ cp -r playground/dist/. _site/showcase/
 # The Next pages count their own visits (apps/site/lib/theme-layout.tsx); these are plain HTML. The script exists only on Vercel.
 if [ -n "${VERCEL:-}" ]; then
   sed -i 's#</head>#<script defer src="/_vercel/insights/script.js"></script></head>#' \
-    _site/storybook/index.html _site/showcase/index.html _site/showcase/gazette.html
+    _site/storybook/index.html _site/showcase/index.html _site/showcase/gazette/index.html
 fi
 
 node scripts/check-site.mjs _site

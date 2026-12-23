@@ -9,6 +9,6 @@ export default defineConfig({
   build: {
     // scripts/check-scene-budget.mjs reads it to add up what each scene loads.
     manifest: true,
-    rolldownOptions: { input: ['index.html', 'gazette.html'] },
+    rolldownOptions: { input: ['index.html', 'gazette/index.html'] },
   },
 })

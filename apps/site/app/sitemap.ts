@@ -5,7 +5,7 @@ import { SITE } from "../lib/page-meta";
 export const dynamic = "force-static";
 
 // The last three are built outside this app and copied beside it by scripts/build-site.sh.
-const PATHS = ["/", "/bands/", "/gazette/", ...PAGES.map((page) => page.href), "/play/", "/storybook/", "/showcase/", "/showcase/gazette.html"];
+const PATHS = ["/", "/bands/", "/gazette/", ...PAGES.map((page) => page.href), "/play/", "/storybook/", "/showcase/", "/showcase/gazette/"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PATHS.map((path) => ({ url: `${SITE}${path}` }));
