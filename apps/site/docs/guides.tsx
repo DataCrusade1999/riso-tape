@@ -39,7 +39,7 @@ export function contrast(a: string, b: string): number {
 function Start() {
   return (
     <>
-      <GettingStarted theme="overprint" />
+      <GettingStarted theme="overprint" title="Three steps" />
       <Part id="next" title="With Next.js">
         <p>
           Import the CSS once, in the root layout. Layout and display components render on the server; the ones people click or type in carry <code>&quot;use client&quot;</code> themselves, so a page can use them directly.
@@ -322,5 +322,5 @@ export const GUIDES: Guide[] = [
   { slug: "themes", name: "Themes and grounds", group: "Foundations", lead: "Three looks for the same components, each light and dark.", Body: Themes },
   { slug: "motion", name: "Motion", group: "Foundations", lead: "Fast, small, and off when people ask for that.", Body: Motion },
   { slug: "tokens", name: "Tokens", group: "Foundations", lead: "The values behind it all, for your own parts too.", Body: Tokens },
-  { slug: "3d", name: "3D", group: "3D", lead: "The riso print look for three.js, on devices that can take it.", Body: Riso3D },
+  { slug: "3d", name: "With three.js", group: "3D", lead: "The riso print look for three.js, on devices that can take it.", Body: Riso3D },
 ];

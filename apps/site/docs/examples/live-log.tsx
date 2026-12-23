@@ -7,5 +7,5 @@ const entries = [
 ];
 
 export default function Example() {
-  return <LiveLog label="Recent queries" entries={entries} />;
+  return <LiveLog label="Recent queries" entries={entries} maxRows={4} />;
 }

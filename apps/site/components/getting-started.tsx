@@ -39,11 +39,11 @@ function steps(theme: SiteTheme): Step[] {
 }
 
 /** The three steps to a working install (a fourth, the theme attribute, for Bands and Gazette). */
-export function GettingStarted({ theme }: { theme: SiteTheme }) {
+export function GettingStarted({ theme, title = "Get started" }: { theme: SiteTheme; title?: string }) {
   return (
     <section className="site-steps" aria-labelledby="get-started">
       <div>
-        <h2 id="get-started">Get started</h2>
+        <h2 id="get-started">{title}</h2>
         <p className="site-sub">Each block copies as it is. React 19 for the components; the CSS works without React.</p>
       </div>
       <Steps
