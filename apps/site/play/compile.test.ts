@@ -4,6 +4,7 @@ import { compile } from "./compile";
 /** Runs compiled code the way the sandbox does, with a counter in place of its clock. */
 function run(source: string, loop = () => {}) {
   const body = compile(source).replace("export default", "return");
+  // oxlint-disable-next-line typescript/no-implied-eval -- running the compiled code is the test
   return new Function("__loop", body)(loop);
 }
 const failure = (source: string) => {

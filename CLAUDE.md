@@ -14,6 +14,7 @@ npm run build      # tokens, fonts, the React build, then ./three -> packages/co
 npm test           # vitest; its global setup rebuilds dist first
 npm run check      # typecheck + build + contrast + CSS-var lint + publint/attw + tests (what CI and the release run)
 npm run contrast -w @datacrusade1999/riso-tape
+npm run lint       # oxlint over the whole repo, after a build (.oxlintrc.json)
 ```
 
 Single test: `cd packages/core && npx vitest run -t "<test name>"`. Vitest has three projects: `node` (`test/**/*.test.mjs`, the build and script tests), `react` (jsdom; `src/react/**/*.test.tsx` and `test/react/`) and `three` (jsdom; `src/three/**/*.test.ts`); run one with `--project react`. React tests use the helpers in `test/react/` (`axe.ts`, `ssr.tsx` for hydration, `timers.ts`, `media.ts`).

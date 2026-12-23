@@ -9,7 +9,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
-  reporter: process.env.CI ? [["list"], ["github"]] : "list",
+  reporter: process.env.CI ? [["list"], ["github"], ["../../.github/scripts/test-summary.mjs", { title: "Website in a browser" }]] : "list",
   // The editor's seal is only as good as each browser's, so its tests run in all three.
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"] },

@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // One setup for the whole repo (#359): `npm run lint`. It is here to find mistakes; layout and style are
+  // left to the author. A rule that is off has its reason beside it.
+  "plugins": ["react", "typescript", "oxc", "jsx-a11y", "import", "unicorn", "promise"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/await-thenable": "error",
+    "no-shadow": "off",
+
+    // role="status" on a div is what screen readers handle best; <output> is for the result of a form.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Safari drops a list's role when its bullets are gone, so the lists say it again.
+    "jsx-a11y/no-redundant-roles": "off",
+    // A chart's bars and a map's shapes show a value on hover; their table and readout serve the keyboard.
+    "jsx-a11y/click-events-have-key-events": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    // A box that scrolls must take the focus, or a keyboard can't scroll it.
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+
+    // Rules for code built with the React Compiler, which this repo doesn't use. The package keeps the
+    // latest props in a ref on purpose, so a timer or a listener isn't set up again on every render.
+    "react/refs": "off",
+    "react/purity": "off",
+    "react/immutability": "off",
+    "react/use-memo": "off",
+    "react/set-state-in-effect": "off",
+
+    // Takes a table's empty corner cell for a control; axe checks the real ones.
+    "jsx-a11y/control-has-associated-label": "off",
+    // `const { left, ...rest } = x` is how a key is left out.
+    "no-unused-vars": ["error", { "ignoreRestSiblings": true }],
+
+    // Fires on JSON and `?raw` imports, which the type check covers.
+    "import/default": "off",
+    // Needs the class's own types, which oxlint can't see for a bundler's plugin hooks.
+    "typescript/unbound-method": "off",
+    "typescript/no-base-to-string": "off",
+    "typescript/restrict-template-expressions": "off",
+    "promise/no-callback-in-promise": "off"
+  },
+  "overrides": [
+    {
+      // Plain JavaScript has no types to tell a list of strings from a list of numbers.
+      "files": ["**/*.mjs"],
+      "rules": { "typescript/require-array-sort-compare": "off" }
+    },
+    {
+      // node:test waits for its own tests.
+      "files": [".github/scripts/*.test.mjs"],
+      "rules": { "typescript/no-floating-promises": "off" }
+    },
+    {
+      // Its Table puts each cell in a <td> that has the key.
+      "files": ["apps/storybook/stories/foundations.stories.tsx"],
+      "rules": { "react/jsx-key": "off" }
+    },
+    {
+      // Links and headings with no text are the case under test there.
+      "files": ["**/*.test.tsx"],
+      "rules": { "jsx-a11y/anchor-has-content": "off", "jsx-a11y/heading-has-content": "off" }
+    }
+  ],
+  "ignorePatterns": ["**/dist/**", "**/out/**", "**/.next/**", "**/storybook-static/**", "apps/site/public/**", "playground/public/**", "design/**", "site/**", "scripts/smoke/next/**", "scripts/smoke/vite/**"]
+}
