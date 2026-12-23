@@ -278,10 +278,12 @@ export type CommandBarButtonProps = Extract<ButtonProps, { asChild?: false }> & 
 export function CommandBarButton({ hint = "Ctrl K", ...rest }: CommandBarButtonProps): JSX.Element {
   return (
     <Button variant="secondary" {...rest}>
-      {rest.children ?? "Search"}
-      <kbd className="rt-command__hint" aria-hidden="true">
-        {hint}
-      </kbd>
+      <span className="rt-command__face">
+        {rest.children ?? "Search"}
+        <kbd className="rt-command__hint" aria-hidden="true">
+          {hint}
+        </kbd>
+      </span>
     </Button>
   );
 }
