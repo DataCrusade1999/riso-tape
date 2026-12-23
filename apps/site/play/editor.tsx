@@ -4,7 +4,7 @@ import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { javascript } from "@codemirror/lang-javascript";
 import { bracketMatching, HighlightStyle, indentOnInput, syntaxHighlighting } from "@codemirror/language";
 import { EditorState, RangeSet, StateEffect, StateField } from "@codemirror/state";
-import { Decoration, type DecorationSet, EditorView, gutterLineClass, GutterMarker, keymap, lineNumbers } from "@codemirror/view";
+import { Decoration, type DecorationSet, EditorView, gutterLineClass, GutterMarker, keymap, lineNumbers, tooltips } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef } from "react";
 import type { Kit } from "./kit.mjs";
@@ -81,6 +81,8 @@ export function Editor({ ref, kit, tips, value, onChange, onRun, labelledBy, des
         doc: first(),
         extensions: [
           keymap.of([{ key: "Mod-Enter", run: () => (run(), true) }, ...completionKeymap, ...defaultKeymap, ...historyKeymap]),
+          // Room for the list's shadow at the edge of a phone.
+          tooltips({ tooltipSpace: () => ({ top: 0, left: 8, bottom: innerHeight, right: document.documentElement.clientWidth - 8 }) }),
           autocompletion({
             override: [(context) => suggested(context)],
             defaultKeymap: false,

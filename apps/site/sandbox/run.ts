@@ -4,7 +4,7 @@ import { createRoot } from "react-dom/client";
 import "../lib/styles";
 import { GROUND } from "../lib/themes";
 import type { Look } from "../play/link";
-import type { FromSandbox, ToSandbox } from "../play/messages";
+import { type FromSandbox, MOST_LOGS, type ToSandbox } from "../play/messages";
 import { show } from "../play/show";
 
 // This frame has no origin of its own to name, so the editor checks the window a message came from instead.
@@ -22,12 +22,13 @@ addEventListener("error", (event) => fail(event.error ?? event.message));
 addEventListener("reported", (event) => fail((event as CustomEvent).detail)); // index.html
 addEventListener("unhandledrejection", (event) => fail(event.reason));
 
+let logged = 0;
 // What the code logs goes to the editor's console, and still to the browser's.
 for (const [name, level] of [["log", "log"], ["info", "log"], ["debug", "log"], ["warn", "warn"], ["error", "error"]] as const) {
   const print = console[name].bind(console);
   console[name] = (...values: unknown[]) => {
     print(...values);
-    say({ type: "log", level, text: values.map(show).join(" ") });
+    if (logged++ < MOST_LOGS) say({ type: "log", level, text: values.map(show).join(" ") });
   };
 }
 

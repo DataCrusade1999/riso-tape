@@ -4,6 +4,9 @@ import type { Look } from "./link";
 export type ToSandbox = { type: "run"; code: string; look: Look } | { type: "look"; look: Look };
 
 /** What the sandbox answers. The code inside it can send anything, so the editor checks the shape. */
+/** Lines the console keeps from one run. The sandbox stops there too, so a log in each frame of a 3D scene costs nothing. */
+export const MOST_LOGS = 200;
+
 export type Logged = { level: "log" | "warn" | "error"; text: string };
 export type FromSandbox = ({ type: "log" } & Logged) | { type: "ready" } | { type: "ok" } | { type: "error"; message: string; line?: number };
 

@@ -300,8 +300,8 @@
 }
 
 .play-code .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
-  background: var(--rt-color-state-ok);
-  color: var(--rt-color-state-on-ok);
+  background: var(--rt-color-fill-primary);
+  color: var(--rt-color-fill-on-primary);
 }
 
 .play-code .cm-completionLabel {

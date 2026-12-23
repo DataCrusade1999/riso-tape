@@ -7,7 +7,7 @@ import { CodeError, compile } from "./compile";
 import { Editor, type EditorHandle } from "./editor";
 import type { Kit } from "./kit.mjs";
 import { isOlder, type Look, readLink, writeLink } from "./link";
-import { type Logged, readMessage, type ToSandbox } from "./messages";
+import { type Logged, MOST_LOGS, readMessage, type ToSandbox } from "./messages";
 import { download, projectFiles } from "./project";
 import { findTips, type Tip } from "./tips";
 import "./play.css";
@@ -30,7 +30,6 @@ const LINES = {
 const WIDTHS = ["fit", "390", "1120", "1440", "1920"];
 const FROM_LINK = "#code"; // no example has a slug like this
 const HEIGHT = 520;
-const MOST_LOGS = 200;
 const LEVEL = { log: "", warn: "Warning: ", error: "Error: " };
 
 /**

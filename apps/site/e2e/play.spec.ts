@@ -235,22 +235,46 @@ test("shows what the code logs, and keeps only so much of it", async ({ page, br
   await expect(page.getByText("Only the first 200 lines are kept.")).toBeVisible();
 });
 
+test("stops reading what the code logs once the console is full", async ({ page }) => {
+  await runCode(page, 'let read = 0;\nfor (let i = 0; i < 500; i++) console.log({ toJSON: () => ++read });\nexport default () => <output>{read}</output>;');
+  await expect(preview(page).getByRole("status")).toHaveText("200");
+});
+
+test("typing over everything replaces it, tips and all", async ({ page }) => {
+  await page.goto("/play/#example=button");
+  const code = page.getByRole("textbox", { name: "example.tsx" });
+  await expect(state(page)).toHaveText("It ran without errors.");
+  await code.press("ControlOrMeta+a");
+  await page.keyboard.insertText('const a = { filter: "blur(2px)" };');
+  await code.press("ControlOrMeta+a");
+  await expect(page.locator(".play-tip-words")).toBeVisible(); // the tips land while all of it is selected
+  await page.keyboard.insertText("const b = 1;");
+  await expect(code).toHaveText("const b = 1;");
+});
+
 test("loads 3D and the zip code only when they are used, and draws in 3D", async ({ page, browserName }) => {
-  const asked: string[] = [];
-  page.on("request", (request) => asked.push(new URL(request.url()).pathname));
+  // By what the files hold, as a built file's name says nothing: a message from three, and one from fflate.
+  const loaded: Promise<string>[] = [];
+  page.on("response", (response) => void (/\.js$/.test(new URL(response.url()).pathname) && loaded.push(response.text().catch(() => ""))));
+  const has = async (words: string) => (await Promise.all(loaded)).some((text) => text.includes(words));
+  const [three, zip] = ["THREE.WebGLRenderer:", "invalid zip data"];
+
   await page.goto("/play/#example=button");
   await expect(state(page)).toHaveText("It ran without errors.");
-  expect(asked.filter((path) => /three/.test(path))).toEqual([]);
-  const before = asked.length;
+  await page.waitForLoadState("networkidle");
+  expect([loaded.length > 5, await has(three), await has(zip)]).toEqual([true, false, false]);
+
+  await page.getByRole("button", { name: "Download project" }).click();
+  await expect(page.getByText(/^Downloaded\./)).toBeVisible();
+  expect([await has(three), await has(zip)]).toEqual([false, true]);
 
   await page.goto("/play/#example=3d");
   await expect(state(page)).toHaveText("It ran without errors.", SLOW);
-  // A device that can't gets the flat cassette: these browsers may have no WebGL.
+  // A device that can't gets the flat cassette: the other browsers may have no WebGL here.
   if (browserName === "chromium") {
     await expect(preview(page).locator("canvas")).toBeVisible(SLOW);
-    expect(asked.some((path) => path === "/sandbox/pkg/three.js")).toBe(true);
+    expect(await has(three)).toBe(true);
   } else await expect(preview(page).locator("canvas:visible, .rt-cassette").first()).toBeVisible();
-  expect(asked.length).toBeGreaterThan(before);
 });
 
 test("keeps the flat version where 3D is not wanted, and never asks for three", async ({ page }) => {
