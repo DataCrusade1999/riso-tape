@@ -102,10 +102,10 @@ export function Type() {
       </Part>
       <Part id="readouts" title="Sixtyfour for numbers">
         <p>
-          <Text>Counters and clocks take Sixtyfour, on any page, beside its display face. It may go down to 20px. Where it moves, it does so at 40px or more, and stands still on phones and when people ask for less motion. The [Counter](counter) does all that.</Text>
+          <Text>Counters and clocks take Sixtyfour, on any page, beside its display face. It may go down to 20px. Where it moves, it does so at 40px or more, and stands still on phones and when people ask for less motion. The [Counter](counter) does all that with `variant="readout"`.</Text>
         </p>
         <dl className="docs-readout">
-          <Counter label="Queries today" value={48213} />
+          <Counter label="Queries today" value={48213} variant="readout" size="xl" />
         </dl>
       </Part>
       <Part id="your-type" title="In parts of your own">

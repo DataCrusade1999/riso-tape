@@ -111,6 +111,15 @@ describe("a guide", () => {
   });
 
   describe("the backgrounds (#378)", () => {
+    it("gives code that has everything the sample wears", () => {
+      for (const { name, theme, attributes, code } of BACKGROUNDS)
+        for (const [attribute, value] of Object.entries(attributes)) {
+          // Overprint in the light, on paper, is what a page has already.
+          if (theme === "overprint" && (value === "light" || value === "paper")) continue;
+          expect(code, name).toContain(`${attribute}="${value}"`);
+        }
+    });
+
     const css = ["grounds", "tokens"].map((file) => readFileSync(createRequire(import.meta.url).resolve(`@datacrusade1999/riso-tape/css/${file}.css`), "utf8")).join("");
 
     it("are all on the page: every ground, dark page and Gazette page in the package's CSS", () => {

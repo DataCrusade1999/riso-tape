@@ -106,7 +106,7 @@ function section(theme: SiteTheme, dark: boolean, [id, name, note]: Entry, { of 
     note,
     words,
     attributes: { ...look.attributes, "data-rt-ground": id },
-    code: whole ? `<html ${look.html}>\n  <body data-rt-ground="${id}">` : `<section data-rt-ground="${id}">`,
+    code: whole ? `<html ${look.html}>\n  <body data-rt-ground="${id}">` : `<section ${theme === "overprint" && !dark ? "" : `${look.html} `}data-rt-ground="${id}">`,
     contrast: pairs(theme, dark, { text, link, under: UNDER[of] ?? [surface] }, c.surface.raised, c.surface.sunk, c.text.disabled, words),
   };
 }
