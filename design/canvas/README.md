@@ -30,12 +30,14 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | | B23 Switch and Select list | Picked (2026-12-12, #95): Switch C (square with the word beside), A and B opt-in; Select list B (navy active row), A opt-in; phones use the native picker with only the trigger styled |
 | | Screens | B1 Liner, B2 Tracklist, B5 DNS tool, B5L Live DNS, B6 Cassette | The Overprint screens |
 | | Dark theme | N1 and N1m (front page and dashboard, at 1440 and on a phone), N2 Three choices and the components, N3 Six backgrounds, N4 Deploy and Delete, N5 Buttons on every background | Picked (2026-12-22, #115): Night stock with button look C; the pink panel shadow, pink cassette and flat pink hover bar are the defaults. N2's other options ship as opt-ins; so do the other backgrounds and button looks (#330) |
+| | | N10 Six more backgrounds | Picked (2026-12-23, #374): all six are opt-ins (`DESIGN.md` 2.2, #375) |
 | | Shadows | B25 Shadows on coloured grounds | Picked (2026-12-22, #103): the ground's own shadow ink, navy on the coarse screen (`DESIGN.md` 2.11) |
 | | Components | B26 Title | Picked (2026-12-22, #313): A in every theme, B and C opt-in (`DESIGN.md` 2.5) |
 | | | B27 Steps and Disclosure | Picked (2026-12-22, #325): filled squares and the full-width row, the rest opt-in (`DESIGN.md` 3.20 and 3.21) |
 | | | B28 Sorting a table on a phone | Picked (2026-12-22, #234): one list, the other two opt-in (`DESIGN.md` 3.13) |
 | | | B30 Dot size on 3D objects | Picked (2026-12-23, #275): 2px, 6px opt-in (`DESIGN.md` 4.1) |
 | | Type | B31 Smallest size for each display face | Picked (2026-12-23, #104): Tilt Prism and the melted Climate Crisis rise to 56px (`DESIGN.md` 2.6) |
+| | Charts | B32 Show as table | Picked (2026-12-23, #390): a link by default, the button and the Chart and Table switch opt-in |
 | Bands | At its best | S4 Launch, S5 First run, S6 Moments | Launches, onboarding and celebration, drops, toasts and friendly errors (Picked) |
 | | Colour | B16 Palette and six cuts, B17 Bands pushed further | Full bands, Nile night and Band rule picked; every B17 variant picked, used by context |
 | | Components | B21 Components on Aurora | Picked (2026-12-12): option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins. Status is teal OK, coral failure |
@@ -44,11 +46,14 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | Screens | B1, B2, B5, B5L and B6 twins | Bands screens use the Aurora mesh ground |
 | | Grounds | B20 Aurora, Lilac pop, Tangerine, Ultraviolet, Holo sheen, Full-band stripes | Aurora mesh picked; the other five stay opt-in |
 | | Dark | N6 Four backgrounds, N8 Components on Aurora night | Picked (2026-12-22, #333): Aurora night, with Cancel as an ultraviolet fill in a dotted lilac edge (`DESIGN.md` 13.6). The other backgrounds are opt-ins (#336) |
+| | | N11 Nine more backgrounds | Picked (2026-12-23, #374): all nine are opt-ins (`DESIGN.md` 13.6, #376) |
 | | Shadows | B24 Under dialogs and the command bar | Picked (2026-12-22, #339): the two panel layers (`DESIGN.md` 13.4) |
 | | Data | B29 Data inks, dots and rules | Picked (2026-12-22, #341): ultraviolet and bubblegum, dots and rules in Nile (`DESIGN.md` 13.4) |
 | Gazette | | G1 theme, G5 to G9 components, data primitives, tables, geography and motion | Approved (2026-12-13), on the real 2024 results (`DESIGN.md` 14). With made-up data, every component is in Storybook and on the playground's Gazette page |
 | | Dark | N7 Four backgrounds and two ways to hold data, N9 Components on night lilac | Picked (2026-12-22, #333): night lilac, with data on a light paper sheet (`DESIGN.md` 14.10). Made-up data, so these two are in this copy. The rest are opt-ins (#336) |
+| | Pages | N12 Seven more pages, light and dark | Picked (2026-12-23, #374): all ship, with Spearmint as the default page and Banknote emerald its dark partner (#377). Made-up data |
 | Showcase site | One row on each theme page | W1 and W1m (the page at 1440 and on a phone), W2 Cassette colourings (Bands, Gazette), W3 CodeBlock (all three) | The showcase site, one theme per route (2026-12-20). Picked: theme tabs set apart from the Docs links, no phone bottom bar; cassette defaults ultraviolet shell with gold outlines (Bands) and carbon shell (Gazette), the others opt-in (#304); CodeBlock option 1, label bar, in every theme, option 2 opt-in (#306). These Gazette boards show no real-world data, so they are in this copy. W5 and W5m (Overprint page only) are a docs page for one component at 1440 and on a phone, chosen for the owner on 2026-12-23 (#350) and open to change. W6 and W6m are the code editor at `/play/`, chosen the same way (#354); W7 and W7m are its suggestions, tips and console (#358) |
+| | The site and docs, next (Overprint page) | W8 Heroes, W8m Phone header, W9 Theme and search in the docs, W10 Backgrounds page | Picked (2026-12-23): the three heroes and the Dark button as drawn (#382, #383), phone header A (#387), the theme control changes the page you are on (A, #386), search in the header (#384), backgrounds inside the docs (#378) |
 | Experiments | Overprint | B13 Loud grounds (in review), D1 and E1 (private) | Loud grounds not part of the system yet (`DESIGN.md` 2.12) |
 | | Bands | B10 to B12 twins (replaced by B21), B3, B4, B9b, B9c, B14 and B15 twins | Plain recolours, not picked (2026-12-23, #206) |
 | | Gazette | G2, G3, G4, G10, E0 (private) | Not in this copy |
