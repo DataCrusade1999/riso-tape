@@ -2,14 +2,17 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as kit from "@datacrusade1999/riso-tape/react";
+import { tokens } from "@datacrusade1999/riso-tape/tokens";
 import { render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../test/axe";
 import { ComponentPage } from "./component-page";
+import { DATA, ratio, ROLES, type Scheme } from "./colour";
 import { COMPONENTS } from "./components";
+import { contrast } from "./contrast";
 import { DocsPage } from "./docs-page";
 import { EXAMPLES } from "./examples";
-import { Changelog, contrast, GUIDES } from "./guides";
+import { Changelog, GUIDES } from "./guides";
 import { PAGES } from "./pages";
 
 const here = import.meta.dirname;
@@ -98,5 +101,20 @@ describe("a guide", () => {
   it("prints the contrast the spec has", () => {
     expect(contrast("#1d2340", "#f1f2ee")).toBeCloseTo(13.66, 1);
     expect(contrast("#00558a", "#f1f2ee")).toBeCloseTo(7, 1);
+  });
+
+  describe.each(Object.keys(tokens.color) as Scheme[])("Colour, %s", (scheme) => {
+    const { data = {}, ...groups } = tokens.color[scheme] as Record<string, object | string>;
+
+    it("has every role of the theme, and every data fill (#388)", () => {
+      const roles = Object.entries(groups).flatMap(([group, value]) => (typeof value === "string" ? group : Object.keys(value).map((name) => `${group}.${name}`)));
+      expect(ROLES.map((r) => r.role).toSorted()).toEqual(roles.toSorted());
+      const fills = Object.keys(data).filter((name) => !name.startsWith("on-"));
+      if (fills.length) expect(DATA.flatMap((d) => d.rows.map((r) => r.fill)).toSorted()).toEqual(fills.toSorted());
+    });
+
+    it.each(ROLES.filter((r) => r.text).map((r) => [r.role, r] as const))("%s reads as text", (_, role) => {
+      expect(ratio(scheme, role)).toBeGreaterThanOrEqual(4.5);
+    });
   });
 });
