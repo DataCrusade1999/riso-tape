@@ -297,13 +297,30 @@ export function Hero() {
         <p>A three.js material that prints any shape: flat ink, dots where it is in shade, and a second plate a little out of register. The shapes and the scene are yours.</p>
         <CodeBlock
           caption="cassette-3d.tsx"
-          code={`import { BoxGeometry, Mesh } from "three";
+          code={`import { useEffect, useRef } from "react";
+import { BoxGeometry, Mesh, PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import { RisoMaterial } from "${PKG}/three";
 
-const box = new Mesh(
-  new BoxGeometry(5, 3, 1),
-  new RisoMaterial({ ink: "#ff48b0", shade: "#0078bf" }),
-);`}
+export default function Cassette3D() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const renderer = new WebGLRenderer({ canvas: canvas.current!, alpha: true });
+    const camera = new PerspectiveCamera(35, 2, 0.1, 50);
+    camera.position.z = 12;
+    const box = new Mesh(
+      new BoxGeometry(5, 3, 1),
+      new RisoMaterial({ ink: "#ff48b0", shade: "#0078bf" }),
+    );
+    box.rotation.set(0.3, -0.5, 0);
+    renderer.render(new Scene().add(box), camera);
+    return () => {
+      box.geometry.dispose();
+      box.material.dispose();
+      renderer.dispose();
+    };
+  }, []);
+  return <canvas ref={canvas} width={600} height={300} aria-hidden="true" />;
+}`}
         />
         <p>
           <Link inline href="/playground/">

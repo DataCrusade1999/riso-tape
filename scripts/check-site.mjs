@@ -1,6 +1,6 @@
 // Checks the assembled public site (#302): node scripts/check-site.mjs <siteDir>
 // Exits 1 with one message per missing or wrong item.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const dir = process.argv[2];
@@ -75,6 +75,14 @@ for (const address of addresses) {
   for (const [, id] of page.matchAll(/href="\/storybook\/\?path=\/docs\/([^"&]+)"/g)) {
     if (!stories.has(id)) problems.push(`${path}: links to a Storybook page that does not exist, ${id}`);
   }
+}
+
+// And the other way round: every page is in the sitemap, unless it asks search engines to leave it out.
+for (const file of readdirSync(root, { recursive: true })) {
+  const path = file.replaceAll("\\", "/");
+  if (!path.endsWith(".html") || (path.startsWith("storybook/") && path !== "storybook/index.html")) continue;
+  const address = `${SITE}/${path.replace(/(^|\/)index\.html$/, "$1")}`;
+  if (!addresses.includes(address) && !/<meta\b[^>]*"noindex/.test(read(path))) problems.push(`${path}: not in the sitemap`);
 }
 
 if (problems.length) {

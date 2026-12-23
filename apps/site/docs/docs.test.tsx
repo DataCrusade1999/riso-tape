@@ -56,6 +56,18 @@ describe("a component page", () => {
   });
 });
 
+describe("the examples", () => {
+  it("leave the focus where it was", () => {
+    const { Example } = EXAMPLES.states!;
+    render(<Example />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it.each(["live-chart", "live-log"])("%s reads the same in every time zone, so the server's text and the browser's agree", (slug) => {
+    expect(EXAMPLES[slug]!.source).not.toMatch(/new Date\(\d/);
+  });
+});
+
 describe("a guide", () => {
   it.each(GUIDES.map((g) => [g.slug, g] as const))("%s has no axe violations and marks itself in the menu", async (slug, { Body, name }) => {
     const { container } = render(

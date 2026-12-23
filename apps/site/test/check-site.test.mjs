@@ -19,16 +19,16 @@ const FILES = {
   "docs/index.html": html(null, "overprint", "/docs/", '<a href="/storybook/?path=/docs/actions-button--docs">Button</a>'),
   "storybook/index.html": html(),
   "storybook/iframe.html": html(),
-  "playground/index.html": html(),
-  "type/index.html": html(),
-  "grounds/index.html": html(),
+  "playground/index.html": html(null, "overprint", "/playground/"),
+  "type/index.html": html(null, "overprint", "/type/"),
+  "grounds/index.html": html(null, "overprint", "/grounds/"),
   "tokens.css": "",
   "grounds.css": "",
   "favicon-overprint.svg": "",
   "favicon-bands.svg": "",
   "favicon-gazette.svg": "",
   "robots.txt": "",
-  "sitemap.xml": sitemap("/", "/bands/", "/gazette/", "/docs/", "/storybook/"),
+  "sitemap.xml": sitemap("/", "/bands/", "/gazette/", "/docs/", "/storybook/", "/playground/", "/type/", "/grounds/"),
 };
 
 const dirs = [];
@@ -86,6 +86,8 @@ describe("check-site", () => {
 
   it.each([
     ["the sitemap names a page that is not there", { "sitemap.xml": sitemap("/docs/nope/") }, "/docs/nope/ is not a page"],
+    ["the sitemap leaves out a page", { "sitemap.xml": sitemap("/", "/bands/", "/gazette/", "/docs/", "/storybook/", "/playground/", "/grounds/") }, "type/index.html: not in the sitemap"],
+    ["the sitemap leaves out a docs page", { "docs/link/index.html": html(null, "overprint", "/docs/link/") }, "docs/link/index.html: not in the sitemap"],
     ["the sitemap is empty", { "sitemap.xml": sitemap() }, "lists no pages"],
     ["a page gives another page's address", { "docs/index.html": html(null, "overprint", "/") }, "docs/index.html: canonical address is"],
     ["a page has no description", { "docs/index.html": FILES["docs/index.html"].replace('content="A page"', 'content=""') }, "docs/index.html: no description"],
