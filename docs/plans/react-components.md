@@ -489,7 +489,7 @@ interface ConfirmDialogProps {
 ### 3.13 CommandBar
 
 ```ts
-interface CommandItem { id: string; label: string; group: "Tools" | "Pages" | "Actions"; keywords?: string[]; icon?: ReactNode; onSelect: () => void; href?: string }
+interface CommandItem { id: string; label: string; group: string /* "Tools", "Pages", "Actions" first, then your own (#384) */; note?: string /* where it is, at the row's end (#384) */; keywords?: string[]; icon?: ReactNode; onSelect: () => void; href?: string }
 interface CommandBarProps {
   open: boolean; onOpenChange: (o: boolean) => void;
   items: CommandItem[];                 // caller filters gated tools out; gated items are never shown disabled

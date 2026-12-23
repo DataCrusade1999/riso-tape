@@ -27,6 +27,17 @@ describe("CommandBar", () => {
     await expectNoA11yViolations(dialog);
   });
 
+  test("groups of your own follow the known ones, and a note sits beside the label", () => {
+    const own: CommandItem[] = [
+      { id: "dark", label: "Dark", group: "Sections", note: "Themes", onSelect: () => {} },
+      { id: "button", label: "Button", group: "Components", onSelect: () => {} },
+      { id: "colour", label: "Colour", group: "Pages", onSelect: () => {} },
+    ];
+    render(<CommandBar open onOpenChange={() => {}} items={own} />);
+    expect([...document.querySelectorAll("[cmdk-group-heading]")].map((h) => h.textContent)).toEqual(["Pages", "Sections", "Components"]);
+    expect(screen.getByRole("option", { name: /Dark\s*Themes/ })).toBeTruthy();
+  });
+
   test("typing filters by label and keyword; Enter selects and closes", async () => {
     const onSelect = vi.fn();
     const onOpenChange = vi.fn();

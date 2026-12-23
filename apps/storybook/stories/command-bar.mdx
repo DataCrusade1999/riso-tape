@@ -5,7 +5,7 @@ import * as Stories from "./command-bar.stories";
 
 # CommandBar
 
-Plan 3.13. A 640px palette 15vh from the top, with a 56px input row over a 3px blue rule and an Esc chip; groups (Tools, Pages, Actions) with bold labels; the selected option has a pink-tint fill, navy text and a 6px navy bar. On phones it is a bottom sheet: the input sits at the bottom above the keyboard and the best match nearest the thumb.
+Plan 3.13. A 640px palette 15vh from the top, with a 56px input row over a 3px blue rule and an Esc chip; groups with bold labels (Tools, Pages and Actions first, then any of your own), and a short `note` at the end of a row when a name alone doesn't say where it is; the selected option has a pink-tint fill, navy text and a 6px navy bar. On phones it is a bottom sheet: the input sits at the bottom above the keyboard and the best match nearest the thumb.
 
 <Canvas of={Stories.Default} />
 
@@ -20,6 +20,7 @@ Plan 3.13. A 640px palette 15vh from the top, with a 56px input row over a 3px b
 - Not for a form or free text input.
 
 <Canvas of={Stories.Open} />
+<Canvas of={Stories.Notes} />
 <Canvas of={Stories.Failed} />
 
 ## Accessibility

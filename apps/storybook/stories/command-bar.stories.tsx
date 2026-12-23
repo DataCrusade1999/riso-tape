@@ -35,6 +35,18 @@ export const Open = meta.story({
   render: () => <CommandBar open onOpenChange={noop} items={ITEMS} suggestions={ITEMS.slice(0, 4)} />,
 });
 
+const DOCS: CommandItem[] = [
+  { id: "themes", label: "Themes", group: "Pages", note: "Foundations", onSelect: noop },
+  { id: "dark", label: "Dark", group: "Sections", note: "Themes", onSelect: noop },
+  { id: "one", label: "Dark on one section", group: "Sections", note: "Themes", onSelect: noop },
+  { id: "switch", label: "Switch", group: "Components", note: "Choices", onSelect: noop },
+];
+
+/** Groups of your own, and a note that says where a result is. */
+export const Notes = meta.story({
+  render: () => <CommandBar open onOpenChange={noop} items={DOCS} />,
+});
+
 /** The search failed: a red fill with a navy word and a triangle; Enter retries. */
 export const Failed = meta.story({
   render: () => <CommandBar open onOpenChange={noop} items={ITEMS} state="error" onRetry={noop} />,
