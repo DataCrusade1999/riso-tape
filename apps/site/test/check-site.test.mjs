@@ -30,6 +30,7 @@ const FILES = {
   "favicon-bands.svg": "",
   "favicon-gazette.svg": "",
   "robots.txt": "",
+  "search.json": "[]",
   "sitemap.xml": sitemap("/", "/bands/", "/gazette/", "/docs/", "/play/", "/storybook/", "/playground/", "/type/", "/grounds/"),
 };
 

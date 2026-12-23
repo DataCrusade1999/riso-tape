@@ -6,6 +6,7 @@ import { GettingStarted } from "./getting-started";
 import { Hero } from "./hero";
 import { DarkButton, ThemeControl } from "./look-controls";
 import { OtherLooks } from "./other-looks";
+import { Search } from "./search";
 import "./site-chrome.css";
 
 const REPO = "https://github.com/DataCrusade1999/riso-tape";
@@ -38,6 +39,7 @@ export function SiteFrame({ theme, current, children }: { theme?: SiteTheme; cur
             { label: "GitHub", href: REPO, external: true, hideOnPhone: true },
           ]}
           phoneLinks="inline"
+          search={<Search />}
         />
       </div>
       {children}
