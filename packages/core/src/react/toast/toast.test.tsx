@@ -88,6 +88,31 @@ describe("Toast", () => {
     expect(document.querySelector('.rt-visually-hidden[aria-live="polite"]')?.textContent).toContain("Retrying");
   });
 
+  test("pressing Retry keeps the focus on the toast, not lost to the page (#249)", async () => {
+    const user = userEvent.setup();
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "error", title: "Couldn't save the loop.", retry: (id) => api().working({ title: "Retrying", id }) });
+    });
+    screen.getByRole("button", { name: "Retry" }).focus();
+    await user.keyboard("{Enter}");
+    expect(toasts()[0]?.getAttribute("data-kind")).toBe("working");
+    expect(document.activeElement).toBe(toasts()[0]);
+  });
+
+  test("a toast that changes elsewhere does not take the focus (#249)", () => {
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "error", title: "Couldn't save the loop.", id: "a", retry: () => {} });
+    });
+    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    elsewhere.focus();
+    act(() => {
+      api().working({ title: "Retrying", id: "a" });
+    });
+    expect(document.activeElement).toBe(elsewhere);
+  });
+
   test("a failed undo says so, tells the caller, and Retry runs it again (#299)", async () => {
     const user = userEvent.setup();
     const broken = new Error("offline");

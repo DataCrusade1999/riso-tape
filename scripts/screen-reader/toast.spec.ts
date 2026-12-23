@@ -1,0 +1,61 @@
+import { expect, type Page } from "@playwright/test";
+import { type Reader, test } from "./reader";
+
+const toast = (page: Page, kind: string) => page.locator(`.rt-toast[data-kind="${kind}"]`);
+/** Long enough for the reader to finish, and for a second announcement to show up if there is one. */
+const listen = (page: Page) => page.waitForTimeout(3500);
+const times = (said: string[], words: RegExp) => said.filter((phrase) => words.test(phrase)).length;
+
+/** F8 to the toasts, then Tab to a button. */
+async function reach(page: Page, reader: Reader, name: string) {
+  await reader.press("F8");
+  await page.waitForTimeout(1000);
+  for (let i = 0; i < 6; i++) {
+    await reader.press("Tab");
+    await page.waitForTimeout(700);
+    if ((await page.evaluate(() => document.activeElement?.textContent)) === name) return;
+  }
+  throw new Error(`Tab never reached ${name}`);
+}
+
+async function start(page: Page, reader: Reader, name: string) {
+  await page.getByRole("button", { name, exact: true }).focus();
+  await page.waitForTimeout(1500);
+  reader.heard();
+  await reader.press("Enter");
+}
+
+test("Working and Done are each announced once, and Undo can be reached", async ({ page, reader }) => {
+  await start(page, reader, "Save");
+  await expect(toast(page, "done")).toBeVisible();
+  await listen(page);
+  const said = reader.heard();
+  expect(times(said, /Saving the loop/)).toBe(1);
+  expect(times(said, /Loop saved/)).toBe(1);
+
+  await reach(page, reader, "Undo");
+  const way = reader.heard();
+  expect(times(way, /Notifications/)).toBeGreaterThan(0);
+  expect(times(way, /Undo/)).toBeGreaterThan(0);
+  await reader.press("Enter");
+  await listen(page);
+  expect(times(reader.heard(), /Undone/)).toBeGreaterThan(0);
+});
+
+test("the error is announced, and Retry goes on to Working and Done without losing the focus", async ({ page, reader }) => {
+  await start(page, reader, "Save, and fail");
+  await expect(toast(page, "error")).toBeVisible();
+  await listen(page);
+  expect(times(reader.heard(), /Couldn.t save the loop/)).toBe(1);
+
+  await reach(page, reader, "Retry");
+  expect(times(reader.heard(), /Retry/)).toBeGreaterThan(0);
+  await reader.press("Enter");
+  await expect(toast(page, "working")).toBeFocused();
+  await expect(toast(page, "done")).toBeVisible();
+  await listen(page);
+  const said = reader.heard();
+  expect(times(said, /Retrying/)).toBeGreaterThan(0);
+  expect(times(said, /Loop saved/)).toBeGreaterThan(0);
+  await expect(toast(page, "done")).toBeFocused();
+});

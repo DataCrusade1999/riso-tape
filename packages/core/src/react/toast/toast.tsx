@@ -1,6 +1,6 @@
 "use client";
 import { Toast as RadixToast } from "radix-ui";
-import { createContext, type JSX, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, type JSX, type ReactNode, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../button/button";
 import { BandStrip } from "../internal/band-strip";
 import { useMedia } from "../internal/use-media";
@@ -270,7 +270,7 @@ export function ToastProvider({
                 ) : null}
                 {e.kind === "error" && e.retry ? (
                   <div className="rt-toast__actions">
-                    <RadixToast.Action asChild altText={`${retryLabel}: ${e.title}`}>
+                    <ToastAction altText={`${retryLabel}: ${e.title}`}>
                       <Button
                         variant={errorLook === "slab" ? "secondary" : "primary"}
                         onClick={(ev) => {
@@ -281,16 +281,16 @@ export function ToastProvider({
                       >
                         {retryLabel}
                       </Button>
-                    </RadixToast.Action>
+                    </ToastAction>
                   </div>
                 ) : null}
               </div>
               {e.kind === "done" && e.undo ? (
-                <RadixToast.Action asChild altText={`${e.undo.label ?? "Undo"}: ${e.title}`}>
+                <ToastAction altText={`${e.undo.label ?? "Undo"}: ${e.title}`}>
                   <button type="button" className="rt-toast__undo" onClick={() => e.undo && void runUndo(e.id, e.undo)}>
                     {e.undo.label ?? "Undo"}
                   </button>
-                </RadixToast.Action>
+                </ToastAction>
               ) : null}
               <RadixToast.Close className="rt-toast__close" aria-label={closeLabel}>
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -309,6 +309,25 @@ export function ToastProvider({
         {said.assertive}
       </div>
     </Context.Provider>
+  );
+}
+
+/**
+ * Retry or Undo. It goes away when its toast changes in place; if it had the focus, the toast takes
+ * it, so a keyboard or screen-reader user is not sent back to the top of the page (#249).
+ */
+function ToastAction({ altText, children }: { altText: string; children: ReactNode }): JSX.Element {
+  const ref = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const button = ref.current;
+    return () => {
+      if (button && button === document.activeElement) button.closest<HTMLElement>(".rt-toast")?.focus();
+    };
+  }, []);
+  return (
+    <RadixToast.Action asChild altText={altText} ref={ref}>
+      {children}
+    </RadixToast.Action>
   );
 }
 
