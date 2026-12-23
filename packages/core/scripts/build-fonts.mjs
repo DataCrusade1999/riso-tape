@@ -84,7 +84,9 @@ export function buildFonts() {
       return block
         .replace(/font-family:\s*'[^']+'/, `font-family: "${family}"`)
         .replace(/font-display:\s*\w+/, "font-display: swap")
-        .replace(/url\(\.\/files\//, "url(../../fonts/");
+        .replace(/url\(\.\/files\//, "url(../../fonts/")
+        // The static packages name a .woff as well. It isn't shipped, and a bundler stops at a file that isn't there.
+        .replace(/,\s*url\(\.\/files\/[^)]+\.woff\) format\('woff'\)/, "");
     });
     if (langs) rules.push(`${rootIn(langs)} {\n  --rt-font-family-text: ${stackFor(family)};\n}`);
     copyFileSync(join(root, "LICENSE"), join(DIST, "fonts", `${slug}.LICENSE.txt`));
