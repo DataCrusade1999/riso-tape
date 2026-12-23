@@ -55,6 +55,22 @@ updates:
       smoke-security:
         applies-to: security-updates
         patterns: ["*"]
+  # The screen-reader check's own lockfile (#249).
+  - package-ecosystem: npm
+    directory: /scripts/screen-reader
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      screen-reader:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      screen-reader-security:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # What the site editor's "Download project" installs (#358).
   - package-ecosystem: npm

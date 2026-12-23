@@ -29,7 +29,7 @@ export function useBeat(reportKey: unknown, active = true): [beat: "a" | "b" | u
     if (now - last.current < BEAT_MIN_GAP_MS) return;
     last.current = now;
     setBeat((b) => (b === "a" ? "b" : "a"));
-  }, [reportKey]);
+  }, [reportKey, active]);
   // A native listener (a React 19 callback ref with cleanup): only the dot's own animation, not
   // its ::after ring, ends the beat.
   const dotRef = useCallback((el: HTMLElement | null) => {

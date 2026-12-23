@@ -33,7 +33,7 @@ describe("OverprintDashboard", () => {
   it("updates the counters as reports arrive", () => {
     render(<OverprintDashboard />);
     const before = queriesToday();
-    act(() => vi.advanceTimersByTime(10_000));
+    act(() => void vi.advanceTimersByTime(10_000));
     expect(queriesToday()).not.toBe(before);
   });
 
@@ -42,12 +42,12 @@ describe("OverprintDashboard", () => {
     const panel = screen.getByRole("region", { name: "Home resolver" });
     fireEvent.click(screen.getByRole("button", { name: "Pause" }));
     const before = queriesToday();
-    act(() => vi.advanceTimersByTime(30_000));
+    act(() => void vi.advanceTimersByTime(30_000));
     expect(queriesToday()).toBe(before);
     expect(within(panel).getByRole("heading", { name: "Home resolver" }).parentElement).toHaveTextContent("Paused");
     expect(screen.getByText(/^Paused since/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Resume" }));
-    act(() => vi.advanceTimersByTime(10_000));
+    act(() => void vi.advanceTimersByTime(10_000));
     expect(queriesToday()).not.toBe(before);
   });
 

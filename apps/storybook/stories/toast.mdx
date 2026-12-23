@@ -34,7 +34,7 @@ Turn one toast into another with the same `id`: there is never a Working and a D
 
 ## Accessibility
 
-- Radix renders each toast with `role="status"`; errors are announced assertively and the others politely, without moving focus. F8 jumps to the toasts and Esc closes the focused one. Every toast has a visible Close button, so swiping is never the only way out.
-- Radix announces a toast only when it appears. When a toast changes in place (Working to Done, or Retry to Working), the provider announces the new sentence once from its own live region.
+- A new toast never moves the focus. F8 jumps to the toasts and Esc closes the focused one. Every toast has a visible Close button, so swiping is never the only way out.
+- The provider announces every toast once when it appears and once each time it changes in place (Working to Done, or Retry to Working), from live regions that are on the page before any toast. Errors interrupt; the others wait their turn. Radix's own announcement is off: Firefox with NVDA does not speak it.
 - Reduced motion: toasts appear without sliding and the Working bar stands still.
-- **Screen reader pass: not yet run.** The Working to Done announcement still needs a manual NVDA or VoiceOver check; the result is recorded here when it is done (#249).
+- **Screen reader pass: 2026-12-23**, with NVDA 2026.3.2 in Chromium 159 and Firefox 159 on Windows Server 2025, and VoiceOver in Safari's engine (WebKit 27.2) on macOS 15. Each message is announced: "Saving the loop", "Done. Loop saved.", "Couldn't save the loop. The connection dropped.", "Undone." F8 leads to the toasts, where Undo and Retry are read out, and Retry keeps the focus on the toast. `scripts/screen-reader/` repeats the pass on each change to the toast.

@@ -113,7 +113,7 @@ export function ConfirmDialog({
       loading={pending}
       loadingLabel={pendingLabel}
       aria-describedby={failed ? errorId : undefined}
-      onClick={confirm}
+      onClick={() => void confirm()}
     >
       {confirmLabel}
     </Button>

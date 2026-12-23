@@ -16,7 +16,8 @@
     list-style: none;
   }
 
-  .rt-toast-viewport:focus-visible {
+  .rt-toast-viewport:focus-visible,
+  .rt-toast:focus-visible {
     outline: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-focus-ring);
     outline-offset: var(--rt-space-4);
   }
