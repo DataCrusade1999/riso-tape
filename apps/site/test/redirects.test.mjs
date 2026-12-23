@@ -37,6 +37,10 @@ describe("vercel.json redirects", () => {
   it.each([
     ["/iframe.html", "/storybook/iframe.html"],
     ["/index.json", "/storybook/index.json"],
+    ["/type/", "/docs/type/"],
+    ["/type", "/docs/type/"],
+    ["/grounds/", "/docs/themes/#every-background"],
+    ["/grounds", "/docs/themes/#every-background"],
   ])("sends %s to %s", (source, destination) => {
     const rule = redirects.find((r) => r.source === source);
     expect(rule?.destination).toBe(destination);
@@ -46,7 +50,7 @@ describe("vercel.json redirects", () => {
     expect(redirects.filter((r) => r.source === "/").every((r) => r.has?.length)).toBe(true);
   });
 
-  it.each(["/type/", "/grounds/", "/playground/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
+  it.each(["/playground/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
     expect(hits(path)).toEqual([]);
   });
 });

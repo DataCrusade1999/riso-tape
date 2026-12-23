@@ -5,7 +5,8 @@ import { GettingStarted } from "../components/getting-started";
 import { type Release, releases } from "../lib/release";
 import { Colour } from "./colour";
 import { Part } from "./part";
-import { Text } from "./text";
+import { Themes } from "./themes";
+import { Type } from "./type";
 
 const PKG = "@datacrusade1999/riso-tape";
 
@@ -74,91 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </Part>
       <Part id="browsers" title="Browsers">
         <p>Chrome and Edge 111, Safari 16.4 and Firefox 128, or later.</p>
-      </Part>
-    </>
-  );
-}
-
-const SIZES = ["h1", "h2", "h3", "lead", "body", "small"] as const;
-
-function Type() {
-  return (
-    <>
-      <Part id="one-face" title="One face for everything">
-        <p>Bricolage Grotesque sets all text, from headings to helper lines. Load its file and nothing else is needed.</p>
-        <ul className="docs-rows">
-          {SIZES.map((size) => {
-            const { fontSize, fontWeight, lineHeight } = tokens.typography.desktop[size];
-            return (
-              <li key={size} className="docs-type">
-                <span style={{ fontSize: `min(${fontSize}, 11vw)`, fontWeight, lineHeight }}>Print it loud</span>
-                <span>
-                  <code>{size}</code>, {fontSize}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </Part>
-      <Part id="display" title="One display face a page">
-        <p>
-          <Text>The one big name on a page can take a display face: Grenze Gotisch for most pages, and others for one job each, such as Sixtyfour for a counter. Pick one a page, at 40px or more; the hairline faces start at 56px. Load its file, set it on the page, and give the [Title](title) `face="display"`.</Text>{" "}
-          <Link inline href="/type/">
-            See every face at every size
-          </Link>
-        </p>
-        <CodeBlock caption="A page with a display face" code={`@import "${PKG}/css/fonts/shrikhand.css";\n\n:root {\n  --rt-display-font: var(--rt-font-family-shrikhand);\n}`} />
-      </Part>
-      <Part id="indian" title="Indian scripts">
-        <p>Eleven scripts have matching faces, from Devanagari to Ol Chiki, each in its own file. A page downloads a script&apos;s file only when that script is on it.</p>
-        <CodeBlock caption="Hindi and Tamil" code={`@import "${PKG}/css/fonts/anek-devanagari.css";\n@import "${PKG}/css/fonts/anek-tamil.css";`} />
-        <p>
-          <Link inline href="/storybook/?path=/docs/foundations-indian-scripts--docs">
-            Which file for which language, in Storybook
-          </Link>
-        </p>
-      </Part>
-    </>
-  );
-}
-
-function Themes() {
-  return (
-    <>
-      <Part id="three" title="Three themes">
-        <ul className="docs-rows">
-          <li>
-            <b>Overprint</b>, the default. Two inks on calm paper: docs, dashboards, blogs, anything people read for long.
-          </li>
-          <li>
-            <b>Bands</b>. Loud colour for one moment: a launch, a sign-up, a celebration.
-          </li>
-          <li>
-            <b>Gazette</b>. Quiet chrome for dense data: results, rankings, big tables and maps.
-          </li>
-        </ul>
-        <p>Set the theme on the page, or on one section. The colour roles change under it, so every component follows. Use one theme a page; a Bands section for a launch banner is the one exception.</p>
-        <CodeBlock caption="index.html" code={`<html lang="en" data-theme="gazette">`} />
-      </Part>
-      <Part id="dark" title="Dark">
-        <p>Every theme has a dark form. It is on only where you ask for it.</p>
-        <CodeBlock caption="Dark, in each theme" code={`<html data-theme="dark">                       <!-- Overprint -->\n<html data-theme="bands" data-scheme="dark">\n<html data-theme="gazette" data-scheme="dark">`} />
-        <p>
-          To follow the device&apos;s own setting,{" "}
-          <Link inline external href="https://github.com/DataCrusade1999/riso-tape/blob/main/docs/tokens.md">
-            copy the few lines in the token guide
-          </Link>
-          .
-        </p>
-      </Part>
-      <Part id="grounds" title="Grounds">
-        <p>A ground is what a section is printed on: plain paper, a dot screen, a wash of ink, or Bands&apos; Aurora. It sets the text, link, border and shadow colours that sit on it. Cards on a ground carry a second attribute, so they keep their own paper.</p>
-        <CodeBlock caption="A section on a pink wash" code={`@import "${PKG}/css/grounds.css";\n\n<section data-rt-ground="wash-pink">\n  <div data-rt-ground-label>A card</div>\n</section>`} />
-        <p>
-          <Link inline href="/grounds/">
-            See every ground
-          </Link>
-        </p>
       </Part>
     </>
   );

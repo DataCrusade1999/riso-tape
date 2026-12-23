@@ -214,7 +214,7 @@ Rules for display faces:
 
 1. Only for the identity mark, hero lockups, section titles and big numerals. Never for body text, buttons, labels, table cells, form fields or navigation.
 2. Never below the face's minimum size. Below it, use Bricolage 800 at wdth 75.
-3. One display face per page, plus Sixtyfour when the page has readouts. A third face is a defect. The one exception is a type specimen in the docs (`site/type/`), which shows every face so people can choose.
+3. One display face per page, plus Sixtyfour when the page has readouts. A third face is a defect. The one exception is the Type guide in the site's docs (`/docs/type/`), which shows every face so people can choose.
 4. The real text is in the DOM in the display face. The ghost is `aria-hidden`.
 5. Sentences in a display face are titles of at most 6 words.
 6. Wet Paint, Kablammo and Climate Crisis 2050 always have a plain readable alternative beside them, and are off on the phone tier (Climate Crisis may appear at YEAR 1979 only). B7 rule 1 sets 40px as the floor for every display face except the Sixtyfour readout, which is why the solid Climate Crisis is 40 and not the 24 to 28px of the B6 previews. The melted cut and Tilt Prism are drawn in hairlines that break up below 56px (B31).
@@ -814,7 +814,7 @@ Decided 2026-12-23 (owner):
 8. Board N11: nine more for Bands ship as opt-ins, teal, green and red ones included (13.6, #376). This replaces the earlier view that a dark teal page sits too close to Bands' OK colour: every status has a word and a shape.
 9. Board N12: seven more light pages for Gazette and their dark partners ship. The default page becomes **Spearmint** and lilac an opt-in (14.2, #377). The owner was asked about the light page; that its partner, Banknote emerald, becomes the dark default follows from the board, which pairs them, and is Claude's reading.
 10. Board B32: a chart's "Show as table" is a link by default; the button and the Chart and Table switch are opt-ins (#390).
-11. The site (boards W8, W8m, W9 and W10): a printed picture in each theme's hero and a Dark button beside the theme tabs, light by default and remembered (#382, #383); a two-row phone header (#387); the theme control themes the docs and the editor's preview (#386). Search in every header, a docs menu that stays in view and a list of sections beside the guides (#384). The Colour guide has every role of each theme, light and dark, with ratios worked out from the tokens (#388). These are built (`apps/site`). Still to come: backgrounds inside the docs (#378).
+11. The site (boards W8, W8m, W9 and W10): a printed picture in each theme's hero and a Dark button beside the theme tabs, light by default and remembered (#382, #383); a two-row phone header (#387); the theme control themes the docs and the editor's preview (#386). Search in every header, a docs menu that stays in view and a list of sections beside the guides (#384). The Colour guide has every role of each theme, light and dark, with ratios worked out from the tokens (#388). The Themes guide shows every background with its contrast and its code, and the Type guide every display face; both had pages of their own before (#378, #389). All built (`apps/site`).
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 

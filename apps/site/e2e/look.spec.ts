@@ -136,3 +136,28 @@ for (const width of [320, 390]) {
     });
   }
 }
+
+test("every background in the docs can be picked, and what is on it reads (#378)", async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors = problems(page);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/docs/themes/");
+  const picker = page.locator(".docs-pick");
+  for (const theme of ["Overprint", "Bands", "Gazette"]) {
+    await picker.getByRole("radio", { name: theme, exact: true }).click();
+    for (const scheme of ["Light", "Dark"]) {
+      await picker.getByRole("radio", { name: scheme, exact: true }).click();
+      const papers = picker.getByRole("group", { name: "Background" }).getByRole("radio");
+      const colours = new Set<string>();
+      for (let i = 0; i < (await papers.count()); i++) {
+        await papers.nth(i).check();
+        const sample = page.locator(".docs-shown > .docs-sample");
+        colours.add(await sample.evaluate((el) => `${getComputedStyle(el).backgroundColor} ${getComputedStyle(el).backgroundImage}`));
+        expect(await contrast(page), `${theme}, ${scheme}, background ${i + 1}`).toEqual([]);
+      }
+      expect(colours.size, `${theme}, ${scheme}: each background is its own`).toBe(await papers.count());
+    }
+  }
+  expect(errors).toEqual([]);
+});

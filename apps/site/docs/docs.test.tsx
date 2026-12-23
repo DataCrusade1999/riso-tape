@@ -1,12 +1,14 @@
 // @vitest-environment jsdom
 import { readdirSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { join } from "node:path";
 import * as kit from "@datacrusade1999/riso-tape/react";
 import { tokens } from "@datacrusade1999/riso-tape/tokens";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../test/axe";
 import { ComponentPage } from "./component-page";
+import { BACKGROUNDS } from "./backgrounds";
 import { DATA, ratio, ROLES, type Scheme } from "./colour";
 import { COMPONENTS } from "./components";
 import { contrast } from "./contrast";
@@ -14,6 +16,7 @@ import { DocsPage } from "./docs-page";
 import { EXAMPLES } from "./examples";
 import { Changelog, GUIDES } from "./guides";
 import { PAGES } from "./pages";
+import { FACES } from "./type";
 
 const here = import.meta.dirname;
 
@@ -101,6 +104,49 @@ describe("a guide", () => {
   it("prints the contrast the spec has", () => {
     expect(contrast("#1d2340", "#f1f2ee")).toBeCloseTo(13.66, 1);
     expect(contrast("#00558a", "#f1f2ee")).toBeCloseTo(7, 1);
+  });
+
+  it("shows every display face, at its least size or more (#389)", () => {
+    expect(new Set([...FACES.map((f) => f.least), "sixtyfour"])).toEqual(new Set(Object.keys(tokens["display-face"])));
+  });
+
+  describe("the backgrounds (#378)", () => {
+    it("gives code that has everything the sample wears", () => {
+      for (const { name, theme, attributes, code } of BACKGROUNDS)
+        for (const [attribute, value] of Object.entries(attributes)) {
+          // Overprint in the light, on paper, is what a page has already.
+          if (theme === "overprint" && (value === "light" || value === "paper")) continue;
+          expect(code, name).toContain(`${attribute}="${value}"`);
+        }
+    });
+
+    const css = ["grounds", "tokens"].map((file) => readFileSync(createRequire(import.meta.url).resolve(`@datacrusade1999/riso-tape/css/${file}.css`), "utf8")).join("");
+
+    it("are all on the page: every ground, dark page and Gazette page in the package's CSS", () => {
+      const { container } = render(<>{GUIDES.find((g) => g.slug === "themes")!.Body({})}</>);
+      const names = (attribute: string) => new Set([...css.matchAll(new RegExp(`${attribute}="([\\w-]+)"`, "g"))].map((m) => m[1]!));
+      for (const attribute of ["data-rt-ground", "data-rt-night", "data-rt-page"] as const) {
+        const shown = [...BACKGROUNDS.map((b) => b.attributes[attribute]), ...[...container.querySelectorAll(`.docs-sample[${attribute}]`)].map((el) => el.getAttribute(attribute))];
+        expect(names(attribute).size, attribute).toBeGreaterThan(5);
+        expect([...names(attribute)].filter((name) => !shown.includes(name)), attribute).toEqual([]);
+      }
+    });
+
+    it("have the contrast each pair needs", () => {
+      expect(BACKGROUNDS.flatMap((b) => b.contrast.filter(([, needs, has]) => has < needs).map((pair) => [b.name, ...pair]))).toEqual([]);
+    });
+
+    it("can be picked, and the line to copy follows", () => {
+      render(<>{GUIDES.find((g) => g.slug === "themes")!.Body({})}</>);
+      expect(screen.getByRole("radio", { name: "Paper" })).toBeChecked();
+      fireEvent.click(screen.getByRole("radio", { name: "Dark" }));
+      expect(screen.getByRole("radio", { name: "Night stock" })).toBeChecked();
+      fireEvent.click(screen.getByRole("radio", { name: "Orchid ink" }));
+      expect(screen.getByText('<html data-theme="dark" data-rt-night="orchid-ink">')).toBeInTheDocument();
+      expect(screen.getByRole("table", { name: "Contrast on Orchid ink" })).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("radio", { name: "Gazette" }));
+      expect(screen.getByRole("radio", { name: "Banknote emerald" })).toBeChecked();
+    });
   });
 
   describe.each(Object.keys(tokens.color) as Scheme[])("Colour, %s", (scheme) => {

@@ -86,6 +86,6 @@ knowledge_base:
       - files: "DESIGN.md"
         applyTo: "packages/**"
       - files: "DESIGN.md"
-        applyTo: "site/**"
+        applyTo: "apps/site/**"
       - files: "DESIGN.md"
         applyTo: "playground/**"
