@@ -47,7 +47,8 @@
   block-size: 20px;
 }
 
-.site-icon[aria-pressed="true"] {
+/* The moon, pressed. From the page's attributes, which are there before React (lib/themes.ts), like the theme's name below. */
+:root:is([data-theme="dark"], [data-scheme="dark"]) .site-look__dark {
   border-color: var(--rt-color-fill-primary);
   background: var(--rt-color-fill-primary);
   color: var(--rt-color-fill-on-primary);
@@ -77,6 +78,18 @@
 .site-look__themes > summary {
   list-style: none;
   white-space: nowrap;
+}
+
+.site-look__now {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rt-space-8);
+}
+
+:root:is([data-theme="bands"], [data-theme="gazette"]) .site-look__now[data-inks="overprint"],
+:root:not([data-theme="bands"]) .site-look__now[data-inks="bands"],
+:root:not([data-theme="gazette"]) .site-look__now[data-inks="gazette"] {
+  display: none;
 }
 
 .site-look__themes > summary::-webkit-details-marker {
@@ -246,7 +259,7 @@
     block-size: 16px;
   }
 
-  .site-look__themes > summary > .site-inks > span {
+  .site-look__now > .site-inks > span {
     inline-size: 7px;
   }
 
@@ -327,7 +340,7 @@
 }
 
 @media (forced-colors: active) {
-  .site-icon[aria-pressed="true"],
+  :root:is([data-theme="dark"], [data-scheme="dark"]) .site-look__dark,
   .site-menu__item:is([aria-current], :has(:checked)) {
     forced-color-adjust: none;
     background: Highlight;

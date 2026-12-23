@@ -1,12 +1,19 @@
 "use client";
 import { type ComponentProps, useEffect, useRef } from "react";
-import { SiteHeader, Switch } from "@datacrusade1999/riso-tape/react";
-import { GROUND, type SiteTheme, THEMES } from "../lib/themes";
+import { Footer, SiteHeader, Switch } from "@datacrusade1999/riso-tape/react";
+import { GROUND, hrefIn, type SiteTheme, THEMES } from "../lib/themes";
 import { showLook, useLook } from "../lib/use-look";
 
-/** The package's header, standing on the ground that the page has now (board B34). */
-export function LookHeader({ start, ...rest }: { start?: SiteTheme } & Omit<ComponentProps<typeof SiteHeader>, "ground">) {
-  return <SiteHeader ground={GROUND[useLook(start).theme]} {...rest} />;
+/** The package's header, standing on the ground that the page has now (board B34). Its links keep the look. */
+export function LookHeader({ start, wordmarkHref, items, ...rest }: { start?: SiteTheme } & Omit<ComponentProps<typeof SiteHeader>, "ground">) {
+  const look = useLook(start);
+  return <SiteHeader ground={GROUND[look.theme]} wordmarkHref={hrefIn(look, wordmarkHref)} items={items.map((item) => ({ ...item, href: hrefIn(look, item.href) }))} {...rest} />;
+}
+
+/** The package's footer, whose links keep the look. */
+export function LookFooter({ start, links, ...rest }: { start?: SiteTheme } & ComponentProps<typeof Footer>) {
+  const look = useLook(start);
+  return <Footer links={links?.map((link) => ({ ...link, href: hrefIn(look, link.href) }))} {...rest} />;
 }
 
 const Moon = () => (
@@ -70,9 +77,14 @@ export function LookControls({ page }: { page?: SiteTheme }) {
     <div className="site-look" data-page={page}>
       <details ref={menu} className="site-look__themes">
         <summary className="site-icon">
-          <Inks theme={theme} />
+          {/* All three, and the page's CSS shows the one it wears: the server can't know it, and waiting for React would flash. */}
           <span className="rt-visually-hidden">Theme: </span>
-          <span className="site-icon__word">{THEMES.find((t) => t.theme === theme)!.label}</span>
+          {THEMES.map(({ theme: name, label }) => (
+            <span key={name} className="site-look__now" data-inks={name}>
+              <Inks theme={name} />
+              <span className="site-icon__word">{label}</span>
+            </span>
+          ))}
           <Line d="M6 9.5l6 6 6-6" />
         </summary>
         <div className="site-menu">

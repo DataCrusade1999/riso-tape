@@ -37,7 +37,7 @@ export function BandsLaunch() {
           <p role="status" aria-label="Sign-up">
             {message}
           </p>
-          <Button variant="ghost" asChild>
+          <Button asChild>
             <a href="#how-it-works">See how it works</a>
           </Button>
         </div>
