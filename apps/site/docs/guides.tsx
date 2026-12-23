@@ -3,6 +3,8 @@ import { CodeBlock, Link } from "@datacrusade1999/riso-tape/react";
 import { tokens } from "@datacrusade1999/riso-tape/tokens";
 import { GettingStarted } from "../components/getting-started";
 import { type Release, releases } from "../lib/release";
+import { Colour } from "./colour";
+import { Part } from "./part";
 import { Text } from "./text";
 
 const PKG = "@datacrusade1999/riso-tape";
@@ -21,15 +23,6 @@ export interface Section {
   title: string;
 }
 
-function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return (
-    <section aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      {children}
-    </section>
-  );
-}
-
 /** The headings of a guide, read from what it renders, so the lists of them can't fall behind. */
 export function sections({ Body }: Guide): Section[] {
   const inside = (node: ReactNode): Section[] =>
@@ -41,19 +34,6 @@ export function sections({ Body }: Guide): Section[] {
       return inside(children);
     });
   return inside(Body({}));
-}
-
-/** WCAG contrast between two hex colours. */
-export function contrast(a: string, b: string): number {
-  const light = (hex: string) => {
-    const [r, g, bl] = [1, 3, 5].map((i) => {
-      const c = Number.parseInt(hex.slice(i, i + 2), 16) / 255;
-      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-  };
-  const [hi, lo] = [light(a), light(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
 }
 
 function Start() {
@@ -94,48 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </Part>
       <Part id="browsers" title="Browsers">
         <p>Chrome and Edge 111, Safari 16.4 and Firefox 128, or later.</p>
-      </Part>
-    </>
-  );
-}
-
-const light = tokens.color.light;
-const ON_PAPER: { name: string; role: string; hex: string; use: string }[] = [
-  { name: "Navy", role: "--rt-color-text-primary", hex: light.text.primary, use: "All text" },
-  { name: "Deep blue", role: "--rt-color-link-default", hex: light.link.default, use: "Links and helper text" },
-  { name: "Dim", role: "--rt-color-text-disabled", hex: light.text.disabled, use: "Disabled and placeholder text" },
-  { name: "Riso blue", role: "--rt-color-border-rule", hex: light.border.rule, use: "Rules, shadows and shapes, not small text" },
-  { name: "Fluorescent pink", role: "--rt-color-shadow-confirm", hex: light.shadow.confirm, use: "The second ink: marks and underlines, never text" },
-  { name: "Red", role: "--rt-color-state-down", hex: light.state.down, use: "Failures only, with navy text on it" },
-];
-
-function Colour() {
-  return (
-    <>
-      <Part id="roles" title="Colours have jobs">
-        <p>Use the role, not the ink: a role changes with the theme and with dark, and every pair a role is meant for is checked for contrast on each change. These are Overprint&apos;s, with their contrast on paper. Text needs 4.5.</p>
-        <ul className="docs-rows">
-          {ON_PAPER.map(({ name, role, hex, use }) => (
-            <li key={role} className="docs-ink">
-              <span className="docs-ink__swatch" style={{ background: hex }} aria-hidden="true" />
-              <b>{name}</b>
-              <span>{contrast(hex, light.surface.page).toFixed(1)} on paper</span>
-              <span>{use}</span>
-              <code>{role}</code>
-            </li>
-          ))}
-        </ul>
-      </Part>
-      <Part id="rules" title="The rules">
-        <ul className="docs-rows">
-          <li>Pink never carries text. It is too light to read on paper, so it marks things instead.</li>
-          <li>Red means a failure and nothing else, so one red mark on a calm page is seen at once.</li>
-          <li>Overprint has no green. Working is the normal state and stays quiet.</li>
-          <li>A status always has a word and a shape. Around one man in twelve can&apos;t rely on colour.</li>
-          <li>
-            <Text>Colour for groups in data comes from eight inks shared by every theme: see [Legend and swatches](legend).</Text>
-          </li>
-        </ul>
       </Part>
     </>
   );
@@ -403,7 +341,7 @@ export function Changelog({ all = releases }: { all?: Release[] }) {
 export const GUIDES: Guide[] = [
   { slug: "start", name: "Get started", group: "Start", lead: "Install the package, load the CSS, use a component.", Body: Start },
   { slug: "changelog", name: "Changelog", group: "Start", lead: "What each version brought.", Body: Changelog },
-  { slug: "colour", name: "Colour", group: "Foundations", lead: "Two inks on paper, and a job for every colour.", Body: Colour },
+  { slug: "colour", name: "Colour", group: "Foundations", lead: "A job for every colour, in each theme, light and dark.", Body: Colour },
   { slug: "type", name: "Type", group: "Foundations", lead: "One face for all text, and one loud face a page.", Body: Type },
   { slug: "themes", name: "Themes and grounds", group: "Foundations", lead: "Three looks for the same components, each light and dark.", Body: Themes },
   { slug: "motion", name: "Motion", group: "Foundations", lead: "Fast, small, and off when people ask for that.", Body: Motion },
