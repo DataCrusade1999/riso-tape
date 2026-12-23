@@ -27,7 +27,7 @@ export function DocsPage({ href, children }: { href: string; children: ReactNode
   const page = PAGES[at];
   const [before, after] = [PAGES[at - 1], PAGES[at + 1]];
   return (
-    <SiteFrame docs>
+    <SiteFrame current="docs">
       <Page>
         <div className="docs">
           <nav className="docs-menu" aria-label="Docs">

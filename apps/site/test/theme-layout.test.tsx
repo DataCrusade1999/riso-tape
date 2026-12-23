@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, it, vi } from "vitest";
 import { ThemeLayout } from "../lib/theme-layout";
+import { counted } from "../lib/visits";
 
 // The real one renders nothing on the server.
 vi.mock("@vercel/analytics/next", () => ({ Analytics: () => <i>counted</i> }));
@@ -21,4 +22,9 @@ it("counts visits on Vercel only", () => {
   expect(page()).toContain("counted");
   vi.stubEnv("VERCEL", undefined);
   expect(page()).not.toContain("counted");
+});
+
+// A code link holds the reader's code after the "#".
+it("counts an address without the code it holds", () => {
+  expect(counted({ type: "pageview", url: "https://example.com/play/#theme=bands&code=abc" })).toEqual({ type: "pageview", url: "https://example.com/play/" });
 });
