@@ -12,7 +12,7 @@
   position: relative;
 }
 
-/* Gazette's split fountain (DESIGN.md 14.2) runs the full width and up behind the header, in the light only.
+/* Gazette's split fountain (DESIGN.md 14.2) runs the full width and up to the header, in the light only.
    Its words are carbon, as neither graphite nor press blue reads on the pink end. */
 .site-hero > .site-hero__ground {
   position: absolute;
@@ -24,7 +24,7 @@
   overflow-x: clip;
 }
 
-:root:not([data-scheme]) .site--fountain :is(.site-top, .site-hero__text) {
+:root:not([data-scheme]) .site--fountain .site-hero__text {
   --rt-ground-text: var(--rt-ground-split-fountain-text);
   --rt-ground-link: var(--rt-ground-split-fountain-link);
 }

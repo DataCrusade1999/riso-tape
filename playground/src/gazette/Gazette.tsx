@@ -39,7 +39,7 @@ export default function Gazette() {
   return (
     <div ref={setRoot}>
       <SkipLink targetId="main" />
-      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('../', 'Gazette in 3D')} phoneLinks="inline" />
+      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('../', 'Gazette in 3D')} phoneLinks="inline" wordmarkFrame="shadow" sticky />
       <Page as="main" id="main">
         <Section gap={false}>
           <Title>The house in 3D</Title>

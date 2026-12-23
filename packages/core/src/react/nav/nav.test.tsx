@@ -175,6 +175,23 @@ describe("SiteHeader, a second group and links on phones (#312)", () => {
     (await expectCleanHydration(header)).unmount();
   });
 
+  test("a frame, links in the middle and staying on scroll are asked for (B34, #422)", async () => {
+    const { container, rerender } = render(<SiteHeader wordmark="Your Name" wordmarkHref="/" items={ITEMS} />);
+    const header = container.querySelector("header")!;
+    const wordmark = screen.getByRole("link", { name: "Your Name" });
+    for (const name of ["data-links", "data-sticky", "data-rt-ground"]) expect(header.hasAttribute(name), name).toBe(false);
+    expect(wordmark.hasAttribute("data-frame")).toBe(false);
+    const all = (frame: "line" | "shadow" | "label") => <SiteHeader wordmark="Your Name" wordmarkHref="/" wordmarkFrame={frame} linksAlign="center" sticky ground="aurora" items={ITEMS} />;
+    rerender(all("shadow"));
+    expect(header.dataset).toMatchObject({ links: "center", sticky: "", rtGround: "aurora" });
+    expect(wordmark.dataset.frame).toBe("shadow");
+    expect(wordmark.children).toHaveLength(0);
+    rerender(all("label"));
+    expect(screen.getByRole("link", { name: "Your Name" }).querySelector("[aria-hidden='true'] .rt-band-strip")).toBeTruthy();
+    await expectNoA11yViolations(container);
+    (await expectCleanHydration(all("label"))).unmount();
+  });
+
   test("an external item gets rel and the glyph, and skips linkComponent", () => {
     const Custom = (props: ComponentProps<"a">) => <a data-custom="" {...props} />;
     render(<SiteHeader wordmark="W" wordmarkHref="/" items={[{ label: "Source", href: "https://example.com", external: true }]} linkComponent={Custom} />);

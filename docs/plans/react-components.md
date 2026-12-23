@@ -683,7 +683,7 @@ interface OfflineBarProps { since: string /* "14:02" */; }       // persistent s
 ```ts
 interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean; external?: boolean; hideOnPhone?: boolean }
 // SiteHeader and Footer are server-safe: no function props, so a Server Component can render them.
-interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ | "inline" /* #387: two rows, with NavItem hideOnPhone for the links that don't fit */ }
+interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ | "inline" /* #387: two rows, with NavItem hideOnPhone for the links that don't fit */; wordmarkFrame?: "line" | "shadow" | "label"; linksAlign?: "end" | "center"; sticky?: boolean; ground?: string /* #422, board B34 */ }
 // Server-safe: links in one row of segments; the current one is filled and ticked.
 interface SegmentedNavProps { label: string; labelHidden?: boolean; items: NavItem[]; linkComponent?: ElementType }
 // BottomBar is a client component (visualViewport, keyboard hide); it takes data and a component reference, never a render function.

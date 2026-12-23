@@ -16,6 +16,9 @@ The page frame (plan 3.21). Items, titles and links arrive as props; nothing her
 - `SiteHeader secondaryNav` for a second group, such as a `SegmentedNav`. It sits between the wordmark and the links and stays at every width.
 - `SiteHeader phoneLinks="stacked"` for a site without a `BottomBar`: the links stay below 900px, on their own row.
 - `SiteHeader phoneLinks="inline"` for the same in two rows: the wordmark, two or three short links and `search`, then `secondaryNav`. Give the other links `hideOnPhone` and repeat them in the `Footer`. A phone has room for a search button of one icon, so give it a name with `aria-label`.
+- `SiteHeader wordmarkFrame` for a frame round the wordmark: `"line"`, `"shadow"` (the theme's hard shadow) or `"label"` (a stripe across the top).
+- `SiteHeader linksAlign="center"` for the links in the middle.
+- `SiteHeader sticky` to keep it in view while the page scrolls. It has to be a direct child of what scrolls past it, such as `body`. On a page whose ground is a picture, give the header a `ground` too.
 - `SegmentedNav` for two to five views that each have their own page. The current one has the primary fill and a tick. When the choice changes only how the same page is shown, use `SegmentedControl`.
 - `BottomBar` below 900px: up to four destinations plus an optional search slot, a glyph over an always-visible label. Pair it with `SiteHeader`, and give the page `Page bottomBar` so content is never hidden under it. It hides while the on-screen keyboard is up.
 - `Footer` at the bottom: a rule above, the wordmark and the links, a note line.
@@ -24,6 +27,10 @@ The page frame (plan 3.21). Items, titles and links arrive as props; nothing her
 <Canvas of={Stories.SecondGroup} />
 
 <Canvas of={Stories.InlineOnPhones} />
+
+<Canvas of={Stories.Framed} />
+
+<Canvas of={Stories.FramedLabel} />
 
 ## Accessibility
 

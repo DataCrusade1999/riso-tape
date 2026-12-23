@@ -4,13 +4,14 @@ const PAGES = ["/", "/bands/", "/gazette/"];
 
 for (const path of PAGES) {
   test.describe(path, () => {
-    test("has no sideways scroll at 390px, and the header is two rows", async ({ page }) => {
+    test("has no sideways scroll at 390px, and the header is one row", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
+      await page.locator(".site-look__themes > summary").click();
       await expect(page.getByRole("navigation", { name: "Theme" })).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-      // The three tabs fit inside the viewport as one group, each a full-height touch target.
+      // The three themes fit inside the viewport, each a full-height touch target.
       const tabs = await page.getByRole("navigation", { name: "Theme" }).getByRole("link").all();
       expect(tabs).toHaveLength(3);
       for (const tab of tabs) {
@@ -22,17 +23,17 @@ for (const path of PAGES) {
         expect(await tab.evaluate((a) => a.scrollWidth <= a.clientWidth), `${await tab.innerText()} is not clipped`).toBe(true);
       }
 
-      // The tabs that are not current print in the text ink, not the ground's link ink.
+      // Those that are not current print in the text ink, not the ground's link ink.
       const ink = (loc: ReturnType<typeof page.locator>) => loc.evaluate((el) => getComputedStyle(el).color);
-      const text = await ink(page.locator(".rt-segmented__label").first());
-      for (const tab of await page.locator(".rt-segmented__segment:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
+      const text = await ink(page.locator(".site-menu"));
+      for (const tab of await page.locator(".site-menu__item:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
 
-      // The wordmark and the links share a row, over the tab group.
+      // The wordmark and the links share a row, and the menu opens under it.
       const y = async (loc: ReturnType<typeof page.locator>) => (await loc.first().boundingBox())!.y;
       const wordmark = await y(page.getByRole("banner").getByRole("link", { name: "riso-tape", exact: true }));
       const themes = await y(page.getByRole("navigation", { name: "Theme" }));
       const links = await y(page.getByRole("navigation", { name: "Primary" }));
-      expect(themes).toBeGreaterThan(wordmark + 24);
+      expect(Math.abs(links - wordmark)).toBeLessThan(16);
       expect(themes).toBeGreaterThan(links + 40);
 
       // No phone bottom bar.

@@ -117,8 +117,17 @@ for (const width of [320, 390, 900, 1024, 1120, 1340, 1440, 1920]) {
     for (const path of ["/", "/docs/themes/"]) {
       await page.goto(path);
       const bar = (await page.getByRole("banner").boundingBox())!;
-      expect(bar.height, path).toBeLessThanOrEqual(width < 1120 ? 130 : 80);
+      expect(bar.height, path).toBeLessThanOrEqual(width === 320 ? 120 : 80);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
     }
   });
 }
+
+test("the search button's word and its key stand on its centre line", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/docs/");
+  const middle = (selector: string) => page.locator(selector).evaluate((el) => (el.getBoundingClientRect().top + el.getBoundingClientRect().bottom) / 2);
+  const button = await middle(".site-search");
+  expect(Math.abs((await middle(".site-search__word")) - button)).toBeLessThan(1);
+  expect(Math.abs((await middle(".site-search .rt-command__hint")) - button)).toBeLessThan(1);
+});

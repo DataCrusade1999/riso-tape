@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { Footer, Page, SegmentedNav, SiteHeader, SkipLink } from "@datacrusade1999/riso-tape/react";
+import { Footer, Page, SkipLink } from "@datacrusade1999/riso-tape/react";
 import { version } from "../lib/release";
-import { type SiteTheme, THEMES } from "../lib/themes";
+import type { SiteTheme } from "../lib/themes";
 import { GettingStarted } from "./getting-started";
 import { Hero } from "./hero";
-import { DarkButton, ThemeControl } from "./look-controls";
+import { LookControls, LookHeader } from "./look-controls";
 import { OtherLooks } from "./other-looks";
 import { Search } from "./search";
 import "./site-chrome.css";
@@ -16,32 +16,34 @@ const NPM = "https://www.npmjs.com/package/@datacrusade1999/riso-tape";
 
 /**
  * What every page of the site shares: skip link, header and footer. The page brings its own `<main id="main">`.
- * On a theme's page the Theme control is links to the other themes' pages. Elsewhere it themes the page you are on.
+ * On a theme's page the theme menu is links to the other themes' pages. Elsewhere it themes the page you are on.
  */
 export function SiteFrame({ theme, current, children }: { theme?: SiteTheme; current?: "docs" | "editor"; children: ReactNode }) {
   return (
     <div className={theme === "gazette" ? "site--fountain" : undefined}>
       <SkipLink targetId="main" />
-      <div className="site-top">
-        <SiteHeader
-          wordmark="riso-tape"
-          wordmarkHref="/"
-          secondaryNav={
-            <>
-              {theme ? <SegmentedNav label="Theme" items={THEMES.map(({ theme: name, label, href }) => ({ label, href, current: name === theme }))} /> : <ThemeControl />}
-              <DarkButton start={theme} />
-            </>
-          }
-          items={[
-            { label: "Docs", href: DOCS, current: current === "docs" },
-            { label: "Editor", href: EDITOR, current: current === "editor" },
-            { label: "Storybook", href: "/storybook/", hideOnPhone: true },
-            { label: "GitHub", href: REPO, external: true, hideOnPhone: true },
-          ]}
-          phoneLinks="inline"
-          search={<Search />}
-        />
-      </div>
+      <LookHeader
+        start={theme}
+        className="site-header"
+        sticky
+        wordmark="riso-tape"
+        wordmarkHref="/"
+        wordmarkFrame="shadow"
+        linksAlign="center"
+        items={[
+          { label: "Docs", href: DOCS, current: current === "docs" },
+          { label: "Editor", href: EDITOR, current: current === "editor" },
+          { label: "Storybook", href: "/storybook/", hideOnPhone: true },
+          { label: "GitHub", href: REPO, external: true, hideOnPhone: true },
+        ]}
+        phoneLinks="inline"
+        search={
+          <>
+            <LookControls page={theme} />
+            <Search />
+          </>
+        }
+      />
       {children}
       <Footer
         wordmark="riso-tape"
