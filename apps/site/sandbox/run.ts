@@ -18,6 +18,7 @@ function fail(error: unknown) {
   say({ type: "error", message, line: line ? Number(line) : undefined });
 }
 addEventListener("error", (event) => fail(event.error ?? event.message));
+addEventListener("reported", (event) => fail((event as CustomEvent).detail)); // index.html
 addEventListener("unhandledrejection", (event) => fail(event.reason));
 
 // play/compile.ts puts a call to this in every loop. The clock starts at the first one and stops when the
