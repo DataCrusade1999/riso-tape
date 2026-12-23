@@ -6,14 +6,14 @@ const toast = (page: Page, kind: string) => page.locator(`.rt-toast[data-kind="$
 const listen = (page: Page) => page.waitForTimeout(3500);
 const times = (said: string[], words: RegExp) => said.filter((phrase) => words.test(phrase)).length;
 
-/** Tab to a button, as a person would. */
+/** Tab to a button, as a person would. A reader can start on the first button, so Tab passes it: then one step back. */
 async function tabTo(page: Page, reader: Reader, name: string) {
-  for (let i = 0; i < 6; i++) {
-    await reader.press("Tab");
+  for (const keys of ["Tab", "Shift+Tab", "Tab", "Tab", "Tab", "Tab"]) {
+    await reader.press(keys);
     await page.waitForTimeout(700);
     if ((await page.evaluate(() => document.activeElement?.textContent)) === name) return;
   }
-  throw new Error(`Tab never reached ${name}`);
+  throw new Error(`Tab never reached ${name}. Said on the way: ${JSON.stringify(reader.heard())}`);
 }
 
 /** F8 to the toasts, then to a button in them. */
@@ -24,8 +24,6 @@ async function reach(page: Page, reader: Reader, name: string) {
 }
 
 async function start(page: Page, reader: Reader, name: string) {
-  // A new Firefox window has the focus in its own bars, further away than tabTo looks.
-  await page.locator("html").click({ position: { x: 2, y: 2 } });
   await tabTo(page, reader, name);
   reader.heard();
   await reader.press("Enter");
