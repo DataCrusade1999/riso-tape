@@ -137,6 +137,10 @@
       padding-block-end: var(--rt-space-8);
     }
 
+    .rt-site-header__secondary > :only-child {
+      flex: 1 1 auto;
+    }
+
     .rt-site-header__secondary > .rt-segmented {
       display: flex;
       flex: 1 1 auto;
@@ -174,17 +178,19 @@
       gap: var(--rt-space-4);
       min-block-size: 0;
       padding-block: var(--rt-space-4) var(--rt-space-8);
+      /* Tab goes the way the rows read, where the browser can (Chrome and Edge 137). Elsewhere the second group comes first. */
+      reading-flow: flex-visual;
+    }
+
+    /* A key hint is no use on a phone, and row one has no room for it. */
+    .rt-site-header[data-phone-links="inline"] .rt-command__hint {
+      display: none;
     }
 
     .rt-site-header[data-phone-links="inline"] .rt-site-header__secondary {
-      flex-wrap: nowrap;
       order: 1;
       gap: var(--rt-space-8);
       padding-block-end: 0;
-    }
-
-    .rt-site-header[data-phone-links="inline"] .rt-site-header__secondary > .rt-segmented {
-      min-inline-size: 0;
     }
 
     .rt-site-header[data-phone-links="inline"] .rt-segmented__label {

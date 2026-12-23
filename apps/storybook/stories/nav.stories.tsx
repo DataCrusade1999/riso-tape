@@ -63,7 +63,12 @@ export const InlineOnPhones = meta.story({
       <SiteHeader
         wordmark="Your Name"
         wordmarkHref="#home"
-        secondaryNav={<SegmentedNav label="Edition" items={[{ label: "Daily", href: "#daily", current: true }, { label: "Weekly", href: "#weekly" }, { label: "Archive", href: "#archive" }]} />}
+        secondaryNav={
+          <>
+            <SegmentedNav label="Edition" items={[{ label: "Daily", href: "#daily", current: true }, { label: "Weekly", href: "#weekly" }, { label: "Archive", href: "#archive" }]} />
+            <Button aria-label="Print">P</Button>
+          </>
+        }
         items={[{ label: "Writing", href: "#writing" }, { label: "About", href: "#about" }, { label: "Source", href: "https://example.com", external: true, hideOnPhone: true }]}
         phoneLinks="inline"
       />

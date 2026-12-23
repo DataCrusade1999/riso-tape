@@ -74,9 +74,21 @@ for (const width of [320, 390]) {
       expect(box.height).toBeGreaterThanOrEqual(48);
       expect(box.y).toBeLessThan(wordmark.y + wordmark.height);
     }
+    const row = (await page.locator(".rt-segmented__row").boundingBox())!;
+    const button = (await page.getByRole("button", { name: "Print" }).boundingBox())!;
+    expect(button.x).toBeGreaterThanOrEqual(row.x + row.width);
     for (const tab of await page.getByRole("navigation", { name: "Edition" }).getByRole("link").all()) {
-      expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+      const box = (await tab.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      expect(box.x + box.width).toBeLessThanOrEqual(row.x + row.width);
       expect(await tab.evaluate((a) => a.scrollWidth <= a.clientWidth), `${await tab.innerText()} is not clipped`).toBe(true);
     }
+    // The rows are read in the order they are seen.
+    const order: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      await page.keyboard.press("Tab");
+      order.push(await page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent ?? ""));
+    }
+    expect(order).toEqual(["Your Name", "Writing", "About", "Daily", "Weekly", "Archive", "Print"]);
   });
 }
