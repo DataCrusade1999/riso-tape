@@ -138,7 +138,7 @@ Overprint also has a dark form, `data-theme="dark"`: paper and sky words on a de
 
 Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion, the data charts, the research table and the Indian-script faces have shipped.
 
-Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on a night lilac page. Like Overprint's, it is on only where you ask for it.
+Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on banknote emerald. Like Overprint's, it is on only where you ask for it.
 
 ```html
 <html lang="en" data-theme="bands" data-scheme="dark">

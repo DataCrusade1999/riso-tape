@@ -74,6 +74,8 @@ Gazette's page is spearmint, and banknote emerald in the dark. `data-rt-page` on
 
 The names are `lilac`, `citron`, `blueprint-aqua`, `tangerine`, `orchid-stamp`, `peony` and `pistachio` (`DESIGN.md` 14.2). `data-rt-night` picks the dark page by itself, and wins where both are set. `data-rt-page="lilac"` is Gazette as it was before the page changed (lilac, and night lilac in the dark).
 
+A dark section inside a light page takes the attribute too, as it does `data-rt-night`: the names count on the element that has the theme, not on what is around it.
+
 ### Following the device
 
 To follow the device, put this in `<head>`, before the styles, so the page does not flash. For Overprint:

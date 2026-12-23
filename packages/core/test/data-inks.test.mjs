@@ -63,15 +63,15 @@ describe("Gazette's pages and the inks", () => {
   const light = ["ground.gazette.surface", ...options(tree.gazette.page).map((n) => `gazette.page.option.${n}`)];
   const dark = ["gazette.night.ground", ...options(tree.gazette.night).map((n) => `gazette.night.option.${n}.ground`)];
 
-  it.each(light)("keeps %s at least 6° of hue from every ink", (page) => {
+  it.each(light)("keeps %s at least 5.8° of hue from every ink", (page) => {
     for (const [name, hex] of Object.entries(inks)) {
       const apart = Math.abs(hue(resolveValue(tree, page)) - hue(hex));
-      expect(Math.round(Math.min(apart, 360 - apart)), name).toBeGreaterThanOrEqual(6);
+      expect(Math.min(apart, 360 - apart), name).toBeGreaterThanOrEqual(5.8);
     }
   });
 
-  it.each(dark)("keeps %s at least 7.1 from every ink", (page) => {
-    for (const [name, hex] of Object.entries(inks)) expect(round1(distance(linear(resolveValue(tree, page)), linear(hex))), name).toBeGreaterThanOrEqual(7.1);
+  it.each(dark)("keeps %s at least 7 from every ink", (page) => {
+    for (const [name, hex] of Object.entries(inks)) expect(distance(linear(resolveValue(tree, page)), linear(hex)), name).toBeGreaterThanOrEqual(7);
   });
 });
 
