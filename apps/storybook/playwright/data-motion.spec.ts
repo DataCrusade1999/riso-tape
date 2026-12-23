@@ -46,3 +46,10 @@ test("foundations-data-motion--gazette: the data-reduce-motion switch turns it o
   await openStory(page, "foundations-data-motion--gazette", { width: 1280, globals: "motion:reduce" });
   for (const m of await motion(page)) expect(m, m.kind!).toMatchObject({ animation: "none", transition: "0s" });
 });
+
+test("foundations-data-motion--gazette: a chart the reader never scrolled to still prints", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  await openStory(page, "foundations-data-motion--gazette", { width: 1280 });
+  await page.getByTestId("chart").evaluate((e) => e.setAttribute("data-rt-build", "wait"));
+  for (const m of await motion(page)) expect(m, m.kind!).toMatchObject({ animation: "none", transition: "0s" });
+});

@@ -10,10 +10,14 @@ import { parties, SEATS } from "./made-up-results";
 const REAL = /\b(BJP|INC|Congress|AAP|TMC|DMK|AIADMK|SP|BSP|CPI|CPM|JDU|RJD|NCP|Shiv Sena|Bharatiya|Trinamool|Janata|Samajwadi|India|Democrats?|Republicans?|Labour|Conservatives?)\b/i;
 
 describe("GazetteResults", () => {
-  it("names every party in the legend and in the table, each beside its swatch", () => {
+  it("draws the declared seats against a majority, and names every party in the bar and in the table", () => {
     render(<GazetteResults />);
-    const legend = within(screen.getByRole("list", { name: "Parties" })).getAllByRole("listitem");
-    expect(legend.map((item) => item.textContent)).toEqual(parties.map((p) => p.name));
+    const bar = screen.getByRole("group", { name: "Seats declared so far: 60 seats" });
+    expect(bar).toBeVisible();
+    const key = bar.closest("figure")!;
+    for (const party of parties) expect(within(key).getAllByText(party.name).length).toBeGreaterThan(0);
+    expect(key).toHaveTextContent("Majority, 31");
+    expect(key).toHaveTextContent("Still counting");
     const table = screen.getByRole("table", { name: "Seats by party" });
     for (const party of parties) {
       const head = within(table).getByRole("rowheader", { name: party.name });

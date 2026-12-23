@@ -25,6 +25,12 @@ export function useScene3D() {
   }, [])
 
   const enabled = allowed && !failed && desktop
+  // A new canvas starts blank, so its slots have to draw again before they cover the flat version.
+  const [wasEnabled, setWasEnabled] = useState(enabled)
+  if (wasEnabled !== enabled) {
+    setWasEnabled(enabled)
+    if (!enabled) setDrawn(new Set())
+  }
   const onReady = useCallback((slot: string) => setDrawn((d) => new Set(d).add(slot)), [])
   const onFail = useCallback(() => setFailed(true), [])
   return { enabled, reduced, ready: (slot: string) => enabled && drawn.has(slot), onReady, onFail }

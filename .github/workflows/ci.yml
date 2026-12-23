@@ -106,11 +106,11 @@ jobs:
           git fetch --no-tags --depth=1 origin "$BASE"
           # Diff first, so a failed diff fails the step instead of reading as "no match".
           CHANGED=$(git diff --name-only "$BASE" HEAD)
-          if printf '%s\n' "$CHANGED" | grep -qE '^(packages/core/src/react/|packages/core/scripts/|apps/storybook/|tokens/|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
+          if printf '%s\n' "$CHANGED" | grep -qE '^(packages/core/src/(react|three)/|packages/core/scripts/|apps/storybook/|tokens/|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "No component, Storybook or token change: story checks skipped."
+            echo "No component, 3D, Storybook or token change: story checks skipped."
           fi
       - name: Cache Playwright browsers
         if: steps.e2e.outputs.run == 'true'

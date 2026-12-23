@@ -3,7 +3,7 @@ import {
   DataTable,
   Footer,
   Grid,
-  GridItem,
+  GridItem, Legend,
   Measure,
   Page,
   Panel,
@@ -92,7 +92,11 @@ export default function Gazette() {
                   columns={[
                     { id: 'region', header: 'Region', cell: (r) => r.label },
                     { id: 'seats', header: 'Seats', numeric: true, cell: (r) => r.seats },
-                    { id: 'most', header: 'Most seats', cell: (r) => <Name group={r.segments[0]} /> },
+                    {
+                      id: 'groups',
+                      header: 'By group',
+                      cell: (r) => <Legend aria-label={`${r.label} by group`} items={r.segments.map((g) => ({ ...g, label: `${g.label} ${g.value}` }))} />,
+                    },
                   ]}
                 />
               </GridItem>

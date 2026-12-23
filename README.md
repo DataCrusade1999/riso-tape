@@ -39,16 +39,16 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 <tr><td><b>Colour</b></td><td>Blue and fluorescent pink ink</td><td>Teal, gold, coral, magenta and Nile blue bands</td><td>Carbon and press blue; eight inks for data only</td></tr>
 <tr><td><b>Avoid for</b></td><td>Loud marketing moments</td><td>Pages read for hours, dense dashboards, print</td><td>Long prose and marketing</td></tr>
 <tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code></td></tr>
-<tr><td><b>Status</b></td><td>Shipped</td><td>Shipped</td><td>Colours, grounds and data inks shipped; charts being built (<a href="https://github.com/DataCrusade1999/riso-tape/issues/257">#257</a>)</td></tr>
+<tr><td><b>Status</b></td><td>Shipped</td><td>Shipped</td><td>Shipped</td></tr>
 </table>
 
 **One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks are shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
 
-The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. Overprint and Bands ship today; Gazette's colours, grounds and data inks ship, and its charts are being built.
+The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. All three ship today, each with a dark form.
 
 ## Use it today
 
-The tokens ship now: **957 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **958 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
@@ -240,7 +240,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
 | Dark forms of all three themes: tokens, grounds and component styles | Built, in the next release |
 | Bands, the second theme: tokens, grounds and component styles | Shipped; the last items are tracked in [#191](https://github.com/DataCrusade1999/riso-tape/issues/191) |
-| Gazette, the third theme: chrome, shared data inks, data components and motion | Chrome, data inks, grounds and motion shipped; data components being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)) |
+| Gazette, the third theme: chrome, shared data inks, data components and motion | Shipped |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing

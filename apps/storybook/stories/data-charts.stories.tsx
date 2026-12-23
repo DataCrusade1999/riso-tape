@@ -218,7 +218,7 @@ export const LongNumbers = meta.story({
       <CompareBar title="Votes, two elections" unit="votes" beforeLabel="2011" afterLabel="2016" rows={[{ ...KITES, before: 12_400_000, after: 6_200_000 }, { ...HERONS, before: 3_100_000, after: 9_300_000 }]} />
       <DeltaBar title="Votes gained or lost" unit="votes" rows={[{ ...KITES, value: 12_400_000 }, { ...HERONS, value: 6_200_000 }, { ...LARKS, value: -9_300_000 }]} />
       <div style={{ inlineSize: 320, maxInlineSize: "100%" }}>
-        <DeltaBar title="Money, in a narrow card" unit="rupees" formatValue={(n) => `Rs ${n.toLocaleString("en-IN")}`} rows={[{ ...KITES, value: 12_40_00_000 }, { ...HERONS, value: 6_20_00_000 }, { ...LARKS, value: -9_30_00_000 }]} />
+        <DeltaBar title="Money, in a narrow card" unit="rupees" formatValue={(n) => `Rs ${n.toLocaleString("en-IN")}`} rows={[{ ...KITES, value: 12_40_00_000 }, { ...HERONS, value: 6_20_00_000 }, { ...LARKS, value: -9_30_00_000 }, { ...OTTERS, value: 9_00_000 }]} />
       </div>
     </Board>
   ),

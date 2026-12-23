@@ -75,6 +75,14 @@
     animation: none;
     transition: none;
   }
+
+  /* On paper nothing scrolls into view, so a waiting chart prints in full. */
+  @media print {
+    [data-rt-build] [data-rt-motion] {
+      animation: none;
+      transition: none;
+    }
+  }
 }
 
 @keyframes rt-data-grow-x {

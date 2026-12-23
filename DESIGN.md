@@ -187,7 +187,7 @@ Bricolage Grotesque is the text and UI face on every page. Mono is the system st
 
 Axes: Bricolage `opsz 12..96, wdth 75..100, wght 400..800`. Sixtyfour static readout `BLED 20, SCAN 0`; animated identity `BLED 50 + 50 sin(t/9)`, `SCAN 30 + 40 sin(t/14)` in 120ms steps, desktop only. Climate Crisis `YEAR` 1979 (solid) to 2050 (melted, decorative). Tilt Warp `XROT -18, YROT 12`, or 0, 0 for the plain cut. Grenze Gotisch weight 800, line height 0.95 (B6).
 
-Display faces by role (the "mixed" decision). The face follows the use case. Minimums for Grenze Gotisch, Jacquard 24, Rubik Distressed and Sixtyfour come from B7 and B6. The others are proposed and sit above the smallest size drawn on a board:
+Display faces by role (the "mixed" decision). The face follows the use case. Minimums for Grenze Gotisch, Jacquard 24, Rubik Distressed and Sixtyfour come from B7 and B6; the others from board B31 (owner, 2026-12-23, #104). Each is a token, `display.face.<face>`:
 
 | Context | Face | Minimum |
 |---|---|---|
@@ -197,10 +197,10 @@ Display faces by role (the "mixed" decision). The face follows the use case. Min
 | Pixel textures: 3D labels, canvas textures, dither-heavy hero | Jacquard 24 | 48px, ghost only from 64px |
 | Archive, changelog, release-note titles | Rubik Distressed | 40px |
 | Tool voice: audio tools, playful pages | Tilt Warp | 40px |
-| 3D extruded titles | Tilt Prism | 40px |
+| 3D extruded titles | Tilt Prism | 56px |
 | Friendly success, onboarding, empty state | Danfo | 44px |
 | Wayfinding signs, "You are here" | Bungee Shade | 40px |
-| 404, offline, stale, error splash | Climate Crisis at YEAR 2050 | 40px |
+| 404, offline, stale, error splash | Climate Crisis at YEAR 2050 | 56px; the solid 1979 cut 40px |
 | Burst stamp ("New"), decorative | Kablammo | 56px |
 | Seasonal opt-in theme only | Rubik Wet Paint | 56px |
 
@@ -211,7 +211,7 @@ Rules for display faces:
 3. One display face per page, plus Sixtyfour when the page has readouts. A third face is a defect. The one exception is a type specimen in the docs (`site/type/`), which shows every face so people can choose.
 4. The real text is in the DOM in the display face. The ghost is `aria-hidden`.
 5. Sentences in a display face are titles of at most 6 words.
-6. Wet Paint, Kablammo and Climate Crisis 2050 always have a plain readable alternative beside them, and are off on the phone tier (Climate Crisis may appear at YEAR 1979 only). B7 rule 1 sets 40px as the floor for every display face except the Sixtyfour readout, which is why Climate Crisis is 40 and not the 24 to 28px of the B6 previews.
+6. Wet Paint, Kablammo and Climate Crisis 2050 always have a plain readable alternative beside them, and are off on the phone tier (Climate Crisis may appear at YEAR 1979 only). B7 rule 1 sets 40px as the floor for every display face except the Sixtyfour readout, which is why the solid Climate Crisis is 40 and not the 24 to 28px of the B6 previews. The melted cut and Tilt Prism are drawn in hairlines that break up below 56px (B31).
 7. Moving type (Sixtyfour scan and bleed) stops under reduced motion and shows one frozen frame. It is static on the phone tier.
 8. Load only the axes and faces in use, self-hosted, `font-display: swap`. Check glyph coverage for every string (name letters, digits, colon, percent sign) before shipping a face.
 
@@ -736,7 +736,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 957 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 958 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -801,6 +801,9 @@ Decided 2026-12-23 (owner):
 1. Dots on 3D objects are 2px (board B30, #275); 6px is an opt-in (4.1).
 2. The hemicycle sways 6° and follows the pointer up to 6°, and the region towers rise in 600ms (14.7, #271).
 3. A board gets a twin in another theme only when the component ships there and looks different (#280).
+4. Tilt Prism and the melted Climate Crisis start at 56px; the other display-face minimums are confirmed (board B31, #104).
+5. The Bands twins of B3, B4, B9b, B9c, B14 and B15 are not picked and will not be redrawn (#206).
+6. Gazette's boards G1 and G5 to G9 are in the public copy as they are, with the real 2024 election results they were drawn on (#274). Not everything on them is a result: G8's sample candidate and G9's live feed are made up, and G8's Varanasi winners before 2024 are from memory. Stories, the site and the playground keep made-up data.
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
@@ -834,7 +837,7 @@ Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good w
 22. Misregistration in the 3D pass: 2px in screen space; the 2D cassette label keeps 4px 3px at 520px wide.
 23. DTCG value forms. **Settled (#117, 2026-12-09):** colours, dimensions and durations use the 2025.10 object forms (`{ "colorSpace": "srgb", "components": [...], "hex": "#..." }`, `{ "value": 16, "unit": "px" }`); the build reads them through `cssValue` in `tokens-lib.mjs` and emits the same CSS, Tailwind theme and JS as before.
 24. Pause, Resume and Copy hostname keep the Deep variant until B5L is redrawn.
-25. Display minimums: Shrikhand 40, Tilt Warp 40, Tilt Prism 40, Danfo 44, Bungee Shade 40, Climate Crisis 40, Kablammo 56, Wet Paint 56. Each is still to be confirmed against a board per face (#104).
+25. Display minimums: Shrikhand 40, Tilt Warp 40, Tilt Prism 56, Danfo 44, Bungee Shade 40, Climate Crisis 40 solid and 56 melted, Kablammo 56, Wet Paint 56. **Confirmed (#104, 2026-12-23, board B31)**, which raised Tilt Prism and the melted cut from 40.
 26. The Bands roles no board set stand: secondary text Nile, confirm shadow teal, selected row blush (13.1).
 27. Loud grounds (B13) stay an experiment, not part of the system (2.12).
 
@@ -861,7 +864,7 @@ Nothing in this section is open any more. Questions that still need the owner ha
 | 3D package | same package or separate | Same package since 2026-12-10: the `./three` and `./three/support` exports, three as an optional peer dependency (was separate, `@datacrusade1999/riso-tape-3d`) |
 | Section gap | 56, 40, 64 | 56 desktop up to 1439px, 64 from 1440, 72 from 1680 (proposed), 40 mobile |
 | Sixtyfour minimum | 18 on the board | 20 static, 40 animated |
-| Display face floor | B7 rule 1 says 40px; B6 previews draw Climate Crisis and Sixtyfour at 24 to 36px | 40px, except the Sixtyfour readout at 20px |
+| Display face floor | B7 rule 1 says 40px; B6 previews draw Climate Crisis and Sixtyfour at 24 to 36px | 40px, except the Sixtyfour readout at 20px; some faces start higher (2.6) |
 | Primary button | B4 navy fill with blue shadow; B5L deep fill with navy shadow | B4 is Primary; B5L's fill is kept as the Deep variant until the board is redrawn |
 | Chart role | B5L `role="img"`; keyboard navigation needs a focusable group | `role="group"` with a summary label and an accessible table |
 | Status badge size | B4 chip 14px; B5L status chip 18px | Chip 14px for tags, badge 18px for status |
@@ -1004,7 +1007,7 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 
 Gazette is riso-tape's third theme, for data-heavy pages and research tools: results, tables, maps and the people and places behind them. The chrome stays out of the data's way (one paper stock, one carbon ink, one link colour), and eight data inks carry identity. Overprint stays the better choice for long reading, calm dashboards and print, and Bands for launches and celebration. Gazette is opt-in, like Bands, and a site picks one theme per page.
 
-Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards show real-world data, so they stay on the private canvas and are not copied into `design/canvas/`. Its dark form is 14.10.
+Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds (#262), the shared data inks, ramps and screens (#261), riso-tape's existing components under Gazette with Gazette in Storybook's Theme toolbar (#265), the chart motion (#264), and Legend, Swatch and PatternDefs (#267); the rest is tracked in #257. Its boards G1 and G5 to G9 are in `design/canvas/`, drawn on the real 2024 election results; its experiments stay on the private canvas. Its dark form is 14.10.
 
 ### 14.1 Palette and roles
 
@@ -1022,7 +1025,7 @@ Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds
 | Rani | `#FF6EC4` | The pink end of the split-fountain hero (14.2); grounds only |
 | Aqua | `#5FD3C8` | The aqua end of the split-fountain hero; grounds only |
 
-Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G5 to G9 are drawn on lilac.
+Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G1 and G5 to G9 are drawn on lilac.
 
 Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below has a `gazette:` pair with this ratio, and that the banned rows are not gated):
 
@@ -1155,7 +1158,7 @@ Gazette lets data move, once: when a chart first appears, or when its data chang
 
 `grow`, `fill`, `draw` and `tween` are Gazette's (board G9), the `motion.duration` tokens of those names (#264); the stagger is section 5's `motion.stagger.step`, for at most `stagger.max-items` marks, and the others are section 5's too. Kept as they are: nothing bounces; page and section changes are plain cuts; the live tick (500ms on desktop, 1s on phones) and at most one pulse per 500ms.
 
-Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7).
+Reduced motion: everything lands in its final state at once (final numbers, never zeros), live dots stop pulsing and stay solid, rows batch every 5s without sliding, a change of data set is a plain cut, and 3D gives way to its flat version (14.7). Print does the same, so a chart the reader never scrolled to is still on the page.
 
 How it is built (#264): the server HTML is always the final chart, with every number in it. A chart's root takes an internal hook, `useBuildOnce`, which holds its marks at their start once it mounts off screen (`data-rt-build="wait"`) and plays them the first time it is on screen (`"run"`); a chart already on screen in the server HTML is not built again (`"done"`). Each mark names its motion: `data-rt-motion="grow-x"`, `"grow-y"`, `"fill"` (with `--_at`, 0 to 1, its place in the fill) or `"draw"` (on the box around the lines, which appear from left to right), and `--_order` for the stagger. A change of data moves `flex-grow`, sizes, the inline start and `transform` over `tween`. All of it is in `styles/data-motion.css`, under `:where([data-theme="gazette"])` and `prefers-reduced-motion: no-preference`, and `data-reduce-motion="true"` turns it off: under every other theme, and under reduced motion, nothing moves. A test checks those scopes in the CSS, and the Storybook page "Foundations/Data motion" checks them in Chromium.
 
@@ -1194,7 +1197,7 @@ Every component is drawn with its loading, empty, error and no-data states.
 - **Frame:** a `figure` named by its title, then the chart, a note, and "Show as table", a `Disclosure` in its link look. Loading is a skeleton at the chart's height, an error sits over the last data, and a missing number is said, never drawn as zero.
 - **One tab stop** for ShareBar, TimeSeries and ShapeMap: arrows, Home and End move, Escape closes, Enter picks. Only what the keys reach is announced.
 - **Narrow form**, by the frame's own width (under 400px), not the screen's: ShareBar moves its labels into a key and its sides over the bar, TimeSeries thins its dates and names its lines in the key alone, ShapeMap gives its place to a ranked list.
-- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; a number that needs more goes under its bar.
+- **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; when a number needs more, every row puts its number under its bar.
 - **Not about groups:** `plain` and `plain-2` are the theme's own two chart inks (press blue and graphite in Gazette).
 - **Dark grounds:** every mark and key has a 1px edge in the theme's light ink, because the darkest inks come close to a dark panel.
 - **Geography:** ShapeMap takes SVG paths. It bundles no outlines.

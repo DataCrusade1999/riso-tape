@@ -36,11 +36,16 @@ test("bars keep to one scale beside long numbers", async ({ page }) => {
     const [a, b, c, d] = await widths(".rt-compare__bar");
     for (const [got, share] of [[b!, 0.5], [c!, 0.25], [d!, 0.75]] as const) expect(got / a!).toBeCloseTo(share, 1);
     const deltas = await widths(".rt-delta .rt-ink");
-    for (const [up, half, down] of [deltas.slice(0, 3), deltas.slice(3)]) {
+    for (const [up, half, down] of [deltas.slice(0, 3), [deltas[3], deltas[4], deltas[6]]]) {
       expect(up!).toBeGreaterThan(60);
       expect(half! / up!).toBeCloseTo(0.5, 1);
       expect(down! / up!).toBeCloseTo(0.75, 1);
     }
+    // A row with its number beside the bar keeps to 30px.
+    if (width === 1280) expect(await page.locator(".rt-delta").first().locator("li").evaluateAll((all) => all.map((l) => l.getBoundingClientRect().height))).toEqual([30, 30, 30]);
+    // In the narrow card every number goes under its bar, the shortest one too.
+    const under = await page.locator(".rt-delta").nth(1).locator(".rt-delta__end").evaluateAll((all) => all.map((e) => e.lastElementChild!.getBoundingClientRect().top >= e.firstElementChild!.getBoundingClientRect().bottom));
+    expect(under).toEqual([true, true, true, true]);
     // And no number runs out of its row.
     expect(await page.locator(".rt-compare__line, .rt-delta__end").evaluateAll((all) => all.filter((l) => l.scrollWidth > l.clientWidth).length)).toBe(0);
   }
