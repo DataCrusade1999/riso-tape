@@ -123,6 +123,13 @@
     display: none;
   }
 
+  /* One row has little to spare up to here. The label still names the group. */
+  @media (min-width: 900px) and (max-width: 1279px) {
+    .rt-site-header[data-phone-links="inline"] .rt-segmented__label {
+      display: none;
+    }
+  }
+
   @media (max-width: 899px) {
     .rt-site-header:not([data-phone-links]) .rt-site-header__nav,
     .rt-site-header:not([data-phone-links="inline"]) .rt-site-header__search,
@@ -200,7 +207,8 @@
     .rt-site-header[data-phone-links="inline"] .rt-segmented__segment {
       gap: var(--rt-space-4);
       min-block-size: 48px;
-      padding-inline: var(--rt-space-4);
+      /* The segments stretch over the row, so this counts only at 320px, where three names and a button just fit. */
+      padding-inline: 2px;
     }
 
     .rt-site-header[data-phone-links="inline"] .rt-site-header__list {

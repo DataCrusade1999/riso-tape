@@ -59,13 +59,6 @@
   }
 }
 
-/* The narrowest phones: three names and the Dark button on one row */
-@media (max-width: 359px) {
-  .site-top .rt-site-header .rt-segmented__segment {
-    padding-inline: 2px;
-  }
-}
-
 @media (forced-colors: active) {
   .site-icon[aria-pressed="true"] {
     forced-color-adjust: none;
