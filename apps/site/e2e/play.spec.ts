@@ -182,11 +182,12 @@ async function typeAfter(page: Page, words: string, text: string) {
 }
 
 test("suggests variables, components and props, and imports what it adds", async ({ page, browserName }) => {
+  const kit = page.waitForResponse("**/sandbox/kit.json");
   await page.goto(await linkTo('import { Button } from "@datacrusade1999/riso-tape/react";\n\nconst gap = "";\nexport default () => (\n  <div>\n  </div>\n);\n'));
   const code = page.getByRole("textbox", { name: "example.tsx" });
   const list = page.getByRole("listbox");
   await expect(code).toContainText("Button");
-  await page.waitForResponse("**/sandbox/kit.json").catch(() => {});
+  await (await kit).finished();
 
   await typeAfter(page, "<div>", " <Pan");
   await expect(list.getByRole("option", { name: "Panel" })).toBeVisible();

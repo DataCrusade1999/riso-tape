@@ -256,7 +256,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
             {logs.length === 0 ? (
               <p>What your code logs shows here.</p>
             ) : (
-              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- it scrolls, so a keyboard has to reach it
+              // It scrolls, so a keyboard has to reach it.
               <ol tabIndex={0} aria-label="Console">
                 {logs.map(({ level, text }, i) => (
                   <li key={i}>

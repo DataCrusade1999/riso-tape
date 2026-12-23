@@ -9,7 +9,7 @@ const kit = readKit();
 /** What is suggested at the | in the code. */
 function at(code: string, explicit = false) {
   const pos = code.indexOf("|");
-  const state = EditorState.create({ doc: code.replace("|", ""), extensions: [javascript({ jsx: true, typescript: true })] });
+  const state = EditorState.create({ doc: code.slice(0, pos) + code.slice(pos + 1), extensions: [javascript({ jsx: true, typescript: true })] });
   const result = suggest(new CompletionContext(state, pos, explicit), kit);
   return result && { typed: state.sliceDoc(result.from, pos), labels: result.options.map((o) => o.label), options: result.options };
 }
