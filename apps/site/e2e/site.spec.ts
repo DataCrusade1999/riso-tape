@@ -39,14 +39,18 @@ for (const path of PAGES) {
       await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
     });
 
-    // The server's HTML has to fit a phone by itself: hydration comes later, or never.
-    test("has no sideways scroll at 390px with JavaScript off", async ({ browser }) => {
-      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
-      const page = await context.newPage();
-      await page.goto(path);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-      await context.close();
-    });
+    // 320px is WCAG 1.4.10. The server's HTML has to fit by itself: hydration comes later, or never.
+    for (const width of [320, 390]) {
+      for (const javaScriptEnabled of [true, false]) {
+        test(`has no sideways scroll at ${width}px with JavaScript ${javaScriptEnabled ? "on" : "off"}`, async ({ browser }) => {
+          const context = await browser.newContext({ javaScriptEnabled, viewport: { width, height: 844 } });
+          const page = await context.newPage();
+          await page.goto(path, { waitUntil: "networkidle" });
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+          await context.close();
+        });
+      }
+    }
 
     test("sets the page's own face, ground and margin", async ({ page }) => {
       await page.goto(path);
@@ -132,7 +136,7 @@ for (const { path, region, picture } of SCREENS) {
   }
 }
 
-for (const width of [390, 1120]) {
+for (const width of [320, 390, 1120]) {
   test(`every docs page fits ${width}px, with no errors`, async ({ page, request }) => {
     test.setTimeout(180_000);
     const paths = [...(await (await request.get("/sitemap.xml")).text()).matchAll(/<loc>https:\/\/[^/]+(\/docs\/[^<]*)<\/loc>/g)].map((m) => m[1]!);

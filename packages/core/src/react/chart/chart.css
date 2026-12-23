@@ -258,7 +258,9 @@
       block-size: var(--rt-component-chart-height-mobile);
     }
 
+    /* The least width takes the gutter in, so 24 bars fit a 320px page with its margins (WCAG 1.4.10). */
     .rt-chart__slot {
+      box-sizing: border-box;
       min-inline-size: var(--rt-component-chart-bar-min-width-mobile);
       padding-inline: calc(var(--rt-component-chart-bar-gutter-mobile) / 2);
     }
