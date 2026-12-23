@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 const config = JSON.parse(readFileSync(new URL("../../../vercel.json", import.meta.url), "utf8"));
 const redirects = config.redirects ?? [];
 
-// Vercel path-to-regexp sources; these tests only need literal and :path* forms.
-const matches = (source, path) => new RegExp(`^${source.replace(/:path\*/g, ".*")}$`).test(path);
+// Vercel path-to-regexp sources; these tests only need literal, :path* and :path+ forms.
+const matches = (source, path) => new RegExp(`^${source.replace(/:path[*+]/g, ".*")}$`).test(path);
 const hits = (path) => redirects.filter((r) => matches(r.source, path));
 
 const headers = (path) =>
@@ -42,6 +42,12 @@ describe("vercel.json redirects", () => {
   it.each([
     ["/iframe.html", "/storybook/iframe.html"],
     ["/index.json", "/storybook/index.json"],
+    ["/index.html", "/"],
+    ["/:path+/index.html", "/:path+/"],
+    ["/showcase", "/showcase/"], // their files are named from their own folder
+    ["/storybook", "/storybook/"],
+    ["/showcase/gazette", "/showcase/gazette/"],
+    ["/showcase/gazette.html", "/showcase/gazette/"],
     ["/type/", "/docs/type/"],
     ["/type", "/docs/type/"],
     ["/grounds/", "/docs/themes/#every-background"],
@@ -58,7 +64,7 @@ describe("vercel.json redirects", () => {
     expect(redirects.filter((r) => r.source === "/").every((r) => r.has?.length)).toBe(true);
   });
 
-  it.each(["/showcase/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
+  it.each(["/showcase/", "/showcase/gazette/", "/storybook/", "/sandbox/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
     expect(hits(path)).toEqual([]);
   });
 });

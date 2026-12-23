@@ -1204,7 +1204,7 @@ Two three.js scenes restate the results on desktop (owner, 2026-12-13: both stay
 
 Inks are unlit and flat, never shaded, so one group's ink never drifts toward another's. Every number is also in the HTML beside the scene. The gate, the fallbacks and the budget are section 4.1's, unchanged: phones, no WebGL, reduced motion or a failed gate get a flat SVG of the same data in the same place, server-rendered at the same size, with the 3D cross-fading in over 180ms. Under 4.1 and 10.1 the scenes belong to the consuming app; riso-tape provides `RisoMaterial` and `canRender3D`. G9 draws them in CSS: they show the look, not the build.
 
-Built (#271) in the 3D showcase, `playground/gazette.html`, on made-up data: `UnitGrid` and a bar list are the flat versions, and tables hold every number. An ally is a ring, as in `UnitGrid`. The majority is a flat line laid over the tiers. The sway, the parallax and the rise are as the owner kept them (2026-12-23). `RisoMaterial` takes the data inks as they are.
+Built (#271) in the 3D showcase, `playground/gazette/index.html`, on made-up data: `UnitGrid` and a bar list are the flat versions, and tables hold every number. An ally is a ring, as in `UnitGrid`. The majority is a flat line laid over the tiers. The sway, the parallax and the rise are as the owner kept them (2026-12-23). `RisoMaterial` takes the data inks as they are.
 
 ### 14.8 Components
 

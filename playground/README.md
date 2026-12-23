@@ -3,7 +3,7 @@
 Published at <https://riso-tape.ashutosh-pandey.is-a.dev/showcase/>. Two pages built from the package's public components, the way a consumer would build them, with desktop 3D on top:
 
 - **`index.html`** (Overprint): a cassette hero, a live DNS panel whose reels turn with its numbers, and links to the guide and the code. Visual source: boards B6 and B5L. The panel follows `DESIGN.md` 3.14 to 3.16.
-- **`gazette.html`** (Gazette): election results drawn flat and in 3D, a hemicycle and region towers (`DESIGN.md` 14.7). Every name and number is made up.
+- **`gazette/index.html`** (Gazette): election results drawn flat and in 3D, a hemicycle and region towers (`DESIGN.md` 14.7). Every name and number is made up.
 
 Layout follows `DESIGN.md` 2.10. `src/styles.css` holds layout only: anything that looks like a component belongs in the package.
 
@@ -14,7 +14,7 @@ The playground imports the package's build, so build that first, from the repo r
 ```
 npm ci && npm run build -w packages/core
 cd playground && npm ci
-npm run dev        # http://localhost:5173 and http://localhost:5173/gazette.html
+npm run dev        # http://localhost:5173 and http://localhost:5173/gazette/
 npm run build      # tsc + vite build, prints the chunk sizes
 npm run lint       # oxlint
 npm run preview    # serves the build on http://localhost:4173
@@ -52,7 +52,7 @@ Reduced motion turned on after 3D has loaded leaves one still frame, redrawn onl
 
 ## Measured size (`npm run build`, 2026-12-23, gzip)
 
-| | `index.html` | `gazette.html` |
+| | `index.html` | `gazette/index.html` |
 | --- | --- | --- |
 | JavaScript before any 3D (React, the package, the page) | 122.8 kB | 114.4 kB |
 | Lazy 3D code (three, R3F, drei's `View`, the scene) | 198.4 kB | 197.3 kB |
