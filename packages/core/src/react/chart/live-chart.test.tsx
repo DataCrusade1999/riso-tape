@@ -1,4 +1,6 @@
 // LiveChart (plan 3.15, batch 9).
+import { cloneElement } from "react";
+import { renderToString } from "react-dom/server";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -135,6 +137,52 @@ describe("LiveChart", () => {
     await expectNoA11yViolations(container);
     await userEvent.click(screen.getByRole("radio", { name: "Chart" }));
     expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  test("a switch on Table still says that the chart failed or paused (#398)", async () => {
+    const onRetry = vi.fn();
+    const chart = <LiveChart {...base} points={pts([10, 20])} tableControl="switch" onRetry={onRetry} />;
+    const { container, rerender } = render(chart);
+    await userEvent.click(screen.getByRole("radio", { name: "Table" }));
+    rerender(cloneElement(chart, { status: "error" }));
+    expect(screen.getByRole("alert")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+    rerender(cloneElement(chart, { status: "paused", pausedSince: "12:04" }));
+    expect(container.querySelector(".rt-chart__readout")?.textContent).toBe("Paused since 12:04");
+    expect(screen.getByRole("table")).toBeTruthy();
+  });
+
+  test("an open table stays open when the chart loads again (#398)", async () => {
+    const chart = <LiveChart {...base} points={pts([10, 20])} />;
+    const { container, rerender } = render(chart);
+    const details = () => container.querySelector("details")!;
+    const toggle = (open: boolean) => {
+      details().open = open;
+      fireEvent(details(), new Event("toggle"));
+    };
+    toggle(true);
+    expect(screen.getByRole("table")).toBeTruthy();
+    rerender(cloneElement(chart, { status: "loading" }));
+    rerender(chart);
+    expect(details().open).toBe(true);
+    expect(screen.getByRole("table")).toBeTruthy();
+    toggle(false);
+    expect(container.querySelector("table")).toBeNull();
+  });
+
+  test("a table opened before React started has its rows (#398)", async () => {
+    const chart = <LiveChart {...base} points={pts([10, 20])} />;
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(chart);
+    document.body.append(container);
+    container.querySelector("details")!.open = true;
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { unmount } = render(chart, { container, hydrate: true });
+    spy.mockRestore();
+    expect(container.querySelector("table")).toBeTruthy();
+    unmount();
+    container.remove();
   });
 
   test("hover opens the tooltip, in the theme of the chart's section", async () => {

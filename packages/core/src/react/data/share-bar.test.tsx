@@ -27,6 +27,8 @@ describe("ShareBar", () => {
     expect(container.querySelector(".rt-share")).toBeNull();
     fireEvent.click(screen.getByRole("radio", { name: "Bar" }));
     expect(container.querySelector(".rt-share")).toBeInTheDocument();
+    // It has built once, so it comes back whole.
+    expect(container.querySelector(".rt-data")).toHaveAttribute("data-rt-build", "done");
   });
 
   test("arrows read each block, and Escape lets go", () => {

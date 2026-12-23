@@ -1,5 +1,5 @@
 "use client";
-import type { JSX, ReactNode } from "react";
+import { type JSX, type ReactNode, useEffect, useRef } from "react";
 import { SegmentedControl } from "../control/segmented-control";
 import { Disclosure } from "../disclosure/disclosure";
 
@@ -28,9 +28,15 @@ export function ChartTable({
   onOpenChange,
   children,
 }: ChartTableProps & { open: boolean; onOpenChange: (open: boolean) => void; children: ReactNode }): JSX.Element {
+  const ref = useRef<HTMLDetailsElement>(null);
+  // Opened before React started: its toggle came too early to be heard.
+  useEffect(() => {
+    if (ref.current?.open) onOpenChange(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on mount
+  }, []);
   if (tableControl !== "switch")
     return (
-      <Disclosure look={tableControl} summary={tableLabel} onToggle={(e) => onOpenChange(e.currentTarget.open)}>
+      <Disclosure ref={ref} open={open} look={tableControl} summary={tableLabel} onToggle={(e) => onOpenChange(e.currentTarget.open)}>
         {children}
       </Disclosure>
     );

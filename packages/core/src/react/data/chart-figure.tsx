@@ -85,10 +85,16 @@ export function ChartFigure<T>({
   const build = useBuildOnce<HTMLElement>();
   const titleId = useId();
   const [open, setOpen] = useState(false);
+  // A chart that comes back from its table is not new, so it doesn't build again.
+  const [switched, setSwitched] = useState(false);
+  const show = (next: boolean) => {
+    setOpen(next);
+    if (tableControl === "switch") setSwitched(true);
+  };
   const drawn = hasData && (status === "ready" || status === "error");
   const table = <DataTable caption={title} captionHidden stack={false} columns={columns} rows={rows} getRowId={getRowId} />;
   return (
-    <figure {...build} aria-labelledby={titleId} className={cx("rt-data", className)} aria-busy={status === "loading" || undefined}>
+    <figure {...build} data-rt-build={switched ? "done" : build["data-rt-build"]} aria-labelledby={titleId} className={cx("rt-data", className)} aria-busy={status === "loading" || undefined}>
       <figcaption id={titleId} className="rt-data__title">{title}</figcaption>
       {status === "error" ? (
         <div className="rt-data__error" role="alert">
@@ -108,7 +114,7 @@ export function ChartFigure<T>({
       {drawn ? (tableControl === "switch" && open ? table : children) : null}
       {note ? <div className="rt-data__note">{note}</div> : null}
       {drawn ? (
-        <ChartTable {...{ tableControl, tableLabel, chartLabel, viewLabel }} open={open} onOpenChange={setOpen}>
+        <ChartTable {...{ tableControl, tableLabel, chartLabel, viewLabel }} open={open} onOpenChange={show}>
           {table}
         </ChartTable>
       ) : null}

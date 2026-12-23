@@ -394,7 +394,7 @@ Shared rules:
 | Command bar, command sheet | `Dialog` plus `cmdk` | |
 | Navigation | none | "More" opens a `Dialog` sheet |
 | Table | none | Native table |
-| Live chart | `Tooltip`, `Collapsible` | |
+| Live chart | `Tooltip`; its table is `Disclosure`, or `SegmentedControl` on a switch | |
 | Live log | `Toggle` | |
 | Counter, heartbeat, page states, skeleton | none | |
 | Loading bar | `Progress` | Indeterminate |

@@ -184,6 +184,23 @@ export function LiveChart({
           ? `${newestLabel}: ${describe(newest)}`
           : "";
 
+  const failure =
+    status === "error" ? (
+      <div className="rt-chart__error" role="alert">
+        <p className="rt-chart__error-message">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M8 1 15 14H1z" fill="currentColor" />
+          </svg>
+          {errorLabel}
+        </p>
+        {onRetry ? (
+          <Button variant="primary" onClick={onRetry}>
+            {retryLabel}
+          </Button>
+        ) : null}
+      </div>
+    ) : null;
+
   let plot: JSX.Element;
   if (status === "loading") {
     plot = (
@@ -237,21 +254,7 @@ export function LiveChart({
             ))}
           </span>
         </div>
-        {status === "error" ? (
-          <div className="rt-chart__error" role="alert">
-            <p className="rt-chart__error-message">
-              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M8 1 15 14H1z" fill="currentColor" />
-              </svg>
-              {errorLabel}
-            </p>
-            {onRetry ? (
-              <Button variant="primary" onClick={onRetry}>
-                {retryLabel}
-              </Button>
-            ) : null}
-          </div>
-        ) : null}
+        {failure}
       </div>
     );
   }
@@ -296,21 +299,22 @@ export function LiveChart({
           </span>
         </figcaption>
         {tableControl === "switch" && table ? (
-          table
+          <div className="rt-chart__table">
+            {failure}
+            {table}
+          </div>
         ) : (
-          <>
-            <div className="rt-chart__frame">
-              {plot}
-              <div className="rt-chart__axis" aria-hidden="true">
-                <span>{olderLabel}</span>
-                <span>{newestLabel}</span>
-              </div>
+          <div className="rt-chart__frame">
+            {plot}
+            <div className="rt-chart__axis" aria-hidden="true">
+              <span>{olderLabel}</span>
+              <span>{newestLabel}</span>
             </div>
-            <p id={readoutId} className="rt-chart__readout" aria-live="off">
-              {readout}
-            </p>
-          </>
+          </div>
         )}
+        <p id={readoutId} className="rt-chart__readout" aria-live="off">
+          {readout}
+        </p>
         {/* The readout stays quiet as reports stream in; only the bar the keys move to is announced. */}
         <span className="rt-visually-hidden" aria-live="polite">
           {activeIndex !== null && focus ? describe(focus) : ""}
