@@ -16,6 +16,7 @@ import { DocsPage } from "./docs-page";
 import { EXAMPLES } from "./examples";
 import { Changelog, GUIDES } from "./guides";
 import { PAGES } from "./pages";
+import { FACES } from "./type";
 
 const here = import.meta.dirname;
 
@@ -103,6 +104,10 @@ describe("a guide", () => {
   it("prints the contrast the spec has", () => {
     expect(contrast("#1d2340", "#f1f2ee")).toBeCloseTo(13.66, 1);
     expect(contrast("#00558a", "#f1f2ee")).toBeCloseTo(7, 1);
+  });
+
+  it("shows every display face, at its least size or more (#389)", () => {
+    expect(new Set([...FACES.map((f) => f.least), "sixtyfour"])).toEqual(new Set(Object.keys(tokens["display-face"])));
   });
 
   describe("the backgrounds (#378)", () => {

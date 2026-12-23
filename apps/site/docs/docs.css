@@ -504,3 +504,40 @@
     outline: 3px solid Highlight;
   }
 }
+
+/* Every display face, each at its own size */
+.docs-faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--rt-space-32) var(--rt-space-24);
+  margin: var(--rt-space-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-faces > li {
+  padding-block-start: var(--rt-space-16);
+  border-block-start: var(--rt-border-width-thin) dotted var(--rt-color-border-rule);
+}
+
+.docs-faces h3 {
+  margin-block-start: var(--rt-space-16);
+}
+
+.docs-faces p {
+  margin: var(--rt-space-4) 0 0;
+}
+
+.docs-faces__plain {
+  font-weight: 700;
+}
+
+.docs-readout {
+  margin: var(--rt-space-24) 0 0;
+}
+
+@media (max-width: 600px) {
+  .docs-faces__words[data-hard] {
+    display: none;
+  }
+}

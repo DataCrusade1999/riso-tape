@@ -5,7 +5,7 @@
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/play/"><b>Code editor</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/storybook/"><b>Storybook</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><b>Live playground</b></a> ·
-  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><b>Type specimen</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/type/"><b>Type specimen</b></a> ·
   <a href="DESIGN.md"><b>The spec</b></a>
 </p>
 
@@ -219,7 +219,7 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.
 
-<a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><img src="docs/readme/type.png" alt="Type specimen: display faces such as Sixtyfour, Shrikhand, Tilt Warp, Tilt Prism, Danfo and Bungee Shade, each printed in blue over a misregistered pink ghost" width="100%"></a>
+<a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/type/"><img src="docs/readme/type.png" alt="Type specimen: display faces such as Sixtyfour, Shrikhand, Tilt Warp, Tilt Prism, Danfo and Bungee Shade, each printed in blue over a misregistered pink ghost" width="100%"></a>
 
 **Alive, but cheap.** On desktop, one shared WebGL canvas renders the print look in a shader: Bayer dither, multiply overprint and misregistration, with no post-processing pass. Phones and touch devices never download it and get static SVG fallbacks.
 
