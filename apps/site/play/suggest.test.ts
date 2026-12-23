@@ -22,7 +22,7 @@ describe("the package's facts", () => {
     // Through Omit, extends, a union and a memo component.
     expect(kit.components.LiveStatusBadge!.props.map((p) => p.name)).toEqual(expect.arrayContaining(["status", "announce"]));
     expect(kit.components.Button!.props.map((p) => p.name)).toEqual(expect.arrayContaining(["asChild", "loading"]));
-    expect(kit.components.ChartBar ?? kit.components.Panel).toBeDefined();
+    expect(kit.components.CommandBarButton!.props.map((p) => p.name)).toEqual(expect.arrayContaining(["hint", "loading"]));
   });
 
   it("explains without pointing at the repo's own documents", () => {
@@ -79,6 +79,8 @@ describe("importOf", () => {
     expect(added(`import {\n  Button,\n} ${from}`)).toBe(`import {\n  Button, Panel\n} ${from}`);
     expect(added(`import {} ${from}`)).toBe(`import { Panel } ${from}`);
     expect(added(`import { Button, Panel } ${from}`)).toBeNull();
+    expect(added(`import {\n  Button, // Panel\n} ${from}`)).toBe(`import {\n  Button, Panel // Panel\n} ${from}`);
+    expect(added(`// import { Panel } ${from}\nconst a = 1;`)).toBe(`import { Panel } ${from}\n// import { Panel } ${from}\nconst a = 1;`);
     expect(added("const a = 1;")).toBe(`import { Panel } ${from}\nconst a = 1;`);
   });
 });

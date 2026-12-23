@@ -60,7 +60,7 @@ describe("Toast", () => {
     const { api } = setup();
     const region = (kind: string) => document.querySelector(`.rt-visually-hidden[aria-live="${kind}"]`);
     const [polite, assertive] = [region("polite"), region("assertive")];
-    const spoken = () => Array.from(document.querySelectorAll(":not([hidden]) > [aria-live]"), (el) => el.textContent?.trim()).filter(Boolean);
+    const spoken = () => Array.from(document.querySelectorAll(":not([hidden]) > [aria-live] > *"), (el) => el.textContent);
 
     act(() => void api().working({ title: "Saving the loop", id: "a" }));
     await advance(100);
@@ -73,9 +73,9 @@ describe("Toast", () => {
       api().done("a", { title: "Done." });
     });
     await advance(100);
-    expect(polite?.textContent?.trim()).toBe("Loop saved. Done.");
-    expect(assertive?.textContent?.trim()).toBe("Couldn't save the tape. It is full.");
-    expect(spoken()).toHaveLength(2);
+    // Each is an element of its own, and "Saving the loop", 200ms old, is still there for the reader to say.
+    expect(spoken()).toEqual(["Saving the loop", "Loop saved.", "Done.", "Couldn't save the tape. It is full."]);
+    expect(assertive?.textContent).toBe("Couldn't save the tape. It is full.");
 
     // The words go once they are said, so nobody reading the page finds an old message at its end.
     await advance(1000);
@@ -162,13 +162,13 @@ describe("Toast", () => {
     await user.click(screen.getByRole("button", { name: "Undo" }));
     expect(await screen.findByText("Couldn't undo that.", TITLE)).toBeTruthy();
     expect(onError).toHaveBeenCalledWith(broken);
-    expect(screen.queryByText("Undone.")).toBeNull();
+    expect(screen.queryByText("Undone.", TITLE)).toBeNull();
     // Radix turns pointer events back on in the effect after the new toast mounts.
     await waitFor(() => expect(getComputedStyle(screen.getByRole("region")).pointerEvents).not.toBe("none"));
     await user.click(screen.getByRole("button", { name: "Retry" }));
     expect(run).toHaveBeenCalledTimes(2);
     expect(await screen.findByText("Undone.", TITLE)).toBeTruthy();
-    expect(screen.queryByText("Couldn't undo that.")).toBeNull();
+    expect(screen.queryByText("Couldn't undo that.", TITLE)).toBeNull();
   });
 
   test("Undo runs the inverse, then shows Undone", async () => {

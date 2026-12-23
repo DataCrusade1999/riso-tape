@@ -182,14 +182,21 @@ async function typeAfter(page: Page, words: string, text: string) {
 }
 
 test("suggests variables, components and props, and imports what it adds", async ({ page, browserName }) => {
-  const kit = page.waitForResponse("**/sandbox/kit.json");
+  // The list arrives only after the first word is typed, which has to get suggestions all the same.
+  let send = () => {};
+  const typed = new Promise<void>((resolve) => (send = resolve));
+  await page.route("**/sandbox/kit.json", async (route) => {
+    await typed;
+    await route.continue();
+  });
   await page.goto(await linkTo('import { Button } from "@datacrusade1999/riso-tape/react";\n\nconst gap = "";\nexport default () => (\n  <div>\n  </div>\n);\n'));
   const code = page.getByRole("textbox", { name: "example.tsx" });
   const list = page.getByRole("listbox");
   await expect(code).toContainText("Button");
-  await (await kit).finished();
 
   await typeAfter(page, "<div>", " <Pan");
+  await expect(list).toHaveCount(0);
+  send();
   await expect(list.getByRole("option", { name: "Panel" })).toBeVisible();
   if (browserName === "chromium") expect(await axe(page)).toEqual([]);
   await page.waitForTimeout(100); // it takes no Enter in its first moment, which could be meant for the code

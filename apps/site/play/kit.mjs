@@ -68,7 +68,7 @@ export function readKit(from = import.meta.url) {
     return [];
   }
 
-  /** The props a type holds, through extends, &, | and Omit. A type from React or Radix is left out. */
+  /** The props a type holds, through extends, &, |, Omit and Extract. A type from React or Radix is left out. */
   function propsOf({ node, text }, found = new Map()) {
     if (node.name === "TypeName") {
       const type = types.get(text(node));
@@ -80,7 +80,8 @@ export function readKit(from = import.meta.url) {
         const less = propsOf({ node: of, text });
         for (const key of words({ node: without, text })) less.delete(key);
         for (const [key, prop] of less) if (!found.has(key)) found.set(key, prop);
-      } else if (name) propsOf({ node: name, text }, found);
+      } else if (name && text(name) === "Extract") propsOf({ node: children(args).find((n) => !/^[<>,]$/.test(n.name)), text }, found);
+      else if (name) propsOf({ node: name, text }, found);
     } else if (node.name === "ObjectType") {
       for (const prop of node.getChildren("PropertyType")) {
         const name = text(prop.getChild("PropertyDefinition") ?? prop.firstChild);

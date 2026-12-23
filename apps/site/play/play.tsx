@@ -32,6 +32,14 @@ const FROM_LINK = "#code"; // no example has a slug like this
 const HEIGHT = 520;
 const LEVEL = { log: "", warn: "Warning: ", error: "Error: " };
 
+let kitAsked: Promise<Kit | null> | undefined;
+/** Asks for it once. Without it the editor still works, with no suggestions or tips. */
+const loadKit = () =>
+  (kitAsked ??= fetch("/sandbox/kit.json").then(
+    (answer): Promise<Kit> | null => (answer.ok ? answer.json() : null),
+    () => null,
+  ));
+
 /**
  * The code editor (#354, board W6). The code runs only in a sealed frame (sandbox/), which is thrown
  * away on each run. Code from a link waits for the reader to press Run. Suggestions, tips and the console
@@ -53,12 +61,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
   const frame = useRef<HTMLIFrameElement>(null);
   const started = useRef(0);
 
-  // Without it the editor still works, with no suggestions or tips.
-  useEffect(() => {
-    fetch("/sandbox/kit.json")
-      .then((answer) => (answer.ok ? answer.json() : null))
-      .then(setKit, () => {});
-  }, []);
+  useEffect(() => void loadKit().then(setKit, () => {}), []);
   // Once the typing rests.
   useEffect(() => {
     if (!kit) return;
@@ -197,7 +200,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
             <h2 id="play-file">example.tsx</h2>
             <CopyButton text={code} aria-describedby="play-file" />
           </div>
-          <Editor ref={editor} kit={kit} tips={tips} value={code} onChange={setCode} onRun={() => run(code)} labelledBy="play-file" describedBy="play-keys" />
+          <Editor ref={editor} loadKit={loadKit} tips={tips} value={code} onChange={setCode} onRun={() => run(code)} labelledBy="play-file" describedBy="play-keys" />
           <p className="play-line" id="play-keys">
             Ctrl or Cmd + Enter runs it. Ctrl + Space suggests. Tab leaves the editor; Ctrl or Cmd + ] indents.
           </p>

@@ -9,9 +9,9 @@ const REACT = "@datacrusade1999/riso-tape/react";
 
 /** The edit that imports a name from the package, or null when the code has it already. */
 export function importOf(code: string, name: string): { from: number; insert: string } | null {
-  const found = /import\s*\{([^}]*)\}\s*from\s*["']@datacrusade1999\/riso-tape\/react["']/.exec(code);
+  const found = /^[ \t]*import\s*\{([^}]*)\}\s*from\s*["']@datacrusade1999\/riso-tape\/react["']/m.exec(code);
   if (!found) return { from: 0, insert: `import { ${name} } from "${REACT}";\n` };
-  const names = found[1]!;
+  const names = found[1]!.replace(/\/\*[^]*?\*\/|\/\/.*/g, (comment) => " ".repeat(comment.length));
   if (names.split(",").some((n) => n.trim() === name)) return null;
   const used = names.trimEnd();
   const from = found.index + found[0].indexOf("{") + 1 + used.length;

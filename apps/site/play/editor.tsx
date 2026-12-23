@@ -47,8 +47,8 @@ export interface EditorHandle {
 
 export interface EditorProps {
   ref?: Ref<EditorHandle>;
-  /** For the suggestions; none until it has loaded. */
-  kit: Kit | null;
+  /** For the suggestions, which wait for it: a word typed before it arrives still gets them. */
+  loadKit: () => Promise<Kit | null>;
   tips: Tip[];
   value: string;
   onChange: (value: string) => void;
@@ -66,13 +66,16 @@ function swatch(name: string) {
 }
 
 /** CodeMirror in the kit's inks (play.css). Tab leaves it, so a keyboard is never caught. */
-export function Editor({ ref, kit, tips, value, onChange, onRun, labelledBy, describedBy }: EditorProps) {
+export function Editor({ ref, loadKit, tips, value, onChange, onRun, labelledBy, describedBy }: EditorProps) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView>(null);
   const changed = useEffectEvent(onChange);
   const run = useEffectEvent(onRun);
   const first = useEffectEvent(() => value);
-  const suggested = useEffectEvent((context: CompletionContext) => kit && suggest(context, kit));
+  const suggested = useEffectEvent(async (context: CompletionContext) => {
+    const kit = await loadKit();
+    return kit && !context.aborted ? suggest(context, kit) : null;
+  });
 
   useEffect(() => {
     const editor = new EditorView({
