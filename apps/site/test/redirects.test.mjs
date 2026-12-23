@@ -46,6 +46,7 @@ describe("vercel.json redirects", () => {
     ["/:path+/index.html", "/:path+/"],
     ["/showcase", "/showcase/"], // their files are named from their own folder
     ["/storybook", "/storybook/"],
+    ["/showcase/bands", "/showcase/bands/"],
     ["/showcase/gazette", "/showcase/gazette/"],
     ["/showcase/gazette.html", "/showcase/gazette/"],
     ["/type/", "/docs/type/"],
@@ -64,7 +65,7 @@ describe("vercel.json redirects", () => {
     expect(redirects.filter((r) => r.source === "/").every((r) => r.has?.length)).toBe(true);
   });
 
-  it.each(["/showcase/", "/showcase/gazette/", "/storybook/", "/sandbox/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
+  it.each(["/showcase/", "/showcase/bands/", "/showcase/gazette/", "/storybook/", "/sandbox/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
     expect(hits(path)).toEqual([]);
   });
 });

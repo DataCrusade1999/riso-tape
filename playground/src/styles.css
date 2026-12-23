@@ -29,6 +29,18 @@ h2 { margin-block-end: var(--rt-space-20); }
 .spin { animation: spin var(--rt-motion-duration-reel-live) linear infinite; transform-box: view-box; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Bands: the cut word, and the piles over a row of names that shares their columns. */
+.cut { stroke: var(--rt-color-border-strong); stroke-width: 3; stroke-linejoin: round; }
+.slot-word { aspect-ratio: 2600 / 1720; }
+.slot-word .cut { stroke-width: 22; }
+.slot-word > .fallback, .slot-piles > .fallback { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.slot-piles { aspect-ratio: 840 / 520; }
+.names { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding-inline: 2.4%; text-align: center; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.rooms { align-items: center; }
+.listeners { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rt-space-20); }
+.lead { font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.3; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rt-space-16) var(--rt-space-32); margin-block-start: var(--rt-space-32); }
+
 .group-name { display: inline-flex; align-items: center; gap: var(--rt-space-8); }
 
 @media (max-width: 600px) {
@@ -36,6 +48,7 @@ h2 { margin-block-end: var(--rt-space-20); }
   .dns { padding: var(--rt-space-16); }
   .slot-reels { order: 1; inline-size: min(100%, 360px); }
   .strip-main { flex-basis: 100%; }
+  .names { font-size: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
