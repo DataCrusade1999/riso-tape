@@ -1,6 +1,6 @@
 # riso-tape design system
 
-Status: specification, version 0.1. Code is not yet written. Tokens are in `tokens/tokens.json`.
+Status: the specification of what ships. The code is in `packages/core`, published on npm as `@datacrusade1999/riso-tape`, and the tokens are in `tokens/tokens.json`.
 
 riso-tape has three themes. **Overprint** (owner, 2026-12-12; called Riso on the canvas until it was renamed the same day, to keep it apart from the package name), the original, is what sections 1 to 12 describe. **Bands**, a louder five-colour theme (2026-12-12), is section 13. **Gazette**, a theme for dense civic data with eight shared data inks (2026-12-13), is section 14. Sections 13 and 14 each list every place their theme departs from the Overprint rules. Type, spacing, layout, motion, accessibility and the component inventory are shared. The Overprint theme is not the same thing as the `overprint` ground (2.11) or the `overprint.*` inks (2.1): those are parts of it. Where a rule below says "Overprint", Bands follows section 13 and Gazette section 14 instead.
 
@@ -10,9 +10,9 @@ Provenance. A value is one of three kinds:
 
 - Board: drawn on a board (inks, desktop type scale, the 4px, 6px and 2px shadow and lift values, 110ms and 80ms transitions, chip, tool card, field, toast, command bar, table, chart, log, heartbeat, J-card, cassette geometry and its angles, B7 face sizes and axes, and from 2026-12-09 the ghost, danger and quiet danger buttons, the button loading looks, the Stale and Cached badges and the red Down status on B10 to B12, and from 2026-12-22 the dark theme on N1 to N5).
 - Derived: computed from board values (contrast ratios, the overprint, the Night palette, the misregistration ratio).
-- Proposed: a design decision with no board. This covers the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. Budgets are targets. Nothing has been built or measured.
+- Proposed: a design decision with no board. This covers the whole mobile column (type, layout, bottom bar, sheets, command sheet, phone tables, charts and logs), typed confirm, tooltip, the Paused, Down and Stale heartbeat forms, the tracklist name size inside a grid cell and the cassette scale range above 900px, per-face display minimums other than Grenze Gotisch 40, Jacquard 48, Rubik Distressed 40 and the Sixtyfour readout, the 3D rendering rules, budgets and gate, the spacing steps outside 4 to 64, and the whole fluid layout system (section 2.10: page margin, content ceiling, 12-column grid, breakpoints 1440, 1680 and 1920, the 68ch measure, per-page compositions, track minimums, gaps and section gaps). The owner's direction behind section 2.10 (use the width of the screen, no empty space, keep margin and padding) is decided; the numbers are not drawn on any board. The 3D budgets have been measured since (4.1).
 
-Treat proposed values as drafts to confirm on a board before the component ships.
+Proposed values shipped as defaults. Changing one starts on a board, like any other visual change.
 
 ## 1. Purpose and principles
 
@@ -1080,7 +1080,7 @@ The eight inks are one data layer that every theme can use (owner, 2026-12-13), 
 | 7 | Indigo | `#19356B` | raised 10.93 |
 | 8 | Violet | `#5D09B7` | raised 8.80 |
 
-The label inks are carbon and raised paper in every theme (owner, 2026-12-14): the data layer brings its own, so a label reads the same on an Overprint, Bands or Gazette page. Navy and paper would fail on margin steps 2 and 3 (4.49 and 4.43). Tokens: `data.ink.*` in slot order, used through the `color.*.data` roles (`--rt-color-data-cat-1` to `-8` and `--rt-color-data-on-cat-1` to `-8`) in the light, Bands and Gazette role sets; dark waits for its board (#115).
+The label inks are carbon and raised paper in every theme (owner, 2026-12-14): the data layer brings its own, so a label reads the same on an Overprint, Bands or Gazette page. Navy and paper would fail on margin steps 2 and 3 (4.49 and 4.43). Tokens: `data.ink.*` in slot order, used through the `color.*.data` roles (`--rt-color-data-cat-1` to `-8` and `--rt-color-data-on-cat-1` to `-8`) in the light, Bands and Gazette role sets. Dark pages have no data roles of their own: they keep their data on a light sheet (14.10).
 
 - **Inks are for data.** They never carry text (values, labels and legends stay carbon, or the label ink on a fill), and they never carry status, so a data red and the failure red never stand for the same thing. Charts that are not about groups (turnout, totals, time) use press blue and graphite.
 - **Every series has a word.** Two or more series get a legend or direct labels; change uses a triangle and a number, never colour alone.
