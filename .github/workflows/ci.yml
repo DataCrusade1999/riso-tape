@@ -247,7 +247,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-screens
-          path: apps/site/test-results/screens/
+          # And for a check that failed, the page as it was.
+          path: |
+            apps/site/test-results/screens/
+            apps/site/test-results/**/error-context.md
           if-no-files-found: ignore
           retention-days: 7
       - name: Hand the results to the report

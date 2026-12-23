@@ -6,7 +6,7 @@ import { bracketMatching, HighlightStyle, indentOnInput, syntaxHighlighting } fr
 import { EditorState, RangeSet, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, type DecorationSet, EditorView, gutterLineClass, GutterMarker, keymap, lineNumbers, tooltips } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
-import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useRef } from "react";
+import { type Ref, useEffect, useEffectEvent, useImperativeHandle, useLayoutEffect, useRef } from "react";
 import type { Kit } from "./kit.mjs";
 import { suggest } from "./suggest";
 import type { Tip } from "./tips";
@@ -110,8 +110,8 @@ export function Editor({ ref, loadKit, tips, value, onChange, onRun, labelledBy,
     return () => editor.destroy();
   }, [labelledBy, describedBy]);
 
-  // Another example, a link or Reset.
-  useEffect(() => {
+  // Another example, a link or Reset. Before the page paints: a key pressed between the two would be lost.
+  useLayoutEffect(() => {
     const editor = view.current;
     if (editor && editor.state.doc.toString() !== value) editor.dispatch({ changes: { from: 0, to: editor.state.doc.length, insert: value } });
   }, [value]);

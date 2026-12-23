@@ -181,6 +181,15 @@ async function typeAfter(page: Page, words: string, text: string) {
   await page.keyboard.type(text);
 }
 
+test("keeps every character of fast typing", async ({ page }) => {
+  await page.goto(await linkTo("//\n"));
+  const code = page.getByRole("textbox", { name: "example.tsx" });
+  await expect(code).toContainText("//");
+  const words = "the quick brown fox jumps over the lazy dog ".repeat(6).trim();
+  await typeAfter(page, "//", ` ${words}`);
+  await expect(code).toContainText(`// ${words}`);
+});
+
 test("suggests variables, components and props, and imports what it adds", async ({ page, browserName }) => {
   // The list arrives only after the first word is typed, which has to get suggestions all the same.
   let send = () => {};
@@ -192,7 +201,7 @@ test("suggests variables, components and props, and imports what it adds", async
   await page.goto(await linkTo('import { Button } from "@datacrusade1999/riso-tape/react";\n\nconst gap = "";\nexport default () => (\n  <div>\n  </div>\n);\n'));
   const code = page.getByRole("textbox", { name: "example.tsx" });
   const list = page.getByRole("listbox");
-  await expect(code).toContainText("Button");
+  await expect(code).toContainText("const gap"); // the first example is there before it
 
   await typeAfter(page, "<div>", " <Pan");
   await expect(list).toHaveCount(0);

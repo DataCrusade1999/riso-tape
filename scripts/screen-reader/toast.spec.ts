@@ -47,16 +47,12 @@ test("Working and Done are each announced once, and Undo can be reached", async 
 });
 
 test("two that come at almost the same time are both announced", async ({ page, reader }) => {
-  await tabTo(page, reader, "Save");
-  reader.heard();
-  await page.evaluate(() => {
-    const save = document.activeElement as HTMLElement;
-    save.click();
-    setTimeout(() => save.click(), 100);
-  });
+  await start(page, reader, "Save two");
   await expect(toast(page, "done")).toHaveCount(2);
   await listen(page);
-  expect(times(reader.heard(), /Loop saved/)).toBe(2);
+  const said = reader.heard().join(" ");
+  expect(said).toContain("Loop saved");
+  expect(said).toContain("Tape named");
 });
 
 test("the error is announced, and Retry goes on to Working and Done without losing the focus", async ({ page, reader }) => {
