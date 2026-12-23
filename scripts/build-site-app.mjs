@@ -42,7 +42,7 @@ const run = (cmd, args) => {
 
 run("npm", ["install", "--no-audit", "--no-fund"]);
 run("npm", ["install", "--no-audit", "--no-fund", tarball]);
-run("npx", ["next", "build"]);
+run("npm", ["run", "build"]);
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });

@@ -16,6 +16,11 @@ export function ComponentPage({ doc }: { doc: ComponentDoc }) {
           </div>
           <CodeBlock caption={`${doc.slug}.tsx`} code={source.trimEnd()} />
         </div>
+        <p>
+          <Link inline href={`/play/#example=${doc.slug}`}>
+            Change it in the editor
+          </Link>
+        </p>
       </section>
       <div className="docs-uses">
         <section aria-labelledby="use">

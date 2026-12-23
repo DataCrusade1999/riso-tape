@@ -17,7 +17,7 @@ riso-tape's website should be a showcase of riso-tape, built only from riso-tape
 
 ## Non-goals
 
-- The #175 docs pages, REPL, sandbox origin and rule-aware tips. Not in this work.
+- The #175 docs pages, REPL, sandbox origin and rule-aware tips. Not in this work. (The docs came with #350 and the editor with #354, whose sandbox is a page of this site: see `docs/STATUS.md`.)
 - Changes to the published package. The site consumes riso-tape; it adds nothing to `packages/core`.
 - New components. If a screen needs something riso-tape lacks, the screen is simplified or the gap is filed as an issue, not built into the site.
 

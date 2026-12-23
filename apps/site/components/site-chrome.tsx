@@ -6,6 +6,7 @@ import "./site-chrome.css";
 
 const REPO = "https://github.com/DataCrusade1999/riso-tape";
 const DOCS = "/docs/";
+const EDITOR = "/play/";
 const NPM = "https://www.npmjs.com/package/@datacrusade1999/riso-tape";
 
 const THEMES: { theme: SiteTheme; label: string; href: string }[] = [
@@ -15,7 +16,7 @@ const THEMES: { theme: SiteTheme; label: string; href: string }[] = [
 ];
 
 /** What every page of the site shares: skip link, header and footer. The page brings its own `<main id="main">`. */
-export function SiteFrame({ theme, docs, children }: { theme?: SiteTheme; docs?: boolean; children: ReactNode }) {
+export function SiteFrame({ theme, current, children }: { theme?: SiteTheme; current?: "docs" | "editor"; children: ReactNode }) {
   return (
     <>
       <SkipLink targetId="main" />
@@ -24,7 +25,8 @@ export function SiteFrame({ theme, docs, children }: { theme?: SiteTheme; docs?:
         wordmarkHref="/"
         secondaryNav={<SegmentedNav label="Theme" items={THEMES.map(({ theme: name, label, href }) => ({ label, href, current: name === theme }))} />}
         items={[
-          { label: "Docs", href: DOCS, current: docs },
+          { label: "Docs", href: DOCS, current: current === "docs" },
+          { label: "Editor", href: EDITOR, current: current === "editor" },
           { label: "Storybook", href: "/storybook/" },
           { label: "GitHub", href: REPO, external: true },
         ]}
@@ -35,6 +37,7 @@ export function SiteFrame({ theme, docs, children }: { theme?: SiteTheme; docs?:
         wordmark="riso-tape"
         links={[
           { label: "Docs", href: DOCS },
+          { label: "Editor", href: EDITOR },
           { label: "Storybook", href: "/storybook/" },
           { label: "Playground", href: "/playground/" },
           { label: "GitHub", href: REPO, external: true },
@@ -60,6 +63,7 @@ export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: R
             <CodeBlock code="npm install @datacrusade1999/riso-tape" />
             <div className="site-hero__links">
               <Link href={DOCS}>Read the docs</Link>
+              <Link href={EDITOR}>Try it in the editor</Link>
               <Link href="/storybook/">Open Storybook</Link>
               <Link href={REPO} external>See the source on GitHub</Link>
             </div>

@@ -16,6 +16,8 @@ const PAGES = [
   { path: "bands/index.html", theme: "bands" },
   { path: "gazette/index.html", theme: "gazette" },
   { path: "docs/index.html", theme: null },
+  { path: "play/index.html", theme: null },
+  { path: "sandbox/index.html" },
   { path: "storybook/index.html" },
   { path: "storybook/iframe.html" },
   { path: "playground/index.html" },
