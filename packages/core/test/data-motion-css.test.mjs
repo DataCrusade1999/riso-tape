@@ -20,7 +20,7 @@ function block(text, start) {
 }
 
 const rules = (text) => [...text.matchAll(/([^{}@]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({ sel: sel.trim(), body }));
-const moves = (body) => [...body.matchAll(/\b(?:animation|transition)(?:-[\w-]+)?\s*:\s*([^;]+)/g)].some(([, value]) => value.trim() !== "none");
+const moves = (body) => [...body.matchAll(/\b(?:animation|transition)(?:-[\w-]+)?\s*:\s*([^;]+)/g)].some(([, value]) => !["none", "0s"].includes(value.trim()));
 
 const mediaAt = css.indexOf("@media (prefers-reduced-motion: no-preference)");
 const open = css.indexOf("{", mediaAt);

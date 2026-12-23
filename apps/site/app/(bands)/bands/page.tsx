@@ -1,7 +1,15 @@
 import { SiteChrome } from "../../../components/site-chrome";
+import { pageMeta } from "../../../lib/page-meta";
 import { BandsLaunch } from "../../../screens/bands-launch";
 import source from "../../../screens/bands-launch.tsx?raw";
 import { Screen } from "../../../screens/screen";
+
+export const metadata = pageMeta({
+  theme: "bands",
+  path: "/bands/",
+  title: "Bands, the loud theme · riso-tape",
+  description: "riso-tape's five-colour theme on an Aurora ground, shown on a launch page built from the package's React components.",
+});
 
 export default function BandsPage() {
   return (

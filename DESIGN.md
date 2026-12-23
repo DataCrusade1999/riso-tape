@@ -187,7 +187,7 @@ Bricolage Grotesque is the text and UI face on every page. Mono is the system st
 
 Axes: Bricolage `opsz 12..96, wdth 75..100, wght 400..800`. Sixtyfour static readout `BLED 20, SCAN 0`; animated identity `BLED 50 + 50 sin(t/9)`, `SCAN 30 + 40 sin(t/14)` in 120ms steps, desktop only. Climate Crisis `YEAR` 1979 (solid) to 2050 (melted, decorative). Tilt Warp `XROT -18, YROT 12`, or 0, 0 for the plain cut. Grenze Gotisch weight 800, line height 0.95 (B6).
 
-Display faces by role (the "mixed" decision). The face follows the use case. Minimums for Grenze Gotisch, Jacquard 24, Rubik Distressed and Sixtyfour come from B7 and B6; the others from board B31 (owner, 2026-12-23, #104). Each is a token, `display.face.<face>`:
+Display faces by role (the "mixed" decision). The face follows the use case. Minimums for Grenze Gotisch, Jacquard 24, Rubik Distressed and Sixtyfour come from B7 and B6; the others from board B31 (owner, 2026-12-23, #104). Each is a token, `display-face.<face>`:
 
 | Context | Face | Minimum |
 |---|---|---|

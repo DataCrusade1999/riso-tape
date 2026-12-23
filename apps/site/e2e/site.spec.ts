@@ -117,7 +117,8 @@ for (const { path, region, picture } of SCREENS) {
       await page.goto(path);
       await expect(page.getByRole("region", { name: region })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
-      // Gazette's charts build when they are first on screen, so show each one before the picture.
+      // Gazette's charts build when they are first on screen, so show each one before the picture. A chart has no state until it hydrates.
+      await expect.poll(() => page.locator("[data-rt-motion]").evaluateAll((marks) => marks.filter((m) => !m.closest("[data-rt-build]")).length)).toBe(0);
       for (const chart of await page.locator("[data-rt-build]").all()) {
         await chart.scrollIntoViewIfNeeded();
         await expect(chart).not.toHaveAttribute("data-rt-build", "wait");
@@ -129,4 +130,24 @@ for (const { path, region, picture } of SCREENS) {
       expect(errors).toEqual([]);
     });
   }
+}
+
+for (const width of [390, 1120]) {
+  test(`every docs page fits ${width}px, with no errors`, async ({ page, request }) => {
+    test.setTimeout(180_000);
+    const paths = [...(await (await request.get("/sitemap.xml")).text()).matchAll(/<loc>https:\/\/[^/]+(\/docs\/[^<]*)<\/loc>/g)].map((m) => m[1]!);
+    expect(paths.length).toBeGreaterThan(30);
+    const problems: string[] = [];
+    page.on("console", (m) => m.type() === "error" && problems.push(`${page.url()}: ${m.text()}`));
+    page.on("pageerror", (e) => problems.push(`${page.url()}: ${e}`));
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of paths) {
+      await page.goto(path);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+      if (wide > width) problems.push(`${path} is ${wide}px wide`);
+    }
+    expect(problems).toEqual([]);
+    await page.goto("/docs/button/");
+    await page.screenshot({ path: `test-results/screens/docs-button-${width}.png`, fullPage: true });
+  });
 }

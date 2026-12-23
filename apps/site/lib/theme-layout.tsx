@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { ReactNode } from "react";
 // The stylesheets are imported here once, in a consumer's order: fonts, tokens, page, grounds, components.
 import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
@@ -16,7 +17,11 @@ const GROUND = { overprint: undefined, bands: "aurora", gazette: "gazette" } as 
 export function ThemeLayout({ theme, children }: { theme: SiteTheme; children: ReactNode }) {
   return (
     <html lang="en" data-theme={theme === "overprint" ? undefined : theme}>
-      <body data-rt-ground={GROUND[theme]}>{children}</body>
+      <body data-rt-ground={GROUND[theme]}>
+        {children}
+        {/* Counts visits, without cookies. Its script exists only on Vercel. */}
+        {process.env.VERCEL && <Analytics />}
+      </body>
     </html>
   );
 }

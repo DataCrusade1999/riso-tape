@@ -49,6 +49,10 @@ test("bars keep to one scale beside long numbers", async ({ page }) => {
     // And no number runs out of its row.
     expect(await page.locator(".rt-compare__line, .rt-delta__end").evaluateAll((all) => all.filter((l) => l.scrollWidth > l.clientWidth).length)).toBe(0);
   }
+  // A number with words in it, longer than the narrow card's side, breaks at a space.
+  const card = page.locator(".rt-delta").nth(1);
+  await card.locator(".rt-delta__value > span").evaluateAll((all) => all.forEach((e) => (e.textContent = "+₹ 12,34,56,789 crore a year")));
+  expect(await card.locator(".rt-delta__end").evaluateAll((all) => all.filter((l) => l.scrollWidth > l.clientWidth).length)).toBe(0);
 });
 
 test("a tooltip stays inside its chart, for the pointer and the keys", async ({ page }) => {

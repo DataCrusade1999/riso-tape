@@ -27,4 +27,10 @@ cp packages/core/dist/css/tokens.css packages/core/dist/css/grounds.css _site/
 cp -r apps/storybook/storybook-static/. _site/storybook/
 cp -r playground/dist/. _site/playground/
 
+# The Next pages count their own visits (apps/site/lib/theme-layout.tsx); these are plain HTML. The script exists only on Vercel.
+if [ -n "${VERCEL:-}" ]; then
+  sed -i 's#</head>#<script defer src="/_vercel/insights/script.js"></script></head>#' \
+    _site/storybook/index.html _site/playground/index.html _site/playground/gazette.html _site/type/index.html _site/grounds/index.html
+fi
+
 node scripts/check-site.mjs _site

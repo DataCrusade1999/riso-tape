@@ -8,8 +8,9 @@ import "@datacrusade1999/riso-tape/css/page.css";
 import "@datacrusade1999/riso-tape/css/grounds.css";
 import "@datacrusade1999/riso-tape/react/styles.css";
 import { Page, Section } from "@datacrusade1999/riso-tape/react";
+import { layoutMeta } from "../lib/page-meta";
 
-export const metadata = { title: "Not found · riso-tape", icons: { icon: { url: "/favicon-overprint.svg", type: "image/svg+xml" } } };
+export const metadata = { ...layoutMeta("overprint"), title: "Not found · riso-tape" };
 
 export default function GlobalNotFound() {
   return (
@@ -19,7 +20,7 @@ export default function GlobalNotFound() {
           <Section gap={false} aria-labelledby="h">
             <h1 id="h">Not found</h1>
             <p>
-              There is no page at this address. Go to the <a href="/">riso-tape site</a>, the <a href="/storybook/">docs</a> or the{" "}
+              There is no page at this address. Go to the <a href="/">riso-tape site</a>, the <a href="/docs/">docs</a> or the{" "}
               <a href="/playground/">playground</a>.
             </p>
           </Section>

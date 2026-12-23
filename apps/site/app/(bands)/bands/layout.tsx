@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
+import { layoutMeta } from "../../../lib/page-meta";
 import { ThemeLayout } from "../../../lib/theme-layout";
 
-export const metadata = { title: "Bands · riso-tape", icons: { icon: { url: "/favicon-bands.svg", type: "image/svg+xml" } } };
+export const metadata = layoutMeta("bands");
 
 export default function Layout({ children }: { children: ReactNode }) {
   return <ThemeLayout theme="bands">{children}</ThemeLayout>;
