@@ -56,5 +56,17 @@ export const SecondGroup = meta.story({
     />
   ),
 });
+/** Two rows on a phone: the short links stay by the wordmark, the others are in the footer. */
+export const InlineOnPhones = meta.story({
+  render: () => (
+    <SiteHeader
+      wordmark="Your Name"
+      wordmarkHref="#home"
+      secondaryNav={<SegmentedNav label="Edition" items={[{ label: "Daily", href: "#daily", current: true }, { label: "Weekly", href: "#weekly" }, { label: "Archive", href: "#archive" }]} />}
+      items={[{ label: "Writing", href: "#writing" }, { label: "About", href: "#about" }, { label: "Source", href: "https://example.com", external: true, hideOnPhone: true }]}
+      phoneLinks="inline"
+    />
+  ),
+});
 /** The same under Bands. */
 export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <SiteDemo /> });

@@ -10,4 +10,6 @@ export interface NavItem {
   current?: boolean;
   /** Leaves the site: rel="noopener noreferrer" and the external glyph (SiteHeader and SegmentedNav). */
   external?: boolean;
+  /** SiteHeader leaves it out below 900px, for a link the Footer has too. */
+  hideOnPhone?: boolean;
 }

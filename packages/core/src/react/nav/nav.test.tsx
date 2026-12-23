@@ -148,6 +148,33 @@ describe("SiteHeader, a second group and links on phones (#312)", () => {
     expect(header.getAttribute("data-phone-links")).toBe("stacked");
   });
 
+  test("inline keeps the short links, marks the rest, and takes a button beside the second group (#387)", async () => {
+    const header = (
+      <SiteHeader
+        wordmark="W"
+        wordmarkHref="/"
+        items={[{ label: "Docs", href: "/docs" }, { label: "Source", href: "https://example.com", external: true, hideOnPhone: true }]}
+        phoneLinks="inline"
+        search={<button type="button">Search</button>}
+        secondaryNav={
+          <>
+            {themes}
+            <button type="button" aria-pressed="false">
+              Dark
+            </button>
+          </>
+        }
+      />
+    );
+    const { container, unmount } = render(header);
+    expect(container.querySelector(".rt-site-header")!.getAttribute("data-phone-links")).toBe("inline");
+    expect([...container.querySelectorAll("[data-hide-on-phone]")].map((li) => li.textContent)).toEqual(["Source"]);
+    expect(container.querySelector(".rt-site-header__secondary")!.contains(screen.getByRole("button", { name: "Dark" }))).toBe(true);
+    await expectNoA11yViolations(container);
+    unmount();
+    (await expectCleanHydration(header)).unmount();
+  });
+
   test("an external item gets rel and the glyph, and skips linkComponent", () => {
     const Custom = (props: ComponentProps<"a">) => <a data-custom="" {...props} />;
     render(<SiteHeader wordmark="W" wordmarkHref="/" items={[{ label: "Source", href: "https://example.com", external: true }]} linkComponent={Custom} />);

@@ -58,3 +58,25 @@ for (const group of ["with", "without"] as const) {
     expect(links!.y).toBeGreaterThanOrEqual(wordmark!.y + wordmark!.height);
   });
 }
+
+// Board W8m (#387): a site's header is two rows on the narrowest phone, and nothing runs out of it.
+for (const width of [320, 390]) {
+  test(`inline phone links: two rows at ${width}px, with 48px targets`, async ({ page }) => {
+    await openStory(page, "components-navigation--inline-on-phones", { width });
+    const header = page.getByRole("banner");
+    expect((await header.boundingBox())!.height).toBeLessThanOrEqual(130);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const wordmark = (await page.locator(".rt-site-header__wordmark").boundingBox())!;
+    const links = page.getByRole("navigation", { name: "Primary" }).getByRole("link");
+    await expect(links).toHaveText(["Writing", "About"]);
+    for (const link of await links.all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      expect(box.y).toBeLessThan(wordmark.y + wordmark.height);
+    }
+    for (const tab of await page.getByRole("navigation", { name: "Edition" }).getByRole("link").all()) {
+      expect((await tab.boundingBox())!.height).toBeGreaterThanOrEqual(48);
+      expect(await tab.evaluate((a) => a.scrollWidth <= a.clientWidth), `${await tab.innerText()} is not clipped`).toBe(true);
+    }
+  });
+}

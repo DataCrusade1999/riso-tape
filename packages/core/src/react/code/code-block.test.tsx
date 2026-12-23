@@ -46,6 +46,14 @@ describe("CodeBlock", () => {
     expect(root().getAttribute("data-variant")).toBe("alt");
   });
 
+  test("wrap: all of the code in sight, so nothing to scroll and no tab stop", async () => {
+    withClipboard();
+    const { container } = render(<CodeBlock code="npm i @example/riso-tape" wrap />);
+    expect(container.querySelector(".rt-code")?.hasAttribute("data-wrap")).toBe(true);
+    expect(container.querySelector(".rt-code__well")?.hasAttribute("tabindex")).toBe(false);
+    await expectNoA11yViolations(container);
+  });
+
   test("copy puts the whole code on the clipboard (keyboard)", async () => {
     const user = userEvent.setup();
     render(<CodeBlock caption="Install" code={"a\nb"} />);
