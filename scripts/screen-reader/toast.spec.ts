@@ -24,6 +24,8 @@ async function reach(page: Page, reader: Reader, name: string) {
 }
 
 async function start(page: Page, reader: Reader, name: string) {
+  // A new Firefox window has the focus in its own bars, further away than tabTo looks.
+  await page.locator("html").click({ position: { x: 2, y: 2 } });
   await tabTo(page, reader, name);
   reader.heard();
   await reader.press("Enter");

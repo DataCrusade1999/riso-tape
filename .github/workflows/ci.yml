@@ -35,6 +35,8 @@ jobs:
       # install the release job uses, so every PR proves it still builds (#76).
       - run: npm ci -w packages/core --include-workspace-root --ignore-scripts
       - run: npm run check
+      # The site's tests use its own packages (the editor's compiler), so install those too.
+      - run: npm ci -w packages/core -w apps/site --include-workspace-root --ignore-scripts
       - run: npm test -w apps/site
       - name: Say what else this job checked
         run: |
@@ -146,7 +148,7 @@ jobs:
           if [ "$EVENT" != pull_request ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           git fetch --no-tags --depth=1 origin "$BASE"
           CHANGED=$(git diff --name-only "$BASE" HEAD)
-          if printf '%s\n' "$CHANGED" | grep -qE '^(apps/site/|packages/core/src/react/|packages/core/scripts/|tokens/|scripts/build-site-app\.mjs$|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
+          if printf '%s\n' "$CHANGED" | grep -qE '^(apps/site/|packages/core/src/react/|packages/core/scripts/|tokens/|scripts/build-site-app\.mjs$|vercel\.json$|apps/storybook/playwright/serve\.mjs$|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -170,10 +172,10 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-      - name: Install Chromium
+          key: playwright-site-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install the browsers
         if: steps.need.outputs.run == 'true'
-        run: npx -w apps/site playwright install --with-deps chromium
+        run: npx -w apps/site playwright install --with-deps chromium firefox webkit
       - name: Site checks
         if: steps.need.outputs.run == 'true'
         env:

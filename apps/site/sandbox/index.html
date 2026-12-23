@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- The editor at /play/ shows this page in a frame that is sealed off from the site: `sandbox="allow-scripts"`
+     there, and the same in a header (vercel.json), so it is as sealed when opened by itself. This policy
+     lets the code in it load the site's own files and nothing else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<title>Preview</title>
+<!-- React hands an error from a click to reportError, which it looks up as it loads. Safari's own one hides
+     the message from a page with no origin, so pass the error itself to run.ts. -->
+<script>globalThis.reportError = (error) => dispatchEvent(new CustomEvent("reported", { detail: error }))</script>
+<link rel="stylesheet" href="/sandbox/pkg/run.css">
+<script type="importmap">{"imports":{"react":"/sandbox/pkg/react.js","react/jsx-runtime":"/sandbox/pkg/jsx-runtime.js","react-dom":"/sandbox/pkg/react-dom.js","react-dom/client":"/sandbox/pkg/react-dom-client.js","@datacrusade1999/riso-tape/react":"/sandbox/pkg/riso-tape.js"}}</script>
+<style>#root { padding: 24px 16px }</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/sandbox/pkg/run.js"></script>
+</body>
+</html>

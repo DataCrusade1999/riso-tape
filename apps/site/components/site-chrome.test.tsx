@@ -42,13 +42,13 @@ describe("SiteChrome", () => {
     expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   });
 
-  it("keeps the theme tabs in their own group, apart from the Docs, Storybook and GitHub links", () => {
+  it("keeps the theme tabs in their own group, apart from the page links", () => {
     render(<SiteChrome theme="overprint" />);
     const themes = screen.getByRole("navigation", { name: "Theme" });
     const links = screen.getByRole("navigation", { name: "Primary" });
     expect(themes).not.toBe(links);
     expect(themes.contains(links) || links.contains(themes)).toBe(false);
-    expect(within(links).getAllByRole("link").map((a) => a.textContent)).toEqual(["Docs", "Storybook", "GitHub"]);
+    expect(within(links).getAllByRole("link").map((a) => a.textContent)).toEqual(["Docs", "Editor", "Storybook", "GitHub"]);
     const docs = within(links).getByRole("link", { name: "Docs" });
     expect(docs).toHaveAttribute("href", "/docs/");
     expect(docs.querySelector("svg")).toBeNull();
