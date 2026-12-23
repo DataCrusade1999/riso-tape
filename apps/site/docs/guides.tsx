@@ -1,4 +1,4 @@
-import { type ComponentType, Fragment, type ReactNode } from "react";
+import { Children, Fragment, isValidElement, type ReactNode } from "react";
 import { CodeBlock, Link } from "@datacrusade1999/riso-tape/react";
 import { tokens } from "@datacrusade1999/riso-tape/tokens";
 import { GettingStarted } from "../components/getting-started";
@@ -12,7 +12,13 @@ export interface Guide {
   name: string;
   group: "Start" | "Foundations" | "3D";
   lead: string;
-  Body: ComponentType;
+  /** Called as a function too, to list its sections, so it uses no hooks. */
+  Body: (props: object) => ReactNode;
+}
+
+export interface Section {
+  id: string;
+  title: string;
 }
 
 function Part({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -22,6 +28,19 @@ function Part({ id, title, children }: { id: string; title: string; children: Re
       {children}
     </section>
   );
+}
+
+/** The headings of a guide, read from what it renders, so the lists of them can't fall behind. */
+export function sections({ Body }: Guide): Section[] {
+  const inside = (node: ReactNode): Section[] =>
+    Children.toArray(node).flatMap((child) => {
+      if (!isValidElement<{ id: string; title: string; children?: ReactNode }>(child)) return [];
+      const { id, title, children } = child.props;
+      if (child.type === Part) return [{ id, title }];
+      if (child.type === GettingStarted) return [{ id: "get-started", title }];
+      return inside(children);
+    });
+  return inside(Body({}));
 }
 
 /** WCAG contrast between two hex colours. */

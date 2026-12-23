@@ -24,7 +24,7 @@ const PAGES = [
   { path: "type/index.html" },
   { path: "grounds/index.html" },
 ];
-const FILES = ["tokens.css", "grounds.css", "favicon-overprint.svg", "favicon-bands.svg", "favicon-gazette.svg", "robots.txt", "sitemap.xml"];
+const FILES = ["tokens.css", "grounds.css", "favicon-overprint.svg", "favicon-bands.svg", "favicon-gazette.svg", "robots.txt", "sitemap.xml", "search.json"];
 const SITE = "https://riso-tape.ashutosh-pandey.is-a.dev"; // also in apps/site/lib/page-meta.ts
 
 const problems = [];

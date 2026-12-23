@@ -1,7 +1,7 @@
 import { ComponentPage } from "../../../../docs/component-page";
 import { COMPONENTS } from "../../../../docs/components";
 import { DocsPage } from "../../../../docs/docs-page";
-import { GUIDES } from "../../../../docs/guides";
+import { GUIDES, sections } from "../../../../docs/guides";
 import { pageMeta } from "../../../../lib/page-meta";
 
 interface Props {
@@ -23,6 +23,10 @@ export async function generateMetadata({ params }: Props) {
 export default async function Page({ params }: Props) {
   const { slug } = await params;
   const doc = COMPONENTS.find((c) => c.slug === slug);
-  const Body = GUIDES.find((g) => g.slug === slug)?.Body;
-  return <DocsPage href={`/docs/${slug}/`}>{doc ? <ComponentPage doc={doc} /> : Body && <Body />}</DocsPage>;
+  const guide = GUIDES.find((g) => g.slug === slug);
+  return (
+    <DocsPage href={`/docs/${slug}/`} sections={guide && sections(guide)}>
+      {doc ? <ComponentPage doc={doc} /> : guide && <guide.Body />}
+    </DocsPage>
+  );
 }
