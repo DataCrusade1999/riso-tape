@@ -1,6 +1,6 @@
 // LiveChart (plan 3.15, batch 9).
 import { expect, test } from "@playwright/test";
-import { expectNoAxeViolations, openStory } from "./helpers";
+import { expectNoAxeViolations, expectNoHorizontalScroll, openStory } from "./helpers";
 
 const ID = "components-livechart--static";
 
@@ -20,6 +20,20 @@ test(`${ID}: keyboard moves the readout and opens the tooltip`, async ({ page })
 test(`${ID} at 390px: 24 bars`, async ({ page }) => {
   await openStory(page, ID, { width: 390 });
   await expect(page.locator(".rt-chart__slot")).toHaveCount(24);
+});
+
+// 268px is what a panel on the site leaves the chart at 320px: the page margins, the panel's padding and its border.
+test(`${ID}: 24 bars fit their plot on a 320px page (WCAG 1.4.10)`, async ({ page }) => {
+  await openStory(page, ID, { width: 320 });
+  await page.locator(".rt-chart").evaluate((el) => {
+    (el as HTMLElement).style.inlineSize = "268px";
+  });
+  const over = await page.locator(".rt-chart__bars").evaluate((bars) => {
+    const last = bars.querySelector(".rt-chart__slot:last-child")!;
+    return last.getBoundingClientRect().right - bars.getBoundingClientRect().right;
+  });
+  expect(over).toBeLessThanOrEqual(0.5);
+  await expectNoHorizontalScroll(page, ID);
 });
 
 test("height fill: the plot takes the row's spare height inside a GridItem", async ({ page }) => {

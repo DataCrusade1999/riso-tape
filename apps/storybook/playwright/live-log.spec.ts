@@ -107,3 +107,23 @@ for (const id of [STATES, NARROW, EMPTY, ERROR]) {
     await expectNoAxeViolations(page, id);
   });
 }
+
+// The domain's own box is one line of text; its ::before spreads the target over the row (DESIGN.md 3).
+test(`${NARROW}: the whole row is the target that opens it, at least 48px high (#381)`, async ({ page }) => {
+  await openStory(page, NARROW, { width: 390 });
+  const rows = await page.locator(".rt-log__row").evaluateAll((els) =>
+    els.slice(0, 5).map((row) => {
+      // Inside the rule between rows, which belongs to neither target.
+      const { left, right, top } = row.getBoundingClientRect();
+      const height = row.clientHeight;
+      const toggle = row.querySelector(".rt-log__domain-toggle");
+      const hits = [1, height / 2, height - 1].map((down) => top + row.clientTop + down).flatMap((y) => [left + 4, right - 4].map((x) => document.elementFromPoint(x, y) === toggle));
+      return { height, hits };
+    }),
+  );
+  expect(rows).toHaveLength(5);
+  for (const { height, hits } of rows) {
+    expect(height).toBeGreaterThanOrEqual(48);
+    expect(hits).toEqual(Array(6).fill(true));
+  }
+});
