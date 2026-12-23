@@ -164,7 +164,7 @@ for (const width of [390, 1440]) {
 test("the theme menu works with the keyboard, and gets out of the way (#422)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/docs/");
-  const menu = page.locator(".site-menu");
+  const menu = page.locator(".site-look__themes > .rt-menu__list");
   await themeButton(page).focus();
   await page.keyboard.press("Enter");
   await expect(menu).toBeVisible();
@@ -235,13 +235,13 @@ for (const width of [320, 360, 390]) {
       const header = page.getByRole("banner");
       expect((await header.boundingBox())!.height).toBeLessThanOrEqual(width === 320 ? 120 : 70);
       await themeButton(page).click();
-      const menu = (await page.locator(".site-menu").boundingBox())!;
+      const menu = (await page.locator(".site-look__themes > .rt-menu__list").boundingBox())!;
       expect(menu.x).toBeGreaterThanOrEqual(0);
       expect(menu.x + menu.width).toBeLessThanOrEqual(width);
       await expect(page.getByRole("switch", { name: "Dark" })).toBeVisible();
       await page.screenshot({ path: `test-results/screens/phone${path.replaceAll("/", "-")}${width}.png` });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      for (const target of await header.locator("a:not(.rt-site-header__wordmark), button:not([role=switch]), summary, label.site-menu__item").filter({ visible: true }).all()) {
+      for (const target of await header.locator("a:not(.rt-site-header__wordmark), button:not([role=switch]), summary, label.rt-menu__item").filter({ visible: true }).all()) {
         const box = (await target.boundingBox())!;
         expect(box.height, await target.innerText()).toBeGreaterThanOrEqual(48);
         expect(await target.evaluate((el) => el.scrollWidth <= el.clientWidth), `${await target.innerText()} is not clipped`).toBe(true);

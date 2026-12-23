@@ -54,7 +54,8 @@
   color: var(--rt-color-fill-on-primary);
 }
 
-.site-icon:focus-visible {
+.site-icon:focus-visible,
+.site-look__themes > .rt-menu__button:focus-visible {
   outline: var(--rt-focus-width) solid var(--rt-ground-text, var(--rt-color-focus-ring));
   outline-offset: 2px;
 }
@@ -71,13 +72,13 @@
   display: flex;
 }
 
-.site-look__themes {
-  position: relative;
-}
-
-.site-look__themes > summary {
-  list-style: none;
-  white-space: nowrap;
+/* The package's button, printed on the header's ground */
+.site-look__themes > .rt-menu__button {
+  padding-inline: var(--rt-space-12);
+  border-color: var(--rt-ground-text, var(--rt-color-border-strong));
+  background: transparent;
+  color: var(--rt-ground-text, var(--rt-color-text-primary));
+  font-size: 16px;
 }
 
 .site-look__now {
@@ -90,14 +91,6 @@
 :root:not([data-theme="bands"]) .site-look__now[data-inks="bands"],
 :root:not([data-theme="gazette"]) .site-look__now[data-inks="gazette"] {
   display: none;
-}
-
-.site-look__themes > summary::-webkit-details-marker {
-  display: none;
-}
-
-.site-look__themes[open] > summary > svg {
-  rotate: 180deg;
 }
 
 /* Three inks of a theme, in its own colours whichever theme the page wears */
@@ -147,87 +140,24 @@
   background: var(--rt-gazette-carbon);
 }
 
-/* The menu floats, so it casts the theme's shadow. It is paper: its words take the theme's ink, not the ground's. */
-.site-menu {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: calc(100% + var(--rt-space-8));
-  inset-inline-start: 0;
-  box-sizing: border-box;
-  inline-size: 252px;
-  padding: var(--rt-space-4);
-  border: var(--rt-border-width-strong) solid var(--rt-color-border-strong);
-  border-radius: var(--rt-component-button-radius);
-  background: var(--rt-color-surface-raised);
-  box-shadow: var(--rt-shadow-rest);
-  color: var(--rt-color-text-primary);
-  font-size: 17px;
+.rt-menu__item .site-inks {
+  border-color: currentColor;
 }
 
-.site-menu ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-menu__item {
-  position: relative;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--rt-space-12);
-  min-block-size: 48px;
-  padding-inline: var(--rt-space-8);
-  border-radius: var(--rt-radius-sm);
-  color: var(--rt-color-text-primary);
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.site-menu__item > svg {
-  inline-size: 20px;
-  block-size: 20px;
-  margin-inline-start: auto;
-}
-
-.site-menu__item:is([aria-current], :has(:checked)) {
-  background: var(--rt-color-fill-primary);
-  color: var(--rt-color-fill-on-primary);
-}
-
-.site-menu__item:is([aria-current], :has(:checked)) > .site-inks {
-  border-color: var(--rt-color-fill-on-primary);
-}
-
-.site-menu__item:is(:focus-visible, :has(:focus-visible)) {
-  z-index: 1;
-  outline: var(--rt-focus-width) solid var(--rt-color-focus-ring);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .site-menu__item:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 4px;
-  }
-}
-
-.site-menu__word {
+.site-look__word {
   display: inline-flex;
   align-items: center;
   gap: var(--rt-space-12);
 }
 
-.site-menu__word > svg {
+.site-look__word > svg {
   inline-size: 20px;
   block-size: 20px;
 }
 
 /* The moon shares the button's edge. On a phone there is no room for it: a switch in the menu does its work. */
 @media (min-width: 900px) {
-  .site-look__themes > summary {
+  .site-look__themes > .rt-menu__button {
     border-start-end-radius: 0;
     border-end-end-radius: 0;
   }
@@ -239,7 +169,7 @@
     border-end-start-radius: 0;
   }
 
-  .site-menu__dark {
+  .site-look__switch {
     display: none;
   }
 }
@@ -249,12 +179,12 @@
     display: none;
   }
 
-  .site-look__themes > summary {
+  .site-look__themes > .rt-menu__button {
     gap: var(--rt-space-4);
     padding-inline: var(--rt-space-4);
   }
 
-  .site-look__themes > summary > svg {
+  .site-look__themes > .rt-menu__button > svg {
     inline-size: 16px;
     block-size: 16px;
   }
@@ -274,14 +204,12 @@
   }
 
   /* Its end lines up with the search button beside it. */
-  .site-menu {
+  .site-look__themes > .rt-menu__list {
     inset-inline: auto calc(-48px - var(--rt-space-8));
   }
 
-  .site-menu__dark {
-    margin-block-start: var(--rt-space-4);
-    padding-inline: var(--rt-space-8);
-    border-block-start: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+  .site-look__switch {
+    padding-inline: 10px;
   }
 }
 
@@ -334,14 +262,13 @@
   .site-search,
   .site-look:not([data-page]),
   .site-look__dark,
-  .site-menu__dark {
+  .site-look__switch {
     display: none;
   }
 }
 
 @media (forced-colors: active) {
-  :root:is([data-theme="dark"], [data-scheme="dark"]) .site-look__dark,
-  .site-menu__item:is([aria-current], :has(:checked)) {
+  :root:is([data-theme="dark"], [data-scheme="dark"]) .site-look__dark {
     forced-color-adjust: none;
     background: Highlight;
     color: HighlightText;

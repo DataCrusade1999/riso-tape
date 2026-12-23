@@ -729,6 +729,19 @@ All three are server-safe: no hooks, no `"use client"`.
 
 Tests: `title.test.tsx`, `steps.test.tsx`, `disclosure.test.tsx`; `title-steps-disclosure.spec.ts` in a browser.
 
+### 3.24 Menu (board B35, #424)
+
+`Menu` and its parts `MenuLinks`, `MenuChoice` and `MenuActions`: client components on a native `details` element, with no Radix.
+
+- **Why not Radix's DropdownMenu:** its list is not in the server's HTML, so links would need the scripts, and `role="menu"` is for an application's commands, not for links or a setting.
+- `Menu`: `label` (any node), `align` ("start", "end"), `currentLook` ("fill", "tick", "bar"), `dangerLook` ("mark", "fill"), `phone` ("under", "sheet"), `closeLabel`, and the `<details>` attributes but `open`.
+- `MenuLinks`: `label`, `items` of `{ label, href, current?, icon? }`, `linkComponent`. `MenuChoice`: `label`, `options` of `{ value, label, icon? }`, `value` or `defaultValue`, `onValueChange`, `name`. `MenuActions`: `items` of `{ label, onSelect, icon?, destructive? }`.
+- The tick is always in the HTML and CSS shows it by `aria-current` or `:checked`, so an uncontrolled choice works before the scripts run.
+- An action shuts the list and focuses the button before `onSelect` runs, so a dialog that it opens gives the focus back to the button.
+- The list is placed by CSS, and a `MutationObserver` on `open` moves it back onto the screen before the next paint. CSS anchor positioning is above the browser floor. It is not in a portal, so a box that clips or scrolls cuts it off.
+
+Tests: `menu.test.tsx`; `menu.spec.ts` in a browser. The site's header is built on it.
+
 ## 4. Cross-cutting rules the implementation must enforce
 
 - No `emoji`, no arrow glyph in link text, no all-caps, no letter-spacing, no blur shadows, no pink or red text (CSS lint plus a unit test that scans the built CSS for `text-transform: uppercase`, `letter-spacing` and any `color:` that resolves to pink or red tokens: check by listing custom property names `--rt-ink-pink`, `--rt-ink-red` used in `color:` declarations).
