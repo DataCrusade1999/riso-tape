@@ -96,7 +96,26 @@
   line-height: 1.5;
 }
 
+.docs-main section > h3 {
+  margin: var(--rt-space-24) 0 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.docs-main section > ul:not([class]) {
+  max-inline-size: 68ch;
+  margin: var(--rt-space-8) 0 0;
+  padding-inline-start: var(--rt-space-24);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.docs-main section > ul:not([class]) > li + li {
+  margin-block-start: var(--rt-space-8);
+}
+
 .docs-rows code,
+.docs-main li code,
 .docs-main p code {
   font-size: 0.9em;
   overflow-wrap: anywhere;

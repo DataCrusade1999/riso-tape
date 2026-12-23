@@ -9,7 +9,7 @@ import { ComponentPage } from "./component-page";
 import { COMPONENTS } from "./components";
 import { DocsPage } from "./docs-page";
 import { EXAMPLES } from "./examples";
-import { contrast, GUIDES } from "./guides";
+import { Changelog, contrast, GUIDES } from "./guides";
 import { PAGES } from "./pages";
 
 const here = import.meta.dirname;
@@ -52,6 +52,21 @@ describe("a component page", () => {
     expect(screen.getByRole("heading", { level: 1, name: doc.name })).toBeInTheDocument();
     expect(screen.getByRole("region", { name: `${slug}.tsx` })).toHaveTextContent('from "@datacrusade1999/riso-tape/react"');
     expect(screen.getByRole("link", { name: `Open ${doc.name} in Storybook` })).toHaveAttribute("href", `/storybook/?path=/docs/${doc.story}--docs`);
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("the changelog", () => {
+  it("shows each version with its date, and links a change to its pull request", async () => {
+    const { container } = render(
+      <main>
+        <Changelog all={[{ version: "0.6.0", date: "2026-12-23", sections: [{ title: "Features", items: ["dark Bands (#338)", "`dot` is 2px"] }] }]} />
+      </main>,
+    );
+    expect(screen.getByRole("heading", { level: 2, name: "0.6.0" })).toBeInTheDocument();
+    expect(screen.getByText("23 December 2026")).toHaveAttribute("dateTime", "2026-12-23");
+    expect(screen.getByRole("link", { name: "#338" })).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape/pull/338");
+    expect(screen.getByText("dot").tagName).toBe("CODE");
     await expectNoA11yViolations(container);
   });
 });

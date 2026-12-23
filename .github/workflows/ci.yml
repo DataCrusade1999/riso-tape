@@ -50,7 +50,7 @@ jobs:
             if printf '%s\n' "$CHANGED" | grep -qE "^(package-lock\.json$|\.github/workflows/ci\.yml$|tokens/|packages/core/scripts/|$2)"; then echo "$1=true"; else echo "$1=false"; fi | tee -a "$GITHUB_OUTPUT"
           }
           needed stories 'packages/core/src/(react|three)/|apps/storybook/|\.github/scripts/test-summary\.mjs$'
-          needed site 'apps/site/|packages/core/src/react/|scripts/build-site-app\.mjs$|vercel\.json$|apps/storybook/playwright/serve\.mjs$|\.github/scripts/test-summary\.mjs$'
+          needed site 'apps/site/|packages/core/src/(react|three)/|scripts/(build-site-app|design-rules|release-facts)\.mjs$|scripts/smoke/project\.mjs$|vercel\.json$|apps/storybook/playwright/serve\.mjs$|\.github/scripts/(test-summary|release-notes|version-step)\.mjs$'
           needed smoke 'packages/core/|scripts/smoke/'
 
   # oxlint over the whole repo (.oxlintrc.json). The type-aware rules read the built package's types.
@@ -237,13 +237,20 @@ jobs:
         env:
           SITE_DIR: ${{ runner.temp }}/site-app
         run: npm run test:e2e -w apps/site
+
+      - name: Build the projects the editor's download makes
+        run: node scripts/smoke/project.mjs "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz apps/site/test-results/projects/chromium-*.zip
+
       # Full-page pictures of each theme's screen at the four checked widths, for the reviewer.
       - name: Upload the screens
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-screens
-          path: apps/site/test-results/screens/
+          # And for a check that failed, the page as it was.
+          path: |
+            apps/site/test-results/screens/
+            apps/site/test-results/**/error-context.md
           if-no-files-found: ignore
           retention-days: 7
       - name: Hand the results to the report

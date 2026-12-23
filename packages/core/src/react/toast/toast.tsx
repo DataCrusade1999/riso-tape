@@ -193,26 +193,31 @@ export function ToastProvider({
   // Every toast is announced here, when it appears and when it changes in place: politely, or
   // assertively for an error. Radix would announce a new toast in a live region of its own that
   // arrives with it, which Firefox with NVDA does not speak (#249), so its region goes in a hidden
-  // element. The count alternates a trailing no-break space so the same sentence twice in a
-  // row is still a change to announce.
-  const [said, setSaid] = useState({ polite: "", assertive: "", n: 0 });
+  // element. Each message is an element of its own, so one that follows at once doesn't take the
+  // words of the one before away, and the same words twice are said twice.
+  const [said, setSaid] = useState<{ key: number; urgent: boolean; text: string }[]>([]);
   const [silent, setSilent] = useState<HTMLElement | null>(null);
   const versions = useRef(new Map<string, number>());
+  const lastKey = useRef(0);
+  const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   useEffect(() => {
     const open = entries.filter((e) => e.open);
     const changed = open.filter((e) => versions.current.get(e.id) !== e.version);
     versions.current = new Map(open.map((e) => [e.id, e.version]));
     if (changed.length === 0) return;
-    setSaid(({ n }) => {
-      const text = (of: Entry[]) => (of.length > 0 ? of.flatMap((e) => [e.title, e.description]).filter(Boolean).join(" ") + (n % 2 ? " " : "") : "");
-      return { polite: text(changed.filter((e) => e.kind !== "error")), assertive: text(changed.filter((e) => e.kind === "error")), n: n + 1 };
-    });
+    const now = changed.map((e) => ({ key: ++lastKey.current, urgent: e.kind === "error", text: [e.title, e.description].filter(Boolean).join(" ") }));
+    setSaid((all) => [...all, ...now]);
+    const timer = setTimeout(() => {
+      timers.current.delete(timer);
+      setSaid((all) => all.filter((message) => !now.includes(message)));
+    }, SAID_MS);
+    timers.current.add(timer);
   }, [entries]);
   useEffect(() => {
-    if (!said.polite && !said.assertive) return;
-    const timer = setTimeout(() => setSaid(({ n }) => ({ polite: "", assertive: "", n })), SAID_MS);
-    return () => clearTimeout(timer);
-  }, [said]);
+    const running = timers.current;
+    return () => running.forEach(clearTimeout);
+  }, []);
+  const say = (urgent: boolean) => said.filter((message) => message.urgent === urgent).map(({ key, text }) => <div key={key}>{text}</div>);
 
   const runUndo = useCallback(
     async (id: string, undo: ToastUndo) => {
@@ -311,11 +316,11 @@ export function ToastProvider({
         <RadixToast.Viewport className="rt-toast-viewport" label={label} />
       </RadixToast.Provider>
       <div hidden ref={setSilent} />
-      <div className="rt-visually-hidden" role="status" aria-live="polite">
-        {said.polite}
+      <div className="rt-visually-hidden" role="status" aria-live="polite" aria-atomic="false">
+        {say(false)}
       </div>
-      <div className="rt-visually-hidden" aria-live="assertive">
-        {said.assertive}
+      <div className="rt-visually-hidden" aria-live="assertive" aria-atomic="false">
+        {say(true)}
       </div>
     </Context.Provider>
   );

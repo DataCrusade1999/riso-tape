@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Cassette, CodeBlock, Footer, Link, Page, SegmentedNav, SiteHeader, SkipLink, Title } from "@datacrusade1999/riso-tape/react";
 import type { SiteTheme } from "../lib/theme-layout";
+import { version } from "../lib/release";
 import { GettingStarted } from "./getting-started";
 import "./site-chrome.css";
 
@@ -43,7 +44,7 @@ export function SiteFrame({ theme, current, children }: { theme?: SiteTheme; cur
           { label: "GitHub", href: REPO, external: true },
           { label: "npm", href: NPM, external: true },
         ]}
-        note="MIT licence. Every page here is built with riso-tape."
+        note={`${version ? `Version ${version}. ` : ""}MIT licence. Every page here is built with riso-tape.`}
       />
     </>
   );

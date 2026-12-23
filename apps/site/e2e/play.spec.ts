@@ -1,4 +1,5 @@
 import { createServer, type Server } from "node:http";
+import { statSync } from "node:fs";
 import { createRequire } from "node:module";
 import type { AddressInfo } from "node:net";
 import { expect, type Page, test } from "@playwright/test";
@@ -42,21 +43,26 @@ test("runs the first example, and the reader's changes to it", async ({ page }) 
   expect(errors).toEqual([]);
 });
 
+/** 3D without a graphics card is slow to start, more so with other tests running. */
+const SLOW = { timeout: 30_000 };
+
+/** The page's axe violations, without the preview's own. Chromium only: the scan crashes Playwright's Firefox. */
+async function axe(page: Page) {
+  await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
+  return page.evaluate(async () => {
+    const { axe } = window as unknown as { axe: { run: (options: object) => Promise<{ violations: { id: string; nodes: { html: string }[] }[] }> } };
+    return (await axe.run({ iframes: false })).violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`);
+  });
+}
+
 test("has no axe violations, with an error showing too", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "The rules read the same page in each browser, and the scan crashes Playwright's Firefox");
   await page.goto("/play/");
   await expect(state(page)).toHaveText("It ran without errors.");
-  const scan = async () => {
-    await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
-    return page.evaluate(async () => {
-      const { axe } = window as unknown as { axe: { run: (options: object) => Promise<{ violations: { id: string; nodes: { html: string }[] }[] }> } };
-      return (await axe.run({ iframes: false })).violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`);
-    });
-  };
-  expect(await scan()).toEqual([]);
+  expect(await axe(page)).toEqual([]);
   await runCode(page, "const b = = 2;");
   await expect(state(page)).toContainText("Error on line 1");
-  expect(await scan()).toEqual([]);
+  expect(await axe(page)).toEqual([]);
 });
 
 test("Tab leaves the editor", async ({ page }) => {
@@ -108,7 +114,7 @@ test("every example runs", async ({ page }) => {
   const problems: string[] = [];
   for (const slug of slugs) {
     await picker.selectOption(slug);
-    await expect(state(page)).not.toHaveText("Running");
+    await expect(state(page)).not.toHaveText("Running", SLOW);
     const line = await state(page).innerText();
     if (line !== "It ran without errors.") problems.push(`${slug}: ${line}`);
   }
@@ -128,7 +134,8 @@ test("the skip link, which changes the address, leaves the reader's code alone",
   await page.goto("/play/");
   const code = page.getByRole("textbox", { name: "example.tsx" });
   await expect(state(page)).toHaveText("It ran without errors.");
-  await code.fill("export default () => <h1>Mine</h1>;");
+  await code.press("ControlOrMeta+a");
+  await page.keyboard.insertText("export default () => <h1>Mine</h1>;");
   await page.getByRole("link", { name: "Skip to content" }).press("Enter");
   await expect(page).toHaveURL(/#main$/);
   await page.goBack();
@@ -157,7 +164,7 @@ for (const [name, code, line] of [
   ["a mistake in the code", "const a = 1;\nconst b = = 2;\nexport default () => null;", "Error on line 2: "],
   ["an error while drawing", "export default () => {\n  const list = undefined as any;\n  return <p>{list.length}</p>;\n};", "Error on line 3: "],
   ["an error in a click", 'export default () => (\n  <button onClick={() => {\n    throw new Error("clicked");\n  }}>Go</button>\n);', "Error on line 3: clicked"],
-  ["a missing package", 'import { Mesh } from "three";\nexport default () => <p>{Mesh.name}</p>;', 'Error on line 1: The editor has no "three"'],
+  ["a missing package", 'import { chunk } from "lodash";\nexport default () => <p>{chunk.name}</p>;', 'Error on line 1: The editor has no "lodash"'],
 ] as const) {
   test(`gives the line of ${name}`, async ({ page }) => {
     await runCode(page, code);
@@ -165,6 +172,165 @@ for (const [name, code, line] of [
     await expect(state(page)).toContainText(line);
   });
 }
+
+/** Types at the end of a line that holds the words. */
+async function typeAfter(page: Page, words: string, text: string) {
+  const line = page.locator(".cm-line", { hasText: words }).first();
+  await line.click();
+  await page.keyboard.press("End");
+  await page.keyboard.type(text);
+}
+
+test("keeps every character of fast typing", async ({ page }) => {
+  await page.goto(await linkTo("//\n"));
+  const code = page.getByRole("textbox", { name: "example.tsx" });
+  await expect(code).toContainText("//");
+  const words = "the quick brown fox jumps over the lazy dog ".repeat(6).trim();
+  await typeAfter(page, "//", ` ${words}`);
+  await expect(code).toContainText(`// ${words}`);
+});
+
+test("suggests variables, components and props, and imports what it adds", async ({ page, browserName }) => {
+  // The list arrives only after the first word is typed, which has to get suggestions all the same.
+  let send = () => {};
+  const typed = new Promise<void>((resolve) => (send = resolve));
+  await page.route("**/sandbox/kit.json", async (route) => {
+    await typed;
+    await route.continue();
+  });
+  await page.goto(await linkTo('import { Button } from "@datacrusade1999/riso-tape/react";\n\nconst gap = "";\nexport default () => (\n  <div>\n  </div>\n);\n'));
+  const code = page.getByRole("textbox", { name: "example.tsx" });
+  const list = page.getByRole("listbox");
+  await expect(code).toContainText("const gap"); // the first example is there before it
+
+  await typeAfter(page, "<div>", " <Pan");
+  await expect(list).toHaveCount(0);
+  send();
+  await expect(list.getByRole("option", { name: "Panel" })).toBeVisible();
+  if (browserName === "chromium") expect(await axe(page)).toEqual([]);
+  await page.waitForTimeout(100); // it takes no Enter in its first moment, which could be meant for the code
+  await page.keyboard.press("Enter");
+  await expect(code).toContainText("import { Button, Panel } from");
+
+  await page.keyboard.type(" shad");
+  await expect(list.getByRole("option", { name: /^shadow/ })).toBeVisible();
+  await page.waitForTimeout(100);
+  await page.keyboard.press("Enter");
+  // A prop that takes set words asks for one at once.
+  await expect(list.getByRole("option").first()).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(list).toHaveCount(0);
+  await expect(code).toContainText('<Panel shadow=""');
+
+  await typeAfter(page, "const gap", " // var(--rt-space-1");
+  await expect(list.getByRole("option", { name: /--rt-space-16/ })).toBeVisible();
+});
+
+test("gives tips from the design rules, and still runs the code", async ({ page, browserName }) => {
+  await runCode(page, 'export default () => (\n  <h2 style={{ color: "var(--rt-ink-pink)" }}>Hello</h2>\n);');
+  await expect(state(page)).toHaveText("It ran without errors.");
+  await expect(page.getByRole("status").getByRole("heading", { name: "1 tip" })).toBeVisible();
+  await expect(page.getByText(/Pink never carries text/)).toBeVisible();
+  await expect(page.locator(".play-tip-words")).toHaveText('"var(--rt-ink-pink)"');
+  if (browserName === "chromium") expect(await axe(page)).toEqual([]);
+  await page.getByRole("button", { name: "Line 2" }).click();
+  await expect(page.getByRole("textbox", { name: "example.tsx" })).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.type("export default () => null;");
+  await expect(page.getByText(/Pink never carries text/)).toHaveCount(0);
+});
+
+test("shows what the code logs, and keeps only so much of it", async ({ page, browserName }) => {
+  await runCode(page, 'console.log("drawn", { n: 1 });\nconsole.warn("careful");\nexport default () => <button onClick={() => { for (let i = 0; i < 500; i++) console.log(i); }}>More</button>;');
+  await page.getByText("Console, 2 lines").click();
+  const lines = page.getByRole("list", { name: "Console" }).getByRole("listitem");
+  await expect(lines).toHaveText(['drawn {"n":1}', "Warning: careful"]);
+  if (browserName === "chromium") expect(await axe(page)).toEqual([]);
+  await preview(page).getByRole("button", { name: "More" }).click();
+  await expect(page.getByText("Console, 200 lines")).toBeVisible();
+  await expect(page.getByText("Only the first 200 lines are kept.")).toBeVisible();
+});
+
+test("stops reading what the code logs once the console is full", async ({ page }) => {
+  await runCode(page, 'let read = 0;\nfor (let i = 0; i < 500; i++) console.log({ toJSON: () => ++read });\nexport default () => <output>{read}</output>;');
+  await expect(preview(page).getByRole("status")).toHaveText("200");
+});
+
+test("typing over everything replaces it, tips and all", async ({ page }) => {
+  await page.goto("/play/#example=button");
+  const code = page.getByRole("textbox", { name: "example.tsx" });
+  await expect(state(page)).toHaveText("It ran without errors.");
+  await code.press("ControlOrMeta+a");
+  await page.keyboard.insertText('const a = { filter: "blur(2px)" };');
+  await code.press("ControlOrMeta+a");
+  await expect(page.locator(".play-tip-words")).toBeVisible(); // the tips land while all of it is selected
+  await page.keyboard.insertText("const b = 1;");
+  await expect(code).toHaveText("const b = 1;");
+});
+
+test("loads 3D and the zip code only when they are used, and draws in 3D", async ({ page, browserName }) => {
+  // By what the files hold, as a built file's name says nothing: a message from three, and one from fflate.
+  const loaded: Promise<string>[] = [];
+  page.on("response", (response) => {
+    if (new URL(response.url()).pathname.endsWith(".js")) loaded.push(response.text().catch(() => ""));
+  });
+  const has = async (words: string) => (await Promise.all(loaded)).some((text) => text.includes(words));
+  const [three, zip] = ["THREE.WebGLRenderer:", "invalid zip data"];
+
+  await page.goto("/play/#example=button");
+  await expect(state(page)).toHaveText("It ran without errors.");
+  await page.waitForLoadState("networkidle");
+  expect([loaded.length > 5, await has(three), await has(zip)]).toEqual([true, false, false]);
+
+  await page.getByRole("button", { name: "Download project" }).click();
+  await expect(page.getByText(/^Downloaded\./)).toBeVisible();
+  expect([await has(three), await has(zip)]).toEqual([false, true]);
+
+  await page.goto("/play/#example=3d");
+  await expect(state(page)).toHaveText("It ran without errors.", SLOW);
+  // A device that can't gets the flat cassette: the other browsers may have no WebGL here.
+  if (browserName === "chromium") {
+    await expect(preview(page).locator("canvas")).toBeVisible(SLOW);
+    expect(await has(three)).toBe(true);
+  } else await expect(preview(page).locator("canvas:visible, .rt-cassette").first()).toBeVisible();
+});
+
+test("keeps the flat version where 3D is not wanted, and never asks for three", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const asked: string[] = [];
+  page.on("request", (request) => asked.push(new URL(request.url()).pathname));
+  await page.goto("/play/#example=3d");
+  await expect(state(page)).toHaveText("It ran without errors.");
+  await expect(preview(page).locator(".rt-cassette")).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(asked.filter((path) => /\/three\.js/.test(path))).toEqual([]);
+});
+
+// CI installs and builds these (scripts/smoke/project.mjs).
+for (const example of ["button", "3d"]) {
+  test(`downloads the ${example} example as a project`, async ({ page, browserName }) => {
+    await page.route("https://registry.npmjs.org/**", (route) => route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, json: {} }));
+    await page.goto(`/play/#example=${example}`);
+    await expect(state(page)).toHaveText("It ran without errors.", SLOW);
+    const waiting = page.waitForEvent("download");
+    await page.getByRole("button", { name: "Download project" }).click();
+    const file = await waiting;
+    expect(file.suggestedFilename()).toBe("riso-tape-example.zip");
+    await expect(page.getByText(/^Downloaded\./)).toBeVisible();
+    const path = `test-results/projects/${browserName}-${example}.zip`;
+    await file.saveAs(path);
+    expect(statSync(path).size).toBeGreaterThan(1000);
+  });
+}
+
+test("says when a link was made with an older riso-tape", async ({ page }) => {
+  const link = `/play/${await writeLink({ code: "export default () => null;", theme: "overprint", dark: false, version: "0.0.1" })}`;
+  await page.goto(link);
+  const { version } = await page.evaluate(() => ({ version: /Version (\S+)\. /.exec(document.querySelector("footer")!.textContent!)?.[1] }));
+  // A local build doesn't know its version (apps/site/release.json).
+  if (version) await expect(page.getByText(`This link was made with riso-tape 0.0.1. The editor runs ${version}`)).toBeVisible();
+  else await expect(page.getByText(/This link was made with/)).toHaveCount(0);
+});
 
 test.describe("the seal", () => {
   let outside: Server;
@@ -199,13 +365,20 @@ test.describe("the seal", () => {
     ["put another site in a frame", 'const f = document.createElement("iframe"); f.src = "OUTSIDE/frame"; document.body.append(f); return "asked";', /./],
   ] as const) {
     test(`stops code that tries to ${name}`, async ({ page }) => {
-      await runCode(page, attempt(body.replaceAll("OUTSIDE", address)));
+      // With 3D loaded too, which brings code of its own.
+      await runCode(page, `import { Mesh } from "three";\nimport { RisoMaterial } from "@datacrusade1999/riso-tape/three";\nconst solid = [Mesh, RisoMaterial];\n${attempt(body.replaceAll("OUTSIDE", address))}`);
       await expect(preview(page).getByRole("status")).toHaveText(wanted);
       await page.waitForTimeout(300);
       expect(reached).toEqual([]);
       expect(new URL(page.url()).pathname).toBe("/play/");
     });
   }
+
+  test("stops three.js from loading a model or a texture from another site", async ({ page }) => {
+    await runCode(page, `import { FileLoader, TextureLoader } from "three";\nconst ask = (loader, path) => loader.loadAsync("${address}/" + path).then(() => "loaded", () => "blocked");\nconst out = await Promise.all([ask(new FileLoader(), "model"), ask(new TextureLoader(), "texture")]);\nexport default () => <output>{out.join(" ")}</output>;`);
+    await expect(preview(page).getByRole("status")).toHaveText("blocked blocked");
+    expect(reached).toEqual([]);
+  });
 
   test("stops code that tries to carry data out by moving its own frame", async ({ page }) => {
     await runCode(page, `location.href = "${address}/self?data=1";\nexport default () => null;`);

@@ -1,9 +1,10 @@
 // Builds the editor's sandbox (/sandbox/) into public/: node sandbox/build.mjs
 // One file per module name in index.html's import map, sharing chunks, so a page has one React.
-import { cpSync, rmSync } from "node:fs";
+import { cpSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
+import { readKit } from "../play/kit.mjs";
 
 process.env.NODE_ENV = "production"; // the names below are read from the build that ships
 const here = dirname(fileURLToPath(import.meta.url));
@@ -20,7 +21,7 @@ async function reexport(id) {
 rmSync(out, { recursive: true, force: true });
 await build({
   absWorkingDir: here,
-  entryPoints: { run: "./run.ts", "riso-tape": "@datacrusade1999/riso-tape/react", ...Object.fromEntries(Object.keys(COMMONJS).map((file) => [file, `cjs:${file}`])) },
+  entryPoints: { run: "./run.ts", "riso-tape": "@datacrusade1999/riso-tape/react", "riso-tape-three": "@datacrusade1999/riso-tape/three", "riso-tape-support": "@datacrusade1999/riso-tape/three/support", three: "three", ...Object.fromEntries(Object.keys(COMMONJS).map((file) => [file, `cjs:${file}`])) },
   plugins: [
     {
       name: "react-as-modules",
@@ -42,3 +43,5 @@ await build({
   logLevel: "warning",
 });
 cpSync(join(here, "index.html"), join(out, "index.html"));
+// For the editor's suggestions and tips.
+writeFileSync(join(out, "kit.json"), JSON.stringify(readKit()));

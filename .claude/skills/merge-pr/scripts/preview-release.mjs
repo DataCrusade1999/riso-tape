@@ -10,19 +10,14 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { versionStep } from "../../../../.github/scripts/version-step.mjs";
 
 const ref = process.argv[2] ?? "origin/dev";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
-const root = git("rev-parse", "--show-toplevel");
 
 git("fetch", "--quiet", "--tags", "origin");
 
-const yml = readFileSync(join(root, ".github/workflows/release.yml"), "utf8");
-const step = yml.match(/- name: Determine next version\n[\s\S]*?\n {8}run: \|\n((?: {10}.*\n|\n)+)/);
-if (!step) throw new Error('No "Determine next version" step with a run block in release.yml');
-const script = step[1].replace(/^ {10}/gm, "");
-const pkgPaths = yml.match(/^ {2}PKG_PATHS: (.+)$/m)?.[1];
-if (!pkgPaths) throw new Error("No top-level env PKG_PATHS in release.yml");
+const { script, pkgPaths } = versionStep();
 
 const dir = mkdtempSync(join(tmpdir(), "riso-release-preview-"));
 const work = join(dir, "tree");

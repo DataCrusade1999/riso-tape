@@ -10,6 +10,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { releaseFacts } from "./release-facts.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const [tarballArg, outArg] = process.argv.slice(2);
@@ -20,13 +21,21 @@ if (!tarballArg || !outArg) {
 const tarball = resolve(tarballArg);
 const outDir = resolve(outArg);
 const template = join(HERE, "..", "apps", "site");
-const dir = mkdtempSync(join(tmpdir(), "riso-site-"));
+// The same folders as here, for the one file the app shares with the repo's scripts.
+const copy = mkdtempSync(join(tmpdir(), "riso-site-"));
+const dir = join(copy, "apps", "site");
 const log = (msg) => console.log(`[site app] ${msg}`);
 
 cpSync(template, dir, {
   recursive: true,
   filter: (src) => !/[\\/](node_modules|\.next|out)([\\/]|$)/.test(src),
 });
+
+mkdirSync(join(copy, "scripts"));
+cpSync(join(HERE, "design-rules.mjs"), join(copy, "scripts", "design-rules.mjs"));
+const facts = releaseFacts();
+log(`riso-tape ${facts.version}, ${facts.releases.length} releases`);
+writeFileSync(join(dir, "release.json"), JSON.stringify(facts));
 
 // The package comes from the tarball, so drop the workspace range first: the install must not
 // look for it on the registry.

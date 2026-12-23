@@ -78,9 +78,9 @@ export function releaseNotes(commits, { repo, lastTag, tag } = {}) {
   return `${out.join("\n").trimEnd()}\n`;
 }
 
-/** Commits since lastTag touching paths, newest first, as [{ hash, subject, body }]. */
-export function readCommits(lastTag, paths) {
-  const range = lastTag ? `${lastTag}..HEAD` : "HEAD";
+/** Commits since lastTag touching paths, up to a ref, newest first, as [{ hash, subject, body }]. */
+export function readCommits(lastTag, paths, to = "HEAD") {
+  const range = lastTag ? `${lastTag}..${to}` : to;
   const log = execFileSync(
     "git",
     ["log", range, "--no-merges", "--full-history", "--pretty=format:%h%x1f%s%x1f%b%x1e", "--", ...paths],

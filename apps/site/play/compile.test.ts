@@ -54,8 +54,10 @@ describe("compile", () => {
   });
 
   it("says which package it does not have", () => {
-    expect(failure('import { Mesh } from "three";\nexport default () => <p>{Mesh.name}</p>;')).toMatchObject({
-      message: 'The editor has no "three". It has react, react-dom and @datacrusade1999/riso-tape/react.',
+    expect(failure('const a = await import("lodash");\nexport default a;')).toMatchObject({ line: 1 });
+    expect(() => compile('const a = await import("three");\nexport default a;')).not.toThrow();
+    expect(failure('import { chunk } from "lodash";\nexport default () => <p>{chunk.name}</p>;')).toMatchObject({
+      message: 'The editor has no "lodash". It has react, react-dom, three and @datacrusade1999/riso-tape.',
       line: 1,
     });
   });

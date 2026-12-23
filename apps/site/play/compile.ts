@@ -3,7 +3,7 @@ import { simple } from "acorn-walk";
 import { transform } from "sucrase";
 
 /** What the sandbox's import map holds (sandbox/build.mjs). */
-export const MODULES = ["react", "react/jsx-runtime", "react-dom", "react-dom/client", "@datacrusade1999/riso-tape/react"];
+export const MODULES = ["react", "react/jsx-runtime", "react-dom", "react-dom/client", "@datacrusade1999/riso-tape/react", "@datacrusade1999/riso-tape/three", "@datacrusade1999/riso-tape/three/support", "three"];
 
 export class CodeError extends Error {
   constructor(
@@ -34,14 +34,14 @@ export function compile(source: string): string {
   const { code } = parsed(() => transform(source, { transforms: ["typescript", "jsx"], jsxRuntime: "automatic", production: true }));
   const tree = parsed(() => parse(code, { ecmaVersion: "latest", sourceType: "module", locations: true }));
 
+  const allow = (from: unknown, node: Node) => {
+    if (typeof from === "string" && !MODULES.includes(from)) throw new CodeError(`The editor has no "${from}". It has react, react-dom, three and @datacrusade1999/riso-tape.`, node.loc?.start.line);
+  };
   let hasDefault = false;
   for (const node of tree.body) {
     if (node.type === "ExportDefaultDeclaration") hasDefault = true;
     if (node.type === "ExportNamedDeclaration" && node.specifiers.some((s) => s.exported.type === "Identifier" && s.exported.name === "default")) hasDefault = true;
-    const from = "source" in node && node.source ? String(node.source.value) : undefined;
-    if (from !== undefined && !MODULES.includes(from)) {
-      throw new CodeError(`The editor has no "${from}". It has react, react-dom and @datacrusade1999/riso-tape/react.`, node.loc?.start.line);
-    }
+    if ("source" in node && node.source) allow(node.source.value, node);
   }
   if (!hasDefault) throw new CodeError("Export your component as the default: export default function Example() { … }");
 
@@ -52,6 +52,10 @@ export function compile(source: string): string {
     added.set(body.start, `{ __loop(); ${added.get(body.start) ?? ""}`);
     added.set(body.end, `${added.get(body.end) ?? ""} }`);
   };
-  simple(tree, Object.fromEntries(LOOPS.map((type) => [type, loop])));
+  const load = (node: Node) => {
+    const { source: from } = node as Node & { source: Node & { value?: unknown } };
+    allow(from.value, node);
+  };
+  simple(tree, { ...Object.fromEntries(LOOPS.map((type) => [type, loop])), ImportExpression: load });
   return [...added].sort(([a], [b]) => b - a).reduce((text, [at, more]) => text.slice(0, at) + more + text.slice(at), code);
 }
