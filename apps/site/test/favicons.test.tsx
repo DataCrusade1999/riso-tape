@@ -1,9 +1,12 @@
 import { existsSync, readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { metadata as bands } from "../app/(bands)/bands/layout";
 import { metadata as gazette } from "../app/(gazette)/gazette/layout";
 import { metadata as overprint } from "../app/(overprint)/layout";
 import { metadata as notFound } from "../app/global-not-found";
+
+// CI runs these tests without installing the site's own packages.
+vi.mock("@vercel/analytics/next", () => ({ Analytics: () => null }));
 
 const icon = (m: { icons: { icon: { url: string } } }) => m.icons.icon.url;
 

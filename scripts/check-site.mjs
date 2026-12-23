@@ -71,7 +71,7 @@ for (const address of addresses) {
   if (value("canonical", "href") !== address) problems.push(`${path}: canonical address is ${value("canonical", "href") ?? "absent"}, expected ${address}`);
   if (!value("description", "content")) problems.push(`${path}: no description`);
   const picture = value("og:image", "content");
-  if (!picture?.startsWith(SITE) || !existsSync(join(root, picture.slice(SITE.length)))) problems.push(`${path}: share picture ${picture ?? "absent"} is not a file of the site`);
+  if (!picture?.startsWith(`${SITE}/`) || !existsSync(join(root, picture.slice(SITE.length)))) problems.push(`${path}: share picture ${picture ?? "absent"} is not a file of the site`);
   for (const [, id] of page.matchAll(/href="\/storybook\/\?path=\/docs\/([^"&]+)"/g)) {
     if (!stories.has(id)) problems.push(`${path}: links to a Storybook page that does not exist, ${id}`);
   }
