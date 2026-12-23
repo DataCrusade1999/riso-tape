@@ -75,9 +75,9 @@
     font-size: 14px;
   }
 
-  /* The word and its key share a centre line, whatever the baseline of an icon beside them. */
+  /* The word and its key share the button's centre line, whatever the baseline of an icon beside them. */
   .rt-command__face {
-    display: inline-flex;
+    display: flex;
     align-items: center;
   }
 
