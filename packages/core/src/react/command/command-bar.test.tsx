@@ -133,6 +133,22 @@ describe("useCommandHotkey", () => {
     expect(onOpen).toHaveBeenCalledTimes(2);
     input.remove();
   });
+
+  test("two of them open one, and a key that an editor has used opens none (#399)", async () => {
+    const [first, second] = [vi.fn(), vi.fn()];
+    renderHook(() => useCommandHotkey(first));
+    renderHook(() => useCommandHotkey(second));
+    await userEvent.keyboard("{Control>}k{/Control}");
+    expect([first.mock.calls.length, second.mock.calls.length]).toEqual([1, 0]);
+    const editor = document.createElement("div");
+    editor.tabIndex = 0;
+    editor.addEventListener("keydown", (e) => e.preventDefault());
+    document.body.append(editor);
+    editor.focus();
+    await userEvent.keyboard("{Control>}k{/Control}");
+    expect(first).toHaveBeenCalledOnce();
+    editor.remove();
+  });
 });
 
 describe("useBackToClose", () => {

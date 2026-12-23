@@ -81,6 +81,24 @@ test("the menu shows the page you are on and stays while the page scrolls; the l
   await expect(list.getByRole("link", { name: "Three themes" })).toHaveAttribute("aria-current", "true");
 });
 
+test("a short last section is marked too, when asked for or at the end of the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1400 });
+  await page.goto("/docs/motion/");
+  const list = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
+  await list.last().click();
+  await expect(list.last()).toHaveAttribute("aria-current", "true");
+  await page.goto("/docs/colour/");
+  await expect(list.first()).toHaveAttribute("aria-current", "true");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(list.last()).toHaveAttribute("aria-current", "true");
+});
+
+test("one key opens one command bar, on the page that shows another", async ({ page }) => {
+  await page.goto("/docs/command-bar/");
+  await page.keyboard.press("Control+k");
+  await expect(page.locator(".rt-command")).toHaveCount(1);
+});
+
 test("without JavaScript the menu still reaches every page", async ({ browser }) => {
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width, height: 900 } });

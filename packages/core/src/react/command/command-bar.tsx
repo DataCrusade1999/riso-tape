@@ -204,7 +204,8 @@ export function CommandBar({
           onCloseAutoFocus={(e) => {
             if (!opener.current) return;
             e.preventDefault();
-            opener.current.focus();
+            // The choice may have scrolled the page already.
+            opener.current.focus({ preventScroll: true });
           }}
           style={vp ? ({ "--_vvh": `${vp.height}px`, "--_vvb": `${vp.bottom}px` } as ComponentProps<"div">["style"]) : undefined}
         >

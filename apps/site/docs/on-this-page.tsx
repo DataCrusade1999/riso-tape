@@ -7,10 +7,24 @@ import type { Section } from "./guides";
 export function OnThisPage({ sections }: { sections: Section[] }) {
   const [at, setAt] = useState<string>();
   useEffect(() => {
-    const onScroll = () => setAt(sections.findLast(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY) < window.innerHeight / 3)?.id ?? sections[0]?.id);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const top = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+    const current = () => {
+      // At the end of the page the last sections can't come any higher: it is the one that was asked for, or the last.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        const asked = sections.find(({ id }) => `#${id}` === window.location.hash && top(id) >= 0);
+        if (asked) return asked.id;
+        if (window.scrollY > 0) return sections.at(-1)?.id;
+      }
+      return sections.findLast(({ id }) => top(id) < window.innerHeight / 3)?.id ?? sections[0]?.id;
+    };
+    const update = () => setAt(current());
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("hashchange", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("hashchange", update);
+    };
   }, [sections]);
   const list = (
     <ul>

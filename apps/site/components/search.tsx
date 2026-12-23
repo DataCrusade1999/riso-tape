@@ -5,7 +5,7 @@ import type { SearchEntry } from "../docs/search-entries";
 
 const SUGGESTED = ["/docs/start/", "/docs/colour/", "/docs/themes/", "/docs/tokens/"];
 
-// Closing the bar puts the focus back on the button, which scrolls to it. So a section on this page has to wait for that.
+// Closing the bar puts the focus back on the button. A section on this page waits for that, so that Tab goes on from the section.
 const go = (href: string) => setTimeout(() => window.location.assign(href), 50);
 
 /** The search in every header (board W9, #384): the docs, by page, section and component. */
@@ -30,7 +30,7 @@ export function Search() {
   }
   useCommandHotkey(show);
 
-  const items = (entries ?? []).map(({ href, label, group, note, keywords }, i): CommandItem => ({ id: `${label} ${i}`, label, group, note, keywords, onSelect: () => go(href) }));
+  const items = (entries ?? []).map(({ href, label, group, note, keywords }): CommandItem => ({ id: `${label}, ${note ?? group}`, label, group, note, keywords, onSelect: () => go(href) }));
   return (
     <>
       <CommandBarButton className="site-search" aria-keyshortcuts="Control+K" onClick={show}>

@@ -20,6 +20,8 @@ it("has every page and every component once, and no two results to one name and 
   for (const { href } of PAGES) expect(entries.filter((e) => e.href === href), href).toHaveLength(1);
   for (const name of COMPONENTS.flatMap((c) => c.covers)) expect(entries.some((e) => e.label === name), name).toBe(true);
   expect(new Set(entries.map((e) => `${e.label} ${e.href}`)).size).toBe(entries.length);
+  // The command bar tells them apart by these.
+  expect(new Set(entries.map((e) => `${e.label}, ${e.note ?? e.group}`)).size).toBe(entries.length);
 });
 
 it("reads every section of the guides", () => {
