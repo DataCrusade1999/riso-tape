@@ -144,7 +144,7 @@
       align-items: stretch;
     }
 
-    .rt-site-header__secondary .rt-segmented__row > li {
+    .rt-site-header__secondary .rt-segmented__row > * {
       flex: 1 1 auto;
     }
 
