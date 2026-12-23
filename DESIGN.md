@@ -620,11 +620,12 @@ Measured (#123, 2026-12-23) in the playground on a laptop's integrated GPU (Inte
 | Frames a second | 60 | 60 | 60 | 60 |
 | GPU ms a frame, median | 4.2 | 2.2 | 4.7 to 5.0 | 3.1 |
 | JS ms a frame, median | 1.0 | 0.8 | 0.5 | 0.9 |
-| Draw calls | 24 | 12 | 21 for both | 26 for both |
+| Draw calls | 16 | 12 | 21 for both | 26 for both |
 | Triangles a frame | 3,888 | 1,112 | 4,832 for both | 24,361 for both, 2,252 in the largest mesh |
 | Buffers and textures | 5.4 MB for the page | | 0.3 MB for the page | 1.1 MB for the page |
 | Code, gzip | 198.4 KB for the page | | 197.5 KB for the page | 197.4 KB for the page |
 
+The cassette and the reels can be on screen together: 28 draw calls, 4.7 ms of GPU and 1.1 ms of JS a frame (#414, where the cassette's flat parts became one mesh an ink).
 Off-screen and in a hidden tab nothing is drawn. Phones and touch tablets never request the code. Loading blocks the main thread in tasks of 50 to 190 ms on that machine; that has no budget yet. Recheck with `npm run measure` in `playground/` while `npm run preview` runs: it wraps WebGL and `requestAnimationFrame` in the page, times the GPU with `EXT_disjoint_timer_query_webgl2`, and fails over budget. It needs a real GPU, so CI checks only the code size.
 
 Loading: the server renders the 2D SVG build at the same size. If the gate passes, the client lazy-imports its 3D scene and cross-fades over 180ms after the first frame draws. Gate: `(min-width: 900px)`, `(pointer: fine)`, `(hover: hover)`, no reduced motion, no Save-Data, WebGL2, `deviceMemory` of 4 or more when reported, `hardwareConcurrency` of 4 or more. Fall back to 2D for the session when the context is lost twice, the first frame takes over 2s, or the budget fails twice. Tier 2 (dither pass off, DPR 1) is used before tier 3 (static). The building blocks ship in the core package as the `./three` and `./three/support` exports, with three as an optional peer dependency; an app that imports neither installs and loads nothing 3D.
