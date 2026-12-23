@@ -415,8 +415,7 @@
   /* Wider than any side when the longest number needs more than half of one, so every row wraps. */
   .rt-delta__value {
     display: flex;
-    flex: 0 1 max(0px, (var(--_room) - 50%) * 999);
-    white-space: nowrap;
+    flex: 1 1 max(0px, (var(--_room) - 50%) * 999);
     align-items: center;
     gap: var(--rt-space-4);
     font-weight: 700;
