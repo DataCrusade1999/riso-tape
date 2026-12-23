@@ -2,7 +2,7 @@
 
 The riso-tape design system: tokens as CSS variables, a Tailwind v4 theme and a typed JS module, section grounds, React components, and optional three.js building blocks. Three themes share them: Overprint (the default), Bands and Gazette. Tokens are built from `tokens/tokens.json` at the repo root with Style Dictionary 5. Install with `npm install @datacrusade1999/riso-tape`.
 
-Docs and live playground: <https://riso-tape.ashutosh-pandey.is-a.dev/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
+Docs: <https://riso-tape.ashutosh-pandey.is-a.dev/docs/>. Try it in the browser: <https://riso-tape.ashutosh-pandey.is-a.dev/play/>. Questions and bug reports: [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
 ## What it outputs
 
@@ -61,7 +61,7 @@ Load the stylesheet once, after the tokens (and after `grounds.css` if you use g
 import { Button, Page, Section } from "@datacrusade1999/riso-tape/react";
 ```
 
-With Tailwind v4, Next.js or Vite, see the [setup guides in the repo README](https://github.com/DataCrusade1999/riso-tape#use-it-today). Every component has a docs page in the Storybook on <https://riso-tape.ashutosh-pandey.is-a.dev/>.
+With Tailwind v4, Next.js or Vite, see the [setup guides in the repo README](https://github.com/DataCrusade1999/riso-tape#use-it-today). Every component family has a docs page at <https://riso-tape.ashutosh-pandey.is-a.dev/docs/>, and its props and states are in the Storybook at <https://riso-tape.ashutosh-pandey.is-a.dev/storybook/>.
 
 ### Themes and grounds
 

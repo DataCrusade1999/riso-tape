@@ -1,7 +1,9 @@
 <a href="https://riso-tape.ashutosh-pandey.is-a.dev/"><img src="docs/readme/hero.png" alt="riso-tape in its default Overprint theme: blue and fluorescent pink ink on cool paper, like a two-colour risograph" width="100%"></a>
 
 <p align="center">
-  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/"><b>Docs</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/"><b>Docs</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/play/"><b>Code editor</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/storybook/"><b>Storybook</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><b>Live playground</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><b>Type specimen</b></a> ·
   <a href="DESIGN.md"><b>The spec</b></a>
@@ -44,7 +46,7 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 
 **One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks are shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
 
-The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. All three ship today; their dark forms come with the next release.
+The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. All three ship today, each with a dark form.
 
 ## Use it today
 
@@ -120,7 +122,7 @@ export default function Home() {
 }
 ```
 
-Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component's props, states and common mistakes are on its Storybook docs page.
+Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component family has a [docs page](https://riso-tape.ashutosh-pandey.is-a.dev/docs/) with a live example you can change in the [code editor](https://riso-tape.ashutosh-pandey.is-a.dev/play/); its props, states and common mistakes are in [Storybook](https://riso-tape.ashutosh-pandey.is-a.dev/storybook/).
 
 Every export is listed in the [package README](packages/core/README.md).
 
@@ -238,7 +240,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | Playground: 3D cassette hero, streaming dashboard, and a Gazette results page in 3D, built from the public components | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, data charts (ShareBar, CompareBar, DeltaBar, UnitGrid, SmallMultiples, TimeSeries, ShapeMap), Counter, CommandBar, Cassette, Tracklist, ToolCard, Title, Steps, Disclosure, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
-| Dark forms of all three themes: tokens, grounds and component styles | Built, in the next release |
+| Dark forms of all three themes: tokens, grounds and component styles | Shipped |
 | Bands, the second theme: tokens, grounds and component styles | Shipped |
 | Gazette, the third theme: chrome, shared data inks, data components and motion | Shipped |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
