@@ -1,3 +1,4 @@
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { isOlder, MAX_CODE, readLink, writeLink } from "./link";
 
@@ -33,5 +34,47 @@ describe("a code link", () => {
     const hash = await writeLink({ code: "a".repeat(MAX_CODE + 1), theme: "overprint", dark: false });
     expect(hash.length).toBeLessThan(2000);
     expect(await readLink(hash)).toBeNull();
+  });
+});
+
+// Anyone can write the address, so it is fuzzed. Scorecard's Fuzzing check looks for fast-check in the repository's main languages, and TypeScript is always one.
+describe("any code link", () => {
+  const theme = fc.constantFrom("overprint" as const, "bands" as const, "gazette" as const);
+  const base64url = fc.stringMatching(/^[\w-]$/);
+
+  // Decoding drops a byte order mark at the start, which no code needs.
+  const written = fc.string({ unit: "binary", minLength: 1 }).filter((code) => !code.startsWith("\uFEFF"));
+
+  it("gives back whatever was written", async () => {
+    await fc.assert(
+      fc.property(written, theme, fc.boolean(), async (code, theme, dark) => {
+        expect(await readLink(await writeLink({ code, theme, dark }))).toEqual({ code, theme, dark });
+      }),
+    );
+  });
+
+  it("reads damaged and made-up links as no link, or as code and a known look", async () => {
+    const text = fc.oneof(fc.string({ unit: "binary" }), fc.string({ unit: base64url }));
+    await fc.assert(
+      fc.property(text, text, text, async (code, theme, version) => {
+        const shared = await readLink(`#theme=${theme}&v=${version}&code=${code}`);
+        if (!shared) return;
+        expect(typeof shared.code).toBe("string");
+        expect(shared.code.length).toBeLessThanOrEqual(MAX_CODE);
+        expect(["overprint", "bands", "gazette"]).toContain(shared.theme);
+        expect(shared.version ?? "0.0.0").toMatch(/^\d+\.\d+\.\d+$/);
+      }),
+    );
+  });
+
+  it("survives a real link with characters changed", async () => {
+    const real = await writeLink({ code: "export default () => <p>Hello</p>;\n".repeat(20), theme: "bands", dark: true });
+    const start = real.indexOf("code=") + 5;
+    await fc.assert(
+      fc.property(fc.integer({ min: start, max: real.length - 1 }), fc.string({ unit: base64url, maxLength: 4 }), async (at, put) => {
+        const shared = await readLink(real.slice(0, at) + put + real.slice(at + 1));
+        if (shared) expect(typeof shared.code).toBe("string");
+      }),
+    );
   });
 });
