@@ -40,7 +40,7 @@ describe("a code link", () => {
 // Anyone can write the address, so it is fuzzed. Scorecard's Fuzzing check looks for fast-check in the repository's main languages, and TypeScript is always one.
 describe("any code link", () => {
   const theme = fc.constantFrom("overprint" as const, "bands" as const, "gazette" as const);
-  const base64url = fc.constantFrom(..."ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_");
+  const base64url = fc.stringMatching(/^[\w-]$/);
 
   // Decoding drops a byte order mark at the start, which no code needs.
   const written = fc.string({ unit: "binary", minLength: 1 }).filter((code) => !code.startsWith("\uFEFF"));
