@@ -5,22 +5,17 @@ import { useScene3D } from './scene3d'
 import { useSim } from './sim'
 import ThreeBoundary from './ThreeBoundary'
 import DnsPanel from './DnsPanel'
+import { LABEL, siteLinks } from './site'
 
 // The whole 3D module (three, R3F, drei) lives behind this import.
 const Scene3D = lazy(() => import('./three/Scene'))
 
-const TOOLS = [
-  { title: 'BGM Looper', description: 'Upload a background-music track and get back a seamless, loudness-normalized loop.', status: 'live' },
-  { title: 'News Desk', description: "Headlines and India's economic indicators, with questions you can ask about them.", status: 'locked' },
-  { title: 'Money Planner', description: 'Monthly expenses, planned ahead.', status: 'locked' },
-  { title: 'DNS', description: 'Private, encrypted DNS for my own devices.', status: 'locked' },
-  { title: 'VPN', description: 'Server status and new peer configs.', status: 'locked' },
-] as const
+const CODE = 'https://github.com/DataCrusade1999/riso-tape/tree/main/playground/src'
 
-const NAV = ['Projects', 'Blog', 'Resume', 'Tools'].map((label) => ({ label, href: '#' }))
-const LINKS = [
-  { label: 'Resume', href: '#' },
-  { label: 'Gazette in 3D', href: './gazette.html' },
+const MORE = [
+  { title: 'Gazette in 3D', description: 'The same parts in the Gazette theme: the seats of a made-up house, and its regions as towers.', href: './gazette.html' },
+  { title: 'How it is made', description: 'RisoMaterial prints any shape, and one check decides who gets 3D. The guide has both.', href: '/docs/3d/' },
+  { title: 'The code', description: 'This page, its cassette and its reels, as an app of your own would write them.', href: CODE },
 ]
 
 export default function App() {
@@ -33,47 +28,48 @@ export default function App() {
   return (
     <div ref={setRoot}>
       <SkipLink targetId="main" />
-      <SiteHeader wordmark="Ashutosh Pandey" wordmarkHref="#" items={NAV} phoneLinks="stacked" />
+      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('3D showcase')} phoneLinks="inline" />
 
       <Page as="main" id="main">
         <Section gap={false}>
           <Grid className="hero">
             <GridItem span={{ md: 12, lg: 6, xl: 5 }}>
               <div className="slot slot-hero" ref={setHeroSlot} data-ready={ready('hero')} aria-hidden="true">
-                <Cassette name="Ashutosh Pandey" className="fallback" />
+                <Cassette name={LABEL.name} className="fallback" />
               </div>
             </GridItem>
             <GridItem span={{ md: 12, lg: 6, xl: 7 }}>
-              <Title size="name">Ashutosh Pandey</Title>
+              <Title>Print it in 3D</Title>
               <Measure>
-                <p className="role">QA engineer, growing into DevOps.</p>
+                <p className="role">What riso-tape can do with three.js.</p>
                 <p>
-                  I build small, finished tools end to end, and the infrastructure they run on: AWS accounts managed with
-                  Terraform, and a dev, stage, main pipeline that tests every change before it ships.
+                  On a desktop, the cassette is a 3D model that leans towards your pointer, and the reels below turn as fast as
+                  the numbers come in. Phones, and people who ask for less motion, get the same page with flat drawings and
+                  never load the 3D code.
                 </p>
               </Measure>
             </GridItem>
           </Grid>
         </Section>
 
-        <Section aria-labelledby="tools-h">
-          <Title as="h2" size="heading" id="tools-h">Tools</Title>
+        <Section aria-labelledby="dns-h">
+          <Title as="h2" size="heading" id="dns-h">Reels that follow data</Title>
+          <DnsPanel state={sim.state} cfg={sim.cfg} onPausedChange={sim.setPaused} reelsSlotRef={setReelsSlot} reelsReady={ready('reels')} />
+        </Section>
+
+        <Section aria-labelledby="more-h">
+          <Title as="h2" size="heading" id="more-h">More of it</Title>
           <Grid as="ul">
-            {TOOLS.map((tool) => (
-              <GridItem as="li" key={tool.title} span={{ md: 6, xl: 4 }}>
-                <ToolCard href="#" {...tool} />
+            {MORE.map((card) => (
+              <GridItem as="li" key={card.title} span={{ md: 6, xl: 4 }}>
+                <ToolCard {...card} />
               </GridItem>
             ))}
           </Grid>
         </Section>
-
-        <Section aria-labelledby="dns-h">
-          <Title as="h2" size="heading" id="dns-h">DNS, live</Title>
-          <DnsPanel state={sim.state} cfg={sim.cfg} onPausedChange={sim.setPaused} reelsSlotRef={setReelsSlot} reelsReady={ready('reels')} />
-        </Section>
       </Page>
 
-      <Footer wordmark="Ashutosh Pandey" links={LINKS} />
+      <Footer wordmark="riso-tape" links={siteLinks()} note="Every number on this page is made up." />
 
       {enabled && root && heroSlot && reelsSlot && (
         <ThreeBoundary onFail={onFail}>

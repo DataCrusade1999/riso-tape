@@ -49,7 +49,7 @@ export function SiteFrame({ theme, current, children }: { theme?: SiteTheme; cur
           { label: "Docs", href: DOCS },
           { label: "Editor", href: EDITOR },
           { label: "Storybook", href: "/storybook/" },
-          { label: "Playground", href: "/playground/" },
+          { label: "3D showcase", href: "/showcase/" },
           { label: "GitHub", href: REPO, external: true },
           { label: "npm", href: NPM, external: true },
         ]}

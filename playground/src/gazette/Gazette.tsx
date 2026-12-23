@@ -17,6 +17,7 @@ import {
 } from '../../../packages/core/dist/react/index.js'
 import { useScene3D } from '../scene3d'
 import ThreeBoundary from '../ThreeBoundary'
+import { siteLinks } from '../site'
 import { HOUSE, MAJORITY, REGIONS, SEATS, type Group } from './data'
 
 const GazetteScene = lazy(() => import('../three/GazetteScene'))
@@ -38,7 +39,7 @@ export default function Gazette() {
   return (
     <div ref={setRoot}>
       <SkipLink targetId="main" />
-      <SiteHeader wordmark="The Example Gazette" wordmarkHref="#" items={[{ label: 'Results', href: '#main' }]} phoneLinks="stacked" />
+      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('Gazette in 3D')} phoneLinks="inline" />
       <Page as="main" id="main">
         <Section gap={false}>
           <Title>The house in 3D</Title>
@@ -104,7 +105,7 @@ export default function Gazette() {
           </Panel>
         </Section>
       </Page>
-      <Footer wordmark="The Example Gazette" links={[{ label: 'The first example', href: './index.html' }]} />
+      <Footer wordmark="riso-tape" links={siteLinks()} note="Every name and number on this page is made up." />
 
       {enabled && root && houseSlot && towersSlot && (
         <ThreeBoundary onFail={onFail}>

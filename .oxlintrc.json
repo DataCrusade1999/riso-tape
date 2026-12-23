@@ -71,5 +71,5 @@
       "rules": { "jsx-a11y/anchor-has-content": "off", "jsx-a11y/heading-has-content": "off" }
     }
   ],
-  "ignorePatterns": ["**/dist/**", "**/out/**", "**/.next/**", "**/storybook-static/**", "apps/site/public/**", "playground/public/**", "design/**", "site/**", "scripts/smoke/next/**", "scripts/smoke/vite/**"]
+  "ignorePatterns": ["**/dist/**", "**/out/**", "**/.next/**", "**/storybook-static/**", "apps/site/public/**", "playground/public/**", "design/**", "scripts/smoke/next/**", "scripts/smoke/vite/**"]
 }

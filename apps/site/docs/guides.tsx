@@ -197,8 +197,8 @@ export default function Cassette3D() {
 }`}
         />
         <p>
-          <Link inline href="/playground/">
-            See it on a spinning cassette
+          <Link inline href="/showcase/">
+            See it on a cassette, in the 3D showcase
           </Link>
         </p>
       </Part>
