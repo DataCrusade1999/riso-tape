@@ -55,6 +55,24 @@ updates:
       smoke-security:
         applies-to: security-updates
         patterns: ["*"]
+
+  # What the site editor's "Download project" installs (#358).
+  - package-ecosystem: npm
+    directory: /apps/site/play/project
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      project:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      project-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

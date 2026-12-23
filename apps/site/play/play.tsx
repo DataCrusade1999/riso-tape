@@ -1,11 +1,15 @@
 "use client";
-import { Button, CopyButton, SegmentedControl, Select, Switch } from "@datacrusade1999/riso-tape/react";
+import { Button, CopyButton, Disclosure, SegmentedControl, Select, Switch } from "@datacrusade1999/riso-tape/react";
 import { type CSSProperties, useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { Text } from "../docs/text";
 import type { SiteTheme } from "../lib/themes";
 import { CodeError, compile } from "./compile";
-import { Editor } from "./editor";
-import { type Look, readLink, writeLink } from "./link";
-import { readMessage, type ToSandbox } from "./messages";
+import { Editor, type EditorHandle } from "./editor";
+import type { Kit } from "./kit.mjs";
+import { isOlder, type Look, readLink, writeLink } from "./link";
+import { type Logged, readMessage, type ToSandbox } from "./messages";
+import { download, projectFiles } from "./project";
+import { findTips, type Tip } from "./tips";
 import "./play.css";
 
 export interface PlayExample {
@@ -26,12 +30,15 @@ const LINES = {
 const WIDTHS = ["fit", "390", "1120", "1440", "1920"];
 const FROM_LINK = "#code"; // no example has a slug like this
 const HEIGHT = 520;
+const MOST_LOGS = 200;
+const LEVEL = { log: "", warn: "Warning: ", error: "Error: " };
 
 /**
  * The code editor (#354, board W6). The code runs only in a sealed frame (sandbox/), which is thrown
- * away on each run. Code from a link waits for the reader to press Run.
+ * away on each run. Code from a link waits for the reader to press Run. Suggestions, tips and the console
+ * are board W7 (#358). `version` is the riso-tape it runs, null in a build that doesn't know.
  */
-export function Play({ examples }: { examples: PlayExample[] }) {
+export function Play({ examples, version }: { examples: PlayExample[]; version: string | null }) {
   const [chosen, setChosen] = useState(examples[0]!.slug);
   const [linked, setLinked] = useState<string | null>(null);
   const [code, setCode] = useState(examples[0]!.code);
@@ -40,11 +47,32 @@ export function Play({ examples }: { examples: PlayExample[] }) {
   const [running, setRunning] = useState<{ id: number; code: string } | null>(null);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "none" });
   const [note, setNote] = useState("");
+  const [logs, setLogs] = useState<Logged[]>([]);
+  const [kit, setKit] = useState<Kit | null>(null);
+  const [tips, setTips] = useState<Tip[]>([]);
+  const editor = useRef<EditorHandle>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const started = useRef(0);
 
+  // Without it the editor still works, with no suggestions or tips.
+  useEffect(() => {
+    fetch("/sandbox/kit.json")
+      .then((answer) => (answer.ok ? answer.json() : null))
+      .then(setKit, () => {});
+  }, []);
+  // Once the typing rests.
+  useEffect(() => {
+    if (!kit) return;
+    const timer = setTimeout(() => {
+      const found = findTips(code, kit, look.theme);
+      setTips((old) => (old.length + found.length === 0 ? old : found));
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [code, kit, look.theme]);
+
   function run(source: string) {
     setNote("");
+    setLogs([]);
     try {
       const compiled = compile(source);
       setRunning((last) => ({ id: (last?.id ?? started.current) + 1, code: compiled }));
@@ -56,6 +84,7 @@ export function Play({ examples }: { examples: PlayExample[] }) {
   }
   function stop(kind: "stopped" | "waiting") {
     setRunning(null);
+    if (kind === "waiting") setLogs([]);
     setOutcome({ kind });
   }
   function open(slug: string) {
@@ -78,6 +107,7 @@ export function Play({ examples }: { examples: PlayExample[] }) {
       setCode(link.code);
       setLook({ theme: link.theme, dark: link.dark });
       stop("waiting");
+      setNote(version && link.version && isOlder(link.version, version) ? `This link was made with riso-tape ${link.version}. The editor runs ${version}, so it can look different.` : "");
       return;
     }
     const slug = new URLSearchParams(hash.slice(1)).get("example");
@@ -102,7 +132,8 @@ export function Play({ examples }: { examples: PlayExample[] }) {
     if (message?.type === "ready" && started.current !== running.id) {
       started.current = running.id;
       send({ type: "run", code: running.code, look });
-    } else if (message?.type === "ok") setOutcome({ kind: "ok" });
+    } else if (message?.type === "log") setLogs((all) => (all.length < MOST_LOGS ? [...all, message] : all));
+    else if (message?.type === "ok") setOutcome({ kind: "ok" });
     else if (message?.type === "error") setOutcome({ kind: "error", message: message.message, line: message.line });
   });
   useEffect(() => {
@@ -112,12 +143,21 @@ export function Play({ examples }: { examples: PlayExample[] }) {
   useEffect(() => send({ type: "look", look }), [look, send]);
 
   async function copyLink() {
-    window.history.replaceState(null, "", await writeLink({ code, ...look }));
+    window.history.replaceState(null, "", await writeLink({ code, ...look, version: version ?? undefined }));
     try {
       await navigator.clipboard.writeText(window.location.href);
       setNote("Link copied. It holds this code.");
     } catch {
       setNote("The link is in the address bar. It holds this code.");
+    }
+  }
+
+  async function downloadProject() {
+    try {
+      await download(projectFiles(code, look, version));
+      setNote("Downloaded. Unzip it, then run npm install and npm run dev.");
+    } catch {
+      setNote("The project could not be made. Try again.");
     }
   }
 
@@ -144,6 +184,9 @@ export function Play({ examples }: { examples: PlayExample[] }) {
         <Button onClick={() => void copyLink()}>
           Copy link
         </Button>
+        <Button onClick={() => void downloadProject()}>
+          Download project
+        </Button>
         <p className="play-tools__note" role="status">
           {note}
         </p>
@@ -154,10 +197,26 @@ export function Play({ examples }: { examples: PlayExample[] }) {
             <h2 id="play-file">example.tsx</h2>
             <CopyButton text={code} aria-describedby="play-file" />
           </div>
-          <Editor value={code} onChange={setCode} onRun={() => run(code)} labelledBy="play-file" describedBy="play-keys" />
+          <Editor ref={editor} kit={kit} tips={tips} value={code} onChange={setCode} onRun={() => run(code)} labelledBy="play-file" describedBy="play-keys" />
           <p className="play-line" id="play-keys">
-            Ctrl or Cmd + Enter runs it. Tab leaves the editor; Ctrl or Cmd + ] indents.
+            Ctrl or Cmd + Enter runs it. Ctrl + Space suggests. Tab leaves the editor; Ctrl or Cmd + ] indents.
           </p>
+          <div className="play-tips">
+            {/* Always there, so a screen reader hears the count when it comes. */}
+            <div role="status">{tips.length > 0 && <h3>{tips.length === 1 ? "1 tip" : `${tips.length} tips`}</h3>}</div>
+            {tips.length > 0 && (
+              <ul>
+                {tips.map((tip) => (
+                  <li key={`${tip.from} ${tip.text}`}>
+                    <button type="button" onClick={() => editor.current?.goTo(tip.line)}>{`Line ${tip.line}`}</button>
+                    <span>
+                      <Text>{tip.text}</Text>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </section>
         <section className="play-side" aria-label="Preview">
           <div className="play-bar">
@@ -193,6 +252,22 @@ export function Play({ examples }: { examples: PlayExample[] }) {
               LINES[outcome.kind]
             )}
           </div>
+          <Disclosure className="play-console" summary={`Console, ${logs.length === 0 ? "empty" : logs.length === 1 ? "1 line" : `${logs.length} lines`}`}>
+            {logs.length === 0 ? (
+              <p>What your code logs shows here.</p>
+            ) : (
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- it scrolls, so a keyboard has to reach it
+              <ol tabIndex={0} aria-label="Console">
+                {logs.map(({ level, text }, i) => (
+                  <li key={i}>
+                    {LEVEL[level] && <strong>{LEVEL[level]}</strong>}
+                    {text}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {logs.length === MOST_LOGS && <p>{`Only the first ${MOST_LOGS} lines are kept.`}</p>}
+          </Disclosure>
         </section>
       </div>
     </div>

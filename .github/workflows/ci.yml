@@ -148,7 +148,7 @@ jobs:
           if [ "$EVENT" != pull_request ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           git fetch --no-tags --depth=1 origin "$BASE"
           CHANGED=$(git diff --name-only "$BASE" HEAD)
-          if printf '%s\n' "$CHANGED" | grep -qE '^(apps/site/|packages/core/src/react/|packages/core/scripts/|tokens/|scripts/build-site-app\.mjs$|vercel\.json$|apps/storybook/playwright/serve\.mjs$|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
+          if printf '%s\n' "$CHANGED" | grep -qE '^(apps/site/|packages/core/src/react/|packages/core/scripts/|tokens/|scripts/(build-site-app|design-rules|release-facts)\.mjs$|scripts/smoke/project\.mjs$|\.github/scripts/(release-notes|version-step)\.mjs$|vercel\.json$|apps/storybook/playwright/serve\.mjs$|package-lock\.json$|\.github/workflows/ci\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -181,6 +181,11 @@ jobs:
         env:
           SITE_DIR: ${{ runner.temp }}/site-app
         run: npm run test:e2e -w apps/site
+
+      - name: Build the projects the editor's download makes
+        if: steps.need.outputs.run == 'true'
+        run: node scripts/smoke/project.mjs "$RUNNER_TEMP"/datacrusade1999-riso-tape-*.tgz apps/site/test-results/projects/chromium-*.zip
+
       # Full-page pictures of each theme's screen at the four checked widths, for the reviewer.
       - name: Upload the screens
         if: ${{ !cancelled() && steps.need.outputs.run == 'true' }}

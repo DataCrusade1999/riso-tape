@@ -5,6 +5,7 @@ import "../lib/styles";
 import { GROUND } from "../lib/themes";
 import type { Look } from "../play/link";
 import type { FromSandbox, ToSandbox } from "../play/messages";
+import { show } from "../play/show";
 
 // This frame has no origin of its own to name, so the editor checks the window a message came from instead.
 const say = (message: FromSandbox) => parent.postMessage(message, "*");
@@ -20,6 +21,15 @@ function fail(error: unknown) {
 addEventListener("error", (event) => fail(event.error ?? event.message));
 addEventListener("reported", (event) => fail((event as CustomEvent).detail)); // index.html
 addEventListener("unhandledrejection", (event) => fail(event.reason));
+
+// What the code logs goes to the editor's console, and still to the browser's.
+for (const [name, level] of [["log", "log"], ["info", "log"], ["debug", "log"], ["warn", "warn"], ["error", "error"]] as const) {
+  const print = console[name].bind(console);
+  console[name] = (...values: unknown[]) => {
+    print(...values);
+    say({ type: "log", level, text: values.map(show).join(" ") });
+  };
+}
 
 // play/compile.ts puts a call to this in every loop. The clock starts at the first one and stops when the
 // browser gets a turn, so it measures how long the page has been held, over however many loops.
@@ -74,7 +84,8 @@ async function run(code: string) {
   try {
     const { default: Example } = await import(url);
     if (typeof Example !== "function") throw new Error("The default export is not a component");
-    createRoot(document.getElementById("root")!).render(createElement(Guard, null, createElement(Example)));
+    // Guard reports the error; React would log it as well.
+    createRoot(document.getElementById("root")!, { onCaughtError: () => {} }).render(createElement(Guard, null, createElement(Example)));
   } catch (error) {
     fail(error);
   } finally {

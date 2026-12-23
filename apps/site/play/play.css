@@ -107,8 +107,21 @@
 }
 
 .play-code .cm-editor.cm-focused {
-  outline: var(--rt-focus-width) solid var(--rt-color-border-strong);
-  outline-offset: calc(-1 * var(--rt-focus-width));
+  outline: none;
+}
+
+/* The ring goes round all of it, over the line numbers too. */
+.play-code:has(.cm-focused)::after {
+  content: "";
+  position: absolute;
+  z-index: 201;
+  inset: 0;
+  border: var(--rt-focus-width) solid var(--rt-color-border-strong);
+  pointer-events: none;
+}
+
+.play-code .cm-content:focus-visible {
+  outline: none;
 }
 
 .play-code .cm-scroller {
@@ -183,7 +196,197 @@
   margin-block-start: 4px;
 }
 
+/* Tips: dots under the words, a bracket beside the line, and the list under the code (board W7). */
+.play-code .play-tip-words {
+  text-decoration: underline 3px var(--rt-border-style-dotted) var(--rt-color-text-secondary);
+  text-underline-offset: 4px;
+}
+
+.play-code .cm-gutterElement.play-tip-line {
+  position: relative;
+}
+
+.play-code .cm-gutterElement.play-tip-line::before {
+  content: "";
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  inline-size: 5px;
+  border: var(--rt-border-width-thin) solid var(--rt-color-text-secondary);
+  border-inline-end: 0;
+}
+
+.play-code .cm-lineNumbers .cm-gutterElement {
+  padding-inline: 10px 8px;
+}
+
+.play-tips:has(ul) {
+  border-block-start: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+}
+
+.play-tips h3 {
+  margin: 0;
+  padding: var(--rt-space-12) var(--rt-space-16) 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.play-tips ul {
+  margin: 0;
+  padding: 0 var(--rt-space-16) var(--rt-space-8);
+  list-style: none;
+}
+
+.play-tips li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: var(--rt-space-8);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.play-tips li + li {
+  border-block-start: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+}
+
+.play-tips button {
+  justify-self: start;
+  align-self: start;
+  min-block-size: var(--rt-target-min-desktop);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rt-color-link-default);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.play-tips button:focus-visible {
+  outline: var(--rt-focus-width) solid var(--rt-color-border-strong);
+  outline-offset: 2px;
+}
+
+/* The suggestions. */
+.play-code .cm-tooltip {
+  overflow: hidden;
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-md);
+  background: var(--rt-color-surface-raised);
+  color: var(--rt-color-text-primary);
+}
+
+.play-code .cm-tooltip.cm-tooltip-autocomplete {
+  box-shadow: 4px 4px 0 var(--rt-color-border-strong);
+}
+
+.play-code .cm-tooltip.cm-tooltip-autocomplete > ul {
+  max-inline-size: min(420px, calc(100vw - 72px));
+  max-block-size: 252px;
+  font-family: var(--rt-typography-desktop-code-font-family);
+  font-size: 15px;
+}
+
+.play-code .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  display: flex;
+  align-items: center;
+  gap: var(--rt-space-12);
+  min-block-size: 36px;
+  padding: 0 var(--rt-space-12);
+}
+
+.play-code .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--rt-color-state-ok);
+  color: var(--rt-color-state-on-ok);
+}
+
+.play-code .cm-completionLabel {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.play-code .cm-completionMatchedText {
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.play-code .cm-completionDetail {
+  margin: 0;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.play-swatch {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  border: var(--rt-border-width-thin) solid currentcolor;
+}
+
+.play-code .cm-tooltip.cm-completionInfo {
+  max-inline-size: 280px;
+  padding: var(--rt-space-8) var(--rt-space-12);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* The console: the kit's Disclosure, joined to the preview's own frame. */
+.play-console.rt-disclosure {
+  border-width: var(--rt-border-width-thin) 0 0;
+  border-radius: 0;
+}
+
+.play-console > .rt-disclosure__summary {
+  min-block-size: 44px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.play-console > .rt-disclosure__summary:focus-visible {
+  outline-offset: calc(-1 * var(--rt-focus-width));
+}
+
+.play-console > .rt-disclosure__body {
+  padding: 0;
+  border-block-start: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+}
+
+.play-console p {
+  margin: 0;
+  padding: var(--rt-space-12) var(--rt-space-16);
+  font-size: 16px;
+}
+
+.play-console ol {
+  max-block-size: 220px;
+  margin: 0;
+  padding: var(--rt-space-8) var(--rt-space-16);
+  overflow: auto;
+  background: var(--rt-color-surface-sunk);
+  font-family: var(--rt-typography-desktop-code-font-family);
+  font-size: 15px;
+  line-height: 1.6;
+  list-style: none;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.play-console ol:focus-visible {
+  outline: var(--rt-focus-width) solid var(--rt-color-border-strong);
+  outline-offset: calc(-1 * var(--rt-focus-width));
+}
+
 @media (min-width: 600px) {
+  .play-tips li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    column-gap: var(--rt-space-12);
+  }
+
   .play-tools__pick {
     flex: 0 1 260px;
   }

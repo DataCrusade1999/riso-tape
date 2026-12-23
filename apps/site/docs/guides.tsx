@@ -1,7 +1,8 @@
-import type { ComponentType, ReactNode } from "react";
+import { type ComponentType, Fragment, type ReactNode } from "react";
 import { CodeBlock, Link } from "@datacrusade1999/riso-tape/react";
 import { tokens } from "@datacrusade1999/riso-tape/tokens";
 import { GettingStarted } from "../components/getting-started";
+import { type Release, releases } from "../lib/release";
 import { Text } from "./text";
 
 const PKG = "@datacrusade1999/riso-tape";
@@ -332,8 +333,57 @@ export default function Cassette3D() {
   );
 }
 
+const RELEASES = "https://github.com/DataCrusade1999/riso-tape/releases";
+const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
+
+/** One item of a release: the numbers in it link to their pull requests. */
+function Change({ children }: { children: string }) {
+  return children.split(/(\(#\d+\)|`[^`]+`)/).map((part, i) => {
+    const number = /^\(#(\d+)\)$/.exec(part)?.[1];
+    if (part.startsWith("`")) return <code key={i}>{part.slice(1, -1)}</code>;
+    return number ? (
+      <Link key={i} inline href={`https://github.com/DataCrusade1999/riso-tape/pull/${number}`}>{`#${number}`}</Link>
+    ) : (
+      part
+    );
+  });
+}
+
+export function Changelog({ all = releases }: { all?: Release[] }) {
+  return (
+    <>
+      <p>
+        Before 1.0 a minor version can change something you use. When it does, its migration note is here.{" "}
+        <Link inline external href={RELEASES}>
+          The same notes, with the signed files, are on GitHub
+        </Link>
+      </p>
+      {all.map(({ version, date, sections }) => (
+        <Part key={version} id={`v${version}`} title={version}>
+          <p>
+            <time dateTime={date}>{day.format(new Date(date))}</time>
+          </p>
+          {sections.map(({ title, items }) => (
+            <Fragment key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item}>
+                    <Change>{item}</Change>
+                  </li>
+                ))}
+              </ul>
+            </Fragment>
+          ))}
+        </Part>
+      ))}
+    </>
+  );
+}
+
 export const GUIDES: Guide[] = [
   { slug: "start", name: "Get started", group: "Start", lead: "Install the package, load the CSS, use a component.", Body: Start },
+  { slug: "changelog", name: "Changelog", group: "Start", lead: "What each version brought.", Body: Changelog },
   { slug: "colour", name: "Colour", group: "Foundations", lead: "Two inks on paper, and a job for every colour.", Body: Colour },
   { slug: "type", name: "Type", group: "Foundations", lead: "One face for all text, and one loud face a page.", Body: Type },
   { slug: "themes", name: "Themes and grounds", group: "Foundations", lead: "Three looks for the same components, each light and dark.", Body: Themes },
