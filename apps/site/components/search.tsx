@@ -48,7 +48,7 @@ export function Search() {
         onOpenChange={setOpen}
         items={items}
         suggestions={items.filter((_, i) => SUGGESTED.includes(entries![i]!.href))}
-        state={failed ? "error" : "ready"}
+        state={failed && !entries ? "error" : "ready"}
         onRetry={() => void load()}
         label="Search the docs"
         placeholder="Search the docs"
