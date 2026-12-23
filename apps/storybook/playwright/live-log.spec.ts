@@ -1,5 +1,5 @@
 // LiveLog on the built Storybook (plan batch 5 acceptance).
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { expectNoAxeViolations, openStory, PHONE, reduceMotion } from "./helpers";
 
 const STATES = "components-livelog--states";
@@ -75,13 +75,22 @@ test(`${NARROW}: below 440px a row takes the two-line form with an expandable su
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
 });
 
+/** The frame shows whole rows: nothing to scroll while no row is open. */
+const hiddenRows = (page: Page) => page.locator(".rt-log__frame").evaluate((el) => el.scrollHeight - el.clientHeight);
+
+test(`${NARROW}: the frame fits its two-line rows`, async ({ page }) => {
+  await openStory(page, NARROW, { width: 1280 });
+  expect(await hiddenRows(page)).toBeLessThanOrEqual(0);
+});
+
 test.describe(`${STATES}: phone`, () => {
   test.use(PHONE);
   test("8 rows of 56px", async ({ page }) => {
     await openStory(page, STATES);
     await expect(page.locator(".rt-log__row")).toHaveCount(8);
     const h = await page.locator(".rt-log__row").first().evaluate((el) => el.getBoundingClientRect().height);
-    expect(h).toBeGreaterThanOrEqual(56);
+    expect(h).toBe(56);
+    expect(await hiddenRows(page)).toBeLessThanOrEqual(0);
   });
 });
 

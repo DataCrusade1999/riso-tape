@@ -1,7 +1,9 @@
 <a href="https://riso-tape.ashutosh-pandey.is-a.dev/"><img src="docs/readme/hero.png" alt="riso-tape in its default Overprint theme: blue and fluorescent pink ink on cool paper, like a two-colour risograph" width="100%"></a>
 
 <p align="center">
-  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/"><b>Docs</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/"><b>Docs</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/play/"><b>Code editor</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/storybook/"><b>Storybook</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><b>Live playground</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><b>Type specimen</b></a> ·
   <a href="DESIGN.md"><b>The spec</b></a>
@@ -38,29 +40,35 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 <tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A lilac page, a split-fountain hero, raised paper</td></tr>
 <tr><td><b>Colour</b></td><td>Blue and fluorescent pink ink</td><td>Teal, gold, coral, magenta and Nile blue bands</td><td>Carbon and press blue; eight inks for data only</td></tr>
 <tr><td><b>Avoid for</b></td><td>Loud marketing moments</td><td>Pages read for hours, dense dashboards, print</td><td>Long prose and marketing</td></tr>
-<tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code> (colours and grounds built on <code>dev</code>)</td></tr>
-<tr><td><b>Status</b></td><td>Shipped</td><td>Built, in the next release</td><td>Designed, being built (<a href="https://github.com/DataCrusade1999/riso-tape/issues/257">#257</a>)</td></tr>
+<tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code></td></tr>
+<tr><td><b>Status</b></td><td>Shipped</td><td>Shipped</td><td>Shipped</td></tr>
 </table>
 
-**One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks will be shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
+**One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks are shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
 
-The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. Overprint ships today; Bands is built on `dev` and ships in the next release.
+The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. All three ship today, each with a dark form.
 
 ## Use it today
 
-The tokens ship now: **830 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **958 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
 ```
 
 ```css
+/* The layer order first, so Tailwind's base styles don't override riso-tape's */
+@layer theme, base, riso-tape, components, utilities;
+
 /* The faces, self-hosted: Bricolage Grotesque plus the page's one display face */
 @import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
 @import "@datacrusade1999/riso-tape/css/fonts/grenze-gotisch.css";
 
 /* CSS variables: Overprint in :root, Bands and Gazette under [data-theme="bands"] and [data-theme="gazette"] */
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+
+/* The page itself: its ground, ink and text face, and no browser margin. Leave it out if your app sets these */
+@import "@datacrusade1999/riso-tape/css/page.css";
 
 /* Tailwind v4: a @theme block built from the same tokens */
 @import "tailwindcss";
@@ -80,6 +88,7 @@ The components (`@datacrusade1999/riso-tape/react`, React 19, Radix for behaviou
 
 ```css
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/css/grounds.css"; /* optional */
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
@@ -90,6 +99,7 @@ Every component rule sits in a `riso-tape` cascade layer, so your own unlayered 
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
 
@@ -112,7 +122,7 @@ export default function Home() {
 }
 ```
 
-Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component's props, states and common mistakes are on its Storybook docs page.
+Layout components render on the server; interactive ones carry `"use client"`, so they work in Next.js Server Components without a wrapper. Each component family has a [docs page](https://riso-tape.ashutosh-pandey.is-a.dev/docs/) with a live example you can change in the [code editor](https://riso-tape.ashutosh-pandey.is-a.dev/play/); its props, states and common mistakes are in [Storybook](https://riso-tape.ashutosh-pandey.is-a.dev/storybook/).
 
 Every export is listed in the [package README](packages/core/README.md).
 
@@ -124,7 +134,15 @@ Overprint is the default; nothing to set. For Bands, put `data-theme="bands"` on
 <html lang="en" data-theme="bands">
 ```
 
-Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion and the first data components (`Legend`, `Swatch`, `PatternDefs`) are built on `dev`; the charts are still being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)).
+Overprint also has a dark form, `data-theme="dark"`: paper and sky words on a deep overprint blue. It turns on only where you ask for it, `data-theme="light"` turns a section of a dark page back, and [docs/tokens.md](docs/tokens.md#the-dark-theme) has the few lines that follow the device's setting.
+
+Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion, the data charts, the research table and the Indian-script faces have shipped.
+
+Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on a night lilac page. Like Overprint's, it is on only where you ask for it.
+
+```html
+<html lang="en" data-theme="bands" data-scheme="dark">
+```
 
 Grounds are per section, from `grounds.css`: `data-rt-ground="<name>"` gives a section its surface and the text, link, border and shadow colours that sit on it. Cards and fields on a ground carry `data-rt-ground-label` so they keep paper and navy. Overprint's grounds are listed in `DESIGN.md` 2.11, Bands' (Aurora and the rest) in 13.2:
 
@@ -143,6 +161,7 @@ From the Next.js smoke app CI builds against the packed package (`scripts/smoke/
 @layer theme, base, riso-tape, components, utilities;
 @import "tailwindcss";
 @import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/page.css";
 @import "@datacrusade1999/riso-tape/react/styles.css";
 ```
 
@@ -165,7 +184,7 @@ export default function Home() {
 }
 ```
 
-Server-safe components (layout, `StatusBadge`, `Chip`, `Panel` and the like) render on the server; interactive ones (`Button`, `CallToAction`, `Link`, fields, `FilterChip`, `Heartbeat`, `LiveStatusBadge`, `LiveLog`) carry `"use client"` themselves, so a Server Component page can import them directly.
+Server-safe components (layout, `StatusBadge`, `Chip`, `Panel`, `Title`, `Steps`, `Disclosure` and the like) render on the server; interactive ones (`Button`, `CallToAction`, `Link`, fields, `FilterChip`, `Heartbeat`, `LiveStatusBadge`, `LiveLog`) carry `"use client"` themselves, so a Server Component page can import them directly.
 
 ### Vite
 
@@ -180,7 +199,7 @@ import { Page, Section } from "@datacrusade1999/riso-tape/react";
 
 ### Upgrading and questions
 
-Versions follow semver from the commit history; each [release](https://github.com/DataCrusade1999/riso-tape/releases) lists its changes, with a "Migration notes" section when something breaks ([docs/versioning.md](docs/versioning.md)). Questions and ideas go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions), bugs to [Issues](https://github.com/DataCrusade1999/riso-tape/issues).
+Versions follow semver from the commit history; each [release](https://github.com/DataCrusade1999/riso-tape/releases) lists its changes, with a "Migration notes" section when something breaks ([docs/versioning.md](docs/versioning.md)). Questions, ideas and bug reports go to [Discussions](https://github.com/DataCrusade1999/riso-tape/discussions).
 
 ### Browser support
 
@@ -196,7 +215,7 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 ## What every theme gets
 
-**Accessible by construction.** CI checks all 69 text and ink pairings in the spec for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
+**Accessible by construction.** CI checks every text and ink pairing in the spec, in all six looks, for contrast on every change (`npm run check` locally), and fails if a colour drifts from the ratio the spec prints. WCAG 2.2 AA, reduced motion, keyboard use and forced colours are part of the spec, not an afterthought.
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.
 
@@ -218,11 +237,12 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | | Status |
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
-| Playground: 3D cassette hero, streaming dashboard, phone layout | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
-| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat and LiveLog. On `dev`, in the next release: Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, DataTable, LiveChart, Counter, CommandBar, Cassette, Tracklist, ToolCard, EmptyState, Skeleton and more. Each has a Storybook docs page |
+| Playground: 3D cassette hero, streaming dashboard, and a Gazette results page in 3D, built from the public components | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
+| React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, data charts (ShareBar, CompareBar, DeltaBar, UnitGrid, SmallMultiples, TimeSeries, ShapeMap), Counter, CommandBar, Cassette, Tracklist, ToolCard, Title, Steps, Disclosure, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
-| Bands, the second theme: tokens, grounds and component styles | Built on `dev`; ships in the next release ([#191](https://github.com/DataCrusade1999/riso-tape/issues/191)) |
-| Gazette, the third theme: chrome, shared data inks, data components and motion | Designed; being built ([#257](https://github.com/DataCrusade1999/riso-tape/issues/257)) |
+| Dark forms of all three themes: tokens, grounds and component styles | Shipped |
+| Bands, the second theme: tokens, grounds and component styles | Shipped |
+| Gazette, the third theme: chrome, shared data inks, data components and motion | Shipped |
 | npm package, with releases staged for owner approval through trusted publishing | [Published](https://www.npmjs.com/package/@datacrusade1999/riso-tape) |
 
 ## Contributing

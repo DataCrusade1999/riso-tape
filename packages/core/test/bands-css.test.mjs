@@ -8,14 +8,14 @@ const src = (p) => readFileSync(new URL(`../src/react/${p}`, import.meta.url), "
 describe("Bands component CSS", () => {
   it("Panel: one panel shadow in Overprint, the two-layer stack in Bands", () => {
     const css = src("panel/panel.css");
-    expect(css).toMatch(/\.rt-panel \{[^}]*box-shadow: var\(--rt-shadow-panel\)/);
+    expect(css).toMatch(/\.rt-panel \{[^}]*box-shadow: var\(--_panel-cast, var\(--rt-shadow-panel\)\)/);
     expect(css).toMatch(/:where\(\[data-theme="bands"\]\) \.rt-panel \{[^}]*box-shadow: var\(--rt-shadow-stacked\)/);
   });
 
   it("Panel resets the ground inks to paper, so links read inside it on any ground", () => {
     const css = src("panel/panel.css");
     for (const k of ["surface", "text", "link", "border", "shadow"]) {
-      expect(css).toContain(`--rt-ground-${k}: var(--rt-ground-paper-${k});`);
+      expect(css).toContain(`--rt-ground-${k}: var(--_panel-${k}, var(--rt-ground-paper-${k}));`);
     }
   });
 

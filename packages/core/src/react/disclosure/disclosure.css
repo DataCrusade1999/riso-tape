@@ -1,0 +1,100 @@
+/* Disclosure (board B27): a native details element in three looks. */
+@layer riso-tape.components {
+  .rt-disclosure {
+    color: var(--rt-ground-text, var(--rt-color-text-primary));
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-disclosure__summary {
+    box-sizing: border-box;
+    min-block-size: var(--_target);
+    list-style: none;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+
+  .rt-disclosure__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rt-disclosure__summary:focus-visible {
+    outline: var(--_ring);
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  .rt-disclosure__mark {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .rt-disclosure__body {
+    box-sizing: border-box;
+    padding: var(--rt-space-16);
+  }
+
+  /* A framed row with its block inside the same frame. */
+  .rt-disclosure[data-look="row"] {
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+  }
+
+  .rt-disclosure[data-look="row"] > .rt-disclosure__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rt-space-16);
+    min-block-size: 52px;
+    padding: var(--rt-space-8) var(--rt-space-16);
+  }
+
+  .rt-disclosure[data-look="row"] > .rt-disclosure__body {
+    padding-block-start: var(--rt-space-4);
+  }
+
+  .rt-disclosure[open] > .rt-disclosure__summary > .rt-disclosure__mark--closed,
+  .rt-disclosure:not([open]) > .rt-disclosure__summary > .rt-disclosure__mark--open {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .rt-disclosure[data-look="row"] > .rt-disclosure__summary:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  /* The chevron of the other two looks turns up when open. */
+  .rt-disclosure:not([data-look="row"])[open] > .rt-disclosure__summary > .rt-disclosure__mark {
+    transform: rotate(180deg);
+  }
+
+  .rt-disclosure[data-look="button"] > .rt-disclosure__body {
+    margin-block-start: var(--rt-space-16);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+  }
+
+  .rt-disclosure[data-look="link"] > .rt-disclosure__summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--rt-space-8);
+    color: var(--rt-ground-link, var(--rt-color-link-default));
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  .rt-disclosure[data-look="link"] > .rt-disclosure__body {
+    padding-block: var(--rt-space-4);
+    border-inline-start: 4px var(--rt-border-style-solid) var(--rt-ground-border, var(--rt-color-border-strong));
+  }
+}

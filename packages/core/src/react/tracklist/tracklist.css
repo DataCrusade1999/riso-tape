@@ -9,7 +9,7 @@
 
   .rt-tracklist__row {
     container-type: inline-size;
-    border-block-end: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+    border-block-end: var(--rt-border-width-thin) dotted var(--_rule);
   }
 
   /* Gazette (DESIGN.md 14.1): 2px dotted graphite rows, and the hover bar is the lilac of the
@@ -40,8 +40,8 @@
   .rt-tracklist__bar {
     position: absolute;
     inset: 0;
-    background-color: var(--rt-ink-pink);
-    mix-blend-mode: multiply;
+    background-color: var(--_row-bar, var(--rt-ink-pink));
+    mix-blend-mode: var(--_bar-blend);
     opacity: 0;
     transition:
       opacity var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
@@ -73,7 +73,7 @@
     font-size: clamp(var(--rt-component-tracklist-name-size-cell-min), 10cqi, var(--rt-component-tracklist-name-size-cell-max));
     font-weight: 800;
     line-height: var(--rt-component-tracklist-name-line-height);
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     transition: transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
   }
 
@@ -98,24 +98,18 @@
     flex: 1 1 auto;
   }
 
-  /* "Sign in": navy border and navy text (deep text on the bar fails contrast, DESIGN.md 2.3). */
+  /* "Sign in": the text ink, never the link ink (deep text on the bar fails contrast, DESIGN.md 2.3). */
   .rt-tracklist__locked,
   .rt-tool-card__locked {
     display: inline-flex;
     align-items: center;
     min-block-size: 28px;
     padding: 0 var(--rt-space-8);
-    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-ink-navy);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
     border-radius: var(--rt-radius-pill);
-    color: var(--rt-ink-navy);
+    color: var(--rt-color-text-primary);
     font-size: 14px;
     font-weight: 700;
-  }
-
-  :where([data-theme="gazette"]) .rt-tracklist__locked,
-  :where([data-theme="gazette"]) .rt-tool-card__locked {
-    border-color: var(--rt-color-border-strong);
-    color: var(--rt-color-text-primary);
   }
 
   @media (hover: hover) {
@@ -131,6 +125,35 @@
 
   .rt-tracklist__link:active .rt-tracklist__bar {
     opacity: var(--rt-component-tracklist-bar-opacity-active);
+  }
+
+  /* Opt-in (rowHover="tint", board N2): the selected row's fill and text, flat. */
+  .rt-tracklist[data-row-hover="tint"] .rt-tracklist__bar {
+    background-color: var(--rt-color-selected-row);
+    mix-blend-mode: normal;
+  }
+
+  @media (hover: hover) {
+    .rt-tracklist[data-row-hover="tint"] .rt-tracklist__link:hover {
+      color: var(--rt-color-selected-text);
+    }
+
+    .rt-tracklist[data-row-hover="tint"] .rt-tracklist__link:hover .rt-tracklist__locked {
+      border-color: currentColor;
+      color: inherit;
+    }
+
+    .rt-tracklist[data-row-hover="tint"] .rt-tracklist__link:hover .rt-tracklist__bar {
+      opacity: 1;
+    }
+  }
+
+  .rt-tracklist[data-row-hover="tint"] .rt-tracklist__link:active {
+    color: var(--rt-color-selected-text);
+  }
+
+  .rt-tracklist[data-row-hover="tint"] .rt-tracklist__link:active .rt-tracklist__bar {
+    opacity: 1;
   }
 
   @media (max-width: 600px) {

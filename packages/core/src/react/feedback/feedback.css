@@ -5,13 +5,13 @@
     box-sizing: border-box;
     min-block-size: 1em;
     border-radius: var(--rt-radius-sm);
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-component-skeleton-dot-color) 35%, transparent) var(--rt-component-skeleton-dot-radius), transparent calc(var(--rt-component-skeleton-dot-radius) + 0.4px));
+    background-image: radial-gradient(color-mix(in srgb, var(--_skeleton-dots) 35%, transparent) var(--rt-component-skeleton-dot-radius), transparent calc(var(--rt-component-skeleton-dot-radius) + 0.4px));
     background-size: var(--rt-component-skeleton-dot-grid) var(--rt-component-skeleton-dot-grid);
     animation: rt-skeleton-drift var(--rt-motion-duration-skeleton) linear infinite;
   }
 
   .rt-skeleton[data-large] {
-    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+    border: var(--rt-border-width-thin) dotted var(--_rule);
   }
 
   /* Gazette (board G5): dim dots on sunk paper; the large frame dotted graphite. */
@@ -60,16 +60,16 @@
     box-sizing: border-box;
     block-size: var(--rt-component-progress-height);
     overflow: hidden;
-    border: var(--rt-component-progress-border-width) var(--rt-border-style-solid) var(--rt-ink-blue);
+    border: var(--rt-component-progress-border-width) var(--rt-border-style-solid) var(--_dots);
     border-radius: var(--rt-component-progress-radius);
-    background-color: var(--rt-color-surface-raised);
+    background-color: var(--_well);
   }
 
   .rt-progress__fill {
     --_pct: 100%;
     block-size: 100%;
     inline-size: var(--_pct);
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
     background-image: radial-gradient(color-mix(in srgb, var(--rt-paper-base) 35%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: 5px 5px;
     transition: inline-size var(--rt-motion-duration-state) var(--rt-motion-easing-standard);
@@ -77,7 +77,7 @@
 
   .rt-progress[data-state="indeterminate"] .rt-progress__fill {
     background-color: transparent;
-    background-image: radial-gradient(var(--rt-ink-blue) 1.4px, transparent 1.8px);
+    background-image: radial-gradient(var(--_dots) 1.4px, transparent 1.8px);
     background-size: var(--rt-component-skeleton-dot-grid) var(--rt-component-skeleton-dot-grid);
     animation: rt-skeleton-drift var(--rt-motion-duration-dither-drift) linear infinite;
   }
@@ -118,7 +118,7 @@
     font-size: 16px;
     font-weight: 700;
     line-height: 1.35;
-    box-shadow: 4px 4px 0 0 var(--rt-color-border-strong);
+    box-shadow: 4px 4px 0 0 var(--_hard-shadow);
     animation: rt-feedback-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
   }
 

@@ -23,6 +23,12 @@
     font-weight: 800;
   }
 
+  .rt-chart__keys {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--rt-space-4) var(--rt-space-16);
+  }
+
   .rt-chart__key {
     display: inline-flex;
     align-items: center;
@@ -31,15 +37,21 @@
   }
 
   .rt-chart__swatch {
+    position: relative;
     inline-size: 14px;
     block-size: 14px;
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
+  }
+
+  /* The second key prints exactly what the bars print: the share over the bar's own ink. */
+  .rt-chart__swatch > .rt-chart__share {
+    --_s: 100%;
   }
 
   .rt-chart__frame {
     padding: var(--rt-space-8) var(--rt-space-8) var(--rt-space-4);
     border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
-    background-color: var(--rt-color-surface-raised);
+    background-color: var(--_well);
   }
 
   .rt-chart__plot {
@@ -53,20 +65,27 @@
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
+    box-sizing: content-box;
+    /* The plot's 520px, its baseline and the axis line under it. */
+    max-block-size: calc(520px + var(--rt-component-chart-baseline) + var(--rt-space-4) + 1.2 * 14px);
+  }
+
+  /* Alone in a GridItem, which the grid stretches, the chart takes the item's height. */
+  .rt-grid__item > .rt-chart[data-height="fill"]:only-child {
+    block-size: 100%;
   }
 
   .rt-chart[data-height="fill"] .rt-chart__plot {
     flex: 1 1 auto;
     block-size: auto;
     min-block-size: 240px;
-    max-block-size: 520px;
   }
 
   .rt-chart__grid {
     position: absolute;
     inset-inline: 0;
     inset-block-start: 25%;
-    border-block-start: 1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-ink-navy) 25%, transparent);
+    border-block-start: 1px var(--rt-border-style-solid) color-mix(in srgb, var(--rt-color-border-strong) 25%, transparent);
   }
 
   .rt-chart__bars {
@@ -95,6 +114,14 @@
     padding-inline: var(--rt-component-chart-bar-gutter);
   }
 
+  /* The server can't know the width, so it sends 40 bars. A phone shows the newest 24, as the
+     component does once it has hydrated; 40 at their least width would push the page sideways. */
+  @media (max-width: 600px) {
+    .rt-chart__slot:nth-last-child(n + 25) {
+      display: none;
+    }
+  }
+
   .rt-chart__bar {
     --_h: 0%;
     position: relative;
@@ -102,7 +129,7 @@
     block-size: var(--_h);
     overflow: hidden;
     border-radius: var(--rt-component-chart-bar-radius) var(--rt-component-chart-bar-radius) 0 0;
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
   }
 
   .rt-chart__share {
@@ -111,8 +138,8 @@
     inset-inline: 0;
     inset-block-end: 0;
     block-size: var(--_s);
-    background-color: var(--rt-ink-pink);
-    mix-blend-mode: multiply;
+    background-color: var(--_data-2, var(--rt-ink-pink));
+    mix-blend-mode: var(--_blend);
   }
 
   .rt-chart__slot[data-zero] .rt-chart__bar {
@@ -122,14 +149,14 @@
   /* A gap: a full-height ghost, dotted deep outline and 30% blue dither. Never zero. */
   .rt-chart__slot[data-gap] .rt-chart__bar {
     box-sizing: border-box;
-    border: var(--rt-border-width-thin) dotted var(--rt-ink-deep);
+    border: var(--rt-border-width-thin) dotted var(--_gap-edge);
     background-color: transparent;
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 30%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-image: radial-gradient(color-mix(in srgb, var(--_dots) 30%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
   }
 
   .rt-chart__slot[data-active] .rt-chart__bar {
-    outline: 3px solid var(--rt-ink-navy);
+    outline: 3px solid var(--rt-color-border-strong);
     outline-offset: 1px;
   }
 
@@ -142,22 +169,14 @@
   }
 
   :where([data-theme="gazette"]) .rt-chart__share {
-    background-color: var(--rt-color-fill-secondary);
+    background-color: var(--_data-2, var(--rt-color-fill-secondary));
     mix-blend-mode: normal;
-  }
-
-  :where([data-theme="gazette"]) .rt-chart__grid {
-    border-block-start-color: color-mix(in srgb, var(--rt-color-border-strong) 25%, transparent);
   }
 
   :where([data-theme="gazette"]) .rt-chart__slot[data-gap] .rt-chart__bar {
     border-color: var(--rt-color-border-row);
     background-color: transparent;
     background-image: radial-gradient(color-mix(in srgb, var(--rt-color-border-row) 30%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
-  }
-
-  :where([data-theme="gazette"]) .rt-chart__slot[data-active] .rt-chart__bar {
-    outline-color: var(--rt-color-border-strong);
   }
 
   .rt-chart__skeleton {
@@ -200,7 +219,7 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-image: radial-gradient(color-mix(in srgb, var(--_dots) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
   }
 
@@ -224,6 +243,7 @@
     color: var(--rt-color-text-secondary);
     font-size: 14px;
     font-weight: 700;
+    line-height: 1.2;
   }
 
   .rt-chart__readout {

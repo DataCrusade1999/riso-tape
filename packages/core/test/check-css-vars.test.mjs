@@ -73,6 +73,13 @@ describe("checkCssVars", () => {
 describe("pink never carries text", () => {
   const pinkErrors = (files) => run(files).filter((e) => /pink as a text colour/.test(e));
 
+  test("lets a misregistration ghost be pink, and nothing beside or inside it", () => {
+    expect(pinkErrors({ "a/a.css": '.a .rt-title__ghost[data-layer="1"] { color: var(--rt-ink-pink); }' })).toEqual([]);
+    expect(pinkErrors({ "a/a.css": ".rt-title__ghost, .a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".rt-title__ghost .a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
+    expect(pinkErrors({ "a/a.css": ".rt-alert__ghost { color: var(--rt-ink-pink); }" })).toHaveLength(1);
+  });
+
   test("fails pink as color, text fill or caret, directly or through a token", () => {
     expect(pinkErrors({ "a/a.css": ".a { color: var(--rt-ink-pink); }" })).toHaveLength(1);
     expect(pinkErrors({ "a/a.css": ".a { -webkit-text-fill-color: var(--rt-ink-pink-tint); }" })).toHaveLength(1);

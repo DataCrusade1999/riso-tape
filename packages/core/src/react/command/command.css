@@ -20,7 +20,7 @@
     background-color: var(--rt-color-surface-raised);
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);
-    box-shadow: var(--rt-shadow-overlay);
+    box-shadow: var(--_overlay-shadow, var(--rt-shadow-overlay));
     transform: translateX(-50%);
     animation: rt-dialog-fade var(--rt-motion-duration-enter) var(--rt-motion-easing-out);
   }
@@ -106,7 +106,7 @@
   .rt-command__item[data-selected="true"] {
     border-inline-start-color: var(--rt-color-border-strong);
     background-color: var(--rt-component-command-selected-bg);
-    color: var(--rt-color-text-primary);
+    color: var(--rt-color-selected-text);
   }
 
   :where([data-theme="gazette"]) .rt-command__item[data-selected="true"] {

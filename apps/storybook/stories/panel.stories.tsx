@@ -1,4 +1,4 @@
-import { Heartbeat, Link, Panel, StatusBadge } from "@datacrusade1999/riso-tape/react";
+import { Heartbeat, Legend, Link, Panel, StatusBadge } from "@datacrusade1999/riso-tape/react";
 import type { CSSProperties, JSX } from "react";
 import preview from "../.storybook/preview";
 
@@ -37,3 +37,31 @@ export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" },
 
 /** Gazette on lilac (DESIGN.md 14.5): flat raised paper in a 2px carbon frame, no shadow by default. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Panels /> });
+
+/** Dark Bands on Aurora night (DESIGN.md 13.6): the two layers are bubblegum and lilac. */
+export const BandsDark = meta.story({ globals: { theme: "bands-dark", ground: "aurora" }, render: () => <Panels /> });
+
+/** Dark Gazette (DESIGN.md 14.10): data in the eight inks keeps a light sheet, a panel with
+ * `data-theme="gazette"`. */
+export const GazetteDark = meta.story({
+  globals: { theme: "gazette-dark", ground: "gazette" },
+  render: () => (
+    <div style={{ display: "grid", gap: "var(--rt-space-24)" }}>
+      <Panels />
+      <Panel data-theme="gazette" data-testid="data-sheet" aria-labelledby="sheet-title">
+        <h2 id="sheet-title" style={heading}>
+          Seats by group
+        </h2>
+        <Legend
+          aria-label="Groups"
+          items={[
+            { slot: 1, label: "Group A" },
+            { slot: 2, label: "Group B" },
+            { slot: 3, label: "Group C" },
+          ]}
+        />
+        <Link href="#seats">Every seat</Link>
+      </Panel>
+    </div>
+  ),
+});

@@ -12,6 +12,8 @@ export interface CassetteProps extends Omit<ComponentProps<"svg">, "name"> {
   emptyLabel?: string;
   /** Default true: hidden from assistive tech (the page says the name in text). false gives role="img" and a title. */
   decorative?: boolean;
+  /** Each theme's second colouring (data-variant="alt"): Bands a bubblegum shell with ultraviolet band and tape, Gazette a sunk-paper shell with a carbon window. Overprint has one in the dark theme only: a night shell edged in paper. Default "default". */
+  variant?: "default" | "alt";
 }
 
 const SPOKES = [0, 60, 120];
@@ -33,13 +35,15 @@ function Reel({ cx: x }: { cx: number }): JSX.Element {
  * to 760px) so swapping it with the app's 3D build causes no shift. A pink shell with a navy
  * border, a label window with the misregistered name and a blue band, a tape window with two
  * turning reels, a blue multiply trapezoid and four screws. Reels stop under reduced motion.
+ * Bands and Gazette recolour it through CSS (an ultraviolet shell with gold tape; a carbon shell
+ * with press-blue ink); `variant="alt"` picks each theme's second look.
  * Server-safe.
  */
-export function Cassette({ name, reels = "idle", state = "tape", emptyLabel = "No tape", decorative = true, className, ...rest }: CassetteProps): JSX.Element {
+export function Cassette({ name, reels = "idle", state = "tape", emptyLabel = "No tape", decorative = true, variant = "default", className, ...rest }: CassetteProps): JSX.Element {
   // Not decorative: an image whose <title> (its first child) names it; no id needed, so no hook.
   const a11y = decorative ? { "aria-hidden": true, focusable: false } : { role: "img" };
   return (
-    <svg {...rest} {...a11y} viewBox="0 0 520 330" className={cx("rt-cassette", className)} data-reels={state === "empty" ? "off" : reels} data-state={state}>
+    <svg {...rest} {...a11y} viewBox="0 0 520 330" className={cx("rt-cassette", className)} data-reels={state === "empty" ? "off" : reels} data-state={state} data-variant={variant === "alt" ? "alt" : undefined}>
       {decorative ? null : <title>{state === "empty" ? emptyLabel : name}</title>}
       <rect x={1} y={1} width={518} height={328} rx={16} className="rt-cassette__shell" />
       {[

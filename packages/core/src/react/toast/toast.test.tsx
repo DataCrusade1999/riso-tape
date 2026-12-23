@@ -1,5 +1,5 @@
 // Toast (plan 3.11, DESIGN.md 3.9, board B22).
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
@@ -21,6 +21,8 @@ function setup(props: Omit<ToastProviderProps, "children"> = {}) {
   return { view, api: () => api };
 }
 
+/** On the toast itself, not in the live region. */
+const TITLE = { selector: ".rt-toast__title" };
 const toasts = () => document.querySelectorAll(".rt-toast[data-state='open']");
 
 afterEach(() => {
@@ -49,6 +51,41 @@ describe("Toast", () => {
     expect(toasts()).toHaveLength(1);
     await advance(200);
     expect(toasts()).toHaveLength(0);
+  });
+
+  // A live region has to be there before its text: Firefox with NVDA does not speak one that arrives with
+  // the toast, which is how Radix announces (#249).
+  test("each toast is spoken once, from the regions that are always there", async () => {
+    const { advance } = useFakeTimers();
+    const { api } = setup();
+    const region = (kind: string) => document.querySelector(`.rt-visually-hidden[aria-live="${kind}"]`);
+    const [polite, assertive] = [region("polite"), region("assertive")];
+    const spoken = () => Array.from(document.querySelectorAll(":not([hidden]) > [aria-live] > *"), (el) => el.textContent);
+
+    act(() => void api().working({ title: "Saving the loop", id: "a" }));
+    await advance(100);
+    expect(spoken()).toEqual(["Saving the loop"]);
+    expect(polite?.textContent).toContain("Saving the loop");
+
+    act(() => {
+      api().show({ kind: "done", title: "Loop saved.", id: "b", undo: { run: () => {} } });
+      api().show({ kind: "error", title: "Couldn't save the tape.", description: "It is full.", id: "c", retry: () => {} });
+      api().done("a", { title: "Done." });
+    });
+    await advance(100);
+    // Each is an element of its own, and "Saving the loop", 200ms old, is still there for the reader to say.
+    expect(spoken()).toEqual(["Saving the loop", "Loop saved.", "Done.", "Couldn't save the tape. It is full."]);
+    expect(assertive?.textContent).toBe("Couldn't save the tape. It is full.");
+
+    // The words go once they are said, so nobody reading the page finds an old message at its end.
+    await advance(1000);
+    expect(spoken()).toEqual([]);
+
+    // The same id again after its toast was closed.
+    act(() => api().dismiss("a"));
+    act(() => void api().working({ title: "Saving again", id: "a" }));
+    await advance(100);
+    expect(spoken()).toEqual(["Saving again"]);
   });
 
   test("a Done toast turned back into Working no longer times out", async () => {
@@ -88,6 +125,52 @@ describe("Toast", () => {
     expect(document.querySelector('.rt-visually-hidden[aria-live="polite"]')?.textContent).toContain("Retrying");
   });
 
+  test("pressing Retry keeps the focus on the toast, not lost to the page (#249)", async () => {
+    const user = userEvent.setup();
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "error", title: "Couldn't save the loop.", retry: (id) => api().working({ title: "Retrying", id }) });
+    });
+    screen.getByRole("button", { name: "Retry" }).focus();
+    await user.keyboard("{Enter}");
+    expect(toasts()[0]?.getAttribute("data-kind")).toBe("working");
+    expect(document.activeElement).toBe(toasts()[0]);
+  });
+
+  test("a toast that changes elsewhere does not take the focus (#249)", () => {
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "error", title: "Couldn't save the loop.", id: "a", retry: () => {} });
+    });
+    const elsewhere = screen.getByRole("button", { name: "Elsewhere" });
+    elsewhere.focus();
+    act(() => {
+      api().working({ title: "Retrying", id: "a" });
+    });
+    expect(document.activeElement).toBe(elsewhere);
+  });
+
+  test("a failed undo says so, tells the caller, and Retry runs it again (#299)", async () => {
+    const user = userEvent.setup();
+    const broken = new Error("offline");
+    const run = vi.fn().mockRejectedValueOnce(broken).mockResolvedValueOnce(undefined);
+    const onError = vi.fn();
+    const { api } = setup();
+    act(() => {
+      api().show({ kind: "done", title: "Loop deleted.", undo: { run, onError } });
+    });
+    await user.click(screen.getByRole("button", { name: "Undo" }));
+    expect(await screen.findByText("Couldn't undo that.", TITLE)).toBeTruthy();
+    expect(onError).toHaveBeenCalledWith(broken);
+    expect(screen.queryByText("Undone.", TITLE)).toBeNull();
+    // Radix turns pointer events back on in the effect after the new toast mounts.
+    await waitFor(() => expect(getComputedStyle(screen.getByRole("region")).pointerEvents).not.toBe("none"));
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+    expect(run).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText("Undone.", TITLE)).toBeTruthy();
+    expect(screen.queryByText("Couldn't undo that.", TITLE)).toBeNull();
+  });
+
   test("Undo runs the inverse, then shows Undone", async () => {
     const user = userEvent.setup();
     const { api } = setup();
@@ -97,7 +180,7 @@ describe("Toast", () => {
     });
     await user.click(screen.getByRole("button", { name: "Undo" }));
     expect(run).toHaveBeenCalledOnce();
-    expect(await screen.findByText("Undone.")).toBeTruthy();
+    expect(await screen.findByText("Undone.", TITLE)).toBeTruthy();
   });
 
   test("at most three: the oldest non-error goes, errors stay, a new toast is never the one dropped", () => {

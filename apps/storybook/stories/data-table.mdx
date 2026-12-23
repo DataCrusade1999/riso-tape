@@ -19,11 +19,38 @@ Plan 3.14. A native table: a required caption, a 3px blue rule under the head, d
 
 At 600px and below each row is a stacked record: the `titleColumnId` cell as its title, then label and value pairs; `priority: "low"` columns sit under "More". Both forms are rendered and CSS shows one, so nothing swaps on hydration. Over 100 rows, or with `stack={false}`, the table scrolls sideways in a focusable region named by the caption, with a sticky first column.
 
+Sorting stays on a phone: with `onSortChange` and a sortable column, a "Sort by" control sits above the records (board B28).
+
+- `phoneSort="list"` (default): one native picker with every order, such as "Runs, highest first".
+- `phoneSort="split"`: the column in a picker, the direction on a button beside it.
+- `phoneSort="chips"`: a chip for each column. Best with three or fewer.
+
+A numeric column offers "lowest first" and "highest first", any other "A to Z" and "Z to A". Give a column its own words with `sortWords`, such as "oldest first" and "newest first" for a date.
+
 <Canvas of={Stories.Scroll} />
+
+## Research tables
+
+For results people read and quote (`DESIGN.md` 14.8, board G7). Each part is on its own, and works in every theme.
+
+<Canvas of={Stories.Research} />
+
+- `group` on neighbouring columns puts a shared header over them and a rule where each group starts.
+- `total` on any column adds a totals row; the first column's `total` names it. On a phone it is the last record. It waits while the table loads.
+- `stickyHeader` keeps the header at the top of the page, or of the scroll region when there is one. `maxHeight` sets that region's height, so it needs `stack={false}` or over 100 rows; with a sticky header the region is at most 80% of the screen's height unless you set it.
+- `actions` holds Download, Cite or a filter, once, over both forms. The app does the work: download the rows as they are filtered and sorted.
+- `CellBar` in a cell draws a bar beside its number. It shows a size, so it takes no data ink.
+- A cell with no number holds a `NoData` that says why. It is never 0.
+- Indian grouping is `new Intl.NumberFormat("en-IN")`; "12.35 lakh" is the same with `notation: "compact"`, `compactDisplay: "long"` and `maximumFractionDigits: 2`.
+
+<Canvas of={Stories.ResearchInABox} />
+
+There is no density setting: rows keep riso-tape's size.
 
 ## Accessibility
 
 - The caption names the table; column headers have `scope="col"`, the first cell of each row is a row header.
 - A sortable header holds a button; `aria-sort` is on the `th`, and the button's text ends with the next direction ("sort descending"), hidden visually.
 - A selected row is pink with a navy bar and starts with hidden "Selected" text: the colour is never the only cue.
+- A group's header is a `th` with `scope="colgroup"`; the totals row starts with a row header. A `CellBar`'s bar is hidden from assistive tech, its number is not.
 - Loading sets `aria-busy`; the skeleton rows are hidden from assistive tech.

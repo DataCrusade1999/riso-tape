@@ -69,6 +69,17 @@ describe("Tracklist", () => {
     expect(container.querySelector(".rt-tracklist__index")?.textContent).toBe("01");
   });
 
+  test("rowHover picks the bar under the pointer: the ink bar by default, the tint on request", () => {
+    const { container, rerender } = render(<Tracklist />);
+    const list = () => container.querySelector(".rt-tracklist");
+    expect(list()?.hasAttribute("data-row-hover")).toBe(false);
+    rerender(<Tracklist rowHover="tint" />);
+    expect(list()?.getAttribute("data-row-hover")).toBe("tint");
+    rerender(<Tracklist ordered rowHover="tint" />);
+    expect(list()?.getAttribute("data-row-hover")).toBe("tint");
+    expect(list()?.hasAttribute("rowhover")).toBe(false);
+  });
+
   test("hydrates cleanly", async () => {
     const { unmount } = await expectCleanHydration(
       <Tracklist>

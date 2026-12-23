@@ -8,6 +8,8 @@
     margin: 0;
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);
+    /* The rows' form, and with it the frame's height, follow the log's width. */
+    container-type: inline-size;
   }
 
   .rt-log__bar {
@@ -18,7 +20,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--rt-space-8) var(--rt-space-16);
-    background-color: var(--rt-color-surface-page);
+    background-color: var(--_sheet);
   }
 
   .rt-log__pause {
@@ -66,8 +68,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
-    background-color: var(--rt-color-surface-raised);
-    container-type: inline-size;
+    background-color: var(--_well);
   }
 
   .rt-log__list {
@@ -109,6 +110,8 @@
   .rt-log__domain-toggle {
     font-family: var(--rt-font-family-mono);
     font-size: 16px;
+    /* Two lines fit the 48px row, and with the chip's line the 56px one. */
+    line-height: 1.2;
     overflow-wrap: anywhere;
   }
 
@@ -136,13 +139,27 @@
     font-weight: 800;
   }
 
-  .rt-log__result[data-result="allowed"] {
+  .rt-log__result[data-look="solid"] {
     border-color: var(--rt-color-border-strong);
   }
 
-  .rt-log__result[data-result="cached"] {
+  .rt-log__result[data-look="dotted"] {
     border-color: var(--rt-color-border-outline);
     border-style: var(--rt-border-style-dotted);
+  }
+
+  /* A failure: the failed Chip's fill and square. */
+  .rt-log__result[data-look="failed"] {
+    border-color: var(--rt-color-state-down);
+    background-color: var(--rt-color-state-down);
+    color: var(--rt-color-state-on-down);
+  }
+
+  .rt-log__square {
+    inline-size: 8px;
+    block-size: 8px;
+    flex: none;
+    background-color: currentColor;
   }
 
   /* Blocked: a 24px blue square with a 12px pink square overprinted. */
@@ -151,15 +168,15 @@
     inline-size: var(--rt-component-log-mark-size);
     block-size: var(--rt-component-log-mark-size);
     flex: none;
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_data-1, var(--rt-ink-blue));
   }
 
   .rt-log__mark::after {
     content: "";
     position: absolute;
     inset: calc((var(--rt-component-log-mark-size) - var(--rt-component-log-mark-ink-size)) / 2);
-    background-color: var(--rt-ink-pink);
-    mix-blend-mode: multiply;
+    background-color: var(--_data-2, var(--rt-ink-pink));
+    mix-blend-mode: var(--_blend);
   }
 
   /* Gazette (DESIGN.md 14.5): no pink, so the blocked mark is a press-blue square with a carbon
@@ -180,7 +197,7 @@
     place-items: center;
     block-size: 100%;
     margin: 0;
-    background-image: radial-gradient(var(--rt-ink-blue) 1px, transparent 1.5px);
+    background-image: radial-gradient(var(--_dots) 1px, transparent 1.5px);
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
     font-size: 18px;
     font-weight: 700;
@@ -211,10 +228,14 @@
 
   /* Narrower than the 440px track minimum: two lines, time and chip, then the subject. */
   @container (max-width: 439px) {
+    .rt-log__frame {
+      --_row: var(--rt-component-log-row-min-height-mobile);
+    }
+
     .rt-log__row {
       grid-template-columns: auto minmax(0, 1fr) auto;
       grid-template-areas: "time source result" "subject subject subject";
-      row-gap: var(--rt-space-4);
+      row-gap: 0;
     }
 
     .rt-log__time {
@@ -227,6 +248,13 @@
 
     .rt-log__result {
       grid-area: result;
+      line-height: 1.2;
+    }
+
+    /* The mark is 24px: with no room round it, the chip is no taller than a bordered one. */
+    .rt-log__result[data-look="mark"] {
+      padding-block: 0;
+      border-block-width: 0;
     }
 
     .rt-log__domain {
@@ -265,7 +293,9 @@
     }
 
     .rt-log__mark,
-    .rt-log__mark::after {
+    .rt-log__mark::after,
+    .rt-log__square {
+      forced-color-adjust: none;
       background-color: CanvasText;
     }
 

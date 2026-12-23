@@ -1,0 +1,122 @@
+// @vitest-environment jsdom
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../test/axe";
+import type { SiteTheme } from "../lib/theme-layout";
+import { GettingStarted } from "./getting-started";
+import { SiteChrome } from "./site-chrome";
+
+describe("the theme tabs", () => {
+  // On a ground, a link without a class takes the ground's link ink; the tabs keep their own.
+  it("carry a class, so a page ground doesn't recolour them", () => {
+    render(<SiteChrome theme="gazette">x</SiteChrome>);
+    for (const tab of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(tab).toHaveClass("rt-segmented__segment");
+  });
+});
+
+const THEMES: SiteTheme[] = ["overprint", "bands", "gazette"];
+
+beforeEach(() => {
+  // CopyButton falls back to "Select" when there is no clipboard, which jsdom lacks.
+  Object.defineProperty(navigator, "clipboard", { value: { writeText: vi.fn().mockResolvedValue(undefined) }, configurable: true });
+});
+
+describe("SiteChrome", () => {
+  it.each(["tsx", "css"])("uses the package's own parts, not a copy of their classes (.%s)", (ext) => {
+    const source = readFileSync(join(import.meta.dirname, `site-chrome.${ext}`), "utf8");
+    expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links)\b/);
+  });
+
+  it.each(THEMES)("marks only the %s tab as the current page", (theme) => {
+    render(<SiteChrome theme={theme} />);
+    const tabs = within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link");
+    expect(tabs.map((t) => t.textContent)).toEqual(["Overprint", "Bands", "Gazette"]);
+    expect(tabs.map((t) => t.getAttribute("href"))).toEqual(["/", "/bands/", "/gazette/"]);
+    const current = tabs.filter((t) => t.getAttribute("aria-current") === "page");
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveTextContent(theme[0].toUpperCase() + theme.slice(1));
+    // The current tab carries a tick as well as the colour.
+    expect(current[0].querySelector("svg")).not.toBeNull();
+    expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
+  });
+
+  it("keeps the theme tabs in their own group, apart from the page links", () => {
+    render(<SiteChrome theme="overprint" />);
+    const themes = screen.getByRole("navigation", { name: "Theme" });
+    const links = screen.getByRole("navigation", { name: "Primary" });
+    expect(themes).not.toBe(links);
+    expect(themes.contains(links) || links.contains(themes)).toBe(false);
+    expect(within(links).getAllByRole("link").map((a) => a.textContent)).toEqual(["Docs", "Editor", "Storybook", "GitHub"]);
+    const docs = within(links).getByRole("link", { name: "Docs" });
+    expect(docs).toHaveAttribute("href", "/docs/");
+    expect(docs.querySelector("svg")).toBeNull();
+    expect(within(links).getByRole("link", { name: "Storybook" })).toHaveAttribute("href", "/storybook/");
+    expect(within(links).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape");
+  });
+
+  it("has no phone bottom bar", () => {
+    const { container } = render(<SiteChrome theme="bands" />);
+    expect(container.querySelector(".rt-bottom-bar")).toBeNull();
+    expect(screen.getAllByRole("navigation", { name: "Primary" })).toHaveLength(1);
+  });
+
+  it("shows the install command in the hero with a copy button", () => {
+    render(<SiteChrome theme="gazette" />);
+    const hero = screen.getByRole("region", { name: "riso-tape" });
+    expect(within(hero).getByText("npm install @datacrusade1999/riso-tape")).toBeInTheDocument();
+    expect(within(hero).getByRole("button", { name: /copy/i })).toBeInTheDocument();
+  });
+
+  it("puts the licence in the footer, and no version: the site builds before its release is out", () => {
+    render(<SiteChrome theme="overprint" />);
+    const footer = screen.getByRole("contentinfo");
+    expect(footer).not.toHaveTextContent(/\d+\.\d+\.\d+/);
+    expect(footer).toHaveTextContent("MIT");
+  });
+
+  it.each(THEMES)("has no axe violations (%s)", async (theme) => {
+    const { container } = render(<SiteChrome theme={theme}>{null}</SiteChrome>);
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("GettingStarted", () => {
+  it("shows the theme attribute for Bands and Gazette", () => {
+    for (const theme of ["bands", "gazette"] as const) {
+      const { unmount } = render(<GettingStarted theme={theme} />);
+      expect(screen.getByText(`<html lang="en" data-theme="${theme}">`)).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it.each(THEMES)("heading does not promise a step count the list lacks (%s)", (theme) => {
+    render(<GettingStarted theme={theme} />);
+    const heading = screen.getByRole("heading", { level: 2 });
+    const count = screen.getAllByRole("listitem").length;
+    expect(count).toBe(theme === "overprint" ? 3 : 4);
+    expect(heading.textContent).not.toMatch(/\b(three|four|\d+)\b/i);
+  });
+
+  it("shows no theme attribute for Overprint", () => {
+    const { container } = render(<GettingStarted theme="overprint" />);
+    expect(container.textContent).not.toContain("data-theme");
+  });
+
+  it("has an install, a CSS and a component step, each with a caption and a copy button", () => {
+    render(<GettingStarted theme="overprint" />);
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    for (const name of ["Terminal", "app.css", "save.tsx"]) expect(screen.getByRole("region", { name })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /copy/i })).toHaveLength(3);
+    const css = screen.getByRole("region", { name: "app.css" }).textContent ?? "";
+    const order = ["fonts/bricolage-grotesque.css", "css/tokens.css", "css/page.css", "css/grounds.css", "react/styles.css"].map((s) => css.indexOf(s));
+    expect(order.every((i) => i >= 0)).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+
+  it.each(THEMES)("has no axe violations (%s)", async (theme) => {
+    const { container } = render(<GettingStarted theme={theme} />);
+    await expectNoA11yViolations(container);
+  });
+});

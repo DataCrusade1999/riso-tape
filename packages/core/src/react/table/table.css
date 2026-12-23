@@ -24,7 +24,7 @@
   }
 
   .rt-table__th {
-    border-block-end: var(--rt-component-table-head-rule) var(--rt-border-style-solid) var(--rt-ink-blue);
+    border-block-end: var(--rt-component-table-head-rule) var(--rt-border-style-solid) var(--_rule);
     font-weight: 800;
     white-space: nowrap;
   }
@@ -34,7 +34,7 @@
   }
 
   .rt-table tbody tr {
-    border-block-end: var(--rt-component-table-row-rule) dotted var(--rt-ink-blue);
+    border-block-end: var(--rt-component-table-row-rule) dotted var(--_rule);
   }
 
   .rt-table [data-align="end"] {
@@ -59,10 +59,10 @@
   }
 
   .rt-table[data-variant="inked"] .rt-table__th {
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_inked-fill, var(--rt-ink-blue));
     background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-navy) 20%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
-    color: var(--rt-paper-base);
+    color: var(--_inked-word, var(--rt-paper-base));
     font-size: var(--rt-component-table-head-size-inked);
     border-block-end-color: var(--rt-color-border-strong);
   }
@@ -168,8 +168,8 @@
 
   .rt-table__empty {
     padding: var(--rt-space-24);
-    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    border: var(--rt-border-width-thin) dotted var(--_rule);
+    background-image: radial-gradient(color-mix(in srgb, var(--_dots) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
   }
 
@@ -187,7 +187,7 @@
 
   /* A wide table scrolls in its own region with a sticky first column and a dither edge. */
   .rt-data-table__scroll {
-    overflow-x: auto;
+    overflow: auto;
   }
 
   .rt-data-table__scroll:focus-visible {
@@ -200,12 +200,12 @@
     position: sticky;
     inset-inline-start: 0;
     background-color: var(--rt-color-surface-raised);
-    box-shadow: 6px 0 0 0 color-mix(in srgb, var(--rt-ink-blue) 20%, transparent);
+    box-shadow: 6px 0 0 0 color-mix(in srgb, var(--_dots) 20%, transparent);
   }
 
   /* An inked header keeps its blue when it sticks: its text is paper. */
   .rt-data-table__scroll .rt-table[data-variant="inked"] .rt-table__th:first-child {
-    background-color: var(--rt-ink-blue);
+    background-color: var(--_inked-fill, var(--rt-ink-blue));
   }
 
   :where([data-theme="gazette"]) .rt-data-table__scroll .rt-table__rowhead,
@@ -217,8 +217,122 @@
     background-color: var(--rt-color-fill-primary);
   }
 
+  /* Research tables (DESIGN.md 14.8, board G7): grouped columns, totals, a header that stays, a bar
+     in a cell. The new parts read the border and sunk roles, so they need no rule per theme. */
+  .rt-data-table__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-12);
+    margin-block-end: var(--rt-space-16);
+  }
+
+  .rt-table:not([data-variant="inked"]) .rt-table__groups > *,
+  .rt-table .rt-table__totals > :nth-child(n) {
+    background-color: var(--rt-color-surface-sunk);
+  }
+
+  .rt-table .rt-table__groups > * {
+    border-block-end: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-table [data-group-start] {
+    border-inline-start: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-table__totals {
+    border-block-start: var(--rt-component-table-head-rule) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    font-weight: 800;
+  }
+
+  .rt-data-table__record[data-total] {
+    background-color: var(--rt-color-surface-sunk);
+    font-weight: 800;
+  }
+
+  /* A region with no height of its own would scroll away whole, and take the header with it. */
+  .rt-data-table[data-sticky] .rt-data-table__scroll {
+    max-block-size: 80dvh;
+  }
+
+  .rt-data-table[data-sticky] thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+  }
+
+  /* Collapsed borders scroll away from a stuck cell (and leave a gap in Firefox and Safari), so here
+     each cell draws its own, and a row's rule passes to its cells. */
+  .rt-data-table[data-sticky] .rt-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .rt-data-table[data-sticky] tbody > :not(:last-child) > * {
+    border-block-end: inherit;
+  }
+
+  .rt-data-table[data-sticky] tfoot > * > * {
+    border-block-start: inherit;
+  }
+
+  .rt-data-table[data-sticky] thead > :last-child > * {
+    border-block-end: 4px var(--rt-border-style-solid) var(--rt-color-border-strong);
+  }
+
+  .rt-data-table[data-sticky] [data-variant="plain"] thead > :last-child > * {
+    background-color: var(--rt-color-surface-raised);
+  }
+
+  .rt-cell-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rt-space-12);
+  }
+
+  .rt-cell-bar__track {
+    flex: 0 1 140px;
+    min-inline-size: 48px;
+    background-color: var(--rt-color-surface-sunk);
+  }
+
+  .rt-cell-bar__track:empty {
+    block-size: 12px;
+  }
+
+  .rt-cell-bar__track > span {
+    display: block;
+    min-inline-size: 2px;
+    block-size: 12px;
+    background-color: var(--rt-color-text-secondary);
+  }
+
   .rt-data-table__records {
     display: none;
+  }
+
+  /* The records' sort control (board B28): the header buttons are hidden with the table. */
+  .rt-data-table__sorter {
+    margin-block-end: var(--rt-space-16);
+  }
+
+  .rt-data-table__split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--rt-space-12);
+    align-items: end;
+  }
+
+  .rt-select__trigger.rt-data-table__direction {
+    justify-content: center;
+    inline-size: var(--_target);
+    padding: 0;
+  }
+
+  .rt-data-table__direction svg {
+    inline-size: 20px;
+    block-size: 20px;
   }
 
   /* Stacked records */
@@ -240,6 +354,7 @@
 
   .rt-data-table__record[data-selected="true"] {
     background-color: var(--rt-component-table-selected-bg);
+    color: var(--rt-color-selected-text);
     box-shadow: inset 6px 0 0 0 var(--rt-color-selected-bar);
   }
 
@@ -314,6 +429,11 @@
   }
 
   @media (forced-colors: active) {
+    .rt-cell-bar__track > span {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+
     .rt-table tr[data-selected="true"],
     .rt-data-table__record[data-selected="true"] {
       outline: 3px solid CanvasText;

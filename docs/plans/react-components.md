@@ -23,7 +23,7 @@ Mapping to `docs/STATUS.md`: STATUS item 5 ("batch 1": layout, Button, TextField
 
 - Next.js 16 App Router: client components need `'use client'` at the top of the emitted file, and layout primitives should stay importable from Server Components.
 - Tailwind v4 app and future projects: CSS must not depend on Tailwind. Tokens arrive as CSS variables from `dist/css/tokens.css`, all named `--rt-*` (for example `--rt-ink-navy`, `--rt-color-text-primary`, `--rt-layout-page-margin-desktop`). Tailwind users additionally import `dist/css/theme.css`; the React CSS never needs it. Sites that use section grounds also import `dist/css/grounds.css` (`data-rt-ground`, `DESIGN.md` 2.11); the React CSS must work with and without it (see Grounds in 1.3).
-- Light theme only ships for now (section 2.2 and open decision 5). All colour comes from `var(--…)`, so dark works when it is drawn.
+- The dark theme ships (2026-12-22, `DESIGN.md` 2.2). All colour comes from `var(--…)`; the inks it changes under the same shapes are private variables in `base.css`, declared again wherever a theme starts.
 
 ### 1.2 Tool choice: tsdown
 
@@ -440,7 +440,7 @@ interface ToastProviderProps { children: ReactNode; max?: 3; }          // wraps
 interface ToastApi {
   working(opts: { title: string; id?: string }): string;                              // returns id, no auto-dismiss
   done(id: string, opts: { title: string; undo?: { label?: string; run: () => void | Promise<void> } }): void;  // in-place transition
-  show(opts: { kind: "done" | "error"; title: string; description?: string; retry?: () => void; undo?: UndoOpts; id?: string }): string;
+  show(opts: { kind: "done" | "error"; title: string; description?: string; retry?: () => void; undo?: UndoOpts; id?: string }): string;       // UndoOpts adds onError?(error); a failed undo shows an error toast with Retry (#299)
   dismiss(id: string): void;
 }
 function useToast(): ToastApi;
@@ -450,7 +450,7 @@ function useToast(): ToastApi;
 - Kinds: Working (paper, 2px navy, blue shadow, "Working" and a 12px dither bar, `role="status"` semantics through Radix `type="background"`, no auto-dismiss, `duration: Infinity`). Done (navy fill, paper text, pink `4px 4px` shadow, 5s since board B22; pauses on hover, focus and window blur. From recall of the Radix source, not confirmed in this review, the viewport already pauses on pointer, focus and window blur, so no extra listener is planned; the fake-timer test with a dispatched window `blur` decides it, and a `window` blur and focus listener that calls the Radix pause and resume is the stated fallback). Undo (8s; runs `undo.run`, then shows an "Undone" done toast for 3s). Error (red fill, navy text, 2px navy border, navy shadow, Retry action; `type="foreground"`, never auto-dismisses). Correction to the first draft: Radix does not put `role="alert"` on foreground toasts. Its source renders every toast with `role="status"` and sets the announce region to `aria-live="assertive"` for foreground and `"polite"` for background, deliberately avoiding `role="alert"` to prevent screen reader stuttering. That is the same user-visible behaviour as the spec's `role="alert"`; do not override it, and note the wording difference in the spec when the component ships.
 - Working to Done in place under one id: the store keeps one entry per id and flips `kind`. The component animates bar collapse 80ms then surface change 140ms (CSS keyed on `data-kind` via a short two-step: set `data-phase="collapsing"` for 80ms, then change kind). Announce once: Radix re-announces when content changes only if the toast re-mounts; therefore the provider also renders one visually hidden `<div role="status" aria-live="polite">` that receives "Done. Loop saved." exactly once, (assertive when the working toast resolves to an error, since the Root's `type` is fixed at mount as `background`). Radix announces a toast only once, from a short-lived announce element rendered when the toast mounts, so a kind flip on a mounted Root does not repeat the announcement. Changing `duration` on the mounted Root is expected to restart its timer (Working stays, Done 5000; Radix skips `Infinity` without clearing a running timer, so the built Toast uses the longest setTimeout delay for "stays"); this is from recall of the Radix source, so the fake-timer test asserts it, and remounting the Root under a new `key` is the fallback. Verify this combination with a screen reader pass before calling the component done; it is the highest risk item in the toast.
 - Never stack both: the store enforces one entry per id; creating `done` with a working id replaces it.
-- Placement (board B22 moved it, 2026-12-12): top right, 24px inset, 400px, newest on top, max 3 stacked (oldest dismissed on overflow; error toasts are not auto-evicted, so overflow evicts the oldest non-error). `F8` hotkey is the Radix viewport default; label "Notifications (F8)". Swipe right to dismiss on desktop. Phone: bottom, full width minus 16px each side, above the bottom bar (`bottom: calc(var(--rt-layout-bottom-bar) + 24px + env(safe-area-inset-bottom))` when the bar exists, driven by a `data-bottom-bar` attribute on `<body>` set by `BottomBar`), swipe down. Every gesture has a visible Close button.
+- Placement (board B22 moved it, 2026-12-12): top right, 24px inset, 400px, newest on top, max 3 stacked (oldest dismissed on overflow; error toasts are not auto-evicted, so overflow evicts the oldest non-error, and the stack passes three when only errors are left: owner, 2026-12-22, #250). `F8` hotkey is the Radix viewport default; label "Notifications (F8)". Swipe right to dismiss on desktop. Phone: bottom, full width minus 16px each side, above the bottom bar (`bottom: calc(var(--rt-layout-bottom-bar) + 24px + env(safe-area-inset-bottom))` when the bar exists, driven by a `data-bottom-bar` attribute on `<body>` set by `BottomBar`), swipe down. Every gesture has a visible Close button.
 - Reduced motion: no slide, appear and disappear instantly; working bar is a static dither.
 - z-index 60 from the token. Hover effects in hover media only.
 
@@ -539,6 +539,10 @@ interface DataTableProps<T> {
 - A11y: caption required (TypeScript), `scope` set, sort button name includes the column and the next direction through `aria-label`-free text plus a visually hidden suffix, loading region `aria-busy`, state rows use `role` free table cells.
 - Reduced motion: skeleton drift stops.
 
+Sorting on a phone (board B28, #234): with `onSortChange` and a sortable column, the stacked records open with a sort control. `phoneSort` is "list" (default: one native `Select` with every order), "split" (the column in a `Select`, the direction on a button) or "chips" (`FilterChip`s; pressing the chosen one turns the order round). A column's words come from `sortWords`, else "lowest first" and "highest first" when `numeric`, "A to Z" and "Z to A" when not; `sortByLabel` and `unsortedLabel` translate the rest. It stays through loading, so focus is not lost when a sort refetches.
+
+Research tables (board G7, #266): a column's `group` and `total` add the header row over groups and the totals row; `stickyHeader`, `maxHeight` and `actions` are the table's. `CellBar` (server-safe) is a bar beside a number. The data charts (#268 to #270) put their numbers in a `DataTable` too; their spec is `DESIGN.md` 14.8.
+
 ### 3.15 LiveChart
 
 ```ts
@@ -547,6 +551,7 @@ interface LiveChartProps {
   points: ChartPoint[];                      // newest last; the component renders the last N (40 desktop, 24 phone)
   yMax: number;                              // fixed Y scale per chart
   unit: string;                              // "queries", used in text
+  shareLabel?: string;                       // "blocked": names the share in the legend, readout, tooltips and table (#315)
   title: string;                             // accessible name base
   status: "live" | "paused" | "stale" | "error" | "loading" | "empty";
   pausedSince?: string;
@@ -570,14 +575,18 @@ function deriveStatus(points: ChartPoint[], opts: { paused?: boolean; staleAfter
 ### 3.16 LiveLog
 
 ```ts
-interface LogEntry { id: string; at: Date | number; source: string; domain: string; result: "allowed" | "cached" | "blocked" }
+// #316: LogRow takes any log. LogEntry (`domain` for `subject`, the three DNS results) is deprecated and goes in 1.0.
+interface LogRow { id: string; at: Date | number; source: string; subject: string; result: string }
+interface LogResultStyle { label: string; look?: "solid" | "dotted" | "mark" | "failed" }
 interface LiveLogProps {
-  entries: LogEntry[];                       // newest first; may arrive faster than the tick
+  entries: readonly (LogRow | LogEntry)[];   // newest first; may arrive faster than the tick
   label: string;                             // accessible name
   status?: "live" | "paused" | "empty" | "error";
   onRetry?: () => void;
   maxRows?: number;                          // 12 desktop, 8 phone by default
   emptyLabel?: string;                       // "Waiting for the first query"
+  results?: Record<string, LogResultStyle>;  // default: the DNS words
+  newLabel?: (n: number) => string;          // "3 new queries"; the other fixed words have props too
   paused?: boolean; onPausedChange?: (p: boolean) => void;   // controlled pause (Toggle)
 }
 ```
@@ -671,9 +680,11 @@ interface OfflineBarProps { since: string /* "14:02" */; }       // persistent s
 ### 3.21 SiteHeader, BottomBar, Footer, SkipLink
 
 ```ts
-interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean }
+interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean; external?: boolean }
 // SiteHeader and Footer are server-safe: no function props, so a Server Component can render them.
-interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */ }
+interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ }
+// Server-safe: links in one row of segments; the current one is filled and ticked.
+interface SegmentedNavProps { label: string; labelHidden?: boolean; items: NavItem[]; linkComponent?: ElementType }
 // BottomBar is a client component (visualViewport, keyboard hide); it takes data and a component reference, never a render function.
 interface BottomBarProps { items: NavItem[] /* four destinations */; search?: { onOpen: () => void }; more?: ReactNode /* Dialog sheet content */; linkComponent?: ElementType }   // max five slots
 interface FooterProps { wordmark: ReactNode; links: { label: string; href: string; external?: boolean }[] }
@@ -706,6 +717,16 @@ interface CassetteProps extends ComponentPropsWithoutRef<"svg"> {
 - Server-safe (no hooks, no state).
 - A11y: default decorative with `aria-hidden="true"` and `focusable="false"`; when not decorative, `role="img"` and `<title>`. The hero text carries the name regardless.
 - Phone: static (`reels` forced to `off` below 600px unless live feed? spec: phone 2D only, reels may turn; keep CSS turning at idle speed, off under reduced motion).
+
+### 3.23 Title, Steps and Disclosure (boards B26 and B27, #313, #325)
+
+All three are server-safe: no hooks, no `"use client"`.
+
+- `Title`: `children` is a string, because the words are printed again in `aria-hidden` copies (`.rt-title__ghost`). `as` ("h1" to "h3"), `size` ("display", "name", "heading"; none under 40px), `look` ("print", "bright", "layered"), `face="display"` for the page's `--rt-display-font`, and `plain` for a face with its own shadow. The two pink checks (`check-css-vars.mjs`, `check-react-dist.mjs`) let only a selector that ends in `__ghost` set pink as its colour.
+- `Steps`: `items` of `{ title, body?, content? }`, `start`, `headingAs`, `stepLabel`, `look` ("filled", "track", "numeral"). The content moves beside the text by a container query at 900px, so it follows the list's width and not the window's.
+- `Disclosure`: `summary`, `children`, `look` ("row", "button", "link") and every `<details>` attribute (`open` for how it starts, `onToggle`, `name` for a group).
+
+Tests: `title.test.tsx`, `steps.test.tsx`, `disclosure.test.tsx`; `title-steps-disclosure.spec.ts` in a browser.
 
 ## 4. Cross-cutting rules the implementation must enforce
 
@@ -845,7 +866,7 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 
 **Batch 12: Release hardening**
 - Done (2026-12-10, #113) for the release side: the size budget and per-component JS sizes (`scripts/size-report.mjs`), the packed-content check (`scripts/check-pack.mjs`), and the smokes run against the release tarball itself. The README usage guide is still to do.
-- Re-run the Next 16 smoke app against the real package (batch 0 ran it against stubs), size budget check (CSS under 20 KB gzip and 128 KB raw, JS per component reported), README usage guide with the import order (tokens.css, optional grounds.css, then react styles.css, and the layer order block for Tailwind), and `npm pack --dry-run`. There is no CHANGELOG: `release.yml` writes the release notes from Conventional Commit subjects, and publishing is automatic on promotion to `main` (staged on npm until the owner approves it). See open item 15 for when `./react` first ships.
+- Re-run the Next 16 smoke app against the real package (batch 0 ran it against stubs), size budget check (CSS under 28 KB gzip and 240 KB raw, raised from 20 KB and 144 KB on 2026-12-22 (#337), JS per component reported), README usage guide with the import order (tokens.css, optional grounds.css, then react styles.css, and the layer order block for Tailwind), and `npm pack --dry-run`. There is no CHANGELOG: `release.yml` writes the release notes from Conventional Commit subjects, and publishing is automatic on promotion to `main` (staged on npm until the owner approves it). See open item 15 for when `./react` first ships.
 
 ## 8. Open items and risks
 
@@ -856,13 +877,13 @@ Small batches; each ends with `build:react`, `check:css-vars`, `test:react` gree
 5. **Settled (B11, 2026-12-09):** `Cached` is a dashed deep border with a stacked-discs glyph, so its border differs from Stale's dotted one even without colour.
 6. **Settled (#277, 2026-12-14):** the cassette shipped as SVG (#102), and `DESIGN.md` 3.8 now describes the SVG build.
 7. `cmdk` React 19 support and the exact `radix-ui` minor must be confirmed at install (cmdk was not looked up in this review). Radix umbrella dev-compile cost in a consumer is watched in the smoke app.
-8. Dark theme is not shipped; components use semantic role variables and the blend variable so it can ship without component changes (1.3).
+8. ~~Dark theme is not shipped.~~ Shipped 2026-12-22 (#116): role variables did most of it, plus the `base.css` inks and a few dark rules that stop at an inner theme.
 9. Any component need not covered by a token (for example the Cached glyph size, literal query widths such as 680px) is added to `tokens/tokens.json` (and `DESIGN.md`) rather than hard-coded.
 10. Settled (2026-12-09): Storybook 11 accepts Vite 8, and CI builds `apps/storybook` on Vite 8.
 11. Barrel versus Server Components: whether Next pulls unused client chunks for a barrel import is settled by the batch-0 smoke build, with `./react/layout` as the prepared remedy.
 12. The spec says Error toasts are `role="alert"`; Radix uses `role="status"` with `aria-live="assertive"`. Treat the spec text as describing the behaviour and update the wording.
 13. Fonts: decided in STATUS item 6a (core ships `css/fonts.css`). Until it lands, the README states the `@font-face` requirement and Storybook loads Google Fonts like the playground.
-14. Grounds and components (1.3): **decided (owner, 2026-12-09)**: the proposal in 1.3 stands. Components with no surface follow the section ground; surface components keep their own paper roles without `data-rt-ground-label`. Still open: which shadow a surface component uses on a non-paper ground, decided on a board.
+14. Grounds and components (1.3): **decided (owner, 2026-12-09)**: the proposal in 1.3 stands. Components with no surface follow the section ground; surface components keep their own paper roles without `data-rt-ground-label`. Which shadow a surface component casts on a non-paper ground was decided on board B25 (owner, 2026-12-22, #103): the ground's own shadow ink (`DESIGN.md` 2.11).
 15. Release timing for `./react`: **decided (owner, 2026-12-09)**: option (c), held `dev` until batch 1 was complete. **Revised the same day:** the owner promotes when they ask for a release, whatever batch `dev` is on; component work merges into `dev` as usual, so a release can carry a partial `./react` export (v0.3.0 carried an empty one).
 
 ## 9. Revision notes (adversarial review, 2026-12-07)

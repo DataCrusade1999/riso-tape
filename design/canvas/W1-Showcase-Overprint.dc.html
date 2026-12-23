@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Showcase site, front page, Overprint (W1)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+.pg{width:1440px;color:var(--text);font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-variation-settings:'opsz' 14;line-height:1.4}
+code,pre,.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace}
+.note{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:36px 64px 28px;background:var(--notebg);border-bottom:3px dashed var(--border)}
+.note h1{margin:14px 0 0;font-weight:800;font-stretch:75%;font-variation-settings:'opsz' 96;font-size:56px;line-height:.95}
+.note p{margin:10px 0 0;max-width:900px;font-size:18px;line-height:1.5}
+.note ul{margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.55;max-width:440px}
+.tag{display:inline-flex;align-items:center;padding:4px 12px;border:2px solid var(--border);border-radius:6px;font-weight:700;font-size:15px;background:var(--raised)}
+.pill{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:4px;background:var(--border);color:var(--raised);font-weight:700;font-size:15px;vertical-align:middle}
+.sh{padding:0 64px;border-bottom:3px solid var(--hrule)}
+.shb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;min-height:72px}
+.wm{margin-right:auto;font-size:22px;font-weight:800;color:var(--text);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin:0;padding:0;list-style:none;font-size:18px}
+.lk{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nav .lk,.hero .lk{color:var(--hlink);text-underline-offset:6px}
+.lk[aria-current="page"]{color:var(--text);font-weight:800;text-decoration-color:#ff48b0;text-decoration-thickness:5px}
+.lk svg{width:14px;height:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 600px;gap:64px;align-items:center;padding:64px 64px 72px}
+.hero-t{display:flex;flex-direction:column;gap:24px;min-width:0}
+.h1{margin:0;display:grid;font-weight:800;font-stretch:75%;font-variation-settings:'opsz' 96;font-size:128px;line-height:.9}
+.h1>span{grid-area:1/1}
+.h1 .gh{color:#ff48b0;transform:translate(6px,4px);mix-blend-mode:multiply}
+.lead{margin:0;font-size:24px;line-height:1.45;max-width:34ch}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:var(--bw) solid var(--border);border-radius:var(--r);background:var(--b1);color:var(--b1fg);box-shadow:var(--b1sh);font:700 17px 'Bricolage Grotesque','Trebuchet MS',sans-serif;white-space:nowrap;cursor:pointer}
+.btn.s{background:var(--b2);color:var(--b2fg);box-shadow:var(--b2sh)}
+.btn.g{background:var(--raised);color:var(--text);box-shadow:none}
+.btn svg{width:18px;height:18px;flex:none}
+.cass{width:600px;height:auto;display:block;overflow:visible}
+.reel{transform-box:fill-box;transform-origin:center;animation:turn 2.4s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.reel{animation:none}}
+.sec{display:flex;flex-direction:column;gap:32px;padding:72px 64px;border-top:3px solid var(--rule)}
+.sec h2{margin:0;font-weight:800;font-stretch:75%;font-variation-settings:'opsz' 96;font-size:56px;line-height:1}
+.sub{margin:10px 0 0;max-width:68ch;font-size:20px;line-height:1.5}
+.panel{padding:32px;border:var(--pbw) solid var(--border);border-radius:var(--pr);background:var(--raised);box-shadow:var(--psh);color:var(--text)}
+.toggle{display:flex;flex-direction:column;gap:16px}
+.steps{display:flex;flex-direction:column;gap:28px}
+.step{display:grid;grid-template-columns:56px 380px minmax(0,1fr);gap:28px;align-items:start}
+.num{display:grid;place-items:center;width:56px;height:56px;border:var(--bw) solid var(--border);border-radius:var(--r);background:var(--b1);color:var(--b1fg);font-size:28px;font-weight:800}
+.step h3{margin:4px 0 6px;font-size:24px;font-weight:800}
+.step p{margin:0;font-size:17px;line-height:1.5}
+.ft{padding:28px 64px 36px;border-top:3px solid var(--rule)}
+.ftb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.ftw{margin-right:auto;font-size:28px;font-weight:800}
+.ftl{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0;padding:0;list-style:none;font-size:18px}
+.ftn{flex-basis:100%;margin:8px 0 0;color:var(--sec);font-size:16px}
+.bdg{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border:2px solid transparent;border-radius:6px;background:var(--raised);color:var(--text);font-size:18px;font-weight:800;line-height:1.2;white-space:nowrap}
+.bdg svg{width:.8em;height:.8em;flex:none}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
+.ct dt{font-size:16px;font-weight:700;color:var(--sec)}
+.ct dd{margin:4px 0 0;font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.ct small{display:block;margin-top:4px;font-size:15px;font-weight:600;color:var(--sec)}
+.chart{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ch-leg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.ch-t{font-size:18px;font-weight:800}
+.ch-keys{display:flex;gap:16px}
+.ch-k{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.ch-sw{display:inline-block;width:14px;height:14px}
+.ch-fr{padding:8px 8px 4px;border:2px solid var(--border);background:var(--raised)}
+.ch-pl{position:relative;height:240px;border-bottom:3px solid var(--border)}
+.ch-gr{position:absolute;left:0;right:0;top:25%;border-top:1px solid var(--grid)}
+.ch-bars{position:absolute;inset:0;display:flex;align-items:flex-end}
+.ch-s{display:flex;align-items:flex-end;flex:1 1 0;height:100%;padding:0 2px}
+.ch-b{position:relative;width:100%;overflow:hidden;border-radius:2px 2px 0 0;background:var(--bar)}
+.ch-sh{position:absolute;left:0;right:0;bottom:0;background:var(--share);mix-blend-mode:var(--blend)}
+.ch-gap{height:100%;border:2px dotted var(--gapc);background:transparent}
+.ch-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;font-size:16px}
+.bdg.live{background:#1d2340;color:#f1f2ee;border-color:#1d2340}
+.bdg.down{background:#f56a76;border-color:#f56a76}
+.bdg.paused{border-color:#00558a}
+.bdg.stale{background:#e6e8e2;border-color:#1d2340;border-style:dotted}
+.bdg.cached{color:#00558a;border-color:#00558a;border-style:dashed}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin:0;padding:0;list-style:none}
+.svc li{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:2px dotted #0078bf;font-size:19px;font-weight:700}
+.lg{display:flex;flex-direction:column;gap:8px;min-width:0}
+.lg-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:16px;font-weight:700}
+.lg-p{min-height:44px;padding:0 16px;border:2px solid #1d2340;border-radius:8px;background:#f1f2ee;color:#1d2340;font:800 16px 'Bricolage Grotesque',sans-serif}
+.lg-fr{border:2px solid #1d2340;background:#f1f2ee}
+.lg-r{display:grid;grid-template-columns:80px 64px minmax(0,1fr) 120px;align-items:center;gap:12px;min-height:44px;padding:4px 12px;border-bottom:1px solid rgba(29,35,64,.2)}
+.lg-r:last-child{border-bottom:0}
+.lg-t{font-size:15px;font-variant-numeric:tabular-nums}
+.lg-s{font-size:15px;font-weight:700}
+.lg-d{font-size:16px;overflow-wrap:anywhere}
+.lg-x{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:2px 8px;border:2px solid #1d2340;font-size:15px;font-weight:700}
+.lg-x.c{border-color:#00558a;border-style:dotted}
+.lg-m{position:relative;display:inline-block;width:16px;height:16px;background:#0078bf}
+.lg-m::after{content:"";position:absolute;right:-3px;bottom:-3px;width:9px;height:9px;background:#ff48b0;mix-blend-mode:multiply}
+
+
+/* CodeBlock, CopyButton (W3) */
+.cmd{display:flex;align-items:stretch;max-width:640px;border:2px solid var(--border);border-radius:var(--r);background:var(--cb-well);color:var(--text);overflow:hidden}
+.cmd code{flex:1 1 auto;min-width:0;display:block;padding:14px 20px;font-size:16px;line-height:1.4;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;word-break:normal;scrollbar-width:thin}
+.cmd .cp{flex:none;border-width:0 0 0 2px;border-radius:0}
+.code{min-width:0;border:2px solid var(--border);border-radius:var(--r);background:var(--cb-well);overflow:hidden}
+.code-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 0 0 20px;background:var(--cb-bar);border-bottom:2px solid var(--border)}
+.code-h span{font-size:15px;font-weight:700;line-height:1.2}
+.code-h .cp{align-self:stretch;border-width:0 0 0 2px;border-radius:0}
+.strip{display:flex;height:8px;border-bottom:2px solid var(--border)}
+.strip i{flex:1 1 0}
+.code pre{margin:0;padding:16px 20px 20px;font-size:16px;line-height:1.5;white-space:pre;overflow:auto;overflow-wrap:normal;word-break:normal;color:var(--text);tab-size:2;scrollbar-width:thin}
+.code pre:focus-visible,.cmd code:focus-visible{outline:3px solid var(--border);outline-offset:-7px}
+.c{color:var(--cb-com);font-style:italic}
+.cp{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:124px;margin:0;padding:0 16px;border:2px solid var(--border);border-radius:var(--r);background:var(--cb-bar);color:var(--text);box-shadow:none;font:700 16px 'Bricolage Grotesque','Trebuchet MS',sans-serif;white-space:nowrap;cursor:pointer}
+.cp svg{width:18px;height:18px;flex:none}
+.cp:hover,.cp.h{box-shadow:inset 0 -5px 0 var(--cb-hov);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.cp:focus-visible,.cp.f{outline:3px solid var(--border);outline-offset:2px}
+.cmd .cp:focus-visible,.code-h .cp:focus-visible,.cmd .cp.f,.code-h .cp.f{outline-offset:-7px}
+.cp.ok,.cp.ok:hover{background:var(--cb-okbg);color:var(--cb-okfg);box-shadow:none;text-decoration:none}
+.cp.fb{border-style:dashed}
+/* theme tabs (SegmentedControl, W1) */
+.th{display:flex;align-items:center;gap:12px}
+.th-l{font-size:16px;font-weight:700;color:var(--text)}
+.seg{display:flex;margin:0;padding:0;list-style:none;border:var(--bw) solid var(--border);border-radius:var(--r);overflow:hidden;background:var(--raised)}
+.seg li+li{border-left:var(--bw) solid var(--border)}
+.seg a{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;color:var(--text);font-size:18px;font-weight:600;text-decoration:none}
+.seg a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.seg a[aria-current="page"]{background:var(--b1);color:var(--b1fg);font-weight:800;text-decoration:none}
+.seg a svg{width:16px;height:16px;flex:none}
+.ln{padding-left:32px;border-left:2px dotted var(--rule)}
+</style>
+</helmet>
+<div class="pg" style="--cb-bar:#f1f2ee;--cb-hov:#ff48b0;--cb-okbg:#1d2340;--cb-okfg:#f1f2ee;--cb-com:#00558a;--cb-well:#e6e8e2;--pl-bg:#1d2340;--pl-fg:#f1f2ee;--pl-sh:5px 5px 0 #0078bf;--page:#f1f2ee;--text:#1d2340;--sec:#00558a;--link:#00558a;--hlink:#00558a;--hrule:#0078bf;--rule:#0078bf;--raised:#f1f2ee;--sunk:#e6e8e2;--codebg:#e6e8e2;--border:#1d2340;--r:8px;--bw:2px;--b1:#1d2340;--b1fg:#f1f2ee;--b1sh:4px 4px 0 #0078bf;--b2:#f1f2ee;--b2fg:#1d2340;--b2sh:4px 4px 0 #1d2340;--pbw:3px;--pr:8px;--psh:5px 5px 0 #0078bf;--bar:#0078bf;--share:#ff48b0;--blend:multiply;--gapc:#00558a;--grid:rgba(29,35,64,.25);--logrule:rgba(29,35,64,.2);--notebg:#e6e8e2;background:#f1f2ee">
+<div class="note"><div><span class="tag">Showcase site, /</span> <span class="pill">Proposal, in review</span><h1>Front page, in Overprint</h1><p>The showcase site's root, drawn at 1440px from top to bottom. The header's theme links lead to the Bands and Gazette routes, each the same page in its own theme. A developer who lands here should leave with riso-tape installed: the install line is in the hero, the screen shows its own code, and three steps finish the job.</p></div><ul><li>Header: SiteHeader, the theme tabs as a SegmentedControl group (current one filled, with a tick and aria-current), then the Docs, Storybook and GitHub links</li><li>Hero: Cassette, Button, Link</li><li>Screen: StatusBadge, CounterGroup, LiveChart, LiveLog, Button</li><li>Footer: Footer</li><li>Site glue: the See the code toggle. New (W3): CodeBlock, CopyButton. Planned (#270): SegmentedControl for the theme tabs, set apart from the Docs, Storybook and GitHub links</li></ul></div>
+<header class="sh"><div class="shb"><a class="wm" href="#">riso-tape</a><nav class="th" aria-label="Theme"><span class="th-l" id="thl">Theme</span><ul class="seg" aria-labelledby="thl"><li><a href="#" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>Overprint</a></li><li><a href="#">Bands</a></li><li><a href="#">Gazette</a></li></ul></nav><nav class="ln" aria-label="Primary"><ul class="nav"><li><a class="lk" href="#">Docs</a></li><li><a class="lk" href="#">Storybook</a></li><li><a class="lk" href="#">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li></ul></nav></div></header>
+<section class="hero" style="" aria-label="riso-tape"><div class="hero-t"><h1 class="h1"><span class="gh" aria-hidden="true">riso-tape</span><span>riso-tape</span></h1><p class="lead">A design system that prints like a risograph: React components, tokens and grounds in three themes. This site is built from nothing else.</p><div class="cmd"><code tabindex="0">npm install @datacrusade1999/riso-tape</code><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="links"><a class="lk" href="#">Read the docs</a><a class="lk" href="#">Open Storybook</a><a class="lk" href="#">See the source on GitHub</a></div></div><svg class="cass" style="width:600px" viewBox="0 0 520 330" aria-hidden="true"><rect x="1" y="1" width="518" height="328" rx="16" fill="#ff48b0" stroke="#1d2340" stroke-width="2"/><g><circle cx="20" cy="20" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="16" y1="20" x2="24" y2="20" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><g><circle cx="500" cy="20" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="496" y1="20" x2="504" y2="20" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><g><circle cx="20" cy="310" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="16" y1="310" x2="24" y2="310" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><g><circle cx="500" cy="310" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="496" y1="310" x2="504" y2="310" stroke="#1d2340" stroke-width="3" stroke-linecap="round"/></g><rect x="40" y="26" width="440" height="76" rx="6" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><rect x="41" y="86" width="438" height="15" fill="#0078bf"/><text x="260" y="70" text-anchor="middle" fill="#ff48b0" style="mix-blend-mode:multiply" transform="translate(4 3)" font-family="'Bricolage Grotesque',sans-serif" font-size="40" font-weight="800">riso-tape</text><text x="260" y="70" text-anchor="middle" fill="#1d2340" font-family="'Bricolage Grotesque',sans-serif" font-size="40" font-weight="800">riso-tape</text><rect x="112" y="130" width="296" height="88" rx="10" fill="#f1f2ee" stroke="#1d2340" stroke-width="3"/><g class="reel"><circle cx="170" cy="174" r="28" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="170" y1="150" x2="170" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(0 170 174)"/><line x1="170" y1="150" x2="170" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(60 170 174)"/><line x1="170" y1="150" x2="170" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(120 170 174)"/><circle cx="170" cy="174" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/></g><g class="reel"><circle cx="350" cy="174" r="28" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/><line x1="350" y1="150" x2="350" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(0 350 174)"/><line x1="350" y1="150" x2="350" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(60 350 174)"/><line x1="350" y1="150" x2="350" y2="198" stroke="#1d2340" stroke-width="3" stroke-linecap="round" transform="rotate(120 350 174)"/><circle cx="350" cy="174" r="7" fill="#f1f2ee" stroke="#1d2340" stroke-width="2"/></g><polygon points="126,329 150,256 370,256 394,329" fill="#0078bf" stroke="#1d2340" stroke-width="2" style="mix-blend-mode:multiply"/></svg></section>
+<section class="sec" aria-labelledby="screen"><div><h2 id="screen">A service dashboard, in Overprint</h2><p class="sub">Status badges, counters, a live chart and a live log, straight from the package, on made-up data. Two inks keep the page calm, so the one red badge is the first thing you see.</p></div>
+<div class="panel" style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><h3 style="margin:0;font-size:32px;font-weight:800">Home resolver</h3><span class="bdg live"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ff48b0" stroke="#1d2340" stroke-width="1.5"/></svg>Live</span><span style="margin-left:auto;font-size:16px;font-weight:600;color:#00558a">Made-up data. Updates every 10 seconds.</span></div>
+<dl class="cg"><div class="ct"><dt>Queries today</dt><dd>48,210</dd><small>+312 in the last minute</small></div><div class="ct"><dt>Blocked</dt><dd>6,912</dd><small>14% of queries</small></div><div class="ct"><dt>Answered from cache</dt><dd>29,408</dd><small>61% of queries</small></div><div class="ct"><dt>Devices</dt><dd>14</dd><small>2 new this week</small></div></dl>
+<div><h4 style="margin:0 0 4px;font-size:20px;font-weight:800">Services</h4><ul class="svc"><li>Web<span class="bdg live"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ff48b0" stroke="#1d2340" stroke-width="1.5"/></svg>Live</span></li><li>API<span class="bdg live"><svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="#ff48b0" stroke="#1d2340" stroke-width="1.5"/></svg>Live</span></li><li>DNS<span class="bdg down"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1" y="1" width="8" height="8" fill="currentColor"/></svg>Down</span></li><li>Queue<span class="bdg paused"><svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" fill="currentColor"/><rect x="6" y="1" width="2.5" height="8" fill="currentColor"/></svg>Paused</span></li><li>Search<span class="bdg stale"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 4v3.5l2 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Stale, 4 min</span></li><li>Docs<span class="bdg cached"><svg viewBox="0 0 14 14" aria-hidden="true"><ellipse cx="7" cy="4.5" rx="5" ry="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 4.5v5c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Cached</span></li></ul></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start">
+<figure class="chart" style="margin:0"><div class="ch-leg"><span class="ch-t">Queries per second</span><span class="ch-keys"><span class="ch-k"><span class="ch-sw" style="background:#0078bf"></span>Queries</span><span class="ch-k"><span class="ch-sw" style="background:#0078bf;box-shadow:inset 0 -8px 0 #ff48b0"></span>Blocked part</span></span></div><div class="ch-fr"><div class="ch-pl"><span class="ch-gr"></span><div class="ch-bars"><span class="ch-s"><span class="ch-b" style="height:57%"><span class="ch-sh" style="height:13%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:64%"><span class="ch-sh" style="height:16%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:42%"><span class="ch-sh" style="height:19%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:51%"><span class="ch-sh" style="height:9%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:64%"><span class="ch-sh" style="height:15%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:68%"><span class="ch-sh" style="height:9%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:43%"><span class="ch-sh" style="height:22%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:85%"><span class="ch-sh" style="height:18%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:67%"><span class="ch-sh" style="height:8%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:54%"><span class="ch-sh" style="height:18%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:44%"><span class="ch-sh" style="height:21%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:68%"><span class="ch-sh" style="height:18%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:58%"><span class="ch-sh" style="height:21%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:25%"><span class="ch-sh" style="height:17%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:47%"><span class="ch-sh" style="height:10%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:33%"><span class="ch-sh" style="height:20%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:59%"><span class="ch-sh" style="height:23%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:33%"><span class="ch-sh" style="height:20%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:58%"><span class="ch-sh" style="height:10%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:58%"><span class="ch-sh" style="height:20%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:44%"><span class="ch-sh" style="height:13%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:40%"><span class="ch-sh" style="height:19%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:91%"><span class="ch-sh" style="height:16%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:93%"><span class="ch-sh" style="height:22%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:47%"><span class="ch-sh" style="height:9%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:63%"><span class="ch-sh" style="height:9%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:90%"><span class="ch-sh" style="height:12%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:44%"><span class="ch-sh" style="height:18%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:54%"><span class="ch-sh" style="height:8%"></span></span></span><span class="ch-s"><span class="ch-b ch-gap"></span></span><span class="ch-s"><span class="ch-b" style="height:62%"><span class="ch-sh" style="height:14%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:37%"><span class="ch-sh" style="height:21%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:30%"><span class="ch-sh" style="height:14%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:74%"><span class="ch-sh" style="height:21%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:46%"><span class="ch-sh" style="height:14%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:35%"><span class="ch-sh" style="height:10%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:55%"><span class="ch-sh" style="height:10%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:46%"><span class="ch-sh" style="height:10%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:39%"><span class="ch-sh" style="height:10%"></span></span></span><span class="ch-s"><span class="ch-b" style="height:77%"><span class="ch-sh" style="height:10%"></span></span></span></div></div></div><div class="ch-foot"><span>Newest, 12:09:41: 1,204 queries, 96 blocked. 12:07:30 had no report.</span><button type="button" class="btn g">Show as table</button></div></figure>
+<div class="lg"><div class="lg-bar"><button type="button" class="lg-p" aria-pressed="false">Pause</button><span>Newest first. 9 new queries in the last 10 seconds.</span></div><div class="lg-fr" role="log" aria-label="Recent queries"><ul style="margin:0;padding:0;list-style:none"><li class="lg-r"><span class="lg-t mono">12:09:41</span><span class="lg-s">Laptop</span><span class="lg-d mono">api.example.com</span><span class="lg-x">Allowed</span></li><li class="lg-r"><span class="lg-t mono">12:09:40</span><span class="lg-s">Phone</span><span class="lg-d mono">ads.example.net</span><span class="lg-x"><span class="lg-m" aria-hidden="true"></span>Blocked</span></li><li class="lg-r"><span class="lg-t mono">12:09:38</span><span class="lg-s">TV</span><span class="lg-d mono">cdn.example.org</span><span class="lg-x c">Cached</span></li><li class="lg-r"><span class="lg-t mono">12:09:37</span><span class="lg-s">Laptop</span><span class="lg-d mono">mail.example.com</span><span class="lg-x">Allowed</span></li><li class="lg-r"><span class="lg-t mono">12:09:35</span><span class="lg-s">Kettle</span><span class="lg-d mono">telemetry.example.net</span><span class="lg-x"><span class="lg-m" aria-hidden="true"></span>Blocked</span></li><li class="lg-r"><span class="lg-t mono">12:09:33</span><span class="lg-s">Phone</span><span class="lg-d mono">news.example.org</span><span class="lg-x">Allowed</span></li><li class="lg-r"><span class="lg-t mono">12:09:30</span><span class="lg-s">Tablet</span><span class="lg-d mono">cdn.example.org</span><span class="lg-x c">Cached</span></li><li class="lg-r"><span class="lg-t mono">12:09:28</span><span class="lg-s">Laptop</span><span class="lg-d mono">docs.example.com</span><span class="lg-x">Allowed</span></li></ul></div></div>
+</div>
+</div>
+<div class="toggle"><div><button type="button" class="btn s" aria-expanded="true">See the code<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></button></div><div class="code"><div class="code-h"><span class="mono">dashboard.tsx</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="strip" aria-hidden="true"><i style="background:#0078bf"></i></div><pre tabindex="0">import { Counter, CounterGroup, LiveChart, LiveLog, StatusBadge } from "@datacrusade1999/riso-tape/react";
+import { entries, points, services } from "./made-up-data";
+
+export function Dashboard() {
+  return (
+    &lt;section aria-labelledby="resolver"&gt;
+      &lt;h3 id="resolver"&gt;Home resolver&lt;/h3&gt;
+      &lt;StatusBadge status="live" /&gt;
+      &lt;CounterGroup&gt;
+        &lt;Counter label="Queries today" value={48210} /&gt;
+        &lt;Counter label="Blocked" value={6912} /&gt;
+        &lt;Counter label="Answered from cache" value={29408} /&gt;
+        &lt;Counter label="Devices" value={14} /&gt;
+      &lt;/CounterGroup&gt;
+      &lt;ul&gt;
+        {services.map((s) =&gt; (
+          &lt;li key={s.name}&gt;{s.name} &lt;StatusBadge status={s.status} label={s.label} /&gt;&lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;LiveChart title="Queries per second" unit="queries" points={points}
+        yMax={2000} status="live" intervalSeconds={10} /&gt;
+      &lt;LiveLog label="Recent queries" entries={entries} /&gt;
+    &lt;/section&gt;
+  );
+}</pre></div></div>
+</section>
+<section class="sec" aria-labelledby="gs"><div><h2 id="gs">Get started in three steps</h2><p class="sub">Each block copies as it is. React 19 for the components; the CSS works without React.</p></div><div class="steps"><div class="step"><span class="num" aria-hidden="true">1</span><div><h3><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 1: </span>Install the package</h3><p>One package: tokens, fonts, grounds and the React components.</p></div><div class="code"><div class="code-h"><span class="mono">Terminal</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="strip" aria-hidden="true"><i style="background:#0078bf"></i></div><pre tabindex="0">npm install @datacrusade1999/riso-tape</pre></div></div><div class="step"><span class="num" aria-hidden="true">2</span><div><h3><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 2: </span>Import the CSS, in this order</h3><p>The faces, the tokens, the grounds if you use them, then the component styles, once.</p></div><div class="code"><div class="code-h"><span class="mono">app.css</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="strip" aria-hidden="true"><i style="background:#0078bf"></i></div><pre tabindex="0">@import "@datacrusade1999/riso-tape/css/fonts/bricolage-grotesque.css";
+@import "@datacrusade1999/riso-tape/css/tokens.css";
+@import "@datacrusade1999/riso-tape/css/grounds.css"; <span class="c">/* optional */</span>
+@import "@datacrusade1999/riso-tape/react/styles.css";</pre></div></div><div class="step"><span class="num" aria-hidden="true">3</span><div><h3><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 3: </span>Use a component</h3><p>Components import no CSS and take plain props.</p></div><div class="code"><div class="code-h"><span class="mono">ready.tsx</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="strip" aria-hidden="true"><i style="background:#0078bf"></i></div><pre tabindex="0">import { StatusBadge } from "@datacrusade1999/riso-tape/react";
+
+export function Ready() {
+  return &lt;StatusBadge status="live" /&gt;;
+}</pre></div></div><div class="step"><span></span><div><h3>Overprint is on already</h3><p>It is the default theme: the tokens put it in :root, so there is nothing to set.</p></div><div class="code"><div class="code-h"><span class="mono">index.html</span><button type="button" class="cp"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 6.5V3.5h-10v11h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Copy</button></div><div class="strip" aria-hidden="true"><i style="background:#0078bf"></i></div><pre tabindex="0">&lt;html lang="en"&gt;</pre></div></div></div></section>
+<footer class="ft"><div class="ftb"><div class="ftw">riso-tape</div><ul class="ftl"><li><a class="lk" href="#">Docs</a></li><li><a class="lk" href="#">Storybook</a></li><li><a class="lk" href="#">Playground</a></li><li><a class="lk" href="#">GitHub<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li><li><a class="lk" href="#">npm<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2 7 9M12 10v4H2V4h4" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></li></ul><p class="ftn">Version 0.5.0. MIT licence. Every page here is built with riso-tape.</p></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

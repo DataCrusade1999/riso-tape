@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { ChartPoint, LogRow } from '../../packages/core/dist/react/index.js'
 
 /** Read by the 3D reels every frame, so it is a plain mutable object. */
 export interface SimShared {
@@ -27,24 +28,6 @@ function stream(seed: number) {
   }
 }
 
-export type QueryResult = 'Allowed' | 'Blocked' | 'Cached'
-
-export interface LogRow {
-  id: number
-  time: string
-  device: number
-  domain: string
-  result: QueryResult
-}
-
-/** One report from the VM. q is null for a missed report. */
-export interface Bar {
-  id: number
-  time: string
-  q: number | null
-  b: number
-}
-
 export interface SimConfig {
   /** Seconds of simulated time per tick. */
   tickSeconds: number
@@ -52,17 +35,12 @@ export interface SimConfig {
   reportEvery: number
   intervalSeconds: number
   rowsPerTick: number
-  /** Bars drawn: 40 on desktop, 24 on a phone. */
-  shown: number
-  /** Log rows drawn: 12 on desktop, 8 on a phone. */
-  logRows: number
   /** Fixed Y scale of the chart. */
   yMax: number
 }
 
 export interface SimState {
   seed: number
-  clock: number
   qps: number
   blockedP: number
   today: number
@@ -70,24 +48,19 @@ export interface SimState {
   devices: number[]
   types: number[]
   blockedDomains: number[]
-  bars: Bar[]
+  /** One per report, newest last. A missed report has no value. */
+  points: ChartPoint[]
+  /** Newest first. */
   rows: LogRow[]
   rowSeq: number
-  /** Rows with an id above this one slide in. */
-  baseSeq: number
-  barSeq: number
   reports: number
-  pulse: 0 | 1
-  since: number
+  lastReportAt: number
   paused: boolean
-  pausedFor: number
   pausedAt: number
   missing: boolean
   tickInReport: number
   accQ: number
   accB: number
-  elapsed: number
-  summary: string
 }
 
 const ALLOWED: [string, number][] = [
@@ -121,7 +94,7 @@ export const TYPES: [string, number][] = [
   ['TXT', 4],
   ['SRV', 3],
 ]
-export const DEVICE_COUNT = 4
+export const DEVICES = ['Laptop', 'Phone', 'Tablet', 'TV']
 const DEVICE_WEIGHTS = [40, 28, 20, 12]
 
 const W_ALLOWED = ALLOWED.map((a) => a[1])
@@ -142,18 +115,11 @@ function pick(weights: number[], total: number, x: number): number {
   return weights.length - 1
 }
 
-const pad = (n: number) => (n < 10 ? '0' : '') + n
-
-export function clockStr(c: number): string {
-  const t = Math.floor(((c % 86400) + 86400) % 86400)
-  return `${pad(Math.floor(t / 3600))}:${pad(Math.floor((t % 3600) / 60))}:${pad(t % 60)}`
-}
-
-export const MAX_BARS = 40
+const MAX_POINTS = 40
+const MAX_ROWS = 12
 const INITIAL_TODAY = 48210
 const INITIAL_BLOCKED = 5497
 const MISSED_ODDS = 0.03
-const END_OF_HISTORY = 14 * 3600 + 32 * 60 + 7
 
 /** Reduced motion batches every 5 seconds. Otherwise 500 ms on desktop and 1000 ms on a phone. */
 export function makeConfig(narrow: boolean, reduced: boolean): SimConfig {
@@ -165,44 +131,17 @@ export function makeConfig(narrow: boolean, reduced: boolean): SimConfig {
     reportEvery,
     intervalSeconds,
     rowsPerTick: reduced ? 5 : 1,
-    shown: narrow ? 24 : MAX_BARS,
-    logRows: narrow ? 8 : 12,
     yMax: 40 * intervalSeconds,
   }
 }
 
-function summarize(bars: Bar[], cfg: SimConfig): string {
-  const win = bars.slice(-cfg.shown)
-  const got = win.filter((b) => b.q !== null)
-  if (got.length === 0) return 'No reports yet.'
-  const qs = got.map((b) => b.q as number)
-  const total = qs.reduce((a, b) => a + b, 0)
-  const blocked = got.reduce((a, b) => a + b.b, 0)
-  const share = total ? (blocked / total) * 100 : 0
-  const missed = win.length - got.length
-  return (
-    `Queries per ${cfg.intervalSeconds} seconds over the last ${win.length} reports: latest ${qs[qs.length - 1]}, ` +
-    `highest ${Math.max(...qs)}, lowest ${Math.min(...qs)}. Blocked share ${share.toFixed(1)}%.` +
-    (missed ? ` ${missed} missed ${missed === 1 ? 'report' : 'reports'}.` : '')
-  )
-}
+/** One tick, at `now` (ms). Pure: the seed travels in the state, so the run is repeatable. */
+export function step(s: SimState, cfg: SimConfig, now: number): SimState {
+  if (s.paused) return s
 
-/** One tick of the simulation. Pure: the seed travels in the state, so the run is repeatable. */
-export function step(s: SimState, cfg: SimConfig): SimState {
   const dt = cfg.tickSeconds
-  if (s.paused) {
-    return { ...s, clock: s.clock + dt, since: s.since + dt, pausedFor: s.pausedFor + dt }
-  }
-
   const r = stream(s.seed)
-  const clock = s.clock + dt
-  let qps = s.qps
-  let blockedP = s.blockedP
-  let today = s.today
-  let blocked = s.blocked
-  let accQ = s.accQ
-  let accB = s.accB
-  let rowSeq = s.rowSeq
+  let { qps, blockedP, today, blocked, accQ, accB, rowSeq } = s
   const devices = s.devices.slice()
   const types = s.types.slice()
   const blockedDomains = s.blockedDomains.slice()
@@ -213,18 +152,18 @@ export function step(s: SimState, cfg: SimConfig): SimState {
     blockedP = Math.max(0.08, Math.min(0.17, blockedP + (r.next() - 0.5) * 0.03))
     const n = Math.round(qps * dt)
     for (let i = 0; i < n; i++) {
-      let domain: string
-      let result: QueryResult
+      let subject: string
+      let result: LogRow['result']
       if (r.next() < blockedP) {
         const k = pick(W_BLOCKED, T_BLOCKED, r.next())
-        domain = BLOCKED[k][0]
-        result = 'Blocked'
+        subject = BLOCKED[k][0]
+        result = 'blocked'
         blockedDomains[k]++
         blocked++
         accB++
       } else {
-        domain = ALLOWED[pick(W_ALLOWED, T_ALLOWED, r.next())][0]
-        result = r.next() < 0.22 ? 'Cached' : 'Allowed'
+        subject = ALLOWED[pick(W_ALLOWED, T_ALLOWED, r.next())][0]
+        result = r.next() < 0.22 ? 'cached' : 'allowed'
       }
       const device = pick(DEVICE_WEIGHTS, T_DEVICES, r.next())
       devices[device]++
@@ -233,14 +172,13 @@ export function step(s: SimState, cfg: SimConfig): SimState {
       accQ++
       if (i >= n - cfg.rowsPerTick) {
         rowSeq++
-        fresh.push({ id: rowSeq, time: clockStr(clock - ((n - 1 - i) * dt) / n), device: device + 1, domain, result })
+        fresh.push({ id: `query-${rowSeq}`, at: now - ((n - 1 - i) * dt * 1000) / n, source: DEVICES[device], subject, result })
       }
     }
   }
 
   const next: SimState = {
     ...s,
-    clock,
     qps,
     blockedP,
     today,
@@ -248,32 +186,27 @@ export function step(s: SimState, cfg: SimConfig): SimState {
     devices,
     types,
     blockedDomains,
-    rows: fresh.length ? fresh.reverse().concat(s.rows).slice(0, 12) : s.rows,
+    rows: fresh.length ? fresh.reverse().concat(s.rows).slice(0, MAX_ROWS) : s.rows,
     rowSeq,
-    since: s.since + dt,
-    elapsed: s.elapsed + dt,
     tickInReport: s.tickInReport + 1,
     accQ,
     accB,
   }
 
   if (next.tickInReport >= cfg.reportEvery) {
-    const id = s.barSeq + 1
-    next.bars = s.bars.concat({ id, time: clockStr(clock), q: s.missing ? null : accQ, b: s.missing ? 0 : accB }).slice(-MAX_BARS)
-    next.barSeq = id
+    const point: ChartPoint = s.missing ? { at: now, value: null } : { at: now, value: accQ, share: accQ ? accB / accQ : 0 }
+    next.points = s.points.concat(point).slice(-MAX_POINTS)
     next.tickInReport = 0
     next.accQ = 0
     next.accB = 0
     if (!s.missing) {
       next.reports = s.reports + 1
-      next.pulse = s.pulse === 0 ? 1 : 0
-      next.since = 0
+      next.lastReportAt = now
     }
-    // A report is never missed twice in a row, so Stale stays a result of the user's pause.
+    // A report is never missed twice in a row, so the panel never turns stale by itself.
     next.missing = !s.missing && r.next() < MISSED_ODDS
   }
 
-  if (Math.floor(next.elapsed / 30) > Math.floor(s.elapsed / 30)) next.summary = summarize(next.bars, cfg)
   next.seed = r.seed()
   return next
 }
@@ -282,10 +215,9 @@ function split(weights: number[], total: number, of: number): number[] {
   return weights.map((w) => Math.round((of * w) / total))
 }
 
-export function createState(cfg: SimConfig): SimState {
+export function createState(cfg: SimConfig, now: number): SimState {
   let s: SimState = {
     seed: 2027,
-    clock: END_OF_HISTORY - MAX_BARS * cfg.intervalSeconds,
     qps: 12,
     blockedP: 0.12,
     today: INITIAL_TODAY,
@@ -293,41 +225,40 @@ export function createState(cfg: SimConfig): SimState {
     devices: split(DEVICE_WEIGHTS, T_DEVICES, INITIAL_TODAY),
     types: split(W_TYPES, T_TYPES, INITIAL_TODAY),
     blockedDomains: split(W_BLOCKED, T_BLOCKED, INITIAL_BLOCKED),
-    bars: [],
+    points: [],
     rows: [],
     rowSeq: 0,
-    baseSeq: 0,
-    barSeq: 0,
-    reports: 1,
-    pulse: 0,
-    since: 0,
+    reports: 0,
+    lastReportAt: now,
     paused: false,
-    pausedFor: 0,
-    pausedAt: 0,
+    pausedAt: now,
     missing: false,
     tickInReport: 0,
     accQ: 0,
     accB: 0,
-    elapsed: 0,
-    summary: '',
   }
-  for (let i = 0; i < MAX_BARS * cfg.reportEvery; i++) s = step(s, cfg)
-  return { ...s, baseSeq: s.rowSeq, elapsed: 0, summary: summarize(s.bars, cfg) }
+  const ticks = MAX_POINTS * cfg.reportEvery
+  for (let i = 1; i <= ticks; i++) s = step(s, cfg, now - (ticks - i) * cfg.tickSeconds * 1000)
+  return s
 }
 
 /** One tick drives the counters, chart, log, breakdowns, heartbeat and the reels. */
 export function useSim(narrow: boolean, reduced: boolean) {
   const cfg = useMemo(() => makeConfig(narrow, reduced), [narrow, reduced])
   const shared = useRef<SimShared>({ target: 12, paused: false })
-  const [state, setState] = useState(() => createState(cfg))
+  const [state, setState] = useState(() => createState(cfg, Date.now()))
 
   useEffect(() => {
-    const id = window.setInterval(() => setState((s) => step(s, cfg)), cfg.tickSeconds * 1000)
+    const id = window.setInterval(() => {
+      const now = Date.now()
+      setState((s) => step(s, cfg, now))
+    }, cfg.tickSeconds * 1000)
     return () => window.clearInterval(id)
   }, [cfg])
 
-  const toggle = useCallback(() => {
-    setState((s) => ({ ...s, paused: !s.paused, pausedFor: 0, pausedAt: s.clock }))
+  const setPaused = useCallback((paused: boolean) => {
+    const now = Date.now()
+    setState((s) => ({ ...s, paused, pausedAt: now }))
   }, [])
 
   useEffect(() => {
@@ -335,5 +266,5 @@ export function useSim(narrow: boolean, reduced: boolean) {
     shared.current.paused = state.paused
   }, [state.qps, state.paused])
 
-  return { shared, state, toggle, cfg }
+  return { shared, state, setPaused, cfg }
 }

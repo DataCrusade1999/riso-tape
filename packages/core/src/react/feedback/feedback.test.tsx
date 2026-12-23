@@ -123,6 +123,43 @@ describe("Tooltip", () => {
     expect(screen.queryByRole("tooltip")).toBeNull();
   });
 
+  const inSection = (section: Record<string, string>) => (
+    <TooltipProvider>
+      <section {...section}>
+        <Tooltip content="Updated 14:02">
+          <button type="button">12s ago</button>
+        </Tooltip>
+      </section>
+    </TooltipProvider>
+  );
+  const themeOf = (el: Element | null) => [el?.getAttribute("data-theme"), el?.getAttribute("data-scheme")];
+  const tip = () => document.querySelector(".rt-tooltip");
+
+  test("takes the theme of the section its trigger is in, and follows it", async () => {
+    const { rerender } = render(inSection({ "data-theme": "gazette", "data-scheme": "dark", "data-rt-night": "carbon" }));
+    await userEvent.tab();
+    await screen.findByRole("tooltip");
+    expect(themeOf(tip())).toEqual(["gazette", "dark"]);
+    expect(tip()?.getAttribute("data-rt-night")).toBe("carbon");
+    rerender(inSection({ "data-theme": "bands" }));
+    expect(themeOf(tip())).toEqual(["bands", null]);
+    expect(tip()?.hasAttribute("data-rt-night")).toBe(false);
+    rerender(inSection({}));
+    expect(themeOf(tip())).toEqual([null, null]);
+  });
+
+  test("leaves the page's own theme to the page", async () => {
+    document.documentElement.setAttribute("data-theme", "dark");
+    try {
+      render(inSection({}));
+      await userEvent.tab();
+      await screen.findByRole("tooltip");
+      expect(themeOf(tip())).toEqual([null, null]);
+    } finally {
+      document.documentElement.removeAttribute("data-theme");
+    }
+  });
+
   test("coarse pointer: the child alone", async () => {
     setMedia("(pointer: coarse)", true);
     render(

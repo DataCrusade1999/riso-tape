@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overprint: shadows on grounds (B25)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+:root {
+  --rt-ink-blue: #0078bf;
+  --rt-ink-pink: #ff48b0;
+  
+  --rt-ink-navy: #1d2340;
+  --rt-ink-deep: #00558a;
+  
+  
+  --rt-ink-sky: #91c1db;
+  
+  --rt-paper-base: #f1f2ee;
+  
+  --rt-paper-wash-blue: #cddfe5;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-overprint-light: #002284;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-paper-surface: var(--rt-paper-base);
+  --rt-ground-paper-text: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-wash-blue-surface: var(--rt-paper-wash-blue);
+  --rt-ground-wash-blue-text: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-sky-surface: var(--rt-ink-sky);
+  --rt-ground-sky-text: var(--rt-ink-navy);
+  
+  
+  
+  --rt-ground-pink-surface: var(--rt-ink-pink);
+  --rt-ground-pink-text: var(--rt-ink-navy);
+  
+  
+  
+  --rt-ground-blue-surface: var(--rt-ink-blue);
+  --rt-ground-blue-text: var(--rt-paper-base);
+  
+  
+  
+  --rt-ground-overprint-surface: var(--rt-overprint-light);
+  --rt-ground-overprint-text: var(--rt-paper-base);
+  
+  
+  
+  --rt-ground-screen-blue-surface: var(--rt-paper-base);
+  --rt-ground-screen-blue-text: var(--rt-ink-navy);
+  
+  
+  
+  --rt-ground-screen-blue-dot: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-screen-coarse-surface: var(--rt-ink-blue);
+  --rt-ground-screen-coarse-text: var(--rt-paper-base);
+  
+  
+  
+  --rt-ground-screen-coarse-dot: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-dither-pitch-fine: 5px;
+  
+  
+  --rt-dither-pitch-coarse: 8px;
+  
+  
+  --rt-dither-dot-fine: 1px;
+  
+  
+  --rt-dither-dot-coarse: 2px;
+  
+  --rt-dither-shade-light: 0.2;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-space-24: 24px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-layout-grid-gap-md: 16px;
+  --rt-layout-grid-gap-lg: 20px;
+  --rt-layout-grid-gap-xl: 24px;
+  --rt-layout-grid-gap-2xl: 28px;
+  --rt-layout-grid-gap-3xl: 32px;
+  --rt-layout-grid-gap-4xl: 32px;
+  --rt-layout-section-gap-desktop: 56px;
+  --rt-layout-section-gap-mobile: 40px;
+  --rt-layout-section-gap-wide: 64px;
+  --rt-layout-section-gap-ultra: 72px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-target-min-desktop: 44px;
+  --rt-target-min-coarse: 48px;
+  
+  
+  
+  
+  --rt-radius-md: 6px;
+  
+  
+  
+  
+  
+  --rt-border-width-strong: 3px;
+  
+  
+  
+  --rt-border-style-solid: solid;
+  
+  
+  --rt-focus-width: 3px;
+  
+  --rt-focus-offset-button: 4px;
+  
+  
+  
+  
+  
+  
+  --rt-shadow-panel: 5px 5px 0px 0px var(--rt-color-shadow-primary);
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-duration-hover: 110ms;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  
+  
+  
+  --rt-motion-distance-hover-lift: 2px;
+  --rt-motion-distance-press: 4px;
+  --rt-motion-distance-row-enter: 16px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-card-border-width: 2px;
+  --rt-component-card-radius: 6px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-heartbeat-scale-from: 1.35;
+  --rt-component-heartbeat-ring-spread: 12px;
+  --rt-component-heartbeat-ring-color: var(--rt-ink-pink);
+  
+  
+  
+  --rt-component-skeleton-dot-color: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+}
+
+:root,
+[data-theme="light"],
+[data-theme="bands"],
+[data-rt-ground="paper"],
+[data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-ground-paper-surface);
+  --rt-ground-text: var(--rt-ground-paper-text);
+  
+  
+  
+  
+}
+
+[data-rt-ground],
+[data-rt-ground-label] {
+  background-color: var(--rt-ground-surface);
+  color: var(--rt-ground-text);
+}
+[data-rt-ground="wash-blue"] {
+  --rt-ground-surface: var(--rt-ground-wash-blue-surface);
+  --rt-ground-text: var(--rt-ground-wash-blue-text);
+  
+  
+  
+  
+}
+[data-rt-ground="sky"] {
+  --rt-ground-surface: var(--rt-ground-sky-surface);
+  --rt-ground-text: var(--rt-ground-sky-text);
+  
+  
+  
+  
+}
+[data-rt-ground="pink"] {
+  --rt-ground-surface: var(--rt-ground-pink-surface);
+  --rt-ground-text: var(--rt-ground-pink-text);
+  
+  
+  
+  
+}
+[data-rt-ground="blue"] {
+  --rt-ground-surface: var(--rt-ground-blue-surface);
+  --rt-ground-text: var(--rt-ground-blue-text);
+  
+  
+  
+  
+}
+[data-rt-ground="overprint"] {
+  --rt-ground-surface: var(--rt-ground-overprint-surface);
+  --rt-ground-text: var(--rt-ground-overprint-text);
+  
+  
+  
+  
+}
+[data-rt-ground="screen-blue"] {
+  --rt-ground-surface: var(--rt-ground-screen-blue-surface);
+  --rt-ground-text: var(--rt-ground-screen-blue-text);
+  
+  
+  
+  
+  background-image: radial-gradient(color-mix(in srgb, var(--rt-ground-screen-blue-dot) calc(var(--rt-dither-shade-light) * 100%), transparent) var(--rt-dither-dot-fine), transparent 1.4px);
+  background-size: var(--rt-dither-pitch-fine) var(--rt-dither-pitch-fine);
+}
+[data-rt-ground="screen-coarse"] {
+  --rt-ground-surface: var(--rt-ground-screen-coarse-surface);
+  --rt-ground-text: var(--rt-ground-screen-coarse-text);
+  
+  
+  
+  
+  background-image: radial-gradient(var(--rt-ground-screen-coarse-dot) var(--rt-dither-dot-coarse), transparent 2.5px);
+  background-size: var(--rt-dither-pitch-coarse) var(--rt-dither-pitch-coarse);
+}
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root{--_target:var(--rt-target-min-desktop)}:root,[data-theme]{--_ring:var(--rt-focus-width) solid var(--rt-color-focus-ring);--_blend:multiply;--_bar-blend:multiply;--_dots:var(--rt-ink-blue);--_skeleton-dots:var(--rt-component-skeleton-dot-color);--_rule:var(--rt-ink-blue);--_gap-edge:var(--rt-ink-deep);--_hard-shadow:var(--rt-color-border-strong);--_on-shadow:var(--rt-paper-base);--_well:var(--rt-color-surface-raised);--_sheet:var(--rt-color-surface-page);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);--_data-1:initial;--_data-2:initial;--_mark-ink:initial;--_row-bar:initial;--_inked-fill:initial;--_inked-word:initial;--_loader-ink:initial;--_primary-shadow:initial;--_deep-fill:initial;--_deep-word:initial;--_deep-edge:initial;--_deep-shadow:initial;--_overlay-shadow:initial;--_ghost-fill:initial;--_ghost-edge:initial;--_ghost-style:initial;--_ghost-hover-style:initial;--_danger-fill:initial;--_danger-word:initial;--_danger-edge:initial;--_danger-shadow:initial;--_danger-mark:initial;--_danger-mark-edge:initial;--_danger-mark-off:initial;--_danger-shape:initial;--_panel-surface:initial;--_panel-text:initial;--_panel-link:initial;--_panel-border:initial;--_panel-shadow:initial;--_error-frame:initial;--_error-bar:initial;--_live-dot-edge:initial;--_cassette-shell:initial;--_cassette-edge:initial;--_cassette-alt-shell:initial;--_cassette-alt-edge:initial;--_cassette-alt-tape:initial;--_cassette-alt-blend:initial}@media (pointer: coarse), (max-width: 600px){:root{--_target:var(--rt-target-min-coarse)}}:root{--_gap:var(--rt-layout-grid-gap-md);--_section-gap:var(--rt-layout-section-gap-mobile)}@media (min-width: 900px){:root{--_section-gap:var(--rt-layout-section-gap-desktop)}}@media (min-width: 1120px){:root{--_gap:var(--rt-layout-grid-gap-lg)}}@media (min-width: 1280px){:root{--_gap:var(--rt-layout-grid-gap-xl)}}@media (min-width: 1440px){:root{--_gap:var(--rt-layout-grid-gap-2xl);--_section-gap:var(--rt-layout-section-gap-wide)}}@media (min-width: 1680px){:root{--_gap:var(--rt-layout-grid-gap-3xl);--_section-gap:var(--rt-layout-section-gap-ultra)}}@media (min-width: 1920px){:root{--_gap:var(--rt-layout-grid-gap-4xl)}}}
+@layer riso-tape.components{}@keyframes rt-band-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@layer riso-tape.components{}@keyframes rt-data-grow-x{from{transform:scaleX(0)}}@keyframes rt-data-grow-y{from{transform:scaleY(0)}}@keyframes rt-data-fill{from{opacity:0}}@keyframes rt-data-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-button-bar{from{transform:translateX(-100%)}to{transform:translateX(286%)}}@keyframes rt-button-step{0%{opacity:0.25}33%{opacity:1}}@keyframes rt-button-reel{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}@keyframes rt-reel-turn{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-cta-wiggle{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-6deg) scale(1.08)}}@keyframes rt-cta-nudge{0%,100%{transform:none;box-shadow:var(--_shadow-rest)}50%{transform:translate(-3px, -3px);box-shadow:7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2)}}@keyframes rt-cta-sheen{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-sheen-again{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-arrow{from{transform:translateX(0)}to{transform:translateX(5px)}}@keyframes rt-cta-cycle{0%{box-shadow:5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2)}33%{box-shadow:5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4)}66%{box-shadow:5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-dialog-fade{from{opacity:0}}@keyframes rt-dialog-in{from{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-out{to{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-sheet{from{transform:translateY(100%)}}@keyframes rt-dialog-sheet-out{to{transform:translateY(100%)}}
+@layer riso-tape.components{}@keyframes rt-skeleton-drift{to{background-position:6px 0}}@keyframes rt-feedback-fade{from{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-beat-a{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-b{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-ring-a{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-ring-b{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-fill-a{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}@keyframes rt-beat-fill-b{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-log-row-in{from{opacity:0;transform:translateY(calc(-1 * var(--rt-motion-distance-row-enter)))}to{opacity:1;transform:none}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-panel{--_sheet:var(--rt-color-surface-raised);--rt-ground-surface:var(--_panel-surface, var(--rt-ground-paper-surface));--rt-ground-text:var(--_panel-text, var(--rt-ground-paper-text));box-sizing:border-box;padding:var(--rt-space-24);border:var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-radius-md);background-color:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);box-shadow:var(--rt-shadow-panel)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-toast-in{from{opacity:0;transform:translateX(var(--rt-space-24))}}@keyframes rt-toast-out{to{opacity:0}}
+@layer riso-tape.components{.rt-tool-card{box-sizing:border-box;display:flex;flex-direction:column;block-size:100%;overflow:hidden;border:var(--rt-component-card-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);border-radius:var(--rt-component-card-radius);background-color:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text);text-decoration:none;box-shadow:4px 4px 0 0 var(--_hard-shadow);transition:transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard)}.rt-tool-card:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-button)}@media (hover: hover){.rt-tool-card:not([data-loading]):hover{transform:translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));box-shadow:6px 6px 0 0 var(--_hard-shadow)}}.rt-tool-card:not([data-loading]):active{transform:translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press));box-shadow:none}@container (min-width: 680px){.rt-tool-card{flex-direction:row}}@media (prefers-reduced-motion: reduce){.rt-tool-card{transition:none}}}
+@layer riso-tape.components{}.wb{padding:44px 64px 64px}.wb h1{margin:0;font-size:44px;font-weight:800;font-stretch:75%;line-height:1}.wb>p{margin:12px 0 0;max-width:68ch}.gr{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--rt-ink-navy)}.gr+.gr{margin-top:28px}.gc{padding:28px 32px 36px;display:grid;gap:20px;align-content:start}.gc p{margin:0}.gc .cap{font-weight:800;font-size:18px}.gc[data-rt-ground="screen-coarse"]>p{justify-self:start;padding:2px 8px;background:var(--rt-paper-base);color:var(--rt-ink-navy)}</style>
+</helmet>
+<div style="min-height: 3010px; font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<section class="wb"><h1>Shadows on coloured grounds</h1><p>Which hard shadow a card or panel casts when it sits on a ground that is not paper. The number is the shadow against the ground; 3:1 or more shows clearly.</p><div style="margin-top:36px"><div class="gr"><div class="gc" data-rt-ground="wash-blue"><p class="cap">Blue wash. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on blue wash: 3.4:1</p></div><div class="gc" data-rt-ground="wash-blue"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on blue wash: 3.4:1</p></div><div class="gc" data-rt-ground="wash-blue"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on blue wash: 11.2:1</p></div></div><div class="gr"><div class="gc" data-rt-ground="sky"><p class="cap">Sky. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on sky: 2.4:1</p></div><div class="gc" data-rt-ground="sky"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on sky: 7.9:1</p></div><div class="gc" data-rt-ground="sky"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on sky: 7.9:1</p></div></div><div class="gr"><div class="gc" data-rt-ground="pink"><p class="cap">Pink. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on pink: 1.5:1</p></div><div class="gc" data-rt-ground="pink"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on pink: 5.0:1</p></div><div class="gc" data-rt-ground="pink"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on pink: 5.0:1</p></div></div><div class="gr"><div class="gc" data-rt-ground="blue"><p class="cap">Blue. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on blue: 1.0:1</p></div><div class="gc" data-rt-ground="blue"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on blue: 3.2:1</p></div><div class="gc" data-rt-ground="blue"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on blue: 3.2:1</p></div></div><div class="gr"><div class="gc" data-rt-ground="overprint"><p class="cap">Overprint. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on overprint: 2.8:1</p></div><div class="gc" data-rt-ground="overprint"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #ff48b0"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #ff48b0;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Pink on overprint: 4.4:1</p></div><div class="gc" data-rt-ground="overprint"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on overprint: 1.1:1</p></div></div><div class="gr"><div class="gc" data-rt-ground="screen-blue"><p class="cap">Blue screen. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on blue screen: 4.2:1</p></div><div class="gc" data-rt-ground="screen-blue"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on blue screen: 4.2:1</p></div><div class="gc" data-rt-ground="screen-blue"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on blue screen: 13.7:1</p></div></div><div class="gr"><div class="gc" data-rt-ground="screen-coarse"><p class="cap">Coarse screen. Now</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #0078bf"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #0078bf;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Blue on coarse screen: 1.0:1</p></div><div class="gc" data-rt-ground="screen-coarse"><p class="cap">A. The ground's own shadow ink</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #ff48b0"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #ff48b0;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Pink on coarse screen: 1.5:1</p></div><div class="gc" data-rt-ground="screen-coarse"><p class="cap">B. Navy everywhere</p><div class="rt-panel" style="box-shadow:5px 5px 0 0 #1d2340"><p style="font-weight:800">Home resolver</p><p>48 queries at 17:39</p></div><div class="rt-tool-card" style="box-shadow:4px 4px 0 0 #1d2340;background:var(--rt-color-surface-raised);color:var(--rt-color-text-primary);border:2px solid var(--rt-color-border-strong);border-radius:12px;padding:16px 18px"><p style="font-weight:800">Loop library</p><p>Find and trim loops.</p></div><p>Navy on coarse screen: 3.2:1</p></div></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3010}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

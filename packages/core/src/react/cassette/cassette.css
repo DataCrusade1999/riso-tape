@@ -1,7 +1,25 @@
 /* The 2D cassette (plan 3.22). Fluid: 260px to 760px with its column, same 520:330 ratio. */
 @layer riso-tape.components {
+  /* Every colour goes through a private variable. These are Overprint's; the Bands and Gazette
+     blocks below swap them (#304), and data-variant="alt" is each theme's second look. */
   .rt-cassette {
     --_reel: var(--rt-motion-duration-reel-idle);
+    --_shell: var(--rt-ink-pink);
+    --_shell-edge: var(--_cassette-edge, var(--rt-ink-navy));
+    --_paper: var(--rt-paper-base);
+    --_screw-edge: var(--rt-ink-navy);
+    --_mark: var(--rt-ink-navy);
+    --_label: var(--rt-paper-base);
+    --_label-edge: var(--rt-ink-navy);
+    --_band: var(--rt-ink-blue);
+    --_ghost: var(--rt-ink-pink);
+    --_name: var(--rt-ink-navy);
+    --_window: var(--rt-paper-base);
+    --_window-edge: var(--rt-ink-navy);
+    --_tape: var(--rt-ink-blue);
+    --_tape-edge: var(--rt-ink-navy);
+    --_tape-blend: multiply;
+    --_empty: var(--rt-ink-navy);
     display: block;
     inline-size: 100%;
     min-inline-size: 260px;
@@ -14,36 +32,36 @@
   }
 
   .rt-cassette__shell {
-    fill: var(--rt-ink-pink);
-    stroke: var(--rt-ink-navy);
+    fill: var(--_shell);
+    stroke: var(--_shell-edge);
     stroke-width: 2;
   }
 
   .rt-cassette__screw circle {
-    fill: var(--rt-paper-base);
-    stroke: var(--rt-ink-navy);
+    fill: var(--_paper);
+    stroke: var(--_screw-edge);
     stroke-width: 2;
   }
 
   .rt-cassette__screw line,
   .rt-cassette__spoke {
-    stroke: var(--rt-ink-navy);
+    stroke: var(--_mark);
     stroke-width: 3;
     stroke-linecap: round;
   }
 
   .rt-cassette__label {
-    fill: var(--rt-paper-base);
-    stroke: var(--rt-ink-navy);
+    fill: var(--_label);
+    stroke: var(--_label-edge);
     stroke-width: 2;
   }
 
   .rt-cassette__band {
-    fill: var(--rt-ink-blue);
+    fill: var(--_band);
   }
 
   .rt-cassette__name {
-    fill: var(--rt-ink-navy);
+    fill: var(--_name);
     font-family: var(--rt-display-font, var(--rt-font-family-text));
     font-size: 40px;
     font-weight: 800;
@@ -51,36 +69,109 @@
 
   /* The misregistration ghost: pink, offset by the md misreg, multiplied. */
   .rt-cassette__ghost {
-    fill: var(--rt-ink-pink);
+    fill: var(--_ghost);
     mix-blend-mode: multiply;
     transform: translate(var(--rt-misreg-md-x), var(--rt-misreg-md-y));
   }
 
   .rt-cassette__window {
-    fill: var(--rt-paper-base);
-    stroke: var(--rt-ink-navy);
+    fill: var(--_window);
+    stroke: var(--_window-edge);
     stroke-width: 3;
   }
 
   .rt-cassette__hub,
   .rt-cassette__axle {
-    fill: var(--rt-paper-base);
-    stroke: var(--rt-ink-navy);
+    fill: var(--_paper);
+    stroke: var(--_mark);
     stroke-width: 2;
   }
 
   .rt-cassette__empty {
-    fill: var(--rt-ink-navy);
+    fill: var(--_empty);
     font-family: var(--rt-font-family-text);
     font-size: 28px;
     font-weight: 800;
   }
 
   .rt-cassette__trapezoid {
-    fill: var(--rt-ink-blue);
-    stroke: var(--rt-ink-navy);
+    fill: var(--_tape);
+    stroke: var(--_tape-edge);
     stroke-width: 2;
-    mix-blend-mode: multiply;
+    mix-blend-mode: var(--_tape-blend);
+  }
+
+  /* Opt-in in Overprint's dark theme (board N2): a night shell edged in paper, with pink tape. In the
+     light it is the default look. */
+  .rt-cassette[data-variant="alt"] {
+    --_shell: var(--_cassette-alt-shell, var(--rt-ink-pink));
+    --_shell-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_screw-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_label-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_window-edge: var(--_cassette-alt-edge, var(--rt-ink-navy));
+    --_tape: var(--_cassette-alt-tape, var(--rt-ink-blue));
+    --_tape-blend: var(--_cassette-alt-blend, multiply);
+  }
+
+  /* Bands (DESIGN.md 13.1, board W2-Cassette-Bands, #304): an ultraviolet shell with a bubblegum
+     band and ghost and gold tape. Strokes that sit on the shell are gold (5.32:1; navy is 1.71),
+     the rest stay navy on paper. The tape is a flat ink, not multiplied, so gold stays gold. */
+  :where([data-theme="bands"]) .rt-cassette {
+    --_shell: var(--rt-band-ultraviolet);
+    --_screw-edge: var(--rt-band-gold);
+    --_label-edge: var(--rt-band-gold);
+    --_window-edge: var(--rt-band-gold);
+    --_band: var(--rt-band-bubblegum);
+    --_ghost: var(--rt-band-bubblegum);
+    --_tape: var(--rt-band-gold);
+    --_tape-blend: normal;
+  }
+
+  /* Opt-in: a bubblegum shell, ultraviolet band and tape, navy strokes. */
+  :where([data-theme="bands"]) .rt-cassette[data-variant="alt"] {
+    --_shell: var(--rt-band-bubblegum);
+    --_shell-edge: var(--_cassette-edge, var(--rt-ink-navy));
+    --_screw-edge: var(--rt-ink-navy);
+    --_label-edge: var(--rt-ink-navy);
+    --_window-edge: var(--rt-ink-navy);
+    --_band: var(--rt-band-ultraviolet);
+    --_tape: var(--rt-band-ultraviolet);
+    --_tape-blend: normal;
+  }
+
+  /* Gazette (DESIGN.md 14.1, board W2-Cassette-Gazette, #304): a carbon shell, press-blue band and
+     ghost, raised-paper label and window, sunk-paper tape and a carbon name. Raised paper edges
+     the label and window, so they read against the carbon (15.42). */
+  :where([data-theme="gazette"]) .rt-cassette {
+    --_shell: var(--_cassette-shell, var(--rt-gazette-carbon));
+    --_shell-edge: var(--_cassette-edge, var(--rt-gazette-carbon));
+    --_paper: var(--rt-gazette-raised);
+    --_screw-edge: var(--rt-gazette-carbon);
+    --_mark: var(--rt-gazette-carbon);
+    --_label: var(--rt-gazette-raised);
+    --_label-edge: var(--rt-gazette-raised);
+    --_band: var(--rt-gazette-press-blue);
+    --_ghost: var(--rt-gazette-press-blue);
+    --_name: var(--rt-gazette-carbon);
+    --_window: var(--rt-gazette-raised);
+    --_window-edge: var(--rt-gazette-raised);
+    --_tape: var(--rt-gazette-sunk);
+    --_tape-edge: var(--rt-gazette-carbon);
+    --_tape-blend: normal;
+    --_empty: var(--rt-gazette-carbon);
+  }
+
+  /* Opt-in: a sunk-paper shell in a carbon frame, a carbon window, press-blue tape. */
+  :where([data-theme="gazette"]) .rt-cassette[data-variant="alt"] {
+    --_shell: var(--rt-gazette-sunk);
+    --_shell-edge: var(--rt-gazette-carbon);
+    --_screw-edge: var(--rt-gazette-carbon);
+    --_label-edge: var(--rt-gazette-carbon);
+    --_window: var(--rt-gazette-carbon);
+    --_window-edge: var(--rt-gazette-carbon);
+    --_tape: var(--rt-gazette-press-blue);
+    --_tape-blend: normal;
+    --_empty: var(--rt-gazette-raised);
   }
 
   .rt-cassette__reel {

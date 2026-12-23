@@ -1,0 +1,74 @@
+name: Screen readers
+
+# What NVDA and VoiceOver really say (#249, docs/accessibility.md): the built Storybook, driven through the
+# readers on GitHub's Windows and macOS runners. By hand, or on a PR that changes the toast or this check.
+# Not a required check. The speech is in each job's summary.
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [dev]
+    paths:
+      - packages/core/src/react/toast/**
+      - apps/storybook/stories/toast.stories.tsx
+      - scripts/screen-reader/**
+      - .github/workflows/screen-reader.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screen-reader-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  storybook:
+    name: build Storybook
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build -w apps/storybook
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+          retention-days: 1
+
+  listen:
+    name: ${{ matrix.reader }}
+    needs: storybook
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { reader: NVDA, os: windows-2025, browsers: chromium firefox }
+          - { reader: VoiceOver, os: macos-15, browsers: webkit }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: scripts/screen-reader
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - run: npm ci --ignore-scripts
+      - run: npx playwright install ${{ matrix.browsers }}
+      - run: npx guidepup setup --ci
+      - run: npx guidepup install
+      - run: npm test

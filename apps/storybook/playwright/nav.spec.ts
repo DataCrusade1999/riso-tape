@@ -36,7 +36,25 @@ test(`${SITE}: bottom bar slots are at least 64px wide and tall`, async ({ page 
   }
 });
 
+test(`${SITE}: the header's wordmark and the footer's note take a dark ground's ink`, async ({ page }) => {
+  await openStory(page, SITE, { width: 1280, globals: "theme:bands;ground:ultraviolet" });
+  const ground = await page.locator("[data-rt-ground]").first().evaluate((el) => getComputedStyle(el).color);
+  for (const part of [".rt-site-header__wordmark", ".rt-footer__wordmark", ".rt-footer__note"])
+    expect(await page.locator(part).evaluate((el) => getComputedStyle(el).color), part).toBe(ground);
+});
+
 test(`${SITE}: axe with colour contrast on`, async ({ page }) => {
   await openStory(page, SITE, { width: 1280 });
   await expectNoAxeViolations(page, SITE);
 });
+
+// Codex on #329: short links fit beside the wordmark, so the row has to come from the header itself.
+for (const group of ["with", "without"] as const) {
+  test(`stacked phone links sit on their own row ${group} a second group`, async ({ page }) => {
+    await openStory(page, "components-navigation--second-group", { width: 640 });
+    if (group === "without") await page.locator(".rt-site-header__secondary").evaluate((el) => el.remove());
+    const wordmark = await page.locator(".rt-site-header__wordmark").boundingBox();
+    const links = await page.getByRole("navigation", { name: "Primary" }).boundingBox();
+    expect(links!.y).toBeGreaterThanOrEqual(wordmark!.y + wordmark!.height);
+  });
+}

@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DataTable: sorting on a phone (B28)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+:root {
+  --rt-ink-blue: #0078bf;
+  --rt-ink-pink: #ff48b0;
+  --rt-ink-pink-tint: #ff8fcc;
+  --rt-ink-navy: #1d2340;
+  --rt-ink-deep: #00558a;
+  --rt-ink-red: #f56a76;
+  
+  --rt-ink-sky: #91c1db;
+  --rt-ink-sky-mid: #78b5d6;
+  --rt-paper-base: #f1f2ee;
+  --rt-paper-sunk: #e6e8e2;
+  --rt-paper-wash-blue: #cddfe5;
+  
+  --rt-night-ground: #0c2269;
+  --rt-night-raised: #0a337a;
+  --rt-night-sunk: #142254;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-band-coral: #fb4d3d;
+  
+  --rt-band-nile: #345995;
+  
+  --rt-band-ultraviolet: #5b21b6;
+  --rt-band-bubblegum: #ff7ac6;
+  
+  
+  
+  
+  --rt-band-blush: #ffd1ec;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-gazette-lilac: #e6ddf8;
+  --rt-gazette-raised: #f7f5ef;
+  --rt-gazette-sunk: #e3dfd5;
+  --rt-gazette-carbon: #1f1d1a;
+  --rt-gazette-graphite: #4a463f;
+  
+  --rt-gazette-press-blue: #1e4e8c;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-paper-surface: var(--rt-paper-base);
+  --rt-ground-paper-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-paper-shadow: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  --rt-ground-wash-blue-surface: var(--rt-paper-wash-blue);
+  --rt-ground-wash-blue-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-wash-blue-shadow: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-gazette-surface: var(--rt-gazette-lilac);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-ink-deep);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  --rt-color-border-row: var(--rt-ink-blue);
+  --rt-color-fill-primary: var(--rt-ink-navy);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  --rt-color-selected-row: var(--rt-ink-pink-tint);
+  --rt-color-selected-bar: var(--rt-ink-navy);
+  --rt-color-selected-text: var(--rt-ink-navy);
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  --rt-font-family-mono: ui-monospace, "Cascadia Mono", "Consolas", monospace;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-space-4: 4px;
+  --rt-space-8: 8px;
+  --rt-space-12: 12px;
+  
+  
+  --rt-space-24: 24px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-layout-grid-gap-md: 16px;
+  --rt-layout-grid-gap-lg: 20px;
+  --rt-layout-grid-gap-xl: 24px;
+  --rt-layout-grid-gap-2xl: 28px;
+  --rt-layout-grid-gap-3xl: 32px;
+  --rt-layout-grid-gap-4xl: 32px;
+  --rt-layout-section-gap-desktop: 56px;
+  --rt-layout-section-gap-mobile: 40px;
+  --rt-layout-section-gap-wide: 64px;
+  --rt-layout-section-gap-ultra: 72px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-target-min-desktop: 44px;
+  --rt-target-min-coarse: 48px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-border-width-thin: 2px;
+  
+  
+  
+  
+  --rt-border-style-solid: solid;
+  
+  
+  --rt-focus-width: 3px;
+  --rt-focus-offset-inline: 3px;
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-duration-state: 140ms;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  
+  
+  
+  
+  
+  --rt-motion-distance-row-enter: 16px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-chip-font-size: 14px;
+  --rt-component-chip-padding-y: 3px;
+  --rt-component-chip-padding-x: 10px;
+  --rt-component-chip-radius: 6px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-table-selected-bg: var(--rt-color-selected-row);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-heartbeat-scale-from: 1.35;
+  --rt-component-heartbeat-ring-spread: 12px;
+  --rt-component-heartbeat-ring-color: var(--rt-ink-pink);
+  
+  
+  
+  --rt-component-skeleton-dot-color: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+}
+
+:where([data-theme]) {
+  
+  
+  
+  
+  
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-table-selected-bg: var(--rt-color-selected-row);
+  
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --rt-color-surface-page: var(--rt-night-ground);
+  --rt-color-surface-raised: var(--rt-night-raised);
+  --rt-color-surface-sunk: var(--rt-night-sunk);
+  --rt-color-text-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-link-default: var(--rt-ink-sky);
+  
+  
+  --rt-color-border-strong: var(--rt-paper-base);
+  
+  
+  
+  --rt-color-border-row: var(--rt-ink-sky-mid);
+  --rt-color-fill-primary: var(--rt-paper-base);
+  --rt-color-fill-on-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-shadow-primary: var(--rt-ink-pink);
+  --rt-color-shadow-secondary: var(--rt-ink-sky);
+  
+  --rt-color-focus-ring: var(--rt-paper-base);
+  --rt-color-selected-row: var(--rt-ink-pink-tint);
+  --rt-color-selected-bar: var(--rt-paper-base);
+  --rt-color-selected-text: var(--rt-ink-navy);
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-night-ground);
+  
+}
+
+[data-theme="bands"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-band-nile);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  --rt-color-border-row: var(--rt-band-nile);
+  --rt-color-fill-primary: var(--rt-band-ultraviolet);
+  --rt-color-fill-on-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-shadow-primary: var(--rt-band-bubblegum);
+  --rt-color-shadow-secondary: var(--rt-band-ultraviolet);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  --rt-color-selected-row: var(--rt-band-blush);
+  --rt-color-selected-bar: var(--rt-band-ultraviolet);
+  --rt-color-selected-text: var(--rt-ink-navy);
+  
+  
+  --rt-color-state-danger: var(--rt-band-coral);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="gazette"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-ground-gazette-surface);
+  --rt-color-surface-raised: var(--rt-gazette-raised);
+  --rt-color-surface-sunk: var(--rt-gazette-sunk);
+  --rt-color-text-primary: var(--rt-gazette-carbon);
+  
+  
+  --rt-color-link-default: var(--rt-gazette-press-blue);
+  
+  
+  --rt-color-border-strong: var(--rt-gazette-carbon);
+  
+  
+  
+  --rt-color-border-row: var(--rt-gazette-graphite);
+  --rt-color-fill-primary: var(--rt-gazette-carbon);
+  --rt-color-fill-on-primary: var(--rt-gazette-raised);
+  
+  
+  --rt-color-shadow-primary: var(--rt-gazette-press-blue);
+  --rt-color-shadow-secondary: var(--rt-gazette-carbon);
+  
+  --rt-color-focus-ring: var(--rt-gazette-press-blue);
+  --rt-color-selected-row: var(--rt-gazette-lilac);
+  --rt-color-selected-bar: var(--rt-gazette-carbon);
+  --rt-color-selected-text: var(--rt-gazette-carbon);
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-gazette-raised);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+[data-theme] {
+  --_night-aurora-surface: initial;
+  --_night-aurora-text: initial;
+  --_night-aurora-link: initial;
+  --_night-aurora-border: initial;
+  --_night-aurora-shadow: initial;
+  --_night-aurora-blend: initial;
+  --_night-aurora-image: initial;
+  --_night-gazette-surface: initial;
+  --_night-gazette-text: initial;
+  --_night-gazette-link: initial;
+  --_night-gazette-border: initial;
+  --_night-gazette-shadow: initial;
+  --_night-gazette-blend: initial;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="bands"],
+[data-rt-ground="paper"],
+[data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-ground-paper-surface);
+  --rt-ground-text: var(--rt-ground-paper-text);
+  
+  
+  --rt-ground-shadow: var(--rt-ground-paper-shadow);
+  
+}
+
+[data-rt-ground],
+[data-rt-ground-label] {
+  background-color: var(--rt-ground-surface);
+  color: var(--rt-ground-text);
+}
+[data-theme="gazette"],
+[data-theme="gazette"] [data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+[data-theme="dark"],
+[data-theme="dark"] [data-rt-ground-label]:not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+[data-rt-ground="wash-blue"] {
+  --rt-ground-surface: var(--rt-ground-wash-blue-surface);
+  --rt-ground-text: var(--rt-ground-wash-blue-text);
+  
+  
+  --rt-ground-shadow: var(--rt-ground-wash-blue-shadow);
+  
+}
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root{--_target:var(--rt-target-min-desktop)}:root,[data-theme]{--_ring:var(--rt-focus-width) solid var(--rt-color-focus-ring);--_blend:multiply;--_bar-blend:multiply;--_dots:var(--rt-ink-blue);--_skeleton-dots:var(--rt-component-skeleton-dot-color);--_rule:var(--rt-ink-blue);--_gap-edge:var(--rt-ink-deep);--_hard-shadow:var(--rt-color-border-strong);--_on-shadow:var(--rt-paper-base);--_well:var(--rt-color-surface-raised);--_sheet:var(--rt-color-surface-page);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);--_data-1:initial;--_data-2:initial;--_mark-ink:initial;--_row-bar:initial;--_inked-fill:initial;--_inked-word:initial;--_loader-ink:initial;--_primary-shadow:initial;--_deep-fill:initial;--_deep-word:initial;--_deep-edge:initial;--_deep-shadow:initial;--_overlay-shadow:initial;--_panel-cast:initial;--_card-cast:initial;--_ghost-fill:initial;--_ghost-edge:initial;--_ghost-style:initial;--_ghost-hover-style:initial;--_danger-fill:initial;--_danger-word:initial;--_danger-edge:initial;--_danger-shadow:initial;--_danger-mark:initial;--_danger-mark-edge:initial;--_danger-mark-off:initial;--_danger-shape:initial;--_panel-surface:initial;--_panel-text:initial;--_panel-link:initial;--_panel-border:initial;--_panel-shadow:initial;--_error-frame:initial;--_error-bar:initial;--_live-dot-edge:initial;--_cassette-shell:initial;--_cassette-edge:initial;--_cassette-alt-shell:initial;--_cassette-alt-edge:initial;--_cassette-alt-tape:initial;--_cassette-alt-blend:initial}.rt-panel > *,[data-rt-ground],[data-rt-ground-label]{--_panel-cast:initial;--_card-cast:initial}[data-rt-ground]:not([data-rt-ground="paper"]){--_panel-cast:5px 5px 0 0 var(--rt-ground-shadow)}[data-theme="bands"]{--_overlay-shadow:var(--rt-shadow-stacked)}[data-theme="gazette"]{--_scrim:color-mix(in srgb, var(--rt-gazette-carbon) 60%, transparent)}[data-theme="dark"],[data-theme="gazette"],[data-theme="bands"][data-scheme="dark"]{--_panel-surface:var(--rt-color-surface-raised);--_panel-text:var(--rt-color-text-primary);--_panel-link:var(--rt-color-link-default);--_panel-border:var(--rt-color-border-strong);--_panel-shadow:var(--rt-color-shadow-secondary)}[data-theme="dark"],[data-theme="bands"][data-scheme="dark"],[data-theme="gazette"][data-scheme="dark"]{--_rule:var(--rt-color-border-row);--_gap-edge:var(--rt-color-border-row);--_hard-shadow:var(--rt-color-shadow-secondary);--_well:var(--rt-color-surface-sunk);--_bar-blend:normal;--_loader-ink:currentColor;--_deep-edge:var(--rt-color-border-strong);--_danger-fill:var(--rt-color-surface-raised);--_danger-word:var(--rt-color-text-primary);--_danger-edge:var(--rt-color-state-danger);--_danger-mark:"";--_error-frame:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);--_live-dot-edge:var(--rt-color-state-on-ok)}[data-theme="dark"]{--_blend:screen;--_dots:var(--rt-ink-sky);--_skeleton-dots:var(--rt-ink-sky);--_on-shadow:var(--rt-ink-navy);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 80%, transparent);--_deep-shadow:var(--rt-ink-blue);--_danger-mark-edge:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);--_danger-mark-off:transparent;--_cassette-alt-shell:var(--rt-night-raised);--_cassette-alt-edge:var(--rt-paper-base);--_cassette-alt-tape:var(--rt-ink-pink);--_cassette-alt-blend:normal}@media (pointer: coarse), (max-width: 600px){:root{--_target:var(--rt-target-min-coarse)}}:root{--_gap:var(--rt-layout-grid-gap-md);--_section-gap:var(--rt-layout-section-gap-mobile)}@media (min-width: 900px){:root{--_section-gap:var(--rt-layout-section-gap-desktop)}}@media (min-width: 1120px){:root{--_gap:var(--rt-layout-grid-gap-lg)}}@media (min-width: 1280px){:root{--_gap:var(--rt-layout-grid-gap-xl)}}@media (min-width: 1440px){:root{--_gap:var(--rt-layout-grid-gap-2xl);--_section-gap:var(--rt-layout-section-gap-wide)}}@media (min-width: 1680px){:root{--_gap:var(--rt-layout-grid-gap-3xl);--_section-gap:var(--rt-layout-section-gap-ultra)}}@media (min-width: 1920px){:root{--_gap:var(--rt-layout-grid-gap-4xl)}}.rt-visually-hidden{position:absolute;inline-size:1px;block-size:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+@layer riso-tape.components{}@keyframes rt-band-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@layer riso-tape.components{}@keyframes rt-data-grow-x{from{transform:scaleX(0)}}@keyframes rt-data-grow-y{from{transform:scaleY(0)}}@keyframes rt-data-fill{from{opacity:0}}@keyframes rt-data-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-button-bar{from{transform:translateX(-100%)}to{transform:translateX(286%)}}@keyframes rt-button-step{0%{opacity:0.25}33%{opacity:1}}@keyframes rt-button-reel{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}@keyframes rt-reel-turn{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-chip{--_bg:var(--rt-color-fill-primary);--_fg:var(--rt-color-fill-on-primary);--_edge:var(--rt-color-fill-primary);box-sizing:border-box;display:inline-flex;align-items:center;gap:var(--rt-space-4);margin:0;padding:var(--rt-component-chip-padding-y) var(--rt-component-chip-padding-x);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--_edge);border-radius:var(--rt-component-chip-radius);background-color:var(--_bg);color:var(--_fg);font-family:var(--rt-font-family-text);font-size:var(--rt-component-chip-font-size);font-weight:700;line-height:1.4;white-space:nowrap}.rt-chip--filter{--_bg:var(--rt-color-surface-raised);--_fg:var(--rt-color-text-primary);--_edge:var(--rt-color-border-strong);position:relative;cursor:pointer;transition:background-color var(--rt-motion-duration-state) var(--rt-motion-easing-standard)}.rt-chip--filter::before{content:"";position:absolute;inset-inline:0;inset-block-start:50%;min-block-size:var(--_target);transform:translateY(-50%)}.rt-chip--filter[data-state="on"]{--_bg:var(--rt-color-fill-primary);--_fg:var(--rt-color-fill-on-primary);--_edge:var(--rt-color-fill-primary)}.rt-chip__check{display:none;inline-size:12px;block-size:12px;flex:none}.rt-chip--filter[data-state="on"] .rt-chip__check{display:block}.rt-chip--filter:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-inline)}@media (hover: hover){.rt-chip--filter[data-state="off"]:not([data-disabled]):hover{--_bg:var(--rt-color-surface-sunk)}}.rt-chip--filter:not([data-disabled]):active{transform:translate(1px, 1px)}@media (prefers-reduced-motion: reduce){.rt-chip--filter{transition:none}}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-cta-wiggle{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-6deg) scale(1.08)}}@keyframes rt-cta-nudge{0%,100%{transform:none;box-shadow:var(--_shadow-rest)}50%{transform:translate(-3px, -3px);box-shadow:7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2)}}@keyframes rt-cta-sheen{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-sheen-again{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-arrow{from{transform:translateX(0)}to{transform:translateX(5px)}}@keyframes rt-cta-cycle{0%{box-shadow:5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2)}33%{box-shadow:5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4)}66%{box-shadow:5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-dialog-fade{from{opacity:0}}@keyframes rt-dialog-in{from{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-out{to{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-sheet{from{transform:translateY(100%)}}@keyframes rt-dialog-sheet-out{to{transform:translateY(100%)}}
+@layer riso-tape.components{}@keyframes rt-skeleton-drift{to{background-position:6px 0}}@keyframes rt-feedback-fade{from{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-beat-a{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-b{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-ring-a{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-ring-b{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-fill-a{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}@keyframes rt-beat-fill-b{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-log-row-in{from{opacity:0;transform:translateY(calc(-1 * var(--rt-motion-distance-row-enter)))}to{opacity:1;transform:none}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-table__caption{margin-block-end:var(--rt-space-8);font-size:20px;font-weight:800;text-align:start}.rt-data-table__records{display:none}.rt-data-table__list{display:flex;flex-direction:column;gap:var(--rt-space-12);margin:0;padding:0;list-style:none}.rt-data-table__record{padding:var(--rt-space-12);border:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);color:var(--rt-color-text-primary);font-family:var(--rt-font-family-text)}.rt-data-table__record[data-selected="true"]{background-color:var(--rt-component-table-selected-bg);color:var(--rt-color-selected-text);box-shadow:inset 6px 0 0 0 var(--rt-color-selected-bar)}:where([data-theme="gazette"],[data-theme="gazette"] *):where(:not([data-theme="gazette"] [data-theme]:not([data-theme="gazette"]),[data-theme="gazette"] [data-theme]:not([data-theme="gazette"]) *),[data-theme="gazette"] [data-theme]:not([data-theme="gazette"]) [data-theme="gazette"],[data-theme="gazette"] [data-theme]:not([data-theme="gazette"]) [data-theme="gazette"] *).rt-data-table__record[data-selected="true"]{background-color:var(--rt-color-selected-row)}.rt-data-table__title{margin:0 0 var(--rt-space-8);font-size:18px;font-weight:800}.rt-data-table__pairs{display:grid;grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);gap:var(--rt-space-4) var(--rt-space-12);margin:0}.rt-data-table__pairs > div{display:contents}.rt-data-table__pairs dt{font-weight:700}.rt-data-table__pairs dd{margin:0}.rt-data-table__pairs dd[data-numeric]{font-variant-numeric:tabular-nums}.rt-data-table__pairs dd[data-mono]{font-family:var(--rt-font-family-mono);font-size:14px;overflow-wrap:anywhere}.rt-data-table__more{margin-block-start:var(--rt-space-8)}.rt-data-table__more > summary{min-block-size:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}.rt-data-table__more > summary:focus-visible{outline:var(--_ring);outline-offset:var(--rt-focus-offset-inline)}}
+@layer riso-tape.components{}@keyframes rt-toast-in{from{opacity:0;transform:translateX(var(--rt-space-24))}}@keyframes rt-toast-out{to{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+.wb{padding:44px 64px 64px;color:var(--rt-color-text-primary)}.wb h1{margin:0;font-size:44px;font-weight:800;font-stretch:75%;line-height:1}.wb>p{margin:12px 0 0;max-width:72ch}.wb h2{margin:0;font-size:24px;font-weight:800}.wb h2+p{margin:4px 0 20px;max-width:46ch;font-size:17px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:36px}.g3>div{min-width:0}
+.ph{border:2px solid var(--rt-color-border-strong);padding:16px;display:grid;gap:16px;background:var(--rt-color-surface-page);color:var(--rt-color-text-primary);align-content:start}.ph .rt-data-table__records{display:block}.ph label{font-weight:700;display:grid;gap:6px}.trg{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;border:2px solid var(--rt-color-border-strong);border-radius:var(--rt-component-input-radius,6px);background:var(--rt-color-surface-raised);font-size:18px;font-weight:700}.trg svg{width:14px;height:14px}.two{display:flex;gap:12px;align-items:end}.two label{flex:1}.sq{display:grid;place-items:center;width:48px;height:48px;border:2px solid var(--rt-color-border-strong);background:var(--rt-color-surface-raised);border-radius:6px}.sq svg{width:20px;height:20px}</style>
+</helmet>
+<div style="min-height: 2480px; font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<section class="wb" data-rt-ground="wash-blue"><h1>Sorting a table on a phone</h1><p>At 600px and below the table becomes stacked records and loses its sort buttons. Each option sits above the records.</p><div class="g3"><div><h2>A. One list</h2><p>Column and direction in one native picker. One tap, one label.</p><div class="ph"><label>Sort by<span class="trg">Runs, highest first <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></label><div class="rt-data-table__records"><p id="_r_0_-records-a" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-a"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div></div><div><h2>B. List and arrow</h2><p>The column in a picker, the direction on its own button.</p><div class="ph"><div class="two"><label>Sort by<span class="trg">Runs <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></label><span class="sq"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></div><div class="rt-data-table__records"><p id="_r_0_-records-b" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-b"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div></div><div><h2>C. Chips</h2><p>Every sortable column in view; pressing the chosen one turns the order round.</p><div class="ph"><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="rt-chip rt-chip--filter" data-state="on" aria-pressed="true"><svg class="rt-chip__check" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5l3 3 5-7" fill="none" stroke="currentColor" stroke-width="2"></path></svg>Runs, highest first</button><button type="button" class="rt-chip rt-chip--filter" data-state="off" aria-pressed="false">Name</button></div><div class="rt-data-table__records"><p id="_r_0_-records-c" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-c"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div></div></div><div class="g3"><div><h2>A in Bands</h2><p></p><div class="ph" data-theme="bands"><label>Sort by<span class="trg">Runs, highest first <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></label><div class="rt-data-table__records"><p id="_r_0_-records-d" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-d"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div></div><div><h2>A in Gazette</h2><p></p><div class="ph" data-theme="gazette"><label>Sort by<span class="trg">Runs, highest first <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></label><div class="rt-data-table__records"><p id="_r_0_-records-e" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-e"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div></div><div><h2>A in dark Overprint</h2><p></p><div class="ph" data-theme="dark"><label>Sort by<span class="trg">Runs, highest first <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg></span></label><div class="rt-data-table__records"><p id="_r_0_-records-f" class="rt-table__caption">Loops</p><ul class="rt-data-table__list" aria-labelledby="_r_0_-records-f"><li class="rt-data-table__record"><p class="rt-data-table__title">loop-prod</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">prod.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">1,204</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-canary</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">canary.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">412</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Ops</dd></div></dl></details></li><li class="rt-data-table__record"><p class="rt-data-table__title">loop-stage</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">stage.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">88</dd></div><div><dt>Status</dt><dd>Paused</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>QA</dd></div></dl></details></li><li class="rt-data-table__record" data-selected="true"><p class="rt-data-table__title"><span class="rt-visually-hidden">Selected </span>loop-nightly</p><dl class="rt-data-table__pairs"><div><dt>Host</dt><dd data-mono="">ci.example.com</dd></div><div><dt>Runs</dt><dd data-numeric="">31</dd></div><div><dt>Status</dt><dd>Down</dd></div></dl><details class="rt-data-table__more"><summary>More</summary><dl class="rt-data-table__pairs"><div><dt>Owner</dt><dd>Build</dd></div></dl></details></li></ul></div></div></div></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2480}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

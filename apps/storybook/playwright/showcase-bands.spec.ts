@@ -1,30 +1,12 @@
 // Bands showcase scenes S4 to S6 (#202): axe, and no sideways scroll at the check widths.
-import { expect, type Page, test } from "@playwright/test";
-import { expectNoAxeViolations, openStory } from "./helpers";
-
-/** S6 raises two toasts on load; let their entrance slide and fade end before measuring. */
-async function settleToasts(page: Page) {
-  await page.locator(".rt-toast").evaluateAll((els) =>
-    Promise.all(
-      els
-        .flatMap((el) => el.getAnimations())
-        .filter((a) => (a as CSSAnimation).animationName === "rt-toast-in")
-        .map((a) =>
-          a.finished.then(
-            () => {},
-            () => {},
-          ),
-        ),
-    ),
-  );
-}
+import { expect, test } from "@playwright/test";
+import { expectNoAxeViolations, openStory, settleToasts } from "./helpers";
 
 const STORIES = ["examples-bands-showcase--launch-day", "examples-bands-showcase--first-run-joy", "examples-bands-showcase--big-moments"];
 
 for (const id of STORIES) {
   test(`${id}: axe with colour contrast on`, async ({ page }) => {
     await openStory(page, id, { width: 1440 });
-    await settleToasts(page);
     await expectNoAxeViolations(page, id);
   });
 

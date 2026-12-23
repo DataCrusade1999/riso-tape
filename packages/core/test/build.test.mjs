@@ -7,7 +7,8 @@ import postcss from "postcss";
 import { compile } from "tailwindcss";
 import { describe, expect, it } from "vitest";
 import { ABOVE_FLOOR } from "../scripts/browser-floor.mjs";
-import { FACES } from "../scripts/build-fonts.mjs";
+import { FACES, SCRIPTS } from "../scripts/build-fonts.mjs";
+import { checkCssVars } from "../scripts/check-css-vars.mjs";
 import { cssValue, isDark, leaves, loadTokens, resolveValue, themeOf, TOKENS_PATH, varName } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
@@ -19,18 +20,27 @@ const all = leaves(tree);
 const tokensCss = read("css/tokens.css");
 const themeCss = read("css/theme.css");
 const groundsCss = read("css/grounds.css");
+const pageCss = existsSync(dist("css/page.css")) ? read("css/page.css") : "";
 const tokensCssRoot = postcss.parse(tokensCss);
 const themeRoot = postcss.parse(themeCss);
 
 const declsOf = (selector) => {
   const out = new Map();
-  tokensCssRoot.walkRules(selector, (rule) => rule.walkDecls((d) => out.set(d.prop, d.value)));
+  tokensCssRoot.walkRules(selector, (rule) => rule.walkDecls(/^--/, (d) => out.set(d.prop, d.value)));
   return out;
 };
 const light = declsOf(":root");
 const dark = declsOf('[data-theme="dark"]');
 const bands = declsOf('[data-theme="bands"]');
 const gazette = declsOf('[data-theme="gazette"]');
+const NIGHT = { "bands-dark": '[data-theme="bands"]:where([data-scheme="dark"])', "gazette-dark": '[data-theme="gazette"]:where([data-scheme="dark"])' };
+const bandsDark = declsOf(NIGHT["bands-dark"]);
+const gazetteDark = declsOf(NIGHT["gazette-dark"]);
+
+/** The other dark backgrounds, one entry each (data-rt-night). */
+const nightOptions = [["dark", "night", tree.night], ["bands-dark", "band.night", tree.band.night], ["gazette-dark", "gazette.night", tree.gazette.night]].flatMap(
+  ([theme, prim, night]) => Object.entries(night.option ?? {}).filter(([k]) => !k.startsWith("$")).map(([name, node]) => ({ theme, prim, name, node })),
+);
 
 const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
 const namesFor = ({ path, type }) =>
@@ -38,7 +48,7 @@ const namesFor = ({ path, type }) =>
 
 describe("build output", () => {
   it("writes every file the package exports", () => {
-    for (const f of ["css/tokens.css", "css/theme.css", "css/grounds.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
+    for (const f of ["css/tokens.css", "css/theme.css", "css/grounds.css", "css/page.css", "tokens.js", "tokens.d.ts", "tokens.json"]) {
       expect(existsSync(dist(f)), f).toBe(true);
     }
     const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
@@ -71,28 +81,56 @@ describe("build output", () => {
   });
 
   it("uses no CSS feature above the README's browser floor", () => {
-    for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss })) {
+    for (const [file, css] of Object.entries({ "tokens.css": tokensCss, "theme.css": themeCss, "grounds.css": groundsCss, "page.css": pageCss })) {
       expect(css.match(ABOVE_FLOOR)?.[0], file).toBeUndefined();
     }
   });
 });
 
+const SCRIPT_FAMILIES = Object.values(SCRIPTS).map(([, , family]) => family);
+
 describe("css/fonts", () => {
   it("ships one self-hosted face for every web font the tokens name", () => {
-    const named = new Set(
-      all.filter((t) => t.path[0] === "font" && t.path[1] === "family").map((t) => t.token.$value[0]).filter((f) => !/^ui-|monospace|sans-serif/.test(f)),
-    );
-    expect(new Set(Object.values(FACES).map(([, , family]) => family))).toEqual(named);
+    const families = all.filter((t) => t.path[0] === "font" && t.path[1] === "family").map((t) => t.token.$value);
+    const named = new Set([
+      ...families.map((stack) => stack[0]).filter((f) => !/^ui-|monospace|sans-serif/.test(f)),
+      ...families.flat().filter((f) => /^(Anek|Noto) /.test(f)),
+    ]);
+    expect(new Set(Object.values({ ...FACES, ...SCRIPTS }).map(([, , family]) => family))).toEqual(named);
+  });
+
+  // DESIGN.md 14.4 (#263): a script's file holds that script and nothing Latin, so digits stay Bricolage.
+  it("ships each Indian script alone, and puts its face first on a page in its languages", () => {
+    for (const [slug, [, , family, subset, langs]] of Object.entries(SCRIPTS)) {
+      const nodes = postcss.parse(read(`css/fonts/${slug}.css`)).nodes;
+      const faces = nodes.filter((n) => n.name === "font-face");
+      expect(faces, slug).toHaveLength(1);
+      const decl = (prop) => faces[0].nodes.find((d) => d.prop === prop)?.value;
+      expect(decl("src"), slug).toContain(`-${subset}-`);
+      expect(decl("unicode-range"), slug).not.toMatch(/U\+00/);
+      const rule = nodes.find((n) => n.type === "rule");
+      expect(rule.selector, slug).toBe(langs.length > 1 ? `:root:is(${langs.map((l) => `:lang(${l})`).join(", ")})` : `:root:lang(${langs[0]})`);
+      const stack = rule.nodes[0].value;
+      expect(stack.startsWith(`"Bricolage Grotesque", "${family}", `), slug).toBe(true);
+      for (const other of SCRIPT_FAMILIES) expect(stack.split(`"${other}"`), `${slug} ${other}`).toHaveLength(2);
+    }
+  });
+
+  it("offers the width axis of an Anek face as a file of its own", () => {
+    for (const slug of Object.keys(SCRIPTS).filter((s) => s.startsWith("anek-") && !s.endsWith("-wdth"))) {
+      expect(read(`css/fonts/${slug}.css`), slug).not.toContain("font-stretch");
+      expect(read(`css/fonts/${slug}-wdth.css`), slug).toContain("font-stretch: 75% 125%");
+    }
   });
 
   it("points every @font-face at a woff2 file that exists, with font-display: swap", () => {
-    for (const slug of Object.keys(FACES)) {
+    for (const slug of Object.keys({ ...FACES, ...SCRIPTS })) {
       const css = read(`css/fonts/${slug}.css`);
       const faces = postcss.parse(css).nodes.filter((n) => n.type === "atrule" && n.name === "font-face");
       expect(faces.length, slug).toBeGreaterThan(0);
       for (const face of faces) {
         const decl = (prop) => face.nodes.find((d) => d.prop === prop)?.value;
-        expect(decl("font-family"), slug).toBe(`"${FACES[slug][2]}"`);
+        expect(decl("font-family"), slug).toBe(`"${{ ...FACES, ...SCRIPTS }[slug][2]}"`);
         expect(decl("font-display"), slug).toBe("swap");
         const url = decl("src").match(/url\(([^)]+)\)/)[1];
         expect(url, slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
@@ -110,14 +148,14 @@ describe("css/tokens.css", () => {
 
   it("declares every token, light ones in :root and dark, bands and gazette roles in their [data-theme] blocks", () => {
     for (const t of all) {
-      const target = { dark, bands, gazette }[themeOf(t.path)] ?? light;
+      const target = { dark, bands, gazette, "bands-dark": bandsDark, "gazette-dark": gazetteDark }[themeOf(t.path)] ?? light;
       for (const name of namesFor(t)) expect(target.has(name), `${t.path.join(".")} -> ${name}`).toBe(true);
     }
   });
 
   it("declares nothing that is not a token", () => {
     const expected = new Set(all.flatMap(namesFor));
-    for (const name of [...light.keys(), ...dark.keys(), ...bands.keys(), ...gazette.keys()]) expect(expected.has(name), name).toBe(true);
+    for (const name of [...light.keys(), ...dark.keys(), ...bands.keys(), ...gazette.keys(), ...bandsDark.keys(), ...gazetteDark.keys()]) expect(expected.has(name), name).toBe(true);
   });
 
   it("gives bands exactly the light roles, under the same names", () => {
@@ -137,12 +175,50 @@ describe("css/tokens.css", () => {
     for (const name of darkNames) expect(light.has(name), name).toBe(true);
   });
 
-  it("has a dark block that says it is not shipped, and no prefers-color-scheme", () => {
+  it("ships dark only where a site asks for it: native controls go dark with it, and the device never decides", () => {
     const rule = tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === '[data-theme="dark"]');
-    expect(rule).toBeDefined();
-    expect(rule.first.type).toBe("comment");
-    expect(rule.first.text).toMatch(/not shipped/);
+    expect(rule.nodes.find((n) => n.prop === "color-scheme")?.value).toBe("dark");
+    expect(tokensCss).not.toMatch(/not shipped/);
     expect(tokensCss).not.toMatch(/prefers-color-scheme/);
+  });
+
+  // A light section in a dark page has the same data-theme and no scheme, so every role the dark form
+  // changes has to stand in the light block too, or it would leak through.
+  it.each([["bands", bands, bandsDark], ["gazette", gazette, gazetteDark]])("gives %s a dark form of the same roles, which its light form can take back", (theme, lit, night) => {
+    const chrome = [...dark.keys()].sort();
+    expect([...night.keys()].sort()).toEqual(chrome);
+    for (const name of night.keys()) expect(lit.has(name), name).toBe(true);
+    const scheme = (sel) => tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === sel).nodes.find((n) => n.prop === "color-scheme")?.value;
+    expect(scheme(NIGHT[`${theme}-dark`])).toBe("dark");
+    expect(scheme(`[data-theme="${theme}"]`)).toBe("light");
+  });
+
+  it("turns a dark form to another background with data-rt-night, and what follows its colours too", () => {
+    expect(nightOptions.map((o) => `${o.theme}: ${o.name}`)).toEqual([
+      ...["navy-ink", "black-card", "charcoal", "deep-blue", "plum"].map((n) => `dark: ${n}`),
+      ...["ultraviolet", "berry", "violet-blue"].map((n) => `bands-dark: ${n}`),
+      ...["mulberry", "deep-teal", "carbon"].map((n) => `gazette-dark: ${n}`),
+    ]);
+    for (const { theme, prim, name, node } of nightOptions) {
+      const css = prim.replace(".", "-");
+      const set = declsOf(`${NIGHT[theme] ?? '[data-theme="dark"]'}:where([data-rt-night="${name}"])`);
+      const leavesOf = Object.keys(node).filter((k) => !k.startsWith("$"));
+      expect(leavesOf.slice(0, 3)).toEqual(["ground", "raised", "sunk"]);
+      for (const leaf of leavesOf) expect(set.get(`--rt-${css}-${leaf}`), `${name} ${leaf}`).toBe(`var(--rt-${css}-option-${name}-${leaf})`);
+      // var() resolves on :root, so a token that points at one of them stands here again.
+      for (const [token, value] of light)
+        if (leavesOf.some((leaf) => value === `var(--rt-${css}-${leaf})`)) expect(set.get(token), `${name} ${token}`).toBe(value);
+    }
+    expect(declsOf(`${NIGHT["gazette-dark"]}:where([data-rt-night="mulberry"])`).has("--rt-ground-gazette-night-surface")).toBe(true);
+  });
+
+  it("gives a light section inside a dark page the light roles back", () => {
+    const back = declsOf('[data-theme="light"]');
+    const roles = all.filter((t) => themeOf(t.path) === "light").map((t) => varName(t.path));
+    expect([...back.keys()].sort()).toEqual(roles.sort());
+    for (const [name, value] of back) expect(value, name).toBe(light.get(name));
+    const rule = tokensCssRoot.nodes.find((n) => n.type === "rule" && n.selector === '[data-theme="light"]');
+    expect(rule.nodes.find((n) => n.prop === "color-scheme")?.value).toBe("light");
   });
 
   it("keeps aliases as var() references", () => {
@@ -161,7 +237,7 @@ describe("css/tokens.css", () => {
   });
 
   it("writes font stacks and easings as CSS", () => {
-    expect(light.get("--rt-font-family-text")).toBe('"Bricolage Grotesque", "Trebuchet MS", sans-serif');
+    expect(light.get("--rt-font-family-text")).toBe(["Bricolage Grotesque", ...new Set(SCRIPT_FAMILIES), "Trebuchet MS"].map((f) => `"${f}"`).join(", ") + ", sans-serif");
     expect(light.get("--rt-motion-easing-standard")).toBe("cubic-bezier(0.25, 0.1, 0.25, 1)");
   });
 });
@@ -171,7 +247,7 @@ describe("no unresolved aliases", () => {
   const outputs = { "css/tokens.css": tokensCss, "css/theme.css": themeCss, "css/grounds.css": groundsCss, "tokens.js": read("tokens.js"), "tokens.d.ts": read("tokens.d.ts") };
   for (const [file, text] of Object.entries(outputs)) {
     it(`${file} has no {alias} strings`, () => {
-      expect(text).not.toMatch(/\{[a-z0-9][a-z0-9.\-]*\}/i);
+      expect(text).not.toMatch(/\{[a-z0-9][a-z0-9.-]*\}/i);
     });
   }
 
@@ -180,6 +256,72 @@ describe("no unresolved aliases", () => {
     for (const [file, text] of [["tokens.css", tokensCss], ["theme.css", themeCss]]) {
       for (const [, name] of text.matchAll(/var\((--[a-z0-9-]+)/gi)) expect(declared.has(name), `${file}: ${name}`).toBe(true);
     }
+  });
+});
+
+describe("css/page.css", () => {
+  const root = postcss.parse(pageCss);
+
+  it.each(["README.md", "packages/core/README.md"])("%s imports it in every setup block that imports the tokens", (file) => {
+    const doc = readFileSync(join(PKG, "..", "..", file), "utf8");
+    const blocks = [...doc.matchAll(/```css\r?\n([\s\S]*?)```/g)].map((m) => m[1]).filter((b) => b.includes("css/tokens.css"));
+    expect(blocks.length).toBeGreaterThan(1);
+    for (const b of blocks) expect(b).toContain("css/page.css");
+  });
+
+  // Without the order, riso-tape's layer comes before Tailwind's base and Preflight sets the page's face.
+  it.each(["README.md", "packages/core/README.md"])("%s declares the layer order in every block that imports it with Tailwind", (file) => {
+    const doc = readFileSync(join(PKG, "..", "..", file), "utf8");
+    const blocks = [...doc.matchAll(/```css\r?\n([\s\S]*?)```/g)].map((m) => m[1]).filter((b) => b.includes("css/page.css") && b.includes('"tailwindcss"'));
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const b of blocks) {
+      const order = b.indexOf("@layer theme, base, riso-tape, components, utilities;");
+      expect(order).toBeGreaterThanOrEqual(0);
+      expect(order).toBeLessThan(b.indexOf("@import"));
+    }
+  });
+
+  it("is exported", () => {
+    const pkg = JSON.parse(readFileSync(join(PKG, "package.json"), "utf8"));
+    expect(pkg.exports["./css/page.css"]).toBe("./dist/css/page.css");
+  });
+
+  it("gives the page its ground, ink and text face from the theme's roles", () => {
+    const decls = {};
+    root.walkRules("html", (r) => r.walkDecls((d) => (decls[d.prop] = d.value)));
+    expect(decls).toEqual({
+      "background-color": "var(--rt-color-surface-page)",
+      color: "var(--rt-color-text-primary)",
+      "font-family": "var(--rt-font-family-text)",
+    });
+    expect(checkCssVars({ files: { "page.css": pageCss }, tokenCss: tokensCss, groundsCss })).toEqual([]);
+  });
+
+  it("styles html and body only, inside the riso-tape layer, so a ground on body and a site's own CSS win", () => {
+    const top = root.nodes.filter((n) => n.type !== "comment");
+    expect(top.map((n) => `${n.type} ${n.name} ${n.params}`)).toEqual(["atrule layer riso-tape.page"]);
+    const selectors = [];
+    root.walkRules((r) => selectors.push(...r.selectors));
+    expect(selectors.sort()).toEqual(["body", "html"]);
+  });
+});
+
+// var() resolves where it is declared, so a token that follows a colour role has to be declared
+// again where a theme starts, or a themed section keeps the page's shadows and badge.
+describe("a theme on one section", () => {
+  it("declares every token that follows a colour role again, and nothing else", () => {
+    const css = readFileSync(join(PKG, "dist/css/tokens.css"), "utf8");
+    const block = (sel) => {
+      const from = css.indexOf(`${sel} {`);
+      expect(from, sel).toBeGreaterThanOrEqual(0);
+      return new Map([...css.slice(from, css.indexOf("\n}", from)).matchAll(/^\s+(--rt-[\w-]+): ([^;]+);/gm)].map((m) => [m[1], m[2]]));
+    };
+    const root = block(":root");
+    const follows = (name) => name.startsWith("--rt-color-") || [...(root.get(name) ?? "").matchAll(/var\((--rt-[\w-]+)/g)].some((m) => follows(m[1]));
+    const expected = [...root].filter(([name]) => !name.startsWith("--rt-color-") && follows(name));
+    expect(expected.map(([n]) => n)).toContain("--rt-shadow-panel");
+    expect(expected.map(([n]) => n)).toContain("--rt-component-badge-live-bg");
+    expect([...block(":where([data-theme])")]).toEqual(expected);
   });
 });
 
@@ -194,7 +336,30 @@ describe("css/grounds.css", () => {
     return found;
   };
   const props = (r) => new Set(r.nodes.filter((n) => n.type === "decl").map((d) => d.prop));
-  const grounds = Object.keys(tree.ground).filter((k) => !k.startsWith("$"));
+  // A ground with `nightOf` is another ground's dark form, not a name a page can ask for.
+  const nightOf = (n) => tree.ground[n].surface.$extensions?.["riso-tape"]?.nightOf;
+  const grounds = Object.keys(tree.ground).filter((k) => !k.startsWith("$") && !nightOf(k));
+  const nights = Object.keys(tree.ground).filter((k) => !k.startsWith("$") && nightOf(k));
+
+  it("turns Aurora and the lilac page to their night forms with the scheme, at any depth", () => {
+    expect(nights.map((n) => [n, nightOf(n)])).toEqual([["aurora-night", "aurora"], ["gazette-night", "gazette"]]);
+    const reset = root.nodes.find((n) => n.type === "rule" && n.selector === "[data-theme]");
+    for (const n of nights) {
+      const day = nightOf(n);
+      const theme = tree.ground[n].surface.$extensions["riso-tape"].theme;
+      const set = props(rule(NIGHT[`${theme}-dark`]));
+      const r = rule(`[data-rt-ground="${day}"]`);
+      expect(rule(`[data-rt-ground="${n}"]`), n).toBeUndefined();
+      for (const role of ROLES.map((x) => x.replace("--rt-ground-", ""))) {
+        const knob = `--_night-${day}-${role}`;
+        expect(r.nodes.find((d) => d.prop === `--rt-ground-${role}`).value, knob).toMatch(new RegExp(`^var\\(${knob}, `));
+        expect(set.has(knob), knob).toBe(true);
+        // A light section inside the dark page starts again from the day ground.
+        expect(reset.nodes.find((d) => d.prop === knob)?.value, knob).toBe("initial");
+      }
+    }
+    expect(rule('[data-rt-ground="aurora"]').nodes.find((d) => d.prop === "background-image").value).toMatch(/^var\(--_night-aurora-image, /);
+  });
 
   it("keeps paper as the default: :root carries the paper roles", () => {
     const r = rule(":root");
@@ -241,6 +406,26 @@ describe("css/grounds.css", () => {
       const [, target] = d.value.match(/^var\((--rt-color-[\w-]+)\)$/) ?? [];
       expect(gazette.get(target), `${d.prop}: ${d.value}`).toMatch(/^var\(--rt-gazette-/);
     }
+  });
+
+  it.each(['[data-theme="dark"]', ...Object.values(NIGHT)])("under %s, points the default ground and every label at the dark roles, printed with screen", (scope) => {
+    // A label in a section with another theme inside the dark one keeps that theme's paper.
+    const self = scope;
+    const label = `${scope} [data-rt-ground-label]:not(:where(${scope} [data-theme]:not(${scope}) *))`;
+    const r = rule(label);
+    // The theme's own selector weighs one attribute, so a data-rt-ground on the same element wins.
+    expect(r?.selectors).toEqual([self, label]);
+    for (const role of ROLES) expect(props(r).has(role), role).toBe(true);
+    for (const d of r.nodes.filter((n) => n.type === "decl"))
+      if (d.prop === "--rt-ground-blend") expect(d.value).toBe("screen");
+      else expect(dark.has(d.value.match(/^var\((--rt-color-[\w-]+)\)$/)?.[1]), `${d.prop}: ${d.value}`).toBe(true);
+  });
+
+  it("gives a light or Bands section inside a dark page the paper ground back, and lets it pick its own ground", () => {
+    expect(rule(":root").selectors).toEqual(expect.arrayContaining(['[data-theme="light"]', '[data-theme="bands"]']));
+    const at = (sel) => root.nodes.indexOf(rule(sel));
+    expect(at('[data-theme="light"]')).toBeLessThan(at('[data-rt-ground="sky"]'));
+    expect(at('[data-theme="dark"]')).toBeLessThan(at('[data-rt-ground="overprint"]'));
   });
 
   it("gives every ground in the tokens a selector that sets all its roles", () => {
@@ -341,7 +526,7 @@ describe("tokens module", () => {
     expect(tokens.color.light.text.primary).toBe("#1d2340");
     expect(tokens.color.dark.text.primary).toBe("#f1f2ee");
     expect(tokens.shadow.rest.color).toBe("#0078bf");
-    expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", "Trebuchet MS", "sans-serif"]);
+    expect(tokens.typography.desktop.h1.fontFamily).toEqual(["Bricolage Grotesque", ...new Set(SCRIPT_FAMILIES), "Trebuchet MS", "sans-serif"]);
     for (const t of all) {
       if (t.type === "typography" || t.type === "shadow") continue; // composites hold aliases resolveValue does not follow
       let node = tokens;
@@ -444,9 +629,45 @@ describe("contrast check", () => {
       expect(pair, `no pair for Gazette row "${cells[1]}"`).toBeDefined();
       expect(pair.theme).toBe("gazette");
       expect(pair.spec, cells[1]).toBe(Number(cells[2]));
-      expect(Boolean(pair.banned), cells[1]).toBe(/^Banned/.test(cells[3]));
+      expect(Boolean(pair.banned), cells[1]).toBe(cells[3].startsWith("Banned"));
     }
     expect(rows).toBe(pairs.filter((p) => p.theme === "gazette").length);
+  });
+
+  // Text on a gradient is measured on its brightest spots (the Aurora glows), not only its base.
+  it("gates the words of both dark forms on every surface, and on each Aurora glow", () => {
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const has = (theme, fg, bg) => pairs.some((p) => p.theme === theme && p.fg === fg && p.bg === bg && !p.banned && p.min >= 4.5);
+    const role = (theme, name) => tree.color[theme][name[0]][name[1]].$value.slice(1, -1);
+    const WORDS = [["text", "primary"], ["text", "secondary"], ["text", "disabled"], ["link", "default"]];
+    for (const [theme, prim] of [["bands-dark", "band"], ["gazette-dark", "gazette"]]) {
+      const glows = Object.keys(tree[prim].night).filter((k) => k.startsWith("glow-"));
+      expect(glows.length).toBe(theme === "bands-dark" ? 3 : 0);
+      for (const w of WORDS)
+        for (const s of ["ground", "raised", "sunk", ...glows]) expect(has(theme, role(theme, w), `${prim}.night.${s}`), `${theme}: ${role(theme, w)} on ${s}`).toBe(true);
+    }
+  });
+
+  // Lighter surfaces are harder on light words, so the panel stands for all three. Overprint's dim
+  // never sits on a panel (2.3), in its default background either.
+  it("gates the inks on every other dark background, and prints them in DESIGN.md", () => {
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    for (const { theme, prim, name, node } of nightOptions) {
+      const hex = (leaf) => node[leaf].$value.hex;
+      const luma = (leaf) => node[leaf].$value.components.reduce((sum, c, i) => sum + [0.2126, 0.7152, 0.0722][i] * c ** 2.2, 0);
+      expect(luma("raised"), name).toBeGreaterThan(luma("ground"));
+      expect(luma("ground"), name).toBeGreaterThan(luma("sunk"));
+      const own = pairs.filter((p) => typeof p.bg === "string" && p.bg.startsWith(`${prim}.option.${name}.`));
+      for (const word of [["text", "primary"], ["text", "secondary"], ["text", "disabled"], ["link", "default"]]) {
+        const role = tree.color[theme][word[0]][word[1]].$value.slice(1, -1);
+        const fg = role === `${prim}.dim` && node.dim ? `${prim}.option.${name}.dim` : role;
+        const bg = `${prim}.option.${name}.${role === "night.dim" ? "ground" : "raised"}`;
+        expect(own.some((p) => p.fg === fg && p.bg === bg && !p.banned && p.min >= 4.5), `${name}: ${fg} on ${bg}`).toBe(true);
+      }
+      const row = ["ground", "raised", "sunk"].map((l) => `\`${hex(l).toUpperCase()}\``).concat(own.map((p) => p.spec.toFixed(2)));
+      expect(md, name).toContain(`| \`${name}\` | ${row.join(" | ")} |`);
+    }
   });
 
   it("fails a deliberately bad pair", () => {

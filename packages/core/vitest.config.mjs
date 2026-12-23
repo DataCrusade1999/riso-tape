@@ -1,7 +1,9 @@
 import { defineConfig } from "vitest/config";
+import { ciReporters } from "../../.github/scripts/test-summary.mjs";
 
 export default defineConfig({
   test: {
+    ...ciReporters("Package"),
     // Runs once per test run (Vitest 5 does not inherit a root globalSetup into projects).
     globalSetup: ["test/global-setup.mjs"],
     projects: [

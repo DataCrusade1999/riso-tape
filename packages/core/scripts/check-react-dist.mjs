@@ -60,10 +60,10 @@ function colourLiteral(value) {
   return (text.match(/[a-z]+/gi) || []).some((word) => NAMED_COLOURS.has(word.toLowerCase()));
 }
 
-// Size budget for dist/react/styles.css (owner's decisions, 2026-12-10 and 2026-12-12, #236: room for the batches after 1.0): gzip is the gate, as
-// that is what users download; the raw cap is a loose backstop. Comments are stripped at build.
-export const CSS_MAX_GZIP_BYTES = 20 * 1024;
-export const CSS_MAX_BYTES = 128 * 1024;
+// Size budget for dist/react/styles.css (owner's decision, 2026-12-22, #337: room for the components still to come): gzip is the gate, as
+// that is what users download; the raw cap is a loose backstop. The file is minified at build.
+export const CSS_MAX_GZIP_BYTES = 28 * 1024;
+export const CSS_MAX_BYTES = 240 * 1024;
 
 const DIRECTIVE_LINE = /^\s*["']use client["'];?\s*$/;
 const HOOK_IMPORT = /import\s*\{[^}]*\buse[A-Z]\w*[^}]*\}\s*from\s*["']react["']|\bReact\.use[A-Z]\w*\s*\(/;
@@ -75,7 +75,7 @@ function jsFiles(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) out.push(...jsFiles(p));
-    else if (/\.js$/.test(e.name)) out.push(p);
+    else if (e.name.endsWith(".js")) out.push(p);
   }
   return out;
 }
@@ -93,11 +93,14 @@ function leadingDirectives(code) {
   return found.length;
 }
 
+/** The second ink of an out-of-register title (DESIGN.md 2.5): an aria-hidden copy behind the words. */
+const isGhost = (selector) => postcss.list.comma(selector).every((s) => /\.rt-title__ghost(\[[^\]]*\])*$/.test(s));
+
 export function checkBuiltCss(css, bannedTextVars = textBannedVars()) {
   const errors = [];
   postcss.parse(css).walkDecls((d) => {
     if (colourLiteral(d.value)) errors.push(`styles.css: colour literal in ${d.prop}: ${d.value} (use a --rt-* variable)`);
-    if (d.prop.toLowerCase() === "color") {
+    if (d.prop.toLowerCase() === "color" && !isGhost(d.parent.selector ?? "")) {
       for (const [, name] of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
         if (bannedTextVars.has(name)) errors.push(`styles.css: ${name} is pink or red and never carries text (color: ${d.value})`);
       }

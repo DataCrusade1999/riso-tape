@@ -1,0 +1,42 @@
+/* The results page's own spacing. Everything it prints comes from riso-tape. */
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-32);
+}
+
+.results h3,
+.results__head p {
+  margin: 0;
+}
+
+.results h3 {
+  font-size: clamp(30px, 3vw, 44px);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.results__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-12) var(--rt-space-20);
+}
+
+.results__head p {
+  color: var(--rt-color-text-secondary);
+  font-size: 16px;
+}
+
+.results__party {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rt-space-8);
+}
+
+@media (max-width: 600px) {
+  .results {
+    padding: var(--rt-space-16);
+  }
+}

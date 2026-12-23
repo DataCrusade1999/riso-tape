@@ -40,11 +40,11 @@ describe("screens", () => {
 });
 
 describe("PatternDefs", () => {
-  test("defines a hatch, back hatch, cross and dot screen for every slot, and Other", () => {
+  test("defines a hatch, back hatch, cross and dot screen for every ink, and Other", () => {
     const { container } = render(<PatternDefs />);
     const ids = [...container.querySelectorAll("pattern")].map((p) => p.id);
-    expect(ids).toHaveLength(DATA_SLOTS.length * DATA_SCREENS.length + 1);
-    for (const slot of DATA_SLOTS) for (const s of DATA_SCREENS) expect(ids).toContain(`rt-screen-${slot}-${s}`);
+    expect(ids).toHaveLength((DATA_SLOTS.length + 2) * DATA_SCREENS.length + 1);
+    for (const slot of [...DATA_SLOTS, "plain", "plain-2"]) for (const s of DATA_SCREENS) expect(ids).toContain(`rt-screen-${slot}-${s}`);
     expect(ids).toContain("rt-screen-other");
     const svg = container.querySelector("svg")!;
     expect(svg.getAttribute("aria-hidden")).toBe("true");

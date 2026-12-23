@@ -9,6 +9,10 @@ Plan 3.15. Bars drawn with plain elements in a 2px navy frame: blue bars, the sh
 
 <Canvas of={Stories.Live} />
 
+If the points carry a share, say what it is: `shareLabel="blocked"` adds a second key to the legend and names the share in the readout, the tooltips and the table. Without it they say "overprint", which means nothing to a reader.
+
+<Canvas of={Stories.NamedShare} />
+
 ## How it updates
 
 The chart does not fetch: pass `points` (newest last). It takes a snapshot once per tick (500ms on desktop, 1s on phones, 5s with reduced motion), so it renders at that rate however fast reports arrive, and each bar is memoized, so a tick renders only the new bar. It shows the last 40 points (24 on phones). The caller renders the Live badge; `deriveChartStatus(points)` gives live, stale (three gaps in a row) or paused.

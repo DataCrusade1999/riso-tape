@@ -61,16 +61,22 @@ export function resolveValue(tree, dotted, seen = []) {
   return m ? resolveValue(tree, m[1], [...seen, dotted]) : cssValue(value);
 }
 
-/** Role sets under `color`: light is :root, the others override it in [data-theme="<name>"]. */
-export const THEMES = ["light", "dark", "bands", "gazette"];
+/** Role sets under `color`: light is :root, the others override it where SCOPES says. */
+export const THEMES = ["light", "dark", "bands", "bands-dark", "gazette", "gazette-dark"];
+
+/** Where a dark form applies. Overprint's is a theme of its own name; the others add a scheme to theirs. */
+export const DARK_SCOPES = {
+  dark: '[data-theme="dark"]',
+  "bands-dark": '[data-theme="bands"]:where([data-scheme="dark"])',
+  "gazette-dark": '[data-theme="gazette"]:where([data-scheme="dark"])',
+};
 
 /** The theme a token path belongs to: a THEMES name for a role, undefined for everything else. */
 export const themeOf = (path) => (path[0] === "color" && THEMES.includes(path[1]) ? path[1] : undefined);
 
 /**
- * CSS variable name for a token path. color.light.*, color.dark.*, color.bands.* and color.gazette.*
- * share one name (the theme segment is dropped) so [data-theme="dark"], [data-theme="bands"] and
- * [data-theme="gazette"] can override what :root sets.
+ * CSS variable name for a token path. The role sets (THEMES) share one name, with the theme segment
+ * dropped, so each theme's block can override what :root sets.
  */
 export function varName(path) {
   const p = themeOf(path) ? [path[0], ...path.slice(2)] : path;

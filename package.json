@@ -1,17 +1,23 @@
 {
   "name": "riso-tape-workspace",
   "private": true,
-  "workspaces": ["packages/*", "apps/*"],
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
     "build": "npm run build --workspace @datacrusade1999/riso-tape",
     "test": "npm run test --workspace @datacrusade1999/riso-tape",
-    "check": "npm run check --workspace @datacrusade1999/riso-tape"
+    "check": "npm run check --workspace @datacrusade1999/riso-tape",
+    "lint": "oxlint --type-aware --deny-warnings"
   },
   "overrides": {
     "glob": "^14.0.8",
     "minimatch": "^11.0.11"
   },
   "devDependencies": {
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "yaml": "^2.9.1"
   }
 }

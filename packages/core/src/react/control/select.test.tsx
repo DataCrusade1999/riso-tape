@@ -37,6 +37,18 @@ describe("Select, desktop", () => {
     expect(trigger.textContent).toContain("Today");
   });
 
+  test("the list takes the theme of the section the field is in", async () => {
+    const user = userEvent.setup();
+    render(
+      <section data-theme="dark">
+        <Select label="Range" options={OPTIONS} />
+      </section>,
+    );
+    await user.click(screen.getByRole("combobox", { name: "Range" }));
+    await screen.findByRole("listbox");
+    expect(document.querySelector(".rt-select__content")?.getAttribute("data-theme")).toBe("dark");
+  });
+
   test("the hidden native select submits the name with the form", () => {
     render(
       <form data-testid="form">

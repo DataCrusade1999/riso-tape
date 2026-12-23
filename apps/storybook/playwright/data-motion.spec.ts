@@ -46,3 +46,22 @@ test("foundations-data-motion--gazette: the data-reduce-motion switch turns it o
   await openStory(page, "foundations-data-motion--gazette", { width: 1280, globals: "motion:reduce" });
   for (const m of await motion(page)) expect(m, m.kind!).toMatchObject({ animation: "none", transition: "0s" });
 });
+
+test("foundations-data-motion--gazette: a chart the reader never scrolled to still prints", async ({ page }) => {
+  await page.emulateMedia({ media: "print" });
+  await openStory(page, "foundations-data-motion--gazette", { width: 1280 });
+  await page.getByTestId("chart").evaluate((e) => e.setAttribute("data-rt-build", "wait"));
+  const looks = await page.locator("[data-rt-motion]").evaluateAll((els) => els.map((e) => getComputedStyle(e)).map((cs) => `${cs.transform} ${cs.opacity} ${cs.clipPath}`));
+  expect([...new Set(looks)]).toEqual(["none 1 none"]);
+});
+
+test("foundations-data-motion--gazette: printing does not play a finished build again", async ({ page }) => {
+  await openStory(page, "foundations-data-motion--gazette", { width: 1280 });
+  const playing = () => page.evaluate(() => document.getAnimations().filter((a) => a instanceof CSSAnimation && a.animationName.startsWith("rt-data")).length);
+  await expect(page.getByTestId("chart")).toHaveAttribute("data-rt-build", "run");
+  await expect.poll(playing).toBe(0);
+  await page.emulateMedia({ media: "print" });
+  expect(await playing()).toBe(0);
+  await page.emulateMedia({ media: "screen" });
+  expect(await playing()).toBe(0);
+});

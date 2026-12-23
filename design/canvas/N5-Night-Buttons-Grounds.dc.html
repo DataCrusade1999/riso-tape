@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark theme: Deploy and Delete on every background (N5)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;display=swap">
+<style>
+body{margin:0}
+:root { --rt-ink-blue: #0078bf; --rt-ink-pink: #ff48b0;  --rt-ink-navy: #1d2340;  --rt-ink-red: #f56a76;  --rt-ink-sky: #91c1db;  --rt-paper-base: #f1f2ee;    --rt-night-ground: #0c2269; --rt-night-raised: #0a337a;                                                                                                                                                                 --rt-color-surface-page: var(--rt-paper-base); --rt-color-surface-raised: var(--rt-paper-base);  --rt-color-text-primary: var(--rt-ink-navy);      --rt-color-border-strong: var(--rt-ink-navy);     --rt-color-fill-primary: var(--rt-ink-navy); --rt-color-fill-on-primary: var(--rt-paper-base);   --rt-color-shadow-primary: var(--rt-ink-blue); --rt-color-shadow-secondary: var(--rt-ink-navy);  --rt-color-focus-ring: var(--rt-ink-navy);      --rt-color-state-danger: var(--rt-ink-red);                                                                                 --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;                                                                                                                                                                                   --rt-space-8: 8px; --rt-space-12: 12px;   --rt-space-24: 24px;             --rt-layout-grid-gap-md: 16px; --rt-layout-grid-gap-lg: 20px; --rt-layout-grid-gap-xl: 24px; --rt-layout-grid-gap-2xl: 28px; --rt-layout-grid-gap-3xl: 32px; --rt-layout-grid-gap-4xl: 32px; --rt-layout-section-gap-desktop: 56px; --rt-layout-section-gap-mobile: 40px; --rt-layout-section-gap-wide: 64px; --rt-layout-section-gap-ultra: 72px;             --rt-target-min-desktop: 44px; --rt-target-min-coarse: 48px;          --rt-border-width-thin: 2px;     --rt-border-style-solid: solid;   --rt-focus-width: 3px;  --rt-focus-offset-button: 4px;  --rt-shadow-rest: 4px 4px 0px 0px var(--rt-color-shadow-primary); --rt-shadow-hover: 6px 6px 0px 0px var(--rt-color-shadow-primary);  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary); --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);        --rt-motion-duration-press: 80ms; --rt-motion-duration-hover: 110ms;                         --rt-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);    --rt-motion-distance-hover-lift: 2px; --rt-motion-distance-press: 4px; --rt-motion-distance-row-enter: 16px;                                         --rt-component-button-padding-x: 24px; --rt-component-button-border-width: 2px; --rt-component-button-radius: 6px; --rt-component-button-font-size: 18px; --rt-component-button-font-weight: 700;                                                                                                                                                     --rt-component-heartbeat-scale-from: 1.35; --rt-component-heartbeat-ring-spread: 12px; --rt-component-heartbeat-ring-color: var(--rt-ink-pink);            }
+:where([data-theme]) { --rt-shadow-rest: 4px 4px 0px 0px var(--rt-color-shadow-primary); --rt-shadow-hover: 6px 6px 0px 0px var(--rt-color-shadow-primary);  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary); --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);       }
+[data-theme="dark"] { --rt-color-surface-page: var(--rt-night-ground); --rt-color-surface-raised: var(--rt-night-raised);  --rt-color-text-primary: var(--rt-paper-base);      --rt-color-border-strong: var(--rt-paper-base);     --rt-color-fill-primary: var(--rt-paper-base); --rt-color-fill-on-primary: var(--rt-ink-navy);   --rt-color-shadow-primary: var(--rt-ink-pink); --rt-color-shadow-secondary: var(--rt-ink-sky);  --rt-color-focus-ring: var(--rt-paper-base);      --rt-color-state-danger: var(--rt-ink-red);       }
+:root, [data-rt-ground="paper"], [data-rt-ground-label] {       }
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root { --_target: var(--rt-target-min-desktop); --_ring: var(--rt-focus-width) solid var(--rt-color-focus-ring); }
+@media (pointer: coarse), (max-width: 600px){:root { --_target: var(--rt-target-min-coarse); }
+}
+:root { --_gap: var(--rt-layout-grid-gap-md); --_section-gap: var(--rt-layout-section-gap-mobile); }
+@media (min-width: 900px){:root { --_section-gap: var(--rt-layout-section-gap-desktop); }
+}
+@media (min-width: 1120px){:root { --_gap: var(--rt-layout-grid-gap-lg); }
+}
+@media (min-width: 1280px){:root { --_gap: var(--rt-layout-grid-gap-xl); }
+}
+@media (min-width: 1440px){:root { --_gap: var(--rt-layout-grid-gap-2xl); --_section-gap: var(--rt-layout-section-gap-wide); }
+}
+@media (min-width: 1680px){:root { --_gap: var(--rt-layout-grid-gap-3xl); --_section-gap: var(--rt-layout-section-gap-ultra); }
+}
+@media (min-width: 1920px){:root { --_gap: var(--rt-layout-grid-gap-4xl); }
+}
+}
+@layer riso-tape.components{}
+@keyframes rt-band-run { 
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(-50%); }
+}
+@layer riso-tape.components{}
+@keyframes rt-data-grow-x { 
+  0% { transform: scaleX(0); }
+}
+@keyframes rt-data-grow-y { 
+  0% { transform: scaleY(0); }
+}
+@keyframes rt-data-fill { 
+  0% { opacity: 0; }
+}
+@keyframes rt-data-draw { 
+  0% { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{.rt-button { --_bg: var(--rt-color-surface-raised); --_fg: var(--rt-color-text-primary); --_border: var(--rt-color-border-strong); --_shadow-rest: var(--rt-shadow-rest-secondary); --_shadow-hover: var(--rt-shadow-hover-secondary); --_loader: var(--rt-ink-blue); box-sizing: border-box; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--rt-space-8); min-block-size: var(--_target); margin: 0px; padding: 0 var(--rt-component-button-padding-x); overflow: hidden; border: var(--rt-component-button-border-width) var(--rt-border-style-solid) var(--_border); border-radius: var(--rt-component-button-radius); background-color: var(--_bg); box-shadow: var(--_shadow-rest); color: var(--_fg); font-family: var(--rt-font-family-text); font-size: var(--rt-component-button-font-size); font-weight: var(--rt-component-button-font-weight); line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard); }
+.rt-button[data-variant="primary"] { --_bg: var(--rt-color-fill-primary); --_fg: var(--rt-color-fill-on-primary); --_border: var(--rt-color-fill-primary); --_shadow-rest: var(--rt-shadow-rest); --_shadow-hover: var(--rt-shadow-hover); --_loader: var(--rt-ink-pink); }
+.rt-button[data-variant="quiet-danger"] { --_loader: var(--rt-ink-navy); }
+.rt-button[data-variant="quiet-danger"]::before { content: ""; box-sizing: border-box; inline-size: var(--rt-space-12); block-size: var(--rt-space-12); flex: 0 0 auto; border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong); background-color: var(--rt-color-state-danger); }
+.rt-button:focus-visible { outline: var(--_ring); outline-offset: var(--rt-focus-offset-button); }
+@media (hover: hover){.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):hover { transform: translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift))); box-shadow: var(--_shadow-hover); }
+}
+.rt-button:not([data-variant="ghost"]):not([aria-disabled="true"]):active { transform: translate(var(--rt-motion-distance-press), var(--rt-motion-distance-press)); box-shadow: none; transition-duration: var(--rt-motion-duration-press); }
+.rt-button__labels { display: inline-grid; }
+.rt-button__label { grid-area: 1 / 1; }
+.rt-button-stack { display: contents; }
+@media (prefers-reduced-motion: reduce){.rt-button { transition: none; }
+}
+}
+@keyframes rt-button-bar { 
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(286%); }
+}
+@keyframes rt-button-step { 
+  0% { opacity: 0.25; }
+  33% { opacity: 1; }
+}
+@keyframes rt-button-reel { 
+  100% { transform: rotate(360deg); }
+}
+@layer riso-tape.components{}
+@keyframes rt-reel-turn { 
+  100% { transform: rotate(360deg); }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@keyframes rt-cta-wiggle { 
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-6deg) scale(1.08); }
+}
+@keyframes rt-cta-nudge { 
+  0%, 100% { transform: none; box-shadow: var(--_shadow-rest); }
+  50% { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2); }
+}
+@keyframes rt-cta-sheen { 
+  0% { transform: translateX(-150%) skewX(-15deg); }
+  100% { transform: translateX(520%) skewX(-15deg); }
+}
+@keyframes rt-cta-sheen-again { 
+  0% { transform: translateX(-150%) skewX(-15deg); }
+  100% { transform: translateX(520%) skewX(-15deg); }
+}
+@keyframes rt-cta-arrow { 
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(5px); }
+}
+@keyframes rt-cta-cycle { 
+  0% { box-shadow: 5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2); }
+  33% { box-shadow: 5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4); }
+  66% { box-shadow: 5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1); }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@keyframes rt-dialog-fade { 
+  0% { opacity: 0; }
+}
+@keyframes rt-dialog-in { 
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.98); }
+}
+@keyframes rt-dialog-out { 
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(0.98); }
+}
+@keyframes rt-dialog-sheet { 
+  0% { transform: translateY(100%); }
+}
+@keyframes rt-dialog-sheet-out { 
+  100% { transform: translateY(100%); }
+}
+@layer riso-tape.components{}
+@keyframes rt-skeleton-drift { 
+  100% { background-position: 6px 0px; }
+}
+@keyframes rt-feedback-fade { 
+  0% { opacity: 0; }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@keyframes rt-beat-a { 
+  0% { transform: scale(var(--rt-component-heartbeat-scale-from)); }
+  100% { transform: scale(1); }
+}
+@keyframes rt-beat-b { 
+  0% { transform: scale(var(--rt-component-heartbeat-scale-from)); }
+  100% { transform: scale(1); }
+}
+@keyframes rt-beat-ring-a { 
+  0% { box-shadow: 0 0 0 0 var(--rt-component-heartbeat-ring-color); opacity: 1; }
+  100% { box-shadow: 0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color); opacity: 0; }
+}
+@keyframes rt-beat-ring-b { 
+  0% { box-shadow: 0 0 0 0 var(--rt-component-heartbeat-ring-color); opacity: 1; }
+  100% { box-shadow: 0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color); opacity: 0; }
+}
+@keyframes rt-beat-fill-a { 
+  0% { background-color: var(--_beat-fill); }
+  100% { background-color: var(--_beat-rest); }
+}
+@keyframes rt-beat-fill-b { 
+  0% { background-color: var(--_beat-fill); }
+  100% { background-color: var(--_beat-rest); }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@keyframes rt-log-row-in { 
+  0% { opacity: 0; transform: translateY(calc(-1 * var(--rt-motion-distance-row-enter))); }
+  100% { opacity: 1; transform: none; }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@keyframes rt-toast-in { 
+  0% { opacity: 0; transform: translateX(var(--rt-space-24)); }
+}
+@keyframes rt-toast-out { 
+  100% { opacity: 0; }
+}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+[data-theme="dark"], [data-theme="dark"] [data-rt-ground-label] {       }
+[data-theme="dark"] {       }
+.nb { padding: 36px 64px 32px; border-bottom: 3px dashed var(--rt-color-border-strong); display: grid; gap: 14px; }
+.nb h1 { margin: 0px; font-size: 56px; font-weight: 800; font-stretch: 75%; line-height: 0.95; }
+.nb p { margin: 0px; max-width: 86ch; font-size: 18px; line-height: 1.5; }
+@media (max-width: 899px){.nb { padding: 24px 16px; }
+.nb h1 { font-size: 36px; }
+}
+:where([data-theme="dark"]) { --rt-shadow-rest: 4px 4px 0px 0px var(--rt-color-shadow-primary); --rt-shadow-hover: 6px 6px 0px 0px var(--rt-color-shadow-primary);  --rt-shadow-rest-secondary: 4px 4px 0px 0px var(--rt-color-shadow-secondary); --rt-shadow-hover-secondary: 6px 6px 0px 0px var(--rt-color-shadow-secondary);       }
+.bgs { display: grid; grid-template-columns: 1fr 1fr; }
+.bg { padding: 32px 32px 44px 64px; display: grid; gap: 18px; }
+.bg > b { font-size: 20px; }
+.bg > div { display: flex; align-items: center; gap: 18px; }
+.bg em { font-style: normal; font-weight: 800; font-size: 18px; width: 22px; }
+</style>
+</helmet>
+<div data-theme="dark" style="--rt-night-ground:#161b31;min-height: 1070px; background: var(--rt-color-surface-page); color: var(--rt-color-text-primary); font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<div class="nb"><h1>Options B and C on every background</h1><p>Deploy and Delete from board N4, in a full row of buttons. B and C first, with A under them to compare. Picked on 22 December 2026: Night stock with C.</p></div><div class="bgs"><div class="bg" data-theme="dark" style="--rt-night-ground:#0c2269;--rt-night-raised:#0a337a;--rt-night-sunk:#142254;background:#0c2269"><b>A. Night stock</b><div><em>B</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#f56a76;--_fg:#1d2340;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f1f2ee;--_shadow-hover:6px 6px 0 0 #f1f2ee;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>C</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#f1f2ee;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="quiet-danger" style="--_bg:var(--rt-color-surface-raised);--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>A</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#00558a;--_fg:#f1f2ee;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #91c1db;--_shadow-hover:6px 6px 0 0 #91c1db;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#9c2138;--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div></div><div class="bg" data-theme="dark" style="--rt-night-ground:#161b31;--rt-night-raised:#212845;--rt-night-sunk:#0f1323;background:#161b31"><b>B. Navy ink</b><div><em>B</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#f56a76;--_fg:#1d2340;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f1f2ee;--_shadow-hover:6px 6px 0 0 #f1f2ee;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>C</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#f1f2ee;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="quiet-danger" style="--_bg:var(--rt-color-surface-raised);--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>A</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#00558a;--_fg:#f1f2ee;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #91c1db;--_shadow-hover:6px 6px 0 0 #91c1db;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#9c2138;--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div></div><div class="bg" data-theme="dark" style="--rt-night-ground:#0f1116;--rt-night-raised:#1a1d25;--rt-night-sunk:#090a0e;background:#0f1116"><b>C. Black card</b><div><em>B</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#f56a76;--_fg:#1d2340;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f1f2ee;--_shadow-hover:6px 6px 0 0 #f1f2ee;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>C</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#f1f2ee;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="quiet-danger" style="--_bg:var(--rt-color-surface-raised);--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>A</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#00558a;--_fg:#f1f2ee;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #91c1db;--_shadow-hover:6px 6px 0 0 #91c1db;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#9c2138;--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div></div><div class="bg" data-theme="dark" style="--rt-night-ground:#1c1b1d;--rt-night-raised:#29272a;--rt-night-sunk:#131214;background:#1c1b1d"><b>D. Charcoal</b><div><em>B</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#f56a76;--_fg:#1d2340;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f1f2ee;--_shadow-hover:6px 6px 0 0 #f1f2ee;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>C</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#f1f2ee;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="quiet-danger" style="--_bg:var(--rt-color-surface-raised);--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>A</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#00558a;--_fg:#f1f2ee;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #91c1db;--_shadow-hover:6px 6px 0 0 #91c1db;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#9c2138;--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div></div><div class="bg" data-theme="dark" style="--rt-night-ground:#062438;--rt-night-raised:#0b334d;--rt-night-sunk:#04192a;background:#062438"><b>E. Deep blue</b><div><em>B</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#f56a76;--_fg:#1d2340;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f1f2ee;--_shadow-hover:6px 6px 0 0 #f1f2ee;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>C</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#f1f2ee;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="quiet-danger" style="--_bg:var(--rt-color-surface-raised);--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>A</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#00558a;--_fg:#f1f2ee;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #91c1db;--_shadow-hover:6px 6px 0 0 #91c1db;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#9c2138;--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div></div><div class="bg" data-theme="dark" style="--rt-night-ground:#25142c;--rt-night-raised:#351e3f;--rt-night-sunk:#1a0d20;background:#25142c"><b>F. Plum</b><div><em>B</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#f56a76;--_fg:#1d2340;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f1f2ee;--_shadow-hover:6px 6px 0 0 #f1f2ee;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>C</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#91c1db;--_fg:#1d2340;--_border:#f1f2ee;--_shadow-rest:4px 4px 0 0 #0078bf;--_shadow-hover:6px 6px 0 0 #0078bf;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="quiet-danger" style="--_bg:var(--rt-color-surface-raised);--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div><div><em>A</em><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="primary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Save</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Export</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#00558a;--_fg:#f1f2ee;--_border:#91c1db;--_shadow-rest:4px 4px 0 0 #91c1db;--_shadow-hover:6px 6px 0 0 #91c1db;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Deploy</span></span></button></span><span class="rt-button-stack"><button class="rt-button" type="button" data-variant="secondary" style="--_bg:#9c2138;--_fg:#f1f2ee;--_border:#f56a76;--_shadow-rest:4px 4px 0 0 #f56a76;--_shadow-hover:6px 6px 0 0 #f56a76;"><span class="rt-button__labels"><span class="rt-button__label" data-active="true">Delete</span></span></button></span></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1070}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

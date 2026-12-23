@@ -9,7 +9,8 @@
    - grow-x, grow-y: a bar grows from its baseline (left, or bottom) over grow, ease-out, delayed
      by --_order times stagger.step for at most stagger.max-items;
    - fill: a unit of a grid appears at --_at (0 to 1) of the way through fill, left to right;
-   - draw: a line draws over draw, ease-out; the path needs pathLength="1".
+   - draw: the lines appear from left to right over draw, ease-out; it goes on the box around them,
+     so a line with a gap, or one stretched to its box, draws like any other.
    A change of data moves flex-grow, sizes, the inline start and transform over tween. */
 @layer riso-tape.components {
   [data-rt-motion] {
@@ -74,6 +75,16 @@
     animation: none;
     transition: none;
   }
+
+  /* On paper nothing scrolls into view, so a waiting chart prints in full. The animation keeps its
+     name: taking it away would play the build again once the page is back on screen. */
+  @media print {
+    [data-rt-build] [data-rt-motion] {
+      animation-duration: 0s;
+      animation-delay: 0s;
+      transition: none;
+    }
+  }
 }
 
 @keyframes rt-data-grow-x {
@@ -96,12 +107,10 @@
 
 @keyframes rt-data-draw {
   from {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    clip-path: inset(-8px 100% -8px -8px);
   }
 
   to {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0;
+    clip-path: inset(-8px);
   }
 }

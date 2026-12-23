@@ -1,6 +1,8 @@
 "use client";
 import { type JSX, type ReactNode, useId } from "react";
 import { Button } from "../button/button";
+import { FilterChip } from "../chip/filter-chip";
+import { Select } from "../control/select";
 import { Skeleton } from "../feedback/skeleton-block";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeaderCell, TableRow } from "./table";
 
@@ -14,12 +16,18 @@ export interface Column<T> {
   /** 14px mono, for ids and hosts. */
   mono?: boolean;
   sortable?: boolean;
+  /** The two orders in the phone's sort control. Default "lowest first" and "highest first" for a numeric column, else "A to Z" and "Z to A". */
+  sortWords?: { ascending: string; descending: string };
   /** low: moves under "More" in the stacked phone record. */
   priority?: "high" | "low";
   /** Text for the label in a stacked record and the sort button; defaults to the header when it is a string. */
   label?: string;
   /** Skeleton width for the loading rows. Default "80%". */
   skeletonWidth?: number | string;
+  /** Neighbours with the same group share a header over theirs. */
+  group?: string;
+  /** Its cell in the totals row, which shows once any column has one. The first column's names the row. */
+  total?: ReactNode;
 }
 
 export interface TableSort {
@@ -43,6 +51,12 @@ export interface DataTableProps<T> {
   state?: "ready" | "loading" | "error" | "empty";
   error?: { message: ReactNode; onRetry: () => void; retryLabel?: string };
   empty?: { title: string; body?: ReactNode; action?: ReactNode };
+  /** Over the table and the records: Download, Cite, a filter. The app does the work. */
+  actions?: ReactNode;
+  /** The header stays in sight: at the top of the page, or of the scroll region when there is one. */
+  stickyHeader?: boolean;
+  /** Height of the scroll region (over 100 rows, or stack={false}); past it the rows scroll. */
+  maxHeight?: number | string;
   /** Stacked records at 600px and below (default true); false keeps the table in a scroll region. */
   stack?: boolean;
   /** The column whose cell is the title of a stacked record. Default: the first column. */
@@ -54,11 +68,28 @@ export interface DataTableProps<T> {
   /** Hidden sort button suffixes. Defaults "sort ascending" and "sort descending". */
   sortAscendingLabel?: string;
   sortDescendingLabel?: string;
+  /**
+   * How stacked records are sorted, as they have no header buttons (board B28). "list" (default): one
+   * picker with every order. "split": the column in a picker, the direction on a button. "chips": a
+   * chip for each column; pressing the chosen one turns the order round.
+   */
+  phoneSort?: "list" | "split" | "chips";
+  /** Label of the phone's sort control. Default "Sort by". */
+  sortByLabel?: string;
+  /** What the phone's sort control says while `sort` is not set. Default "Not sorted". */
+  unsortedLabel?: string;
   className?: string;
 }
 
 const STACK_LIMIT = 100;
 const LOADING_ROWS = 5;
+
+type Direction = TableSort["direction"];
+
+const flip = (d: Direction): Direction => (d === "ascending" ? "descending" : "ascending");
+
+const orderWord = <T,>(c: Column<T>, d: Direction) =>
+  (c.sortWords ?? (c.numeric ? { ascending: "lowest first", descending: "highest first" } : { ascending: "A to Z", descending: "Z to A" }))[d];
 
 const textOf = <T,>(c: Column<T>) => c.label ?? (typeof c.header === "string" ? c.header : c.id);
 
@@ -82,12 +113,18 @@ export function DataTable<T>({
   state = "ready",
   error,
   empty,
+  actions,
+  stickyHeader = false,
+  maxHeight,
   stack = true,
   titleColumnId,
   moreLabel = "More",
   selectedLabel = "Selected",
   sortAscendingLabel = "sort ascending",
   sortDescendingLabel = "sort descending",
+  phoneSort = "list",
+  sortByLabel = "Sort by",
+  unsortedLabel = "Not sorted",
   className,
 }: DataTableProps<T>): JSX.Element {
   const captionId = useId();
@@ -95,6 +132,17 @@ export function DataTable<T>({
   const titleCol = (columns.find((c) => c.id === titleColumnId) ?? columns[0]) as Column<T>;
   const span = columns.length;
   const align = (c: Column<T>) => c.align ?? (c.numeric ? "end" : "start");
+
+  // Runs of neighbours in one group; a column with no group is a run with no name.
+  const groups: { name?: string; span: number }[] = [];
+  for (const c of columns) {
+    const last = groups.at(-1);
+    if (last && last.name === c.group) last.span++;
+    else groups.push({ name: c.group, span: 1 });
+  }
+  const grouped = groups.some((g) => g.name);
+  const start = (i: number) => (i > 0 && columns[i]!.group !== columns[i - 1]!.group ? "" : undefined);
+  const totals = state === "ready" && columns.some((c) => c.total != null);
 
   const stateRow = (content: ReactNode, kind: string) => (
     <TableRow className="rt-table__state-row">
@@ -123,6 +171,64 @@ export function DataTable<T>({
       {empty.action}
     </div>
   ) : null;
+
+  // The records' own sort control. It stays through loading, so focus is not lost when a sort refetches.
+  let sorter: ReactNode = null;
+  const sortable = columns.filter((c) => c.sortable);
+  if (stacked && onSortChange && sortable.length && state !== "empty") {
+    const current = sortable.find((c) => c.id === sort?.columnId);
+    const order = (c: Column<T>, d: Direction) => `${textOf(c)}, ${orderWord(c, d)}`;
+    if (phoneSort === "chips") {
+      sorter = (
+        <div className="rt-chip-group" role="group" aria-label={sortByLabel}>
+          {sortable.map((c) => {
+            const on = c === current && sort;
+            return (
+              <FilterChip key={c.id} pressed={Boolean(on)} onPressedChange={() => onSortChange({ columnId: c.id, direction: on ? flip(on.direction) : "ascending" })}>
+                {on ? order(c, on.direction) : textOf(c)}
+              </FilterChip>
+            );
+          })}
+        </div>
+      );
+    } else if (phoneSort === "split") {
+      const word = current && sort ? orderWord(current, sort.direction) : "";
+      sorter = (
+        <div className="rt-data-table__split">
+          <Select
+            native
+            label={sortByLabel}
+            placeholder={current ? undefined : unsortedLabel}
+            options={sortable.map((c) => ({ value: c.id, label: textOf(c) }))}
+            value={current?.id ?? ""}
+            onValueChange={(columnId) => onSortChange({ columnId, direction: "ascending" })}
+          />
+          {current && sort ? (
+            <button type="button" className="rt-select__trigger rt-data-table__direction" onClick={() => onSortChange({ columnId: current.id, direction: flip(sort.direction) })}>
+              <span className="rt-visually-hidden">{`${word.charAt(0).toUpperCase()}${word.slice(1)}, ${sort.direction === "ascending" ? sortDescendingLabel : sortAscendingLabel}`}</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d={sort.direction === "ascending" ? "M10 17V3M4 9l6-6 6 6" : "M10 3v14M4 11l6 6 6-6"} fill="none" stroke="currentColor" strokeWidth="2.5" />
+              </svg>
+            </button>
+          ) : null}
+        </div>
+      );
+    } else {
+      sorter = (
+        <Select
+          native
+          label={sortByLabel}
+          placeholder={current ? undefined : unsortedLabel}
+          options={sortable.flatMap((c) => (["ascending", "descending"] as const).map((d) => ({ value: `${c.id}:${d}`, label: order(c, d) })))}
+          value={current && sort ? `${current.id}:${sort.direction}` : ""}
+          onValueChange={(v) => {
+            const at = v.lastIndexOf(":");
+            onSortChange({ columnId: v.slice(0, at), direction: v.slice(at + 1) as Direction });
+          }}
+        />
+      );
+    }
+  }
 
   let body: ReactNode;
   if (state === "loading") {
@@ -157,7 +263,7 @@ export function DataTable<T>({
                 {content}
               </th>
             ) : (
-              <TableCell key={c.id} align={align(c)} mono={c.mono}>
+              <TableCell key={c.id} align={align(c)} mono={c.mono} data-group-start={start(i)}>
                 {content}
               </TableCell>
             );
@@ -172,13 +278,27 @@ export function DataTable<T>({
       <TableCaption visuallyHidden={captionHidden} id={captionId}>
         {caption}
       </TableCaption>
+      {grouped ? groups.map((g, i) => <colgroup key={i} span={g.span} />) : null}
       <TableHead>
+        {grouped ? (
+          <tr className="rt-table__groups">
+            {groups.map((g, i) =>
+              g.name ? (
+                <TableHeaderCell key={i} scope="colgroup" colSpan={g.span} data-group-start={i ? "" : undefined}>
+                  {g.name}
+                </TableHeaderCell>
+              ) : (
+                <td key={i} className="rt-table__th" colSpan={g.span} data-group-start={i ? "" : undefined} />
+              ),
+            )}
+          </tr>
+        ) : null}
         <tr>
-          {columns.map((c) => {
+          {columns.map((c, i) => {
             const active = sort?.columnId === c.id ? sort.direction : undefined;
-            const next = active === "ascending" ? "descending" : "ascending";
+            const next: Direction = active ? flip(active) : "ascending";
             return (
-              <TableHeaderCell key={c.id} align={align(c)} aria-sort={c.sortable ? (active ?? "none") : undefined}>
+              <TableHeaderCell key={c.id} align={align(c)} data-group-start={start(i)} aria-sort={c.sortable ? (active ?? "none") : undefined}>
                 {c.sortable && onSortChange ? (
                   <button type="button" className="rt-table__sort" onClick={() => onSortChange({ columnId: c.id, direction: next })}>
                     {c.header}
@@ -196,16 +316,34 @@ export function DataTable<T>({
         </tr>
       </TableHead>
       <TableBody>{body}</TableBody>
+      {totals ? (
+        <tfoot>
+          <tr className="rt-table__totals">
+            {columns.map((c, i) =>
+              i === 0 && c.total != null ? (
+                <th key={c.id} scope="row" className="rt-table__td rt-table__rowhead" data-align={align(c)}>
+                  {c.total}
+                </th>
+              ) : (
+                <TableCell key={c.id} align={align(c)} mono={c.mono} data-group-start={start(i)}>
+                  {c.total}
+                </TableCell>
+              ),
+            )}
+          </tr>
+        </tfoot>
+      ) : null}
     </Table>
   );
 
   return (
-    <div className={className ? `rt-data-table ${className}` : "rt-data-table"} data-stacked={stacked ? "" : undefined} data-variant={variant}>
+    <div className={className ? `rt-data-table ${className}` : "rt-data-table"} data-stacked={stacked ? "" : undefined} data-sticky={stickyHeader ? "" : undefined} data-variant={variant}>
+      {actions ? <div className="rt-data-table__actions">{actions}</div> : null}
       {stacked ? (
         table
       ) : (
         // A wide table scrolls in its own region, focusable so keyboard users can scroll it.
-        <div className="rt-data-table__scroll" role="region" aria-labelledby={captionId} tabIndex={0}>
+        <div className="rt-data-table__scroll" role="region" aria-labelledby={captionId} tabIndex={0} style={maxHeight === undefined ? undefined : { maxBlockSize: maxHeight }}>
           {table}
         </div>
       )}
@@ -215,6 +353,7 @@ export function DataTable<T>({
           <p id={`${captionId}-records`} className={captionHidden ? "rt-visually-hidden" : "rt-table__caption"}>
             {caption}
           </p>
+          {sorter ? <div className="rt-data-table__sorter">{sorter}</div> : null}
           {state === "loading" ? (
             <div aria-busy="true">
               {Array.from({ length: 3 }, (_, i) => (
@@ -261,6 +400,21 @@ export function DataTable<T>({
                   </li>
                 );
               })}
+              {totals ? (
+                <li className="rt-data-table__record" data-total="">
+                  {columns[0]!.total != null ? <p className="rt-data-table__title">{columns[0]!.total}</p> : null}
+                  <dl className="rt-data-table__pairs">
+                    {columns
+                      .filter((c, i) => i > 0 && c.total != null)
+                      .map((c) => (
+                        <div key={c.id}>
+                          <dt>{textOf(c)}</dt>
+                          <dd data-numeric={c.numeric ? "" : undefined}>{c.total}</dd>
+                        </div>
+                      ))}
+                  </dl>
+                </li>
+              ) : null}
             </ul>
           )}
         </div>

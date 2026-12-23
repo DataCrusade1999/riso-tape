@@ -91,7 +91,7 @@ export default function Cassette({ reduced }: CassetteProps) {
   useEffect(() => {
     let dead = false
     let tex: CanvasTexture | null = null
-    drawLabel().then((canvas) => {
+    void drawLabel().then((canvas) => {
       if (dead) return
       tex = new CanvasTexture(canvas)
       tex.colorSpace = SRGBColorSpace

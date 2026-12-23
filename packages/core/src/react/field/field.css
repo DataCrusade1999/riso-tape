@@ -32,7 +32,7 @@
     padding: 0 var(--rt-component-field-padding-x);
     border: var(--rt-component-field-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
     border-radius: var(--rt-component-field-radius);
-    background-color: var(--rt-color-surface-raised);
+    background-color: var(--_well);
     color: var(--rt-color-text-primary);
     font-family: inherit;
     font-size: var(--rt-component-field-font-size);
@@ -55,10 +55,6 @@
   .rt-field__input::placeholder {
     color: var(--rt-component-field-placeholder);
     opacity: 1;
-  }
-
-  :where([data-theme="gazette"]) .rt-field__input::placeholder {
-    color: var(--rt-color-text-disabled);
   }
 
   .rt-field__input:focus-visible {
@@ -94,7 +90,7 @@
     inset-inline-end: var(--rt-component-field-padding-x);
     inline-size: var(--rt-space-16);
     block-size: var(--rt-space-16);
-    background-image: radial-gradient(var(--rt-ink-blue) 1px, transparent 1.5px);
+    background-image: radial-gradient(var(--_dots) 1px, transparent 1.5px);
     background-size: var(--rt-dither-pitch-micro) var(--rt-dither-pitch-micro);
   }
 
@@ -117,7 +113,9 @@
     gap: var(--rt-space-8);
     margin: 0;
     padding: var(--rt-space-8) var(--rt-space-12);
-    border-inline-start: var(--rt-component-field-error-bar-width) var(--rt-border-style-solid) var(--rt-component-field-error-bar-color);
+    /* On a dark panel the sunk block would melt in, so a dark form frames it (base.css). */
+    border: var(--_error-frame, 0 none);
+    border-inline-start: var(--rt-component-field-error-bar-width) var(--rt-border-style-solid) var(--_error-bar, var(--rt-component-field-error-bar-color));
     background-color: var(--rt-component-field-error-bg);
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);

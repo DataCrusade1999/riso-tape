@@ -16,3 +16,12 @@ test("components-toolcard-and-tracklist--list: names stay on one line at 390px",
   for (const h of heights) expect(h).toBeLessThan(1.5);
   await expectNoAxeViolations(page, "components-toolcard-and-tracklist--list");
 });
+
+test("components-toolcard-and-tracklist--long-names: a long name wraps inside its row", async ({ page }) => {
+  for (const width of [390, 900]) {
+    await openStory(page, "components-toolcard-and-tracklist--long-names", { width });
+    const over = await page.locator(".rt-tracklist__name").evaluateAll((names) => names.map((n) => n.scrollWidth - n.clientWidth));
+    expect(Math.max(...over)).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});

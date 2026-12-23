@@ -8,7 +8,7 @@ A token's path in `tokens.json` gives every output name. Path segments are lower
 
 | Output | Rule | `ink.blue` | `color.light.text.primary` |
 |---|---|---|---|
-| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. `color.light.*`, `color.dark.*`, `color.bands.*` and `color.gazette.*` drop the theme segment and share one name: light sets it in `:root`, dark, bands and gazette override it in `[data-theme="dark"]`, `[data-theme="bands"]` and `[data-theme="gazette"]` | `--rt-ink-blue` | `--rt-color-text-primary` |
+| CSS variable (`dist/css/tokens.css`) | `--rt-` plus the path joined with `-`. The role sets under `color` (`light`, `dark`, `bands`, `bands-dark`, `gazette`, `gazette-dark`) drop that segment and share one name: light sets it in `:root` (and again in `[data-theme="light"]`, for a light section on a dark page), dark, bands and gazette override it in `[data-theme="dark"]`, `[data-theme="bands"]` and `[data-theme="gazette"]`, and the last two's dark forms with `[data-scheme="dark"]` beside it | `--rt-ink-blue` | `--rt-color-text-primary` |
 | Tailwind v4 (`dist/css/theme.css`) | Only these groups are mapped, always as `var(--rt-*)`: `ink`, `paper`, `night`, `overprint`, `band`, `gazette` and the light roles as `--color-*`; `font.family` as `--font-*`; `typography.desktop` as `--text-*`; `radius`, `shadow`, `motion.easing` as `--radius-*`, `--shadow-*`, `--ease-*`; `breakpoint` as literal `--breakpoint-*`. No `--spacing-*`: Tailwind keeps its 4px base | `bg-ink-blue` | `text-text-primary` |
 | JS (`dist/tokens.js`) | The same path, nested, with resolved values | `tokens.ink.blue` | `tokens.color.light.text.primary` |
 
@@ -31,6 +31,66 @@ Rules:
 - Components use semantic roles. Raw `--rt-ink-*` is allowed only for decoration (dots, bars, dither, overprint), never for text, surfaces or borders that carry meaning (`docs/plans/react-components.md` 1.3).
 - A component token aliases a semantic or primitive token wherever the value already exists; a new literal there needs a reason in the PR.
 - Primitives never alias semantic tokens. Semantic tokens never alias component tokens.
+
+## A theme on one section
+
+`data-theme` works on any element, a component included (`<Panel data-theme="gazette">`), and the nearest one wins: colours at any depth, a theme's own shapes (corners, stacked shadows, marks) up to three themes deep. The section starts its theme afresh: every colour role, and every token that follows one (the shadows, the badges), is declared again there. So a value you set on `:root` for such a token, for example `--rt-shadow-panel`, reaches the page but not the section. Set it on the section too; any selector of yours wins there. The section also needs its own background and text colour, for example `background: var(--rt-color-surface-page); color: var(--rt-color-text-primary)`. A select list and a tooltip (a chart's too) open at the end of `<body>`, but take the theme of the section they were opened from. Dialogs and the command bar cover the whole page, so they keep the page's theme; `DialogContent` takes a `data-theme` of its own if one should differ. Toasts belong to the page too.
+
+## The dark theme
+
+Every theme has a dark form. It covers native controls and scrollbars too, and never turns on by itself.
+
+| Theme | Light | Dark |
+|---|---|---|
+| Overprint (`DESIGN.md` 2.2) | nothing, or `data-theme="light"` | `data-theme="dark"` |
+| Bands (13.6) | `data-theme="bands"` | `data-theme="bands" data-scheme="dark"` |
+| Gazette (14.10) | `data-theme="gazette"` | `data-theme="gazette" data-scheme="dark"` |
+
+Both attributes go on the same element. A section inside a dark page goes light again with the light column's attributes; `data-scheme` is not inherited by an inner `data-theme`. The page grounds `data-rt-ground="aurora"` and `"gazette"` have night forms and turn by themselves.
+
+### Other dark backgrounds and button looks
+
+Each dark form has a default background and a few others. Ask for one with `data-rt-night` on the element that has the dark theme:
+
+```html
+<html data-theme="bands" data-scheme="dark" data-rt-night="berry">
+```
+
+| Theme | `data-rt-night` | Buttons |
+|---|---|---|
+| Overprint (`DESIGN.md` 2.2) | `navy-ink`, `black-card`, `charcoal`, `deep-blue`, `plum` | `data-rt-night-deep="deep"` or `"sky"`, `data-rt-night-danger="red"` or `"coral"` |
+| Bands (13.6) | `ultraviolet`, `berry`, `violet-blue` (without `data-rt-ground="aurora"`) | `data-rt-night-ghost="dots"` or `"fill"` |
+| Gazette (14.10) | `mulberry`, `deep-teal`, `carbon` | |
+
+Every pair of colours on them is in the contrast gate. A dark section of the same theme further down keeps the page's background; the button attributes are not inherited by an inner `data-theme`. Storybook shows them all under Tokens, Night options.
+
+### Following the device
+
+To follow the device, put this in `<head>`, before the styles, so the page does not flash. For Overprint:
+
+```html
+<script>
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const follow = () => document.documentElement.setAttribute("data-theme", dark.matches ? "dark" : "light");
+  follow();
+  dark.addEventListener("change", follow);
+</script>
+```
+
+For Bands or Gazette, `data-theme` stays in your HTML and the script sets the scheme:
+
+```html
+<script>
+  const dark = matchMedia("(prefers-color-scheme: dark)");
+  const follow = () => document.documentElement.setAttribute("data-scheme", dark.matches ? "dark" : "light");
+  follow();
+  dark.addEventListener("change", follow);
+</script>
+```
+
+**Data in dark Gazette** keeps a light sheet, because the darkest data inks vanish on a dark one: `<Panel data-theme="gazette">` around the chart, map or table is all it takes.
+
+In React, add `suppressHydrationWarning` to `<html>`, since the script sets an attribute the server did not send. A section with a light ground (`data-rt-ground="sky"`, `"tangerine"` and the like) on a dark page takes its light theme as well (`data-theme="light"`, `"bands"` or `"gazette"`), so what sits on it reads.
 
 ## Adding a token
 

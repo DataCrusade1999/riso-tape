@@ -71,17 +71,24 @@ function Flow() {
       });
     }, 1500);
   };
+  const saveTwo = () => {
+    toast.show({ kind: "done", title: "Loop saved." });
+    setTimeout(() => toast.show({ kind: "done", title: "Tape named." }), 100);
+  };
   return (
-    <div style={{ display: "flex", gap: 16, margin: 24 }}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: 24 }}>
       <Button onClick={() => save(false)}>Save</Button>
       <Button variant="secondary" onClick={() => save(true)}>
         Save, and fail
+      </Button>
+      <Button variant="secondary" onClick={saveTwo}>
+        Save two
       </Button>
     </div>
   );
 }
 
-/** Working turns into Done, or into the error, in place under one id; Retry runs the flow again. */
+/** Working turns into Done, or into the error, in place under one id; Retry runs the flow again. Save two raises two toasts 100ms apart. */
 export const Flowing = meta.story({
   render: () => (
     <ToastProvider>

@@ -6,6 +6,7 @@ dist/
 _site/
 storybook-static/
 test-results/
+apps/site/public/sandbox/
 playwright-report/
 
 .vercel

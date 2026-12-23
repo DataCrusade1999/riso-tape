@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Title component (B26)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Grenze+Gotisch:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+:root {
+  --rt-ink-blue: #0078bf;
+  --rt-ink-pink: #ff48b0;
+  
+  --rt-ink-navy: #1d2340;
+  --rt-ink-deep: #00558a;
+  --rt-ink-red: #f56a76;
+  
+  --rt-ink-sky: #91c1db;
+  --rt-ink-sky-mid: #78b5d6;
+  --rt-paper-base: #f1f2ee;
+  --rt-paper-sunk: #e6e8e2;
+  
+  
+  --rt-night-ground: #0c2269;
+  --rt-night-raised: #0a337a;
+  --rt-night-sunk: #142254;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-band-gold: #eac435;
+  --rt-band-coral: #fb4d3d;
+  --rt-band-magenta: #ca1551;
+  --rt-band-nile: #345995;
+  
+  --rt-band-ultraviolet: #5b21b6;
+  --rt-band-bubblegum: #ff7ac6;
+  --rt-band-peach: #ffb38a;
+  --rt-band-tangerine: #ff9a3c;
+  --rt-band-lilac: #a78bfa;
+  --rt-band-lilac-pale: #d9ccff;
+  --rt-band-blush: #ffd1ec;
+  
+  
+  
+  
+  
+  --rt-band-night-ground: #2a0d61;
+  --rt-band-night-raised: #3d1785;
+  --rt-band-night-sunk: #1c0943;
+  
+  --rt-band-night-glow-magenta: #701354;
+  --rt-band-night-glow-violet: #4c1b9c;
+  --rt-band-night-glow-nile: #1f3b7c;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-gazette-lilac: #e6ddf8;
+  --rt-gazette-raised: #f7f5ef;
+  --rt-gazette-sunk: #e3dfd5;
+  --rt-gazette-carbon: #1f1d1a;
+  --rt-gazette-graphite: #4a463f;
+  
+  --rt-gazette-press-blue: #1e4e8c;
+  
+  
+  --rt-gazette-night-ground: #30234f;
+  --rt-gazette-night-raised: #40316a;
+  --rt-gazette-night-sunk: #231939;
+  --rt-gazette-night-dim: #aaa2b8;
+  --rt-gazette-night-blue: #a9cdf8;
+  --rt-gazette-night-live: #6ea3e8;
+  --rt-gazette-night-edge: #4f86d0;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-paper-surface: var(--rt-paper-base);
+  --rt-ground-paper-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-paper-shadow: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-aurora-surface: var(--rt-band-lilac-pale);
+  --rt-ground-aurora-text: var(--rt-ink-navy);
+  
+  
+  --rt-ground-aurora-shadow: var(--rt-ink-navy);
+  --rt-ground-aurora-night-surface: var(--rt-band-night-ground);
+  --rt-ground-aurora-night-text: var(--rt-paper-base);
+  --rt-ground-aurora-night-link: var(--rt-band-gold);
+  --rt-ground-aurora-night-border: var(--rt-paper-base);
+  --rt-ground-aurora-night-shadow: var(--rt-band-bubblegum);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-ground-gazette-surface: var(--rt-gazette-lilac);
+  --rt-ground-gazette-text: var(--rt-gazette-carbon);
+  
+  
+  --rt-ground-gazette-shadow: var(--rt-gazette-carbon);
+  --rt-ground-gazette-night-surface: var(--rt-gazette-night-ground);
+  --rt-ground-gazette-night-text: var(--rt-gazette-raised);
+  --rt-ground-gazette-night-link: var(--rt-gazette-night-blue);
+  --rt-ground-gazette-night-border: var(--rt-gazette-raised);
+  --rt-ground-gazette-night-shadow: var(--rt-gazette-night-dim);
+  
+  
+  
+  
+  
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-ink-deep);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  --rt-color-border-row: var(--rt-ink-blue);
+  
+  
+  --rt-color-fill-secondary: var(--rt-ink-deep);
+  --rt-color-fill-on-secondary: var(--rt-paper-base);
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-font-family-text: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+  
+  
+  --rt-font-family-grenze-gotisch: "Grenze Gotisch", "Bricolage Grotesque", sans-serif;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-space-24: 24px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-layout-grid-gap-md: 16px;
+  --rt-layout-grid-gap-lg: 20px;
+  --rt-layout-grid-gap-xl: 24px;
+  --rt-layout-grid-gap-2xl: 28px;
+  --rt-layout-grid-gap-3xl: 32px;
+  --rt-layout-grid-gap-4xl: 32px;
+  --rt-layout-section-gap-desktop: 56px;
+  --rt-layout-section-gap-mobile: 40px;
+  --rt-layout-section-gap-wide: 64px;
+  --rt-layout-section-gap-ultra: 72px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-target-min-desktop: 44px;
+  --rt-target-min-coarse: 48px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-border-width-thin: 2px;
+  
+  
+  
+  
+  --rt-border-style-solid: solid;
+  
+  --rt-border-style-dotted: dotted;
+  --rt-focus-width: 3px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-motion-distance-row-enter: 16px;
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  --rt-component-heartbeat-scale-from: 1.35;
+  --rt-component-heartbeat-ring-spread: 12px;
+  --rt-component-heartbeat-ring-color: var(--rt-ink-pink);
+  
+  
+  
+  --rt-component-skeleton-dot-color: var(--rt-ink-blue);
+  
+  
+  
+  
+  
+  
+  
+}
+
+:where([data-theme]) {
+  
+  
+  
+  
+  
+  
+  --rt-shadow-stacked: 6px 6px 0px 0px var(--rt-color-shadow-primary), 12px 12px 0px 0px var(--rt-color-shadow-secondary);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-ink-deep);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  --rt-color-border-row: var(--rt-ink-blue);
+  
+  
+  --rt-color-fill-secondary: var(--rt-ink-deep);
+  --rt-color-fill-on-secondary: var(--rt-paper-base);
+  --rt-color-shadow-primary: var(--rt-ink-blue);
+  --rt-color-shadow-secondary: var(--rt-ink-navy);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --rt-color-surface-page: var(--rt-night-ground);
+  --rt-color-surface-raised: var(--rt-night-raised);
+  --rt-color-surface-sunk: var(--rt-night-sunk);
+  --rt-color-text-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-link-default: var(--rt-ink-sky);
+  
+  
+  --rt-color-border-strong: var(--rt-paper-base);
+  
+  
+  
+  --rt-color-border-row: var(--rt-ink-sky-mid);
+  
+  
+  --rt-color-fill-secondary: var(--rt-ink-sky);
+  --rt-color-fill-on-secondary: var(--rt-ink-navy);
+  --rt-color-shadow-primary: var(--rt-ink-pink);
+  --rt-color-shadow-secondary: var(--rt-ink-sky);
+  
+  --rt-color-focus-ring: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-night-ground);
+  
+}
+
+[data-theme="bands"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-paper-base);
+  --rt-color-surface-raised: var(--rt-paper-base);
+  --rt-color-surface-sunk: var(--rt-paper-sunk);
+  --rt-color-text-primary: var(--rt-ink-navy);
+  
+  
+  --rt-color-link-default: var(--rt-band-nile);
+  
+  
+  --rt-color-border-strong: var(--rt-ink-navy);
+  
+  
+  
+  --rt-color-border-row: var(--rt-band-nile);
+  
+  
+  --rt-color-fill-secondary: var(--rt-band-nile);
+  --rt-color-fill-on-secondary: var(--rt-paper-base);
+  --rt-color-shadow-primary: var(--rt-band-bubblegum);
+  --rt-color-shadow-secondary: var(--rt-band-ultraviolet);
+  
+  --rt-color-focus-ring: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-band-coral);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-ink-navy);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+[data-theme="bands"]:where([data-scheme="dark"]) {
+  color-scheme: dark;
+  --rt-color-surface-page: var(--rt-band-night-ground);
+  --rt-color-surface-raised: var(--rt-band-night-raised);
+  --rt-color-surface-sunk: var(--rt-band-night-sunk);
+  --rt-color-text-primary: var(--rt-paper-base);
+  
+  
+  --rt-color-link-default: var(--rt-band-gold);
+  
+  
+  --rt-color-border-strong: var(--rt-paper-base);
+  
+  
+  
+  --rt-color-border-row: var(--rt-band-lilac);
+  
+  
+  --rt-color-fill-secondary: var(--rt-band-lilac);
+  --rt-color-fill-on-secondary: var(--rt-ink-navy);
+  --rt-color-shadow-primary: var(--rt-band-bubblegum);
+  --rt-color-shadow-secondary: var(--rt-band-lilac);
+  
+  --rt-color-focus-ring: var(--rt-paper-base);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-band-coral);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-ink-navy);
+  
+}
+
+[data-theme="gazette"] {
+  color-scheme: light;
+  --rt-color-surface-page: var(--rt-ground-gazette-surface);
+  --rt-color-surface-raised: var(--rt-gazette-raised);
+  --rt-color-surface-sunk: var(--rt-gazette-sunk);
+  --rt-color-text-primary: var(--rt-gazette-carbon);
+  
+  
+  --rt-color-link-default: var(--rt-gazette-press-blue);
+  
+  
+  --rt-color-border-strong: var(--rt-gazette-carbon);
+  
+  
+  
+  --rt-color-border-row: var(--rt-gazette-graphite);
+  
+  
+  --rt-color-fill-secondary: var(--rt-gazette-graphite);
+  --rt-color-fill-on-secondary: var(--rt-gazette-raised);
+  --rt-color-shadow-primary: var(--rt-gazette-press-blue);
+  --rt-color-shadow-secondary: var(--rt-gazette-carbon);
+  
+  --rt-color-focus-ring: var(--rt-gazette-press-blue);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-gazette-raised);
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+}
+[data-theme="gazette"]:where([data-scheme="dark"]) {
+  color-scheme: dark;
+  --rt-color-surface-page: var(--rt-ground-gazette-night-surface);
+  --rt-color-surface-raised: var(--rt-gazette-night-raised);
+  --rt-color-surface-sunk: var(--rt-gazette-night-sunk);
+  --rt-color-text-primary: var(--rt-gazette-raised);
+  
+  
+  --rt-color-link-default: var(--rt-gazette-night-blue);
+  
+  
+  --rt-color-border-strong: var(--rt-gazette-raised);
+  
+  
+  
+  --rt-color-border-row: var(--rt-gazette-night-dim);
+  
+  
+  --rt-color-fill-secondary: var(--rt-gazette-night-blue);
+  --rt-color-fill-on-secondary: var(--rt-gazette-carbon);
+  --rt-color-shadow-primary: var(--rt-gazette-night-live);
+  --rt-color-shadow-secondary: var(--rt-gazette-night-dim);
+  
+  --rt-color-focus-ring: var(--rt-gazette-night-blue);
+  
+  
+  
+  
+  
+  --rt-color-state-danger: var(--rt-ink-red);
+  
+  
+  
+  
+  --rt-color-state-on-ok: var(--rt-gazette-carbon);
+  
+}
+[data-theme] {
+  --_night-aurora-surface: initial;
+  --_night-aurora-text: initial;
+  --_night-aurora-link: initial;
+  --_night-aurora-border: initial;
+  --_night-aurora-shadow: initial;
+  --_night-aurora-blend: initial;
+  --_night-aurora-image: initial;
+  --_night-gazette-surface: initial;
+  --_night-gazette-text: initial;
+  --_night-gazette-link: initial;
+  --_night-gazette-border: initial;
+  --_night-gazette-shadow: initial;
+  --_night-gazette-blend: initial;
+}
+
+:root,
+[data-theme="light"],
+[data-theme="bands"],
+[data-rt-ground="paper"],
+[data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-ground-paper-surface);
+  --rt-ground-text: var(--rt-ground-paper-text);
+  
+  
+  --rt-ground-shadow: var(--rt-ground-paper-shadow);
+  
+}
+
+[data-rt-ground],
+[data-rt-ground-label] {
+  background-color: var(--rt-ground-surface);
+  color: var(--rt-ground-text);
+}
+[data-theme="gazette"],
+[data-theme="gazette"] [data-rt-ground-label] {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+[data-theme="dark"],
+[data-theme="dark"] [data-rt-ground-label]:not(:where([data-theme="dark"] [data-theme]:not([data-theme="dark"]) *)) {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+
+[data-theme="bands"]:where([data-scheme="dark"]),
+[data-theme="bands"]:where([data-scheme="dark"]) [data-rt-ground-label]:not(:where([data-theme="bands"]:where([data-scheme="dark"]) [data-theme]:not([data-theme="bands"]:where([data-scheme="dark"])) *)) {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+
+[data-theme="bands"]:where([data-scheme="dark"]) {
+  --_night-aurora-surface: var(--rt-ground-aurora-night-surface);
+  --_night-aurora-text: var(--rt-ground-aurora-night-text);
+  --_night-aurora-link: var(--rt-ground-aurora-night-link);
+  --_night-aurora-border: var(--rt-ground-aurora-night-border);
+  --_night-aurora-shadow: var(--rt-ground-aurora-night-shadow);
+  --_night-aurora-blend: screen;
+  --_night-aurora-image: radial-gradient(55% 45% at 8% 4%, var(--rt-band-night-glow-magenta) 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, var(--rt-band-night-glow-nile) 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, var(--rt-band-night-glow-magenta) 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, var(--rt-band-night-glow-violet) 0, transparent 70%);
+}
+
+[data-theme="gazette"]:where([data-scheme="dark"]),
+[data-theme="gazette"]:where([data-scheme="dark"]) [data-rt-ground-label]:not(:where([data-theme="gazette"]:where([data-scheme="dark"]) [data-theme]:not([data-theme="gazette"]:where([data-scheme="dark"])) *)) {
+  --rt-ground-surface: var(--rt-color-surface-raised);
+  --rt-ground-text: var(--rt-color-text-primary);
+  
+  
+  --rt-ground-shadow: var(--rt-color-shadow-secondary);
+  
+}
+
+[data-theme="gazette"]:where([data-scheme="dark"]) {
+  --_night-gazette-surface: var(--rt-ground-gazette-night-surface);
+  --_night-gazette-text: var(--rt-ground-gazette-night-text);
+  --_night-gazette-link: var(--rt-ground-gazette-night-link);
+  --_night-gazette-border: var(--rt-ground-gazette-night-border);
+  --_night-gazette-shadow: var(--rt-ground-gazette-night-shadow);
+  --_night-gazette-blend: screen;
+}
+[data-rt-ground="aurora"] {
+  --rt-ground-surface: var(--_night-aurora-surface, var(--rt-ground-aurora-surface));
+  --rt-ground-text: var(--_night-aurora-text, var(--rt-ground-aurora-text));
+  
+  
+  --rt-ground-shadow: var(--_night-aurora-shadow, var(--rt-ground-aurora-shadow));
+  
+  background-image: var(--_night-aurora-image, radial-gradient(55% 45% at 8% 4%, var(--rt-band-bubblegum) 0, transparent 70%), radial-gradient(45% 45% at 96% 14%, var(--rt-band-peach) 0, transparent 70%), radial-gradient(60% 55% at 82% 92%, var(--rt-band-lilac) 0, transparent 70%), radial-gradient(45% 45% at 2% 80%, var(--rt-band-tangerine) 0, transparent 70%), radial-gradient(40% 35% at 50% 50%, var(--rt-band-blush) 0, transparent 70%));
+}
+[data-rt-ground="gazette"] {
+  --rt-ground-surface: var(--_night-gazette-surface, var(--rt-ground-gazette-surface));
+  --rt-ground-text: var(--_night-gazette-text, var(--rt-ground-gazette-text));
+  
+  
+  --rt-ground-shadow: var(--_night-gazette-shadow, var(--rt-ground-gazette-shadow));
+  
+}
+@layer riso-tape.reset, riso-tape.base, riso-tape.components;
+@layer riso-tape.base{:root{--_target:var(--rt-target-min-desktop)}:root,[data-theme]{--_ring:var(--rt-focus-width) solid var(--rt-color-focus-ring);--_blend:multiply;--_bar-blend:multiply;--_dots:var(--rt-ink-blue);--_skeleton-dots:var(--rt-component-skeleton-dot-color);--_rule:var(--rt-ink-blue);--_gap-edge:var(--rt-ink-deep);--_hard-shadow:var(--rt-color-border-strong);--_on-shadow:var(--rt-paper-base);--_well:var(--rt-color-surface-raised);--_sheet:var(--rt-color-surface-page);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 60%, transparent);--_data-1:initial;--_data-2:initial;--_mark-ink:initial;--_row-bar:initial;--_inked-fill:initial;--_inked-word:initial;--_loader-ink:initial;--_primary-shadow:initial;--_deep-fill:initial;--_deep-word:initial;--_deep-edge:initial;--_deep-shadow:initial;--_overlay-shadow:initial;--_panel-cast:initial;--_card-cast:initial;--_ghost-fill:initial;--_ghost-edge:initial;--_ghost-style:initial;--_ghost-hover-style:initial;--_danger-fill:initial;--_danger-word:initial;--_danger-edge:initial;--_danger-shadow:initial;--_danger-mark:initial;--_danger-mark-edge:initial;--_danger-mark-off:initial;--_danger-shape:initial;--_panel-surface:initial;--_panel-text:initial;--_panel-link:initial;--_panel-border:initial;--_panel-shadow:initial;--_error-frame:initial;--_error-bar:initial;--_live-dot-edge:initial;--_cassette-shell:initial;--_cassette-edge:initial;--_cassette-alt-shell:initial;--_cassette-alt-edge:initial;--_cassette-alt-tape:initial;--_cassette-alt-blend:initial}.rt-panel > *,[data-rt-ground],[data-rt-ground-label]{--_panel-cast:initial;--_card-cast:initial}[data-rt-ground]:not([data-rt-ground="paper"]){--_panel-cast:5px 5px 0 0 var(--rt-ground-shadow)}[data-theme="bands"]{--_overlay-shadow:var(--rt-shadow-stacked)}[data-theme="gazette"]{--_scrim:color-mix(in srgb, var(--rt-gazette-carbon) 60%, transparent)}[data-theme="dark"],[data-theme="gazette"],[data-theme="bands"][data-scheme="dark"]{--_panel-surface:var(--rt-color-surface-raised);--_panel-text:var(--rt-color-text-primary);--_panel-link:var(--rt-color-link-default);--_panel-border:var(--rt-color-border-strong);--_panel-shadow:var(--rt-color-shadow-secondary)}[data-theme="dark"],[data-theme="bands"][data-scheme="dark"],[data-theme="gazette"][data-scheme="dark"]{--_rule:var(--rt-color-border-row);--_gap-edge:var(--rt-color-border-row);--_hard-shadow:var(--rt-color-shadow-secondary);--_well:var(--rt-color-surface-sunk);--_bar-blend:normal;--_loader-ink:currentColor;--_deep-edge:var(--rt-color-border-strong);--_danger-fill:var(--rt-color-surface-raised);--_danger-word:var(--rt-color-text-primary);--_danger-edge:var(--rt-color-state-danger);--_danger-mark:"";--_error-frame:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);--_live-dot-edge:var(--rt-color-state-on-ok)}[data-theme="dark"]{--_blend:screen;--_dots:var(--rt-ink-sky);--_skeleton-dots:var(--rt-ink-sky);--_on-shadow:var(--rt-ink-navy);--_scrim:color-mix(in srgb, var(--rt-ink-navy) 80%, transparent);--_deep-shadow:var(--rt-ink-blue);--_danger-mark-edge:var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);--_danger-mark-off:transparent;--_cassette-alt-shell:var(--rt-night-raised);--_cassette-alt-edge:var(--rt-paper-base);--_cassette-alt-tape:var(--rt-ink-pink);--_cassette-alt-blend:normal}[data-theme="bands"][data-scheme="dark"]{--_blend:normal;--_dots:var(--rt-band-lilac);--_skeleton-dots:var(--rt-band-lilac);--_on-shadow:var(--rt-ink-navy);--_scrim:color-mix(in srgb, var(--rt-band-night-sunk) 80%, transparent);--_data-1:var(--rt-band-lilac);--_data-2:var(--rt-band-gold);--_mark-ink:var(--rt-band-bubblegum);--_row-bar:var(--rt-band-magenta);--_inked-fill:var(--rt-color-fill-secondary);--_inked-word:var(--rt-color-fill-on-secondary);--_primary-shadow:var(--rt-band-gold);--_deep-shadow:var(--rt-band-bubblegum);--_overlay-shadow:8px 8px 0 0 var(--rt-band-lilac);--_danger-shape:polygon(50% 0, 100% 100%, 0 100%);--_error-bar:var(--rt-color-state-danger);--_cassette-edge:var(--rt-paper-base);--_ghost-fill:var(--rt-band-ultraviolet);--_ghost-edge:var(--rt-band-lilac);--_ghost-style:var(--rt-border-style-dotted);--_ghost-hover-style:var(--rt-border-style-solid)}[data-theme="gazette"][data-scheme="dark"]{--_blend:normal;--_dots:var(--rt-gazette-night-dim);--_skeleton-dots:var(--rt-gazette-night-dim);--_on-shadow:var(--rt-gazette-carbon);--_scrim:color-mix(in srgb, var(--rt-gazette-carbon) 80%, transparent);--_data-2:var(--rt-gazette-raised);--_deep-shadow:var(--rt-gazette-night-edge);--_cassette-shell:var(--rt-gazette-night-raised);--_cassette-edge:var(--rt-gazette-raised)}@media (pointer: coarse), (max-width: 600px){:root{--_target:var(--rt-target-min-coarse)}}:root{--_gap:var(--rt-layout-grid-gap-md);--_section-gap:var(--rt-layout-section-gap-mobile)}@media (min-width: 900px){:root{--_section-gap:var(--rt-layout-section-gap-desktop)}}@media (min-width: 1120px){:root{--_gap:var(--rt-layout-grid-gap-lg)}}@media (min-width: 1280px){:root{--_gap:var(--rt-layout-grid-gap-xl)}}@media (min-width: 1440px){:root{--_gap:var(--rt-layout-grid-gap-2xl);--_section-gap:var(--rt-layout-section-gap-wide)}}@media (min-width: 1680px){:root{--_gap:var(--rt-layout-grid-gap-3xl);--_section-gap:var(--rt-layout-section-gap-ultra)}}@media (min-width: 1920px){:root{--_gap:var(--rt-layout-grid-gap-4xl)}}}
+@layer riso-tape.components{}@keyframes rt-band-run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@layer riso-tape.components{}@keyframes rt-data-grow-x{from{transform:scaleX(0)}}@keyframes rt-data-grow-y{from{transform:scaleY(0)}}@keyframes rt-data-fill{from{opacity:0}}@keyframes rt-data-draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-button-bar{from{transform:translateX(-100%)}to{transform:translateX(286%)}}@keyframes rt-button-step{0%{opacity:0.25}33%{opacity:1}}@keyframes rt-button-reel{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}@keyframes rt-reel-turn{to{transform:rotate(360deg)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-cta-wiggle{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-6deg) scale(1.08)}}@keyframes rt-cta-nudge{0%,100%{transform:none;box-shadow:var(--_shadow-rest)}50%{transform:translate(-3px, -3px);box-shadow:7px 7px 0 var(--_s1), 14px 14px 0 var(--_s2)}}@keyframes rt-cta-sheen{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-sheen-again{from{transform:translateX(-150%) skewX(-15deg)}to{transform:translateX(520%) skewX(-15deg)}}@keyframes rt-cta-arrow{from{transform:translateX(0)}to{transform:translateX(5px)}}@keyframes rt-cta-cycle{0%{box-shadow:5px 5px 0 var(--_s1), 10px 10px 0 var(--_s2)}33%{box-shadow:5px 5px 0 var(--_s3), 10px 10px 0 var(--_s4)}66%{box-shadow:5px 5px 0 var(--_s2), 10px 10px 0 var(--_s1)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-dialog-fade{from{opacity:0}}@keyframes rt-dialog-in{from{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-out{to{opacity:0;transform:translate(-50%, -50%) scale(0.98)}}@keyframes rt-dialog-sheet{from{transform:translateY(100%)}}@keyframes rt-dialog-sheet-out{to{transform:translateY(100%)}}
+@layer riso-tape.components{}@keyframes rt-skeleton-drift{to{background-position:6px 0}}@keyframes rt-feedback-fade{from{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-beat-a{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-b{from{transform:scale(var(--rt-component-heartbeat-scale-from))}to{transform:scale(1)}}@keyframes rt-beat-ring-a{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-ring-b{from{box-shadow:0 0 0 0 var(--rt-component-heartbeat-ring-color);opacity:1}to{box-shadow:0 0 0 var(--rt-component-heartbeat-ring-spread) var(--rt-component-heartbeat-ring-color);opacity:0}}@keyframes rt-beat-fill-a{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}@keyframes rt-beat-fill-b{0%{background-color:var(--_beat-fill)}100%{background-color:var(--_beat-rest)}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-log-row-in{from{opacity:0;transform:translateY(calc(-1 * var(--rt-motion-distance-row-enter)))}to{opacity:1;transform:none}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+@layer riso-tape.components{}@keyframes rt-toast-in{from{opacity:0;transform:translateX(var(--rt-space-24))}}@keyframes rt-toast-out{to{opacity:0}}
+@layer riso-tape.components{}
+@layer riso-tape.components{}
+.wb{padding:44px 64px 64px;color:var(--rt-color-text-primary)}.wb h1{margin:0;font-size:44px;font-weight:800;font-stretch:75%;line-height:1}.wb>p{margin:12px 0 0;max-width:72ch}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 40px;margin-top:36px}.g3>div{min-width:0}.band{padding:44px 64px 56px;color:var(--rt-color-text-primary)}.band>h2{font-size:30px;margin-bottom:4px}
+.t{display:grid;margin:0;font-weight:800;font-stretch:75%;line-height:.9}.t span{grid-area:1/1}.t .gh{transform:translate(.062em,.045em);mix-blend-mode:multiply}.t .g2{transform:translate(.124em,.09em);mix-blend-mode:multiply}.t .top{position:relative}
+[data-theme="dark"] .t .gh,[data-scheme="dark"] .t .gh{mix-blend-mode:screen}</style>
+</helmet>
+<div style="min-height: 2370px; font-family: var(--rt-font-family-text); font-size: 18px; line-height: 1.4">
+<section class="wb" style="padding-bottom:36px;background:var(--rt-color-surface-page)"><h1>The title, printed out of register</h1><p>One heading component. A screen reader reads the words once. Under 40px the second ink goes away, and it never shows on a face with its own shadow.</p></section><section class="band" data-theme="light" data-rt-ground="paper"><h2>Overprint</h2><div class="g3"><div><h2>A. Navy over pink</h2><p>What the showcase site has now.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div><div><h2>B. Blue over pink</h2><p>The J-card's two inks. Blue is 4.2:1, so this one is for large type only.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-ink-blue)">Print it loud</span></p><p class="t" style="font-size:48px;"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-ink-blue)">Print it loud</span></p></div></div><div><h2>C. Navy over blue and pink</h2><p>Three passes of ink, the loudest.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span aria-hidden="true" class="g2" style="color:var(--rt-ink-pink)">Print it loud</span><span aria-hidden="true" class="gh" style="color:var(--rt-ink-blue)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;"><span aria-hidden="true" class="g2" style="color:var(--rt-ink-pink)">Print it loud</span><span aria-hidden="true" class="gh" style="color:var(--rt-ink-blue)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div></div></section><section class="band" data-theme="bands" data-rt-ground="aurora"><h2>Bands</h2><div class="g3"><div><h2>A. Navy over bubblegum</h2><p>What the showcase site has now.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span aria-hidden="true" class="gh" style="color:var(--rt-band-bubblegum)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;"><span aria-hidden="true" class="gh" style="color:var(--rt-band-bubblegum)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div><div><h2>B. Ultraviolet over bubblegum</h2><p>The primary button's two inks.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span aria-hidden="true" class="gh" style="color:var(--rt-band-bubblegum)">Print it loud</span><span class="top" style="color:var(--rt-band-ultraviolet)">Print it loud</span></p><p class="t" style="font-size:48px;"><span aria-hidden="true" class="gh" style="color:var(--rt-band-bubblegum)">Print it loud</span><span class="top" style="color:var(--rt-band-ultraviolet)">Print it loud</span></p></div></div><div><h2>C. Navy over gold and coral</h2><p>Two warm bands under the word.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span aria-hidden="true" class="g2" style="color:var(--rt-band-coral)">Print it loud</span><span aria-hidden="true" class="gh" style="color:var(--rt-band-gold)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;"><span aria-hidden="true" class="g2" style="color:var(--rt-band-coral)">Print it loud</span><span aria-hidden="true" class="gh" style="color:var(--rt-band-gold)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div></div></section><section class="band" data-theme="gazette" data-rt-ground="gazette"><h2>Gazette</h2><div class="g3"><div><h2>A. Blackletter, one ink</h2><p>What the showcase site has now. No second ink.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;font-family:var(--rt-font-family-grenze-gotisch);font-stretch:100%;line-height:.95"><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;font-family:var(--rt-font-family-grenze-gotisch);font-stretch:100%;line-height:.95"><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div><div><h2>B. Condensed, one ink</h2><p>The heading face, for pages without a masthead.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;"><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;"><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div><div><h2>C. Blackletter over pink</h2><p>The masthead with Gazette's one pink.</p><div style="display:grid;gap:26px"><p class="t" style="font-size:96px;font-family:var(--rt-font-family-grenze-gotisch);font-stretch:100%;line-height:.95"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p><p class="t" style="font-size:48px;font-family:var(--rt-font-family-grenze-gotisch);font-stretch:100%;line-height:.95"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></div></div></section><section class="band" data-theme="dark" style="background:var(--rt-color-surface-page)"><h2>Option A in the dark forms</h2><div class="g3" style="margin-top:20px"><p class="t" style="font-size:80px;"><span aria-hidden="true" class="gh" style="color:var(--rt-ink-pink)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></section><section class="band" data-theme="bands" data-scheme="dark" data-rt-ground="aurora"><div class="g3" style="margin-top:0"><p class="t" style="font-size:80px;"><span aria-hidden="true" class="gh" style="color:var(--rt-band-ultraviolet)">Print it loud</span><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></section><section class="band" data-theme="gazette" data-scheme="dark" data-rt-ground="gazette"><div class="g3" style="margin-top:0"><p class="t" style="font-size:80px;font-family:var(--rt-font-family-grenze-gotisch);font-stretch:100%;line-height:.95"><span class="top" style="color:var(--rt-color-text-primary)">Print it loud</span></p></div></section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2370}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -39,9 +39,22 @@ export const List = meta.story({
   ),
 });
 
+/** A name longer than its row takes a second line; it never shrinks under 40px. */
+export const LongNames = meta.story({
+  render: () => (
+    <div style={{ ["--rt-display-font" as string]: "var(--rt-font-family-text)" }}>
+      <Tracklist>
+        <TracklistRow name="Certificate expiry calendar" description="Every certificate and when it runs out." href="#calendar" />
+        <TracklistRow name="Certificate expiry calendar" description="The same name in a full row." href="#calendar-full" fullWidth />
+        <TracklistRow name="Internationalization" description="One long word." href="#words" />
+      </Tracklist>
+    </div>
+  ),
+});
+
 export const Ordered = meta.story({
   render: () => (
-    <Tracklist ordered style={{ maxWidth: 520 }}>
+    <Tracklist ordered rowHover="tint" style={{ maxWidth: 520 }}>
       <TracklistRow name="Loops" description="Side A" href="#a" index={1} />
       <TracklistRow name="Ports" description="Side A" href="#b" index={2} />
     </Tracklist>

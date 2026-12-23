@@ -1,0 +1,82 @@
+/* The showcase's own frame, on --rt-* variables only. */
+
+/* Hero */
+.site-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-32);
+  align-items: center;
+  padding-block: var(--rt-space-32) var(--rt-space-40);
+}
+
+.site-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-24);
+  min-inline-size: 0;
+}
+
+/* Smaller than the kit's "name" size, so the word clears the cassette beside it. */
+.site-hero__title {
+  font-size: clamp(48px, 13vw, 128px);
+}
+
+.site-hero__lead {
+  margin: 0;
+  max-inline-size: 34ch;
+  font-size: clamp(18px, 2.4vw, 24px);
+  line-height: 1.45;
+}
+
+.site-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-4) var(--rt-space-24);
+  font-size: 18px;
+}
+
+.site-hero__cassette {
+  inline-size: 100%;
+  max-inline-size: 600px;
+  block-size: auto;
+  justify-self: center;
+}
+
+@media (min-width: 1200px) {
+  .site-hero {
+    grid-template-columns: minmax(0, 1fr) 600px;
+    gap: var(--rt-space-64);
+    padding-block: var(--rt-space-64) var(--rt-space-72);
+  }
+}
+
+/* A theme's screen and its code, then getting started: the same section frame */
+.site-screen,
+.site-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-32);
+  padding-block: var(--rt-space-48);
+  border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
+}
+
+.site-screen h2,
+.site-steps h2 {
+  margin: 0;
+  font-family: var(--rt-font-family-text);
+  font-size: clamp(40px, 6vw, 56px);
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.site-sub {
+  margin: var(--rt-space-8) 0 0;
+  max-inline-size: 68ch;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.site-screen > * {
+  min-inline-size: 0;
+}

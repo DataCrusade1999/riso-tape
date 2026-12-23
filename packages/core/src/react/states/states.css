@@ -7,10 +7,10 @@
     align-items: flex-start;
     gap: var(--rt-space-12);
     padding: var(--rt-space-32) var(--rt-space-24);
-    border: var(--rt-border-width-thin) dotted var(--rt-ink-blue);
+    border: var(--rt-border-width-thin) dotted var(--_rule);
     border-radius: var(--rt-radius-md);
     background-color: var(--rt-color-surface-raised);
-    background-image: radial-gradient(color-mix(in srgb, var(--rt-ink-blue) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
+    background-image: radial-gradient(color-mix(in srgb, var(--_dots) 22%, transparent) var(--rt-dither-dot-base), transparent calc(var(--rt-dither-dot-base) + 0.4px));
     background-size: var(--rt-dither-pitch-base) var(--rt-dither-pitch-base);
     color: var(--rt-color-text-primary);
     font-family: var(--rt-font-family-text);
@@ -89,8 +89,14 @@
     margin-block-start: var(--rt-space-8);
   }
 
+  /* Framed and as tall as the button beside it, so the two read as a pair. */
   .rt-error-state__code {
-    padding: var(--rt-space-4) var(--rt-space-8);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--_target);
+    padding: 0 var(--rt-space-12);
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-row);
     border-radius: var(--rt-radius-sm);
     background-color: var(--rt-color-surface-sunk);
     font-family: var(--rt-font-family-mono);

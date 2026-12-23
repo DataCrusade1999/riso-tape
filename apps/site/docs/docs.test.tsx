@@ -1,0 +1,102 @@
+// @vitest-environment jsdom
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import * as kit from "@datacrusade1999/riso-tape/react";
+import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { expectNoA11yViolations } from "../test/axe";
+import { ComponentPage } from "./component-page";
+import { COMPONENTS } from "./components";
+import { DocsPage } from "./docs-page";
+import { EXAMPLES } from "./examples";
+import { Changelog, contrast, GUIDES } from "./guides";
+import { PAGES } from "./pages";
+
+const here = import.meta.dirname;
+
+beforeEach(() => {
+  Object.defineProperty(navigator, "clipboard", { value: { writeText: vi.fn().mockResolvedValue(undefined) }, configurable: true });
+});
+
+describe("the page list", () => {
+  it("has a page for every public component, and no page for one that is gone", () => {
+    const exported = Object.entries(kit)
+      .filter(([name, value]) => /^[A-Z][a-z]/.test(name) && (typeof value === "function" || typeof value === "object"))
+      .map(([name]) => name);
+    expect(COMPONENTS.flatMap((c) => c.covers).sort()).toEqual(exported.sort());
+  });
+
+  it("has one example for each component page", () => {
+    const files = readdirSync(join(here, "examples")).filter((f) => f.endsWith(".tsx")).map((f) => f.replace(".tsx", ""));
+    expect(files.sort()).toEqual(COMPONENTS.map((c) => c.slug).sort());
+    expect(Object.keys(EXAMPLES).sort()).toEqual(files.sort());
+  });
+
+  it("uses each address once, and links only to pages that exist", () => {
+    const hrefs = PAGES.map((p) => p.href);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    const text = COMPONENTS.flatMap((c) => [...c.use, ...c.instead]).join("\n") + readFileSync(join(here, "guides.tsx"), "utf8");
+    const links = [...text.matchAll(/\]\(([^)]+)\)/g)].map(([, slug]) => `/docs/${slug}/`);
+    expect(links.length).toBeGreaterThan(20);
+    for (const link of links) expect(hrefs).toContain(link);
+  });
+});
+
+describe("a component page", () => {
+  it.each(COMPONENTS.map((c) => [c.slug, c] as const))("%s: shows its example, that example's code and its Storybook page", async (slug, doc) => {
+    const { container } = render(
+      <DocsPage href={`/docs/${slug}/`}>
+        <ComponentPage doc={doc} />
+      </DocsPage>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: doc.name })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: `${slug}.tsx` })).toHaveTextContent('from "@datacrusade1999/riso-tape/react"');
+    expect(screen.getByRole("link", { name: `Open ${doc.name} in Storybook` })).toHaveAttribute("href", `/storybook/?path=/docs/${doc.story}--docs`);
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("the changelog", () => {
+  it("shows each version with its date, and links a change to its pull request", async () => {
+    const { container } = render(
+      <main>
+        <Changelog all={[{ version: "0.6.0", date: "2026-12-23", sections: [{ title: "Features", items: ["dark Bands (#338)", "`dot` is 2px"] }] }]} />
+      </main>,
+    );
+    expect(screen.getByRole("heading", { level: 2, name: "0.6.0" })).toBeInTheDocument();
+    expect(screen.getByText("23 December 2026")).toHaveAttribute("dateTime", "2026-12-23");
+    expect(screen.getByRole("link", { name: "#338" })).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape/pull/338");
+    expect(screen.getByText("dot").tagName).toBe("CODE");
+    await expectNoA11yViolations(container);
+  });
+});
+
+describe("the examples", () => {
+  it("leave the focus where it was", () => {
+    const { Example } = EXAMPLES.states!;
+    render(<Example />);
+    expect(document.body).toHaveFocus();
+  });
+
+  it.each(["live-chart", "live-log"])("%s reads the same in every time zone, so the server's text and the browser's agree", (slug) => {
+    expect(EXAMPLES[slug]!.source).not.toMatch(/new Date\(\d/);
+  });
+});
+
+describe("a guide", () => {
+  it.each(GUIDES.map((g) => [g.slug, g] as const))("%s has no axe violations and marks itself in the menu", async (slug, { Body, name }) => {
+    const { container } = render(
+      <DocsPage href={`/docs/${slug}/`}>
+        <Body />
+      </DocsPage>,
+    );
+    const menu = screen.getByRole("navigation", { name: "Docs" });
+    for (const link of within(menu).getAllByRole("link", { name, hidden: true })) expect(link).toHaveAttribute("aria-current", "page");
+    await expectNoA11yViolations(container);
+  });
+
+  it("prints the contrast the spec has", () => {
+    expect(contrast("#1d2340", "#f1f2ee")).toBeCloseTo(13.66, 1);
+    expect(contrast("#00558a", "#f1f2ee")).toBeCloseTo(7, 1);
+  });
+});
