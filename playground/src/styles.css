@@ -8,7 +8,7 @@ h2 { margin-block-end: var(--rt-space-20); }
 .slot { position: relative; }
 .slot .fallback { transition: opacity var(--rt-motion-duration-fade-in-3d), visibility var(--rt-motion-duration-fade-in-3d); }
 .slot[data-ready='true'] .fallback { opacity: 0; visibility: hidden; }
-.canvas-layer { position: fixed; inset: 0; z-index: 10; pointer-events: none; opacity: 0; transition: opacity var(--rt-motion-duration-fade-in-3d); }
+.canvas-layer { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity var(--rt-motion-duration-fade-in-3d); }
 .canvas-layer[data-shown='true'] { opacity: 1; }
 .canvas-layer canvas { pointer-events: none; }
 .view-fill { position: absolute; inset: 0; }

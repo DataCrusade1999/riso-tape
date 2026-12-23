@@ -39,7 +39,7 @@ export default function Bands() {
   return (
     <div ref={setRoot} data-rt-ground="aurora">
       <SkipLink targetId="main" />
-      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('../', 'Bands in 3D')} phoneLinks="inline" />
+      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('../', 'Bands in 3D')} phoneLinks="inline" wordmarkFrame="shadow" sticky ground="aurora" />
 
       <Page as="main" id="main">
         <Section gap={false}>
