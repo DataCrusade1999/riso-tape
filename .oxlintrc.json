@@ -45,6 +45,12 @@
   },
   "overrides": [
     {
+      // The site is a consumer (#175): it takes the package by its public names, as any project would.
+      "files": ["apps/site/**"],
+      "excludeFiles": ["**/*.test.*", "apps/site/test/**"],
+      "rules": { "no-restricted-imports": ["error", { "patterns": [{ "regex": "(^|/)packages/", "message": "Import @datacrusade1999/riso-tape by its public names." }] }] }
+    },
+    {
       // Plain JavaScript has no types to tell a list of strings from a list of numbers.
       "files": ["**/*.mjs"],
       "rules": { "typescript/require-array-sort-compare": "off" }
