@@ -809,7 +809,7 @@ Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
 1. Bands goes dark on Aurora night and Gazette on night lilac. The other backgrounds on N6 (Ultraviolet night, Berry, Violet blue) and N7 (Mulberry, Deep teal, Carbon) are opt-ins (#336).
 2. In dark Gazette, data in the eight inks sits on a light paper sheet; the outlined form on dark is an opt-in (14.10, #336).
-3. They are asked for with a second attribute, `data-scheme="dark"`, not a new theme name, so everything a site or a component keys on `data-theme="bands"` or `"gazette"` still holds. Overprint keeps `data-theme="dark"`, which shipped first. (Claude's call, open to change before the next release.)
+3. They are asked for with a second attribute, `data-scheme="dark"`, not a new theme name, so everything a site or a component keys on `data-theme="bands"` or `"gazette"` still holds. Overprint keeps `data-theme="dark"`, which shipped first. (Claude's call, public since v0.6.0, so changing it breaks people.)
 
 Defaults accepted 2026-12-13 (owner: "for things that have a default, I'm good with those", #279). These were the open questions; each keeps its number and is now decided on the default it stated:
 
