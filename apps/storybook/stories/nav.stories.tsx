@@ -78,19 +78,20 @@ export const InlineOnPhones = meta.story({
     </>
   ),
 });
-/** The three frames for the wordmark, with the links in the middle. The first header stays while the page scrolls. */
-export const Frames = meta.story({
-  render: () => (
-    <>
-      {(["shadow", "line", "label"] as const).map((frame) => (
-        <SiteHeader key={frame} wordmark="Your Name" wordmarkHref="#home" wordmarkFrame={frame} linksAlign="center" sticky={frame === "shadow"} items={ITEMS} phoneLinks="stacked" />
-      ))}
-      <Page as="main">
-        <p>The first header stays at the top while the page scrolls.</p>
-        <div style={{ blockSize: "120vh" }} />
-      </Page>
-    </>
-  ),
-});
+/** A frame round the wordmark, links in the middle, and a header that stays while the page scrolls. */
+const framed = (wordmarkFrame: "shadow" | "line" | "label") => (
+  <>
+    <SiteHeader wordmark="Your Name" wordmarkHref="#home" wordmarkFrame={wordmarkFrame} linksAlign="center" sticky items={ITEMS} phoneLinks="stacked" />
+    <Page as="main">
+      <p>The header stays at the top while the page scrolls.</p>
+      <div style={{ blockSize: "120vh" }} />
+    </Page>
+  </>
+);
+export const Framed = meta.story({ render: () => framed("shadow") });
+/** The border alone. */
+export const FramedLine = meta.story({ render: () => framed("line") });
+/** A stripe across the top, as on a tape's label. */
+export const FramedLabel = meta.story({ render: () => framed("label") });
 /** The same under Bands. */
 export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <SiteDemo /> });

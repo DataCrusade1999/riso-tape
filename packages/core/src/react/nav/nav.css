@@ -111,6 +111,10 @@
     display: none;
   }
 
+  :where([data-theme="bands"]) .rt-site-header__stripe {
+    background: none;
+  }
+
   :where([data-theme="bands"]) .rt-site-header__stripe > .rt-band-strip {
     display: flex;
   }
