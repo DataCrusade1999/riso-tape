@@ -247,7 +247,7 @@ describe("no unresolved aliases", () => {
   const outputs = { "css/tokens.css": tokensCss, "css/theme.css": themeCss, "css/grounds.css": groundsCss, "tokens.js": read("tokens.js"), "tokens.d.ts": read("tokens.d.ts") };
   for (const [file, text] of Object.entries(outputs)) {
     it(`${file} has no {alias} strings`, () => {
-      expect(text).not.toMatch(/\{[a-z0-9][a-z0-9.\-]*\}/i);
+      expect(text).not.toMatch(/\{[a-z0-9][a-z0-9.-]*\}/i);
     });
   }
 
@@ -629,7 +629,7 @@ describe("contrast check", () => {
       expect(pair, `no pair for Gazette row "${cells[1]}"`).toBeDefined();
       expect(pair.theme).toBe("gazette");
       expect(pair.spec, cells[1]).toBe(Number(cells[2]));
-      expect(Boolean(pair.banned), cells[1]).toBe(/^Banned/.test(cells[3]));
+      expect(Boolean(pair.banned), cells[1]).toBe(cells[3].startsWith("Banned"));
     }
     expect(rows).toBe(pairs.filter((p) => p.theme === "gazette").length);
   });

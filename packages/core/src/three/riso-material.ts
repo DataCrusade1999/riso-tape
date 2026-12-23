@@ -91,7 +91,7 @@ const viewport = new Vector4();
  * React Three Fiber (`extend({ RisoMaterial })`, then `<risoMaterial ink="#ff48b0" multiply />`).
  */
 export class RisoMaterial extends ShaderMaterial {
-  readonly isRisoMaterial: true = true;
+  readonly isRisoMaterial = true as const;
 
   constructor(parameters: RisoMaterialParameters = {}) {
     const ink = new Color(parameters.ink ?? RISO_DEFAULT_INK);

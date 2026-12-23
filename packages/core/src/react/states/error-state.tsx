@@ -102,7 +102,7 @@ export function ErrorState({
         {code ? (
           <div className="rt-error-state__details">
             <code className="rt-error-state__code">{code}</code>
-            <Button variant="ghost" onClick={copy}>
+            <Button variant="ghost" onClick={() => void copy()}>
               <span aria-live="polite">{copied ? copiedLabel : copyLabel}</span>
             </Button>
           </div>

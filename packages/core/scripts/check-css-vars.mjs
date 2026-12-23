@@ -45,7 +45,7 @@ function reachesPink(value, maps, seen = new Set()) {
 function hsl(hex) {
   // #rgb and #rgba use one digit per channel, #rrggbb and #rrggbbaa two; alpha is ignored.
   const short = hex.length === 4 || hex.length === 5;
-  const n = short ? [...hex.slice(1, 4)].map((c) => parseInt(c + c, 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const n = short ? Array.from(hex.slice(1, 4), (c) => parseInt(c + c, 16)) : [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   const [r, g, b] = n.map((v) => v / 255);
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);

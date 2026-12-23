@@ -21,7 +21,7 @@ import {
   ToastProvider,
   useToast,
 } from "@datacrusade1999/riso-tape/react";
-import { type CSSProperties, type JSX, useEffect } from "react";
+import { type CSSProperties, type JSX, useCallback, useEffect } from "react";
 import preview from "../.storybook/preview";
 
 const meta = preview.meta({
@@ -229,11 +229,11 @@ const two = (n: number) => String(n).padStart(2, "0");
 /** S6 toasts (board S6-Bands-Moments): a teal Done and a coral error with Retry, raised on load. */
 function MomentToasts(): JSX.Element {
   const toast = useToast();
-  const raise = () => {
+  const raise = useCallback(() => {
     toast.show({ kind: "error", id: "s6-upload", title: "Upload failed", description: "The file was too big (max 200 MB).", retry: () => {} });
     toast.show({ kind: "done", id: "s6-saved", title: "Saved", description: "Your mix is live. Share the link anytime." });
-  };
-  useEffect(raise, []);
+  }, [toast]);
+  useEffect(raise, [raise]);
   return (
     <Panel aria-labelledby="toasts-title" style={{ ...panelPad, ...row, justifyContent: "space-between" }}>
       <div style={stack("8")}>

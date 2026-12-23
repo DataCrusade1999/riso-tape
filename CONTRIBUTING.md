@@ -30,7 +30,7 @@ A component belongs here only if another project could use it unchanged: props i
 - **Component CSS** is plain CSS on `--rt-*` variables in the `riso-tape` cascade layer: no colour literals, no CSS-in-JS, no blur, no linear or conic gradients (radial gradients are allowed for dither dots, `DESIGN.md` 2.1), nothing above the browser floor (README, Browser support). Radix supplies behaviour only.
 - **Design bans** (`DESIGN.md` 8, 13.3 and 14.5): in Overprint pink never carries text and there is no green; in Gazette the data inks never carry text or status; in every theme every status has a word and a shape, display faces stay at 40px and up, and every animation has a reduced-motion form.
 - **Tests.** Each component has tests beside it (axe and clean hydration included) and Storybook stories for every variant and state; build and script changes have tests in `packages/core/test`.
-- **Required checks:** `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review` and, on promotions, `promotion guard`. `npm run check` runs the core checks locally.
+- **Required checks:** `core (build, contrast, test)`, `playground (typecheck, build, lint)`, `dependency review` and, on promotions, `promotion guard`. `npm run lint` runs oxlint over the whole repo, after a build. `npm run check` runs the core checks locally.
 
 ## Commits and versions
 

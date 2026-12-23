@@ -75,7 +75,7 @@ function jsFiles(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
     if (e.isDirectory()) out.push(...jsFiles(p));
-    else if (/\.js$/.test(e.name)) out.push(p);
+    else if (e.name.endsWith(".js")) out.push(p);
   }
   return out;
 }

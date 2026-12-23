@@ -14,18 +14,20 @@ const ITEMS: CommandItem[] = [
   { id: "theme", label: "Switch theme", group: "Actions", onSelect: noop },
 ];
 
+function Closed() {
+  const [open, setOpen] = useState(false);
+  useCommandHotkey(() => setOpen(true));
+  return (
+    <>
+      <CommandBarButton onClick={() => setOpen(true)} />
+      <CommandBar open={open} onOpenChange={setOpen} items={ITEMS} suggestions={ITEMS.slice(0, 4)} />
+    </>
+  );
+}
+
 /** The Search button and the hotkeys (Ctrl K, Cmd K, or / outside a field) open it. */
 export const Default = meta.story({
-  render: () => {
-    const [open, setOpen] = useState(false);
-    useCommandHotkey(() => setOpen(true));
-    return (
-      <>
-        <CommandBarButton onClick={() => setOpen(true)} />
-        <CommandBar open={open} onOpenChange={setOpen} items={ITEMS} suggestions={ITEMS.slice(0, 4)} />
-      </>
-    );
-  },
+  render: () => <Closed />,
 });
 
 /** Open from the start, for the look (and the phone sheet at 390px). */
