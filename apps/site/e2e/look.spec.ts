@@ -18,12 +18,28 @@ function problems(page: Page) {
   return found;
 }
 
-/** Words too faint for what is behind them. The unit tests run axe's other rules. */
+/**
+ * Words too faint for what is behind them. axe can't measure words on a gradient, so those have to be in one of the
+ * ground's own inks: the package's contrast check holds these against the gradient's hardest point. The unit tests run axe's other rules.
+ */
 async function contrast(page: Page) {
   if (!(await page.evaluate(() => "axe" in window))) await page.addScriptTag({ path: createRequire(import.meta.url).resolve("axe-core/axe.min.js") });
   return page.evaluate(async () => {
-    const { axe } = window as unknown as { axe: { run: (options: object) => Promise<{ violations: { nodes: { html: string }[] }[] }> } };
-    return (await axe.run({ runOnly: ["color-contrast"], resultTypes: ["violations"], iframes: false })).violations.flatMap((v) => v.nodes.map((n) => n.html.slice(0, 200)));
+    interface Found {
+      nodes: { html: string; target: string[]; any: { data: { messageKey?: string } | null }[] }[];
+    }
+    const { axe } = window as unknown as { axe: { run: (options: object) => Promise<{ violations: Found[]; incomplete: Found[] }> } };
+    const { violations, incomplete } = await axe.run({ runOnly: ["color-contrast"], resultTypes: ["violations", "incomplete"], iframes: false });
+    const rgb = (hex: string) => `rgb(${[1, 3, 5].map((i) => Number.parseInt(hex.trim().slice(i, i + 2), 16)).join(", ")})`;
+    const inks = (style: CSSStyleDeclaration) => ["--rt-ground-text", "--rt-ground-link"].map((name) => rgb(style.getPropertyValue(name)));
+    const onGradient = incomplete
+      .flatMap((v) => v.nodes)
+      .filter((n) => n.any[0]?.data?.messageKey === "bgGradient")
+      .filter((n) => {
+        const style = getComputedStyle(document.querySelector(n.target[0]!)!);
+        return !inks(style).includes(style.color);
+      });
+    return [...violations.flatMap((v) => v.nodes), ...onGradient].map((n) => n.html.slice(0, 200));
   });
 }
 

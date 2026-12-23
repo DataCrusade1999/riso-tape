@@ -308,7 +308,7 @@
   .rt-button__reason {
     display: block;
     margin-block-start: var(--rt-space-8);
-    color: var(--rt-color-text-secondary);
+    color: var(--rt-ground-text, var(--rt-color-text-secondary));
     font-family: var(--rt-font-family-text);
     font-size: 16px;
   }

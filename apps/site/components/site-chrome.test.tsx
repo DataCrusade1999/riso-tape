@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../test/axe";
 import type { SiteTheme } from "../lib/themes";
@@ -136,6 +136,19 @@ describe("the header's controls", () => {
     expect(html.dataset.theme).toBe("gazette");
     expect(document.body.dataset.rtGround).toBe("gazette");
     expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-theme": "gazette" });
+  });
+
+  it("a page that Back brings as it was left takes what was chosen since, and nothing else (#397)", () => {
+    const back = (persisted: boolean) => act(() => void window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted })));
+    html.dataset.theme = "bands";
+    render(<SiteChrome theme="bands" />);
+    localStorage.setItem("site-dark", "1");
+    localStorage.setItem("site-theme", "gazette");
+    back(false);
+    expect(html.dataset.scheme).toBeUndefined();
+    back(true);
+    expect(html.dataset).toMatchObject({ theme: "bands", scheme: "dark" });
+    expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("still works in a browser that stores nothing", () => {
