@@ -479,7 +479,7 @@ interface ConfirmDialogProps {
 ```
 
 - Radix: `Dialog` for forms and information, `AlertDialog` for `ConfirmDialog`.
-- Panel: paper, 2px navy, `8px 8px` blue, padding 24px, title 26px 800. Overlay: navy at 60% with a 6px dither layer. Enter 180ms (scale 0.98 to 1 plus fade), exit 120ms. Focus trapped and returned to the trigger by Radix. z 40 scrim, 50 content.
+- Panel: paper, 2px navy, `8px 8px` blue, padding 24px, title 26px 800. Overlay: navy at 60% with a 6px dither layer. Enter 180ms (scale 0.98 to 1 plus fade), exit 120ms. Focus trapped by Radix and returned to the trigger, or, opened with `open` and no trigger, to what had it before (`internal/use-return-focus.ts`, #424). z 40 scrim, 50 content.
 - Confirm: From recall of Radix, not confirmed in this review (gated by the dialog tests): `AlertDialog` already moves initial focus to its `Cancel` part and does not close on outside click, so the first draft's `onOpenAutoFocus` hack is only needed for typed confirm (focus goes to the input there). Two traps with the Radix parts: `AlertDialog.Action` is a close button and closes the dialog on click, so an async confirm that must stay open while pending (and the typed confirm's `aria-disabled` Danger button) uses our own `Button`, not `AlertDialog.Action`, and closes through the controlled `open` state; `Cancel` can stay `AlertDialog.Cancel` (wrapping our `Button` with `asChild`). Buttons are Cancel and the verb; while pending the confirm button is `loading` and the dialog stays open; on rejection it stays open and shows an inline error block.
 - Typed confirm: the dialog lists what is lost (`lost`), then "Type `loop-prod` to confirm" with the string in a mono chip (not a code element reading odd; use `<code>`). Input initial focus. Match is exact, case-sensitive, trimmed. The Danger button is `aria-disabled` (not `disabled`) until it matches; then a "Matches" message with a check glyph appears in a `role="status"` region. Pressing Enter in the input when matching confirms.
 - Phone (600px and below): the same Radix content becomes a bottom sheet by CSS: full width, 3px blue top rule, 40 by 6 dither drag handle (visual only in batch 8), max 85dvh, 240ms slide, safe-area padding; buttons stack full width. Spec open decision 12: action first, Cancel last, nearest the thumb. The first draft did this with `flex-direction: column-reverse` over Cancel-first DOM, which makes Tab order run opposite to the visual order (WCAG 2.4.3 and 1.3.2 risk) and was filed as an accepted risk. It is avoidable: dialog content mounts only after the dialog opens, never during server render, so it may read the media query synchronously (`useMediaQuery` with a client snapshot) and render the buttons in the DOM order that matches the visual order for the current tier: Cancel then action on desktop, action then Cancel on phone. Swipe-down dismissal on the handle is gesture-additive in the spec and is deferred out of batch 8 (the visible Cancel button and Esc already close it).
@@ -728,6 +728,19 @@ All three are server-safe: no hooks, no `"use client"`.
 - `Disclosure`: `summary`, `children`, `look` ("row", "button", "link") and every `<details>` attribute (`open` for how it starts, `onToggle`, `name` for a group).
 
 Tests: `title.test.tsx`, `steps.test.tsx`, `disclosure.test.tsx`; `title-steps-disclosure.spec.ts` in a browser.
+
+### 3.24 Menu (board B35, #424)
+
+`Menu` and its parts `MenuLinks`, `MenuChoice` and `MenuActions`: client components on a native `details` element, with no Radix.
+
+- **Why not Radix's DropdownMenu:** its list is not in the server's HTML, so links would need the scripts, and `role="menu"` is for an application's commands, not for links or a setting.
+- `Menu`: `label` (any node), `align` ("start", "end"), `currentLook` ("fill", "tick", "bar"), `dangerLook` ("mark", "fill"), `phone` ("under", "sheet"), `closeLabel`, and the `<details>` attributes but `open`.
+- `MenuLinks`: `label`, `items` of `{ label, href, current?, icon? }`, `linkComponent`. `MenuChoice`: `label`, `options` of `{ value, label, icon? }`, `value` or `defaultValue`, `onValueChange`, `name`. `MenuActions`: `items` of `{ label, onSelect, icon?, destructive? }`.
+- The tick is always in the HTML and CSS shows it by `aria-current` or `:checked`, so an uncontrolled choice works before the scripts run.
+- An action shuts the list and focuses the button before `onSelect` runs, so a dialog that it opens gives the focus back to the button.
+- The list is placed by CSS, and a `MutationObserver` on `open` moves it back onto the screen before the next paint. CSS anchor positioning is above the browser floor. It is not in a portal, so a box that clips or scrolls cuts it off.
+
+Tests: `menu.test.tsx`; `menu.spec.ts` in a browser. The site's header is built on it.
 
 ## 4. Cross-cutting rules the implementation must enforce
 

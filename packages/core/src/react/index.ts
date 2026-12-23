@@ -70,6 +70,21 @@ export { OfflineBar, type OfflineBarProps } from "./states/offline-bar";
 export { ToolCard, type ToolCardProps } from "./tool-card/tool-card";
 export { Tracklist, type TracklistProps, TracklistRow, type TracklistRowProps } from "./tracklist/tracklist";
 
+// Menu (issue #424, board B35), client.
+export {
+  Menu,
+  type MenuAction,
+  MenuActions,
+  type MenuActionsProps,
+  MenuChoice,
+  type MenuChoiceProps,
+  type MenuLinkItem,
+  MenuLinks,
+  type MenuLinksProps,
+  type MenuOption,
+  type MenuProps,
+} from "./menu/menu";
+
 // The 2D SVG cassette (batch 11, plan 3.22), server-safe.
 export { Cassette, type CassetteProps } from "./cassette/cassette";
 // CallToAction (Bands, boards B18 and B19), client.

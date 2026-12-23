@@ -12,6 +12,8 @@ import Choices from "./choices";
 import ChoicesSource from "./choices.tsx?raw";
 import Select from "./select";
 import SelectSource from "./select.tsx?raw";
+import Menu from "./menu";
+import MenuSource from "./menu.tsx?raw";
 import Dialog from "./dialog";
 import DialogSource from "./dialog.tsx?raw";
 import Toast from "./toast";
@@ -62,6 +64,7 @@ export const EXAMPLES: Record<string, { Example: ComponentType; source: string }
   fields: { Example: Fields, source: FieldsSource },
   choices: { Example: Choices, source: ChoicesSource },
   select: { Example: Select, source: SelectSource },
+  menu: { Example: Menu, source: MenuSource },
   dialog: { Example: Dialog, source: DialogSource },
   toast: { Example: Toast, source: ToastSource },
   feedback: { Example: Feedback, source: FeedbackSource },

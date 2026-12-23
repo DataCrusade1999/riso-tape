@@ -402,6 +402,7 @@ Shared rules:
 | Title | none | The out-of-register heading (2.5) |
 | Steps | none | `<ol>`, a heading per step (3.20) |
 | Disclosure | none | Native `<details>` (3.21) |
+| Menu | none | Native `<details>` with a list of links, radios or buttons (3.22) |
 | Code block, copy button | none | `<pre>` in a focusable region; the copy button is a plain `<button>` (3.19) |
 
 ### 3.2 Button
@@ -481,7 +482,7 @@ Retry turns the same toast into Working ("Retrying", with the bar), then Done, o
 
 ### 3.10 Dialog, confirm, typed confirm
 
-Dialog (forms, information) and AlertDialog (confirmations). Panel paper, 2px navy, `8px 8px` blue, padding 24px, 480px wide (640 for forms), title 26px 800. Overlay is navy at 60% with a 6px dither layer. Focus is trapped and returns to the trigger. Enter 180ms (scale 0.98 to 1, fade), exit 120ms.
+Dialog (forms, information) and AlertDialog (confirmations). Panel paper, 2px navy, `8px 8px` blue, padding 24px, 480px wide (640 for forms), title 26px 800. Overlay is navy at 60% with a 6px dither layer. Focus is trapped and returns to the trigger, or to what had it before when there is no trigger. Enter 180ms (scale 0.98 to 1, fade), exit 120ms.
 
 Phones: bottom sheet, full width, 3px blue top rule, 40 by 6 dither drag handle, max 85dvh, 240ms, safe-area padding. Buttons stack full width.
 
@@ -580,6 +581,17 @@ Things to do in order (owner, 2026-12-22, board B27; #325). An `<ol>` with a hea
 ### 3.21 Disclosure
 
 A control that opens the block under it, on the native `<details>` element (owner, 2026-12-22, board B27; #325). The default is a full-width framed row, 52px high, with a plus that becomes a minus; the open block sits inside the same frame. Opt-ins: `button`, the secondary button with a chevron and its block in a frame of its own, and `link`, underlined words with a chevron and a 4px rule beside the block. The control's words do not change with its state; the mark's shape does. Several with one `name` keep one open at a time.
+
+### 3.22 Menu
+
+A button that opens a short list, on the native `<details>` element (owner, 2026-12-23, board B35; #424). It has three jobs, each a part of its own: places to go (`MenuLinks`, a `<nav>`), a choice of one (`MenuChoice`, native radios) and things to do (`MenuActions`, buttons). A 2px dotted line parts two lists in one menu.
+
+- **Button:** 48px high, raised paper in the 2px border ink, flat, with a chevron that turns up when it is open.
+- **List:** raised paper, the 3px border, the 4px shadow (carbon in Gazette), 6px of padding, 8px under its button. Rows are 48px at 17px 700; the one under the pointer is sunk. It is as wide as its longest row, from 200px to 320px, and moves over when it would leave the screen.
+- **The row you are on:** filled in the primary fill, with a tick. Opt-ins: `currentLook="tick"`, the tick alone, and `"bar"`, the selected tint with a 6px bar at the start.
+- **A row that deletes:** the danger shape before the word (a square, Gazette's triangle), and the question that follows has the red button. Opt-in: `dangerLook="fill"`, a red row, outlined in a dark form as the Delete button is. The red outline that was drawn for light forms is not offered: 2.3 bans red as a border on paper.
+- **On a phone:** the same, under its button. Opt-in: `phone="sheet"`, from the bottom of the screen at 600px and below, over a scrim, with a close button.
+- **To close it:** Escape, a press elsewhere, the focus leaving, a link or an action. A choice leaves it open. It is a plain list to a screen reader, not `role="menu"`, so Tab moves through it.
 
 ## 4. Platform
 
@@ -822,6 +834,7 @@ Decided 2026-12-23 (owner):
 10. Board B32: a chart's "Show as table" is a link by default; the button and the Chart and Table switch are opt-ins (#390).
 11. The site (boards W8, W8m, W9 and W10): a printed picture in each theme's hero and a Dark button in the header, light by default and remembered (#382, #383); a phone header that keeps two links (#387); the theme control themes the docs and the editor's preview (#386). Search in every header, a docs menu that stays in view and a list of sections beside the guides (#384). The Colour guide has every role of each theme, light and dark, with ratios worked out from the tokens (#388). The Themes guide shows every background with its contrast and its code, and the Type guide every display face; both had pages of their own before (#378, #389). The 3D showcase at `/showcase/` was the playground, and is generic now (#385). All built (`apps/site`, `playground/`).
 12. The site's header (board B34, #422): the theme tabs became one button that names the theme beside three of its inks and opens a menu, with a moon for dark joined to its end (on a phone, a switch in the menu); the name in a frame with the theme's shadow; the links in the middle; and it stays while the page scrolls. The other two places for Dark that were drawn, inside the menu at every width and a sun and a moon for each theme, stay ideas.
+13. Board B35, `Menu` (3.22, #424): the row you are on is filled with a tick, a row that deletes has the danger shape before its word, and on a phone it opens under its button. The other looks are opt-ins, but the red outline, which 2.3 bans in light Overprint.
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 

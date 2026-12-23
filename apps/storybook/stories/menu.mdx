@@ -1,0 +1,37 @@
+import { Meta, Canvas, Controls } from "@storybook/addon-docs/blocks";
+import * as Stories from "./menu.stories";
+
+<Meta of={Stories} />
+
+# Menu
+
+A button that opens a short list (board B35), on the native `details` element. The list holds `MenuLinks` (places to go), `MenuChoice` (a choice of one) or `MenuActions` (things to do), with a dotted line between them.
+
+<Canvas of={Stories.Overprint} />
+
+## When to use
+
+- Links that have no room in a header, the order of a list, or what can be done with one thing.
+- A row that deletes goes last, in a `MenuActions` of its own, with `destructive`. Ask first, in a ConfirmDialog.
+- `currentLook` marks the row you are on: "fill" (default), "tick" or "bar". `dangerLook="fill"` makes the row that deletes red, or outlined in a dark form.
+
+<Canvas of={Stories.Looks} />
+
+## On a phone
+
+It opens under its button and stays on the screen. `phone="sheet"` brings it up from the bottom at 600px and below, with a close button.
+
+<Canvas of={Stories.Sheet} />
+
+## When not to use
+
+- A field in a form, or a long list: use a Select.
+- Inside a box that scrolls or clips: the list sits beside its button in the page, so the box would cut it off.
+
+## Accessibility
+
+- It is a button and a plain list, not `role="menu"`: Tab moves through the rows, and the arrow keys move a choice.
+- Escape, a press elsewhere and the focus leaving close it. So do a link and an action, which give the focus back to the button. A choice leaves it open.
+- Links and choices work before the scripts run. An icon alone in `label` needs words in an `rt-visually-hidden` span.
+
+<Controls />

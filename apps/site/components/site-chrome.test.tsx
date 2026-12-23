@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,7 +12,7 @@ describe("the theme menu", () => {
   // On a ground, a link without a class takes the ground's link ink; the menu is paper.
   it("gives its links a class, so a page ground doesn't recolour them", () => {
     render(<SiteChrome theme="gazette">x</SiteChrome>);
-    for (const item of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(item).toHaveClass("site-menu__item");
+    for (const item of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(item).toHaveClass("rt-menu__item");
   });
 
   const menu = () => document.querySelector<HTMLDetailsElement>(".site-look__themes")!;
@@ -48,8 +48,8 @@ beforeEach(() => {
 
 describe("SiteChrome", () => {
   it.each(["tsx", "css"])("uses the package's own parts, not a copy of their classes (.%s)", (ext) => {
-    const source = readFileSync(join(import.meta.dirname, `site-chrome.${ext}`), "utf8");
-    expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links)\b/);
+    const source = ["site-chrome", "look-controls"].map((name) => join(import.meta.dirname, `${name}.${ext}`)).filter(existsSync).map((file) => readFileSync(file, "utf8")).join("\n");
+    expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links|menu)\b/);
   });
 
   it.each(THEMES)("marks only %s as the current page", (theme) => {

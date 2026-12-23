@@ -4,6 +4,7 @@ import { type JSX, type ReactNode, useEffect, useId, useRef, useState } from "re
 import { Button } from "../button/button";
 import { TextField } from "../field/text-field";
 import { useMedia } from "../internal/use-media";
+import { useReturnFocus } from "../internal/use-return-focus";
 
 export interface ConfirmDialogProps {
   open?: boolean;
@@ -38,7 +39,7 @@ const PHONE = "(max-width: 600px)";
 
 /**
  * ConfirmDialog (plan 3.12): Radix AlertDialog with Cancel and the verb. Initial focus is on
- * Cancel, or on the typed-confirm field. The confirm button is ours, not AlertDialog.Action, so
+ * Cancel, or on the typed-confirm field, and returns to what had it before. The confirm button is ours, not AlertDialog.Action, so
  * an async confirm stays open while pending and on failure. On phones the buttons stack with the
  * action first in both the DOM and the visual order. Client component.
  */
@@ -64,6 +65,11 @@ export function ConfirmDialog({
   const [pending, setPending] = useState(false);
   const [failed, setFailed] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const returnFocus = useReturnFocus((event) => {
+    if (!typedConfirm) return;
+    event.preventDefault();
+    inputRef.current?.focus();
+  });
   const phone = useMedia(PHONE);
   const errorId = useId();
 
@@ -127,14 +133,7 @@ export function ConfirmDialog({
         <AlertDialog.Content
           className="rt-dialog"
           data-size="default"
-          onOpenAutoFocus={
-            typedConfirm
-              ? (event) => {
-                  event.preventDefault();
-                  inputRef.current?.focus();
-                }
-              : undefined
-          }
+          {...returnFocus}
           onEscapeKeyDown={(event) => {
             if (pending) event.preventDefault();
           }}
