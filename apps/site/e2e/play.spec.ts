@@ -79,7 +79,7 @@ test("changes theme and scheme without starting the code again", async ({ page }
   await page.getByRole("button", { name: "Dark" }).click();
   await expect(html).toHaveAttribute("data-theme", "dark");
   await page.locator(".site-look__themes > summary").click();
-  await page.locator(".site-menu label", { hasText: "Bands" }).click();
+  await page.locator(".site-look__themes label", { hasText: "Bands" }).click();
   await expect(html).toHaveAttribute("data-theme", "bands");
   await expect(html).toHaveAttribute("data-scheme", "dark");
   await expect(preview(page).locator("body")).toHaveAttribute("data-rt-ground", "aurora");

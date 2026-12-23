@@ -36,11 +36,23 @@ export const THEME_KEY = "site-theme";
 export const DARK_KEY = "site-dark";
 /** The pages that have no theme of their own. The header's Theme control themes them, and their address says nothing of it. */
 export const FREE = "^/(docs|play)/";
+/** The pages of `THEMES`. Going to one chooses its theme, for the pages after it too. */
+export const OWN = "^/((bands|gazette)/)?$";
+
+/** The same address for a reader in this look: the site's home, the 3D showcase and Storybook each have one for a theme. */
+export function hrefIn({ theme, dark }: Look, href: string): string {
+  const path = theme === "overprint" ? "" : `${theme}/`;
+  if (href === "/" || href === "/showcase/") return href + path;
+  if (href === "/storybook/" && (path || dark)) return `${href}?globals=theme:${path ? `${theme}${dark ? "-dark" : ""}` : "dark"}`;
+  return href;
+}
 
 /**
  * `wear` for the look the reader chose last, as text: it runs in the page before anything is painted, so a
- * dark page never flashes light. It starts from the light page of the theme that the server sent.
+ * dark page never flashes light. It starts from the light page of the theme that the server sent. A theme's own page is
+ * remembered here.
  */
 export const WEAR_FIRST = `try{let h=document.documentElement.dataset,b=document.body.dataset,t=localStorage.getItem("${THEME_KEY}");
 if(new RegExp("${FREE}").test(location.pathname)&&(t==="bands"||t==="gazette")){h.theme=t;b.rtGround=t==="bands"?"${GROUND.bands}":"${GROUND.gazette}"}
+if(new RegExp("${OWN}").test(location.pathname))localStorage.setItem("${THEME_KEY}",h.theme||"overprint");
 if(localStorage.getItem("${DARK_KEY}")==="1")h.theme?h.scheme="dark":h.theme="dark"}catch{}`;

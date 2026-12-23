@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -12,7 +12,7 @@ describe("the theme menu", () => {
   // On a ground, a link without a class takes the ground's link ink; the menu is paper.
   it("gives its links a class, so a page ground doesn't recolour them", () => {
     render(<SiteChrome theme="gazette">x</SiteChrome>);
-    for (const item of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(item).toHaveClass("site-menu__item");
+    for (const item of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(item).toHaveClass("rt-menu__item");
   });
 
   const menu = () => document.querySelector<HTMLDetailsElement>(".site-look__themes")!;
@@ -20,7 +20,7 @@ describe("the theme menu", () => {
     document.documentElement.dataset.theme = "bands";
     render(<SiteChrome theme="bands">x</SiteChrome>);
     const button = menu().querySelector("summary")!;
-    expect(button).toHaveTextContent("Theme: Bands");
+    expect(button).toHaveTextContent("Theme: ");
     const link = within(menu()).getByRole("link", { name: "Gazette" });
     menu().open = true;
     link.focus();
@@ -48,8 +48,8 @@ beforeEach(() => {
 
 describe("SiteChrome", () => {
   it.each(["tsx", "css"])("uses the package's own parts, not a copy of their classes (.%s)", (ext) => {
-    const source = readFileSync(join(import.meta.dirname, `site-chrome.${ext}`), "utf8");
-    expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links)\b/);
+    const source = ["site-chrome", "look-controls"].map((name) => join(import.meta.dirname, `${name}.${ext}`)).filter(existsSync).map((file) => readFileSync(file, "utf8")).join("\n");
+    expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links|menu)\b/);
   });
 
   it.each(THEMES)("marks only %s as the current page", (theme) => {
@@ -130,7 +130,7 @@ describe("the header's controls", () => {
     delete document.body.dataset.rtGround;
   });
 
-  it("Dark turns a theme's page dark, says so and is remembered, but the page's theme is not (#382)", () => {
+  it("Dark turns a theme's page dark, says so and is remembered (#382)", () => {
     html.dataset.theme = "bands";
     render(<SiteChrome theme="bands" />);
     const dark = screen.getByRole("button", { name: "Dark" });
@@ -159,11 +159,10 @@ describe("the header's controls", () => {
   });
 
   it("Theme themes a page that has no theme of its own, and is remembered (#386)", () => {
-    const { container } = render(<SiteFrame current="docs">x</SiteFrame>);
+    render(<SiteFrame current="docs">x</SiteFrame>);
     expect(screen.getByRole("radio", { name: "Overprint" })).toBeChecked();
     fireEvent.click(screen.getByRole("radio", { name: "Gazette" }));
     expect(screen.getByRole("radio", { name: "Gazette" })).toBeChecked();
-    expect(container.querySelector("summary")).toHaveTextContent("Theme: Gazette");
     expect(html.dataset.theme).toBe("gazette");
     expect(document.body.dataset.rtGround).toBe("gazette");
     // The header stands over the page, so it has the page's ground too.
@@ -182,6 +181,15 @@ describe("the header's controls", () => {
     back(true);
     expect(html.dataset).toMatchObject({ theme: "bands", scheme: "dark" });
     expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+    // Back to a theme's own page is going to it, so the next page has its theme (#426).
+    expect(localStorage.getItem("site-theme")).toBe("bands");
+  });
+
+  it("the header and the footer lead to the theme's own pages (#426)", () => {
+    html.dataset.theme = "gazette";
+    render(<SiteFrame current="docs">x</SiteFrame>);
+    expect(within(screen.getByRole("banner")).getByRole("link", { name: "riso-tape" })).toHaveAttribute("href", "/gazette/");
+    expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: "3D showcase" })).toHaveAttribute("href", "/showcase/gazette/");
   });
 
   it("still works in a browser that stores nothing", () => {

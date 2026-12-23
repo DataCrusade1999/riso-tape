@@ -82,7 +82,7 @@ test("Theme and Dark change the docs page you are on, and follow you", async ({ 
   await themeButton(page).click();
   for (const name of ["Overprint", "Bands", "Gazette"]) {
     await page.getByRole("banner").locator("label", { hasText: name }).click();
-    await expect(themeButton(page)).toHaveText(`Theme: ${name}`);
+    await expect(themeButton(page)).toHaveText(`Theme: ${name}`, { useInnerText: true });
     expect(await contrast(page), name).toEqual([]);
     await darkButton(page).click();
     expect(await contrast(page), `${name}, dark`).toEqual([]);
@@ -94,7 +94,7 @@ test("Theme and Dark change the docs page you are on, and follow you", async ({ 
   await darkButton(page).click();
   await page.goto("/docs/colour/");
   expect(await look(page)).toEqual(["gazette", "dark"]);
-  await expect(themeButton(page)).toHaveText("Theme: Gazette");
+  await expect(themeButton(page)).toHaveText("Theme: Gazette", { useInnerText: true });
   // A theme's page keeps its own theme, and takes only the dark.
   await page.goto("/bands/");
   expect(await look(page)).toEqual(["bands", "dark"]);
@@ -121,10 +121,50 @@ test("a page is light and whole in a browser that stores nothing", async ({ page
   expect(errors).toEqual([]);
 });
 
+test("the theme stays from page to page until the reader changes it (#426)", async ({ page }) => {
+  await page.goto("/");
+  await themeButton(page).click();
+  await page.getByRole("navigation", { name: "Theme" }).getByRole("link", { name: "Bands" }).click();
+  await page.waitForURL("**/bands/");
+  for (const [name, address] of [["Editor", "**/play/"], ["Docs", "**/docs/"]] as const) {
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name }).click();
+    await page.waitForURL(address);
+    expect(await look(page), name).toEqual(["bands", null]);
+  }
+  await page.getByRole("banner").getByRole("link", { name: "riso-tape" }).click();
+  await page.waitForURL("**/bands/");
+});
+
+// What the server sent, dressed by the script before the first paint, against the page once React runs it.
+for (const width of [390, 1440]) {
+  test(`the header doesn't change when the scripts start, at ${width}px (#426)`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    for (const theme of ["overprint", "bands", "gazette"]) {
+      for (const dark of ["0", "1"]) {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
+        await context.addInitScript(([t, d]) => (localStorage.setItem("site-theme", t!), localStorage.setItem("site-dark", d!)), [theme, dark]);
+        const shots: Buffer[] = [];
+        for (const scripts of [false, true]) {
+          const page = await context.newPage();
+          if (!scripts) await page.route("**/_next/**/*.js", (route) => route.abort());
+          await page.goto("/play/");
+          await page.evaluate(() => document.fonts.ready);
+          if (scripts) await expect(page.getByRole("switch", { name: "Dark", includeHidden: true })).toHaveAttribute("aria-checked", String(dark === "1"));
+          if (scripts) await expect.poll(() => page.locator(".site-header").evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactFiber")))).toBe(true);
+          shots.push(await page.getByRole("banner").screenshot({ path: `test-results/screens/start-${theme}-${dark}-${width}-${scripts}.png` }));
+          await page.close();
+        }
+        expect(shots[0]!.equals(shots[1]!), `${theme}, dark ${dark}`).toBe(true);
+        await context.close();
+      }
+    }
+  });
+}
+
 test("the theme menu works with the keyboard, and gets out of the way (#422)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/docs/");
-  const menu = page.locator(".site-menu");
+  const menu = page.locator(".site-look__themes > .rt-menu__list");
   await themeButton(page).focus();
   await page.keyboard.press("Enter");
   await expect(menu).toBeVisible();
@@ -161,7 +201,9 @@ test("the header stays while the page scrolls, and nothing it leads to is under 
     await page.screenshot({ path: `test-results/screens/stuck${path.replaceAll("/", "-")}${width}.png` });
   }
   await page.setViewportSize({ width: 1440, height: 844 });
+  // In Gazette, whose fewer backgrounds make the page shorter once the scripts run (#426).
   await page.goto("/docs/themes/#grounds");
+  await expect(page.locator(".docs-pick").getByRole("radio", { name: "Gazette" })).toBeChecked();
   const bottom = (await page.getByRole("banner").boundingBox())!.height;
   await expect.poll(async () => (await page.getByRole("heading", { name: "Grounds", exact: true }).boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
   expect((await page.getByRole("heading", { name: "Grounds", exact: true }).boundingBox())!.y).toBeLessThan(bottom + 80);
@@ -193,13 +235,13 @@ for (const width of [320, 360, 390]) {
       const header = page.getByRole("banner");
       expect((await header.boundingBox())!.height).toBeLessThanOrEqual(width === 320 ? 120 : 70);
       await themeButton(page).click();
-      const menu = (await page.locator(".site-menu").boundingBox())!;
+      const menu = (await page.locator(".site-look__themes > .rt-menu__list").boundingBox())!;
       expect(menu.x).toBeGreaterThanOrEqual(0);
       expect(menu.x + menu.width).toBeLessThanOrEqual(width);
       await expect(page.getByRole("switch", { name: "Dark" })).toBeVisible();
       await page.screenshot({ path: `test-results/screens/phone${path.replaceAll("/", "-")}${width}.png` });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      for (const target of await header.locator("a:not(.rt-site-header__wordmark), button:not([role=switch]), summary, label.site-menu__item").filter({ visible: true }).all()) {
+      for (const target of await header.locator("a:not(.rt-site-header__wordmark), button:not([role=switch]), summary, label.rt-menu__item").filter({ visible: true }).all()) {
         const box = (await target.boundingBox())!;
         expect(box.height, await target.innerText()).toBeGreaterThanOrEqual(48);
         expect(await target.evaluate((el) => el.scrollWidth <= el.clientWidth), `${await target.innerText()} is not clipped`).toBe(true);

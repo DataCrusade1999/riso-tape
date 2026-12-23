@@ -1,6 +1,7 @@
 // Dialog and ConfirmDialog (plan 3.12, batch 8).
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { describe, expect, test, vi } from "vitest";
 import { expectNoA11yViolations } from "../../../test/react/axe";
 import { setMedia } from "../../../test/react/media";
@@ -37,6 +38,48 @@ describe("Dialog", () => {
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.activeElement).toBe(trigger);
+  });
+
+  test.each([
+    ["Dialog", (open: boolean, set: (open: boolean) => void) => <Dialog open={open} onOpenChange={set}><DialogContent title="T" /></Dialog>],
+    ["ConfirmDialog", (open: boolean, set: (open: boolean) => void) => <ConfirmDialog open={open} onOpenChange={set} title="T" consequence="C" confirmLabel="Go" onConfirm={() => {}} />],
+  ])("%s with no trigger gives the focus back to what opened it", async (_, dialog) => {
+    function Page() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Ask</button>
+          {dialog(open, setOpen)}
+        </>
+      );
+    }
+    render(<Page />);
+    const ask = screen.getByRole("button", { name: "Ask" });
+    await userEvent.click(ask);
+    expect(ask).not.toBe(document.activeElement);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(document.activeElement).toBe(ask));
+  });
+
+  test("one that isn't modal leaves the focus in the field that was pressed to close it", async () => {
+    function Page() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Ask</button>
+          <input aria-label="Name" />
+          <Dialog modal={false} open={open} onOpenChange={setOpen}><DialogContent title="T" /></Dialog>
+        </>
+      );
+    }
+    render(<Page />);
+    await userEvent.click(screen.getByRole("button", { name: "Ask" }));
+    const field = screen.getByRole("textbox", { name: "Name" });
+    await userEvent.click(field);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // Radix gives the focus back in a timeout.
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    expect(document.activeElement).toBe(field);
   });
 
   test("size form sets data-size", async () => {

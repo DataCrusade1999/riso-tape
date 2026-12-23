@@ -63,6 +63,36 @@
   min-inline-size: 0;
 }
 
+/* Side by side, the button is level with the field, not with its label. */
+@supports (grid-template-rows: subgrid) {
+  .launch__pitch {
+    container-type: inline-size;
+  }
+
+  .launch__pitch form > :first-child {
+    flex-basis: 100%;
+  }
+
+  @container (min-width: 460px) {
+    .launch__pitch form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: repeat(4, auto);
+      row-gap: 0;
+    }
+
+    .launch__pitch form > :first-child {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
+
+    .launch__pitch form > button {
+      grid-area: 2 / 2;
+      align-self: center;
+    }
+  }
+}
+
 .launch__mix,
 .launch__feature {
   display: grid;

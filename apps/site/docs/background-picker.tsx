@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Button, CodeBlock, Link, LiveChart, Panel, SegmentedControl, StatusBadge, Table, TableBody, TableCaption, TableCell, TableRow, TextField } from "@datacrusade1999/riso-tape/react";
 import { type Look, type SiteTheme, THEMES } from "../lib/themes";
 import { useLook } from "../lib/use-look";
@@ -50,6 +50,16 @@ export function BackgroundPicker({ backgrounds }: { backgrounds: Background[] })
   const pageLook = useLook();
   const [picked, setPicked] = useState<Look & { id?: string }>();
   const { theme, dark, id } = picked ?? { ...pageLook, id: undefined };
+  // The page arrives with Overprint's backgrounds. A look with fewer makes it shorter, and what the address
+  // points at would slide up under the header.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(window.location.hash.slice(1));
+      const top = target?.getBoundingClientRect().top ?? -1;
+      if (top >= 0 && top < 200) target?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const group = useId();
   const choices = backgrounds.filter((b) => b.theme === theme && b.dark === dark);
   const shown = choices.find((b) => b.id === id) ?? choices[0]!;

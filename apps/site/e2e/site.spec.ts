@@ -25,8 +25,8 @@ for (const path of PAGES) {
 
       // Those that are not current print in the text ink, not the ground's link ink.
       const ink = (loc: ReturnType<typeof page.locator>) => loc.evaluate((el) => getComputedStyle(el).color);
-      const text = await ink(page.locator(".site-menu"));
-      for (const tab of await page.locator(".site-menu__item:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
+      const text = await ink(page.locator(".site-look__themes > .rt-menu__list"));
+      for (const tab of await page.locator(".rt-menu__item:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
 
       // The wordmark and the links share a row, and the menu opens under it.
       const y = async (loc: ReturnType<typeof page.locator>) => (await loc.first().boundingBox())!.y;
@@ -157,3 +157,33 @@ for (const width of [320, 390, 1120]) {
     await page.screenshot({ path: `test-results/screens/docs-button-${width}.png`, fullPage: true });
   });
 }
+
+test("the Bands launch page's two buttons stand in line (#427)", async ({ page }) => {
+  await page.goto("/bands/");
+  const pitch = page.locator(".launch__pitch");
+  for (const width of [390, 1120, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [text, field, start, how] = await Promise.all(
+      [pitch.locator("> p").first(), pitch.getByLabel("Email"), pitch.getByRole("button", { name: "Start a mix" }), pitch.getByRole("link", { name: "See how it works" })].map(async (part) => (await part.boundingBox())!),
+    );
+    expect(Math.abs(how!.x - text!.x), `${width}px`).toBeLessThan(1);
+    if (start!.x > field!.x + field!.width) expect(Math.abs(start!.y + start!.height / 2 - field!.y - field!.height / 2), `${width}px`).toBeLessThan(1);
+    else expect(start!.y, `${width}px`).toBeGreaterThan(field!.y + field!.height);
+    await pitch.screenshot({ path: `test-results/screens/launch-${width}.png` });
+  }
+});
+
+test("a Menu's delete asks first, and Cancel gives the focus back to the menu's button (#424)", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/docs/menu/");
+  const more = page.locator(".docs-example__stage summary", { hasText: "More" });
+  await more.click();
+  const box = (await page.locator(".docs-example__stage .rt-menu[open] > .rt-menu__list").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+  await page.screenshot({ path: "test-results/screens/docs-menu-390.png" });
+  await page.getByRole("button", { name: "Delete loop" }).click();
+  await page.getByRole("alertdialog").getByRole("button", { name: "Cancel" }).click();
+  await expect(page.getByRole("alertdialog")).toBeHidden();
+  await expect(more).toBeFocused();
+});

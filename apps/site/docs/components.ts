@@ -113,6 +113,24 @@ export const COMPONENTS: ComponentDoc[] = [
     ],
   },
   {
+    slug: "menu",
+    name: "Menu",
+    lead: "A button that opens a short list: places to go, one thing to choose, or things to do. Its links work without JavaScript.",
+    story: "components-menu",
+    covers: ["Menu", "MenuLinks", "MenuChoice", "MenuActions"],
+    use: [
+      "Links that have no room in the header, with `MenuLinks`. The theme button on this page is one.",
+      "A setting such as the order of a list, with `MenuChoice`.",
+      "What can be done with one thing, with `MenuActions`. Put a delete in a `MenuActions` of its own, and ask first in a [ConfirmDialog](dialog).",
+    ],
+    instead: [
+      "A field in a form, or a long list: a [Select](select).",
+      "Two or three things to do that fit: [buttons](button) in the open.",
+      "Text that opens in place: a [Disclosure](disclosure).",
+      "Inside a box that scrolls or clips, which would cut the list off: open a [Dialog](dialog).",
+    ],
+  },
+  {
     slug: "dialog",
     name: "Dialog",
     lead: "A short task or a question on top of the page. On a phone it comes up as a sheet.",

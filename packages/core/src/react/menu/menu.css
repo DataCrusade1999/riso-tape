@@ -1,0 +1,264 @@
+/* Menu (DESIGN.md 3.22, board B35): a native details element whose block floats under its button. */
+@layer riso-tape.components {
+  /* Never stretched by a row or a grid it sits in: the list hangs from its foot. */
+  .rt-menu {
+    position: relative;
+    inline-size: fit-content;
+    block-size: fit-content;
+    font-family: var(--rt-font-family-text);
+  }
+
+  .rt-menu__button {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--rt-space-8);
+    min-block-size: 48px;
+    padding-inline: 14px;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.2;
+    list-style: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .rt-menu__button::-webkit-details-marker {
+    display: none;
+  }
+
+  .rt-menu__chevron,
+  .rt-menu__tick {
+    flex: none;
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  .rt-menu[open] > .rt-menu__button > .rt-menu__chevron {
+    transform: rotate(180deg);
+  }
+
+  .rt-menu__button:focus-visible,
+  .rt-menu__close:focus-visible,
+  .rt-menu__item:is(:focus-visible, :has(:focus-visible)) {
+    outline: var(--_ring);
+    outline-offset: 2px;
+  }
+
+  /* It floats, so it casts the theme's shadow. */
+  .rt-menu__list {
+    position: absolute;
+    z-index: var(--rt-z-popover);
+    inset-block-start: calc(100% + var(--rt-space-8));
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: max(100%, 200px);
+    max-inline-size: min(320px, calc(100vw - 32px));
+    padding: 6px;
+    border: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    box-shadow: var(--rt-shadow-rest);
+    color: var(--rt-color-text-primary);
+    font-size: 17px;
+  }
+
+  /* Gazette: what floats casts the 4px carbon shadow. */
+  :where([data-theme="gazette"]) .rt-menu__list {
+    box-shadow: var(--rt-shadow-rest-secondary);
+  }
+
+  .rt-menu[data-align="end"] > .rt-menu__list {
+    inset-inline: auto 0;
+  }
+
+  .rt-menu__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rt-menu__list > * + * {
+    margin-block-start: 6px;
+    padding-block-start: 6px;
+    border-block-start: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-row);
+  }
+
+  .rt-menu__item {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    inline-size: 100%;
+    min-block-size: 48px;
+    margin: 0;
+    padding: var(--rt-space-4) 10px;
+    border: 0;
+    border-radius: var(--rt-radius-sm);
+    background-color: transparent;
+    color: var(--rt-color-text-primary);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* Over the row after it, so the whole ring shows. */
+  .rt-menu__item:is(:focus-visible, :has(:focus-visible)) {
+    z-index: 1;
+  }
+
+  .rt-menu__label {
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .rt-menu__icon {
+    display: inline-flex;
+    flex: none;
+  }
+
+  .rt-menu__icon > svg {
+    inline-size: 20px;
+    block-size: 20px;
+  }
+
+  /* The state is the row's own, so a native radio shows it before the scripts run. */
+  .rt-menu__item:not([aria-current="page"], :has(:checked)) > .rt-menu__tick,
+  .rt-menu[data-current-look="bar"] .rt-menu__tick {
+    display: none;
+  }
+
+  /* What deletes: the theme's danger shape before the word, as wide as an icon (B10's quiet danger). */
+  .rt-menu__item[data-danger]::before {
+    content: "";
+    box-sizing: border-box;
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    margin-inline: 3px;
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background-color: var(--rt-color-state-danger);
+  }
+
+  :where([data-theme="gazette"]) .rt-menu__item[data-danger]::before {
+    border: 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  @media (hover: hover) {
+    .rt-menu__button:hover,
+    .rt-menu__close:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+
+    .rt-menu__item:hover {
+      background-color: var(--rt-color-surface-sunk);
+    }
+  }
+
+  /* Look A (default): the fill and the tick. */
+  .rt-menu[data-current-look="fill"] .rt-menu__item:is([aria-current="page"], :has(:checked)) {
+    background-color: var(--rt-color-fill-primary);
+    color: var(--rt-color-fill-on-primary);
+  }
+
+  /* Look C (opt-in): the selected row of a list, so it never relies on the tint. */
+  .rt-menu[data-current-look="bar"] .rt-menu__item:is([aria-current="page"], :has(:checked)) {
+    padding-inline-start: var(--rt-space-4);
+    border-inline-start: 6px var(--rt-border-style-solid) var(--rt-color-selected-bar);
+    border-radius: 0;
+    background-color: var(--rt-color-selected-row);
+    color: var(--rt-color-selected-text);
+    font-weight: 800;
+  }
+
+  /* The red row (opt-in), as the Delete button: outlined in a dark form (base.css). */
+  .rt-menu[data-danger-look="fill"] .rt-menu__item[data-danger] {
+    border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--_danger-edge, transparent);
+    background-color: var(--_danger-fill, var(--rt-color-state-danger));
+    color: var(--_danger-word, var(--rt-color-state-on-danger));
+  }
+
+  .rt-menu[data-danger-look="fill"] .rt-menu__item[data-danger]::before {
+    border-color: currentColor;
+    background-color: var(--_danger-edge, currentColor);
+  }
+
+  @media (hover: hover) {
+    .rt-menu[data-danger-look="fill"] .rt-menu__item[data-danger]:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .rt-menu__close {
+    display: none;
+  }
+
+  /* The sheet (opt-in). Its scrim belongs to the button, so a press on it closes the menu without scripts. */
+  @media (max-width: 600px) {
+    .rt-menu[data-phone="sheet"] > .rt-menu__list {
+      position: fixed;
+      z-index: var(--rt-z-dialog);
+      inset: auto 0 0;
+      overflow-y: auto;
+      inline-size: auto;
+      max-inline-size: none;
+      max-block-size: 80vh;
+      padding: 10px 10px calc(14px + env(safe-area-inset-bottom, 0px));
+      border-width: var(--rt-border-width-strong) 0 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .rt-menu[data-phone="sheet"][open] > .rt-menu__button::before {
+      content: "";
+      position: fixed;
+      z-index: var(--rt-z-scrim);
+      inset: 0;
+      background-color: var(--_scrim);
+      cursor: default;
+    }
+
+    .rt-menu[data-phone="sheet"] .rt-menu__close {
+      box-sizing: border-box;
+      display: block;
+      inline-size: 100%;
+      min-block-size: 48px;
+      padding: 0 10px;
+      border: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+      border-radius: var(--rt-component-button-radius);
+      background-color: var(--rt-color-surface-raised);
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rt-menu .rt-menu__item:is([aria-current="page"], :has(:checked)) {
+      forced-color-adjust: none;
+      background-color: Highlight;
+      color: HighlightText;
+    }
+
+    .rt-menu__item[data-danger]::before {
+      forced-color-adjust: none;
+      background-color: CanvasText;
+    }
+  }
+}

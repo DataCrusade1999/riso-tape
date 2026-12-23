@@ -4,7 +4,7 @@ import { useFrame, useThree } from '@react-three/fiber'
 import RoundedBox from './RoundedBox'
 import { INK, useRiso } from './RisoMaterial'
 import { Reel } from './Reels'
-import { roundedRect, trapezoid } from './shapes'
+import { merge, roundedRect, trapezoid } from './shapes'
 import { LABEL as LABEL_TEXT } from '../site'
 
 // 1 unit = 100 css px of the reference design (B6-Cassette3D).
@@ -15,7 +15,14 @@ const FRONT = D / 2
 const MAX_TILT = (12 * Math.PI) / 180
 const LABEL = { w: 4.68, h: 1.26 }
 
-const DOT = new CircleGeometry(1, 24)
+const dot = (r: number, x: number, y: number, z: number) => new CircleGeometry(r, 24).translate(x, y, z)
+const HOLES = [-1.29, 1.29]
+const SCREWS = [
+  [-2.43, 1.43],
+  [2.43, 1.43],
+  [-2.43, -1.43],
+  [2.43, -1.43],
+]
 
 async function drawLabel(): Promise<HTMLCanvasElement> {
   await Promise.all([
@@ -85,8 +92,18 @@ export default function Cassette({ reduced }: CassetteProps) {
   const labelMat = useMemo(() => new MeshBasicMaterial({ toneMapped: false }), [])
 
   const labelGeo = useMemo(() => roundedRect(LABEL.w, LABEL.h, 0.03), [])
-  const winOuter = useMemo(() => roundedRect(3.02, 0.94, 0.47), [])
-  const winInner = useMemo(() => roundedRect(2.96, 0.88, 0.44), [])
+  // What prints on the front in one ink is one mesh, so one draw call: the window's edge, the holes' edges and the screws ...
+  const navyFront = useMemo(
+    () =>
+      merge([
+        roundedRect(3.02, 0.94, 0.47).translate(0, -0.47, FRONT + 0.008),
+        ...HOLES.map((x) => dot(0.1, x, -1.36, FRONT + 0.02)),
+        ...SCREWS.map(([x, y]) => dot(0.05, x, y, FRONT + 0.01)),
+      ]),
+    [],
+  )
+  // ... and the paper inside the window and the holes.
+  const paperFront = useMemo(() => merge([roundedRect(2.96, 0.88, 0.44).translate(0, -0.47, FRONT + 0.012), ...HOLES.map((x) => dot(0.07, x, -1.36, FRONT + 0.022))]), [])
   const stripGeo = useMemo(() => trapezoid(3.8, 3.34, 0.62), [])
 
   useEffect(() => {
@@ -112,11 +129,11 @@ export default function Cassette({ reduced }: CassetteProps) {
       paper.dispose()
       labelMat.dispose()
       labelGeo.dispose()
-      winOuter.dispose()
-      winInner.dispose()
+      navyFront.dispose()
+      paperFront.dispose()
       stripGeo.dispose()
     },
-    [paper, labelMat, labelGeo, winOuter, winInner, stripGeo],
+    [paper, labelMat, labelGeo, navyFront, paperFront, stripGeo],
   )
 
   useFrame((state, delta) => {
@@ -167,30 +184,14 @@ export default function Cassette({ reduced }: CassetteProps) {
         {/* J-card */}
         <mesh geometry={labelGeo} material={label ? labelMat : paper} position={[-0.04, 0.82, z + 0.01]} />
 
-        {/* Window and reels */}
-        <mesh geometry={winOuter} material={navy} position={[0, -0.47, z + 0.008]} />
-        <mesh geometry={winInner} material={paper} position={[0, -0.47, z + 0.012]} />
+        {/* Window, holes and screws, then the reels */}
+        <mesh geometry={navyFront} material={navy} />
+        <mesh geometry={paperFront} material={paper} />
         <Reel hub={0.28} pack={0.4} position={[-0.88, -0.47, z + 0.014]} spinRef={reelL} />
         <Reel hub={0.28} pack={0.31} position={[0.88, -0.47, z + 0.014]} spinRef={reelR} />
 
         {/* Blue base plate, overprinted on the pink shell */}
         <mesh geometry={stripGeo} material={strip} renderOrder={3} position={[0, -1.34, z + 0.006]} />
-        {[-1.29, 1.29].map((x) => (
-          <group key={x} position={[x, -1.36, z + 0.02]}>
-            <mesh geometry={DOT} material={navy} scale={[0.1, 0.1, 1]} />
-            <mesh geometry={DOT} material={paper} scale={[0.07, 0.07, 1]} position={[0, 0, 0.002]} />
-          </group>
-        ))}
-
-        {/* Corner screws */}
-        {[
-          [-2.43, 1.43],
-          [2.43, 1.43],
-          [-2.43, -1.43],
-          [2.43, -1.43],
-        ].map(([x, y]) => (
-          <mesh key={`${x}${y}`} geometry={DOT} material={navy} scale={[0.05, 0.05, 1]} position={[x, y, z + 0.01]} />
-        ))}
       </group>
     </>
   )

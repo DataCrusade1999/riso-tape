@@ -1,5 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
-import { DARK_KEY, FREE, type Look, type SiteTheme, THEME_KEY, wear } from "./themes";
+import { DARK_KEY, FREE, type Look, OWN, type SiteTheme, THEME_KEY, wear } from "./themes";
 
 // The page's own attributes are the state, so every control on the page agrees with what is shown.
 const listeners = new Set<() => void>();
@@ -42,10 +42,11 @@ function catchUp({ persisted }: PageTransitionEvent) {
     theme: theme !== chosen[0] && new RegExp(FREE).test(location.pathname) ? (theme as SiteTheme) : now.theme,
     dark: dark === chosen[1] ? now.dark : dark === "1",
   };
-  showLook(look);
+  // Back to a theme's own page is going to it.
+  showLook(look, new RegExp(OWN).test(location.pathname) ? "theme" : undefined);
 }
 
-/** Shows a look. Of what the reader chose, one half is remembered for the next page: a theme page's own theme never is. */
+/** Shows a look. Of what the reader chose, one half is remembered for the next page. */
 export function showLook(look: Look, remember?: "theme" | "dark") {
   wear(look);
   for (const listener of listeners) listener();
