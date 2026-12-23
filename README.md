@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/DataCrusade1999/riso-tape/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DataCrusade1999/riso-tape?label=release"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/DataCrusade1999/riso-tape"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/DataCrusade1999/riso-tape"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/DataCrusade1999/riso-tape/badge"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/DataCrusade1999/riso-tape"><img alt="OpenSSF Scorecard" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.scorecard.dev%2Fprojects%2Fgithub.com%2FDataCrusade1999%2Friso-tape%3Fbadge%3D1&amp;query=%24.score&amp;label=openssf%20scorecard&amp;color=0078bf"></a>
   <a href="https://www.bestpractices.dev/projects/17777"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17777/badge"></a>
 </p>
 
