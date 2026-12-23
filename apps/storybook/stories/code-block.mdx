@@ -14,8 +14,10 @@ import * as Stories from "./code-block.stories";
 - `code` is shown as written and is what the button copies. `caption` gives the block a caption bar; without it the block is one row with the copy button at the end of the code.
 - Option 1, the label bar, is the default in all three themes: an ink strip (Overprint blue, Bands the five band inks, Gazette none), a caption bar and a sunk well. `variant="alt"` is option 2, the inked plate.
 - Long lines scroll sideways. The well is a focusable region named by the caption.
+- `wrap` wraps them instead, so a phone shows a whole command. Leave it off for code, which reads better when its lines stay whole.
 - CopyButton: hover shows a 5px foot bar (pink in Overprint, magenta in Bands, press blue in Gazette) with an underlined word. Copied is the OK fill, a tick and the word, announced to screen readers, and goes back after `resetAfter` (2s). With no clipboard API, or when the write is refused, it becomes Select (dashed border, dashed square) and selects the code for Ctrl+C. Reduced motion removes the bar's slide.
 
 <Canvas of={Stories.Alt} />
 <Canvas of={Stories.LongLines} />
+<Canvas of={Stories.Wrapped} />
 <Canvas of={Stories.CopyAlone} />

@@ -85,7 +85,7 @@ export const Dark = meta.story({ globals: { theme: "dark", ground: "none" }, ren
 export const BandsDark = meta.story({ globals: { theme: "bands-dark", ground: "aurora" }, render: () => <Looks /> });
 /** Dark Gazette (DESIGN.md 14.10): a raised-paper fill with one blue shadow layer. */
 export const GazetteDark = meta.story({ globals: { theme: "gazette-dark", ground: "gazette" }, render: () => <Looks /> });
-/** Gazette on lilac (DESIGN.md 14.1): the carbon primary with one 4px press-blue shadow layer. */
+/** Gazette (DESIGN.md 14.1): the carbon primary with one 4px press-blue shadow layer. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Looks /> });
 /** Gazette, the B19 run: the bar runs press blue and raised paper on the carbon fill. */
 export const GazetteLoading = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Run /> });

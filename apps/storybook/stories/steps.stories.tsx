@@ -26,7 +26,7 @@ export const Overprint = meta.story({ render: () => <Looks /> });
 /** Bands on Aurora. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" }, render: () => <Looks /> });
 
-/** Gazette on lilac. */
+/** Gazette. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Looks /> });
 
 /** A narrow list puts the content under the text, whatever the window's width. */

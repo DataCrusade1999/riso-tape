@@ -2,8 +2,7 @@
 import { Component, createElement, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import "../lib/styles";
-import { GROUND } from "../lib/themes";
-import type { Look } from "../play/link";
+import { wear } from "../lib/themes";
 import { type FromSandbox, MOST_LOGS, type ToSandbox } from "../play/messages";
 import { show } from "../play/show";
 
@@ -51,18 +50,6 @@ Object.defineProperty(globalThis, "__loop", {
     }
   },
 });
-
-function wear({ theme, dark }: Look) {
-  const { dataset } = document.documentElement;
-  const name = theme === "overprint" ? (dark ? "dark" : undefined) : theme;
-  if (name) dataset.theme = name;
-  else delete dataset.theme;
-  if (dark && theme !== "overprint") dataset.scheme = "dark";
-  else delete dataset.scheme;
-  const ground = GROUND[theme];
-  if (ground) document.body.dataset.rtGround = ground;
-  else delete document.body.dataset.rtGround;
-}
 
 class Guard extends Component<{ children: ReactNode }, { broken: boolean }> {
   override state = { broken: false };

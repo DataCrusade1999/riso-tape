@@ -32,9 +32,9 @@ h2 { margin-block-end: var(--rt-space-20); }
 .group-name { display: inline-flex; align-items: center; gap: var(--rt-space-8); }
 
 @media (max-width: 600px) {
-  /* Phones: summary first. The heartbeat and counters carry the state. */
+  /* Phones: summary first, then the reels. */
   .dns { padding: var(--rt-space-16); }
-  .slot-reels { display: none; }
+  .slot-reels { order: 1; inline-size: min(100%, 360px); }
   .strip-main { flex-basis: 100%; }
 }
 

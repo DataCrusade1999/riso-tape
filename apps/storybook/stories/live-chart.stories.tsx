@@ -37,6 +37,18 @@ export const FillsItsRow = meta.story({
     </Grid>
   ),
 });
+/** tableControl: a link (the default), a button, or a switch that puts the table in the chart's place. */
+export const TableControls = meta.story({
+  render: () => (
+    <Grid>
+      {(["link", "button", "switch"] as const).map((control) => (
+        <GridItem span={4} key={control}>
+          <LiveChart points={still} yMax={100} unit="queries" title={`With a ${control}`} status="live" intervalSeconds={1} tableControl={control} />
+        </GridItem>
+      ))}
+    </Grid>
+  ),
+});
 export const Paused = meta.story({ render: () => <LiveChart points={still} yMax={100} unit="queries" title="Queries per second" status="paused" pausedSince="14:32" intervalSeconds={1} /> });
 export const Loading = meta.story({ render: () => <LiveChart points={[]} yMax={100} unit="queries" title="Queries per second" status="loading" intervalSeconds={1} /> });
 export const Empty = meta.story({ render: () => <LiveChart points={[]} yMax={100} unit="queries" title="Queries per second" status="empty" intervalSeconds={5} /> });

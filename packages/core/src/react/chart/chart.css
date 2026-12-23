@@ -197,6 +197,13 @@
     gap: var(--rt-space-12);
   }
 
+  /* Over the table of a switch it takes a line of its own. */
+  .rt-chart__table > .rt-chart__error {
+    position: static;
+    align-items: flex-start;
+    margin-block-end: var(--rt-space-12);
+  }
+
   .rt-chart__error-message {
     display: flex;
     align-items: center;
@@ -258,7 +265,9 @@
       block-size: var(--rt-component-chart-height-mobile);
     }
 
+    /* The least width takes the gutter in, so 24 bars fit a 320px page with its margins (WCAG 1.4.10). */
     .rt-chart__slot {
+      box-sizing: border-box;
       min-inline-size: var(--rt-component-chart-bar-min-width-mobile);
       padding-inline: calc(var(--rt-component-chart-bar-gutter-mobile) / 2);
     }

@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import type { SiteTheme } from "../lib/themes";
 import { ScreenCode } from "./screen-code";
 
 interface ScreenProps {
+  theme: SiteTheme;
   title: string;
   lead: string;
   /** The screen's file name and its text, for "See the code". */
@@ -11,7 +13,7 @@ interface ScreenProps {
 }
 
 /** A theme's screen on its page: a heading, a line on what it shows, the screen, and its code. */
-export function Screen({ title, lead, file, source, children }: ScreenProps) {
+export function Screen({ theme, title, lead, file, source, children }: ScreenProps) {
   return (
     <section className="site-screen" aria-labelledby="screen">
       <div>
@@ -19,7 +21,7 @@ export function Screen({ title, lead, file, source, children }: ScreenProps) {
         <p className="site-sub">{lead}</p>
       </div>
       {children}
-      <ScreenCode name={file} source={source} />
+      <ScreenCode theme={theme} name={file} source={source} />
     </section>
   );
 }

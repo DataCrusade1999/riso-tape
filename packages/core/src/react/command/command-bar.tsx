@@ -9,7 +9,10 @@ import { useMedia } from "../internal/use-media";
 export interface CommandItem {
   id: string;
   label: string;
-  group: "Tools" | "Pages" | "Actions";
+  /** The heading it sits under. "Tools", "Pages" and "Actions" come first, in that order; any others follow in the order of `items`. */
+  group: string;
+  /** A few quiet words at the end of the row, such as the page a section is on. */
+  note?: string;
   keywords?: string[];
   /** A 24px glyph; decorative. */
   icon?: ReactNode;
@@ -37,7 +40,7 @@ export interface CommandBarProps {
   className?: string;
 }
 
-const GROUPS = ["Tools", "Pages", "Actions"] as const;
+const GROUPS = ["Tools", "Pages", "Actions"];
 const PHONE = "(max-width: 600px)";
 
 const ownEntryOnTop = () => Boolean((window.history.state as { rtCommand?: boolean } | null)?.rtCommand);
@@ -183,6 +186,7 @@ export function CommandBar({
         </span>
       ) : null}
       <span>{item.label}</span>
+      {item.note ? <span className="rt-command__note">{item.note}</span> : null}
     </Command.Item>
   );
 
@@ -200,7 +204,8 @@ export function CommandBar({
           onCloseAutoFocus={(e) => {
             if (!opener.current) return;
             e.preventDefault();
-            opener.current.focus();
+            // The choice may have scrolled the page already.
+            opener.current.focus({ preventScroll: true });
           }}
           style={vp ? ({ "--_vvh": `${vp.height}px`, "--_vvb": `${vp.bottom}px` } as ComponentProps<"div">["style"]) : undefined}
         >
@@ -245,7 +250,7 @@ export function CommandBar({
                     <span className="rt-command__empty-title">{emptyTitle}</span>
                     <span>{emptyBody}</span>
                   </Command.Empty>
-                  {GROUPS.map((g) => {
+                  {[...new Set([...GROUPS, ...items.map((i) => i.group)])].map((g) => {
                     const list = items.filter((i) => i.group === g);
                     return list.length ? (
                       <Command.Group key={g} heading={g} className="rt-command__group">

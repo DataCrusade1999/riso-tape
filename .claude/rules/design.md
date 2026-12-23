@@ -5,7 +5,6 @@ paths:
   - "**/*.css"
   - "**/*.html"
   - "**/*.svg"
-  - site/**
   - apps/site/**
   - apps/storybook/**
   - packages/core/src/react/**
@@ -23,11 +22,11 @@ There are three themes: **Overprint**, the default (`DESIGN.md` 1 to 12), **Band
 - **Overprint: pink never carries readable text** and never carries information alone (2.74:1 on paper). It is a fill, a shadow, a ghost, the current-page underline and a hover underline, always with a second cue. *(Checked in component CSS by `check-css-vars.mjs`, #150.)*
 - **Overprint: there is no green.** OK is a solid chip with a word ("On", "Up", "Live"). *(Checked for Overprint tokens by `check-css-vars.mjs`, #150; it skips `--rt-band-*`, `--rt-gazette-*`, `--rt-data-*` and the Bands and Gazette theme blocks.)*
 - **Bands: teal is OK and coral is failure**, each a fill with a navy word and a shape. Coral and teal also appear as bands, stripes and shadow layers, which carry no meaning. Only navy and Nile blue are text colours on paper; any other colour carries text only as a checked fill pair (`DESIGN.md` 13.1). *(Token pairs gated by the contrast check, #192; component CSS not checked yet.)*
-- **Dark forms:** Overprint on Night stock (`DESIGN.md` 2.2), Bands on Aurora night (13.6; there gold and pale lilac also carry words), Gazette on night lilac (14.10; data in the eight inks stays on a light sheet). In all three, Delete is an outline and a shadow never has its fill's colour. *(Pairs gated by the contrast check; every story swept by `playwright/dark.spec.ts`.)*
+- **Dark forms:** Overprint on Night stock (`DESIGN.md` 2.2), Bands on Aurora night (13.6; there gold and pale lilac also carry words), Gazette on banknote emerald (14.10; data in the eight inks stays on a light sheet). In all three, Delete is an outline and a shadow never has its fill's colour. *(Pairs gated by the contrast check; every story swept by `playwright/dark.spec.ts`.)*
 - **Bands shadows stack at most two layers** (panels bubblegum then ultraviolet, calls to action coral then teal); still hard, never blurred.
 - **Gazette: data inks are for data.** The eight inks (a layer shared by every theme, `DESIGN.md` 14.3) never carry text or status; values and labels stay carbon, or the label ink on a fill. Every series has a word (legend or direct label), and every filled shape gets a paper outline, a label or a table row. Charts that are not about groups use press blue and graphite. *(Not checked yet; planned in #257.)*
 - **Gazette chrome:** carbon text, press-blue links (always underlined, never a data colour), the red fill with a carbon word and a triangle for failures, pink never as text or a data mark. Data (tables, maps, charts) is flat and framed; only what you press or what floats casts the 4px hard shadow, carbon by default and press blue under the carbon primary button. *(Checked in the Storybook story checks by `playwright/gazette.spec.ts`, #265: every story under Gazette with axe contrast on, no Overprint ink or stray pink painted by a riso-tape part, and the main G5 rules by computed style.)*
-- **Overprint: red only for failures and destructive actions**, as a fill with navy text; never as text or a lone border on paper.
+- **Overprint: red only for failures and destructive actions**, as a fill with navy text; never as text or a lone border on paper. The two opt-in red backgrounds (Oxblood ink, Lacquer vermilion) are the owner's exception (2026-12-23, #375).
 - **Every theme: status always has a word and a shape:** Down a square, danger a triangle, Cached a dashed border with stacked discs, Stale a dotted outline.
 - **Display faces only at 40px and up** (the Sixtyfour readout may go to 20px static; some faces start higher, such as Tilt Prism at 56px: `DESIGN.md` 2.6). No misregistration ghost under 40px or on faces with their own shadow. Banned fonts and patterns are listed in `DESIGN.md` 2.6 and 11.
 - **Contrast pairs** in `DESIGN.md` 2.3 are gated by `npm run contrast -w @datacrusade1999/riso-tape` (see `tokens.md`); a banned pair in that table stays banned.

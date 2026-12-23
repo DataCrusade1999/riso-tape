@@ -5,6 +5,7 @@ import RoundedBox from './RoundedBox'
 import { INK, useRiso } from './RisoMaterial'
 import { Reel } from './Reels'
 import { roundedRect, trapezoid } from './shapes'
+import { LABEL as LABEL_TEXT } from '../site'
 
 // 1 unit = 100 css px of the reference design (B6-Cassette3D).
 const W = 5.2
@@ -37,16 +38,16 @@ async function drawLabel(): Promise<HTMLCanvasElement> {
   ctx.textBaseline = 'top'
   ctx.font = '800 46px "Grenze Gotisch", serif'
   ctx.fillStyle = INK.pink
-  ctx.fillText('Ashutosh Pandey', 24, 12)
+  ctx.fillText(LABEL_TEXT.name, 24, 12)
   ctx.globalCompositeOperation = 'multiply'
   ctx.fillStyle = INK.blue
-  ctx.fillText('Ashutosh Pandey', 20, 9)
+  ctx.fillText(LABEL_TEXT.name, 20, 9)
 
   ctx.globalCompositeOperation = 'source-over'
 
   ctx.font = '700 18px "Bricolage Grotesque", sans-serif'
   ctx.fillStyle = '#00558a'
-  ctx.fillText('QA engineer, growing into DevOps.', 20, 70)
+  ctx.fillText(LABEL_TEXT.line, 20, 70)
 
   // Bottom strip: blue with navy dots.
   ctx.fillStyle = INK.blue

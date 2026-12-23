@@ -489,7 +489,7 @@ interface ConfirmDialogProps {
 ### 3.13 CommandBar
 
 ```ts
-interface CommandItem { id: string; label: string; group: "Tools" | "Pages" | "Actions"; keywords?: string[]; icon?: ReactNode; onSelect: () => void; href?: string }
+interface CommandItem { id: string; label: string; group: string /* "Tools", "Pages", "Actions" first, then your own (#384) */; note?: string /* where it is, at the row's end (#384) */; keywords?: string[]; icon?: ReactNode; onSelect: () => void; href?: string }
 interface CommandBarProps {
   open: boolean; onOpenChange: (o: boolean) => void;
   items: CommandItem[];                 // caller filters gated tools out; gated items are never shown disabled
@@ -558,15 +558,16 @@ interface LiveChartProps {
   intervalSeconds: number;                   // expected report interval, shown in the empty state
   onRetry?: () => void;
   tableLabel?: string;                       // "Show as table"
+  tableControl?: "link" | "button" | "switch"; // #390: how the reader gets the table; with chartLabel and viewLabel for the switch
   height?: "fixed" | "fill";                 // fill: grows to the row height (240..520px), desktop lg and up
 }
 function deriveStatus(points: ChartPoint[], opts: { paused?: boolean; staleAfterGaps?: number }): "live" | "stale" | "paused";  // exported helper, default 3 gaps in a row
 ```
 
-- Radix: `Tooltip` (hover value), `Collapsible` (the "Show as table"), as listed in 3.1.
+- Radix: `Tooltip` (hover value), and `Disclosure` for "Show as table" (#390; a Collapsible before).
 - Render: divs and flex, not canvas or SVG: 2px navy frame, plot 240px (fills on `height="fill"`), 3px navy baseline, one 25% gridline, "Older" and "Newest" labels, legend above. Bars blue with 2px top radius and 1px padding each side; the pink second ink on the lower part uses `mix-blend-mode: multiply` to produce the overprint, and the share is also printed as a number. A gap is a full-height ghost with a 2px dotted deep outline and 30% blue dither, "No report" in the table; a real zero is a 2px bar. A report shifts the row left one slot and the new bar appears at its height with no animation.
 - Tooltip with 40 bars: decision made now instead of a batch-9 experiment. One Radix `Tooltip.Root` per bar, each bar a memoized `ChartBar` (`React.memo`, stable props), `open` controlled by `activeIndex === i || hovered === i`. A Tooltip root is a context and a trigger until it opens (the content mounts only when open), so 40 of them are cheap, and it avoids moving one `Trigger` between elements, which Radix does not document as supported. The first draft's single-root idea and its overlay fallback are dropped. Acceptance in batch 9: a tick with new points re-renders only the bars whose values changed (render counter), and the tooltip opens on keyboard `activeIndex` as well as hover.
-- Keyboard and a11y: the plot is one tab stop (`role="group"`, `tabindex="0"`, `aria-label` = summary, `aria-describedby` = readout id). Arrow keys move `activeIndex`, Home and End jump, Esc clears; the readout line below updates (`aria-live="off"`, the spec says not a live region). Bars are `aria-hidden`. The summary label is recomputed at most every 30 seconds (a `useThrottledValue` helper), never per tick. "Show as table" is a Radix Collapsible containing `DataTable` with a "No report" row for gaps.
+- Keyboard and a11y: the plot is one tab stop (`role="group"`, `tabindex="0"`, `aria-label` = summary, `aria-describedby` = readout id). Arrow keys move `activeIndex`, Home and End jump, Esc clears; the readout line below updates (`aria-live="off"`, the spec says not a live region). Bars are `aria-hidden`. The summary label is recomputed at most every 30 seconds (a `useThrottledValue` helper), never per tick. "Show as table" is a Disclosure containing `DataTable` with a "No report" row for gaps.
 - States: D streaming with the Live badge (the parent renders the badge; the chart only draws). H tooltip. F described. X Paused: bars freeze, readout "Paused since 14:32". L: 40 skeleton bars. E: frame kept, error block and Retry over the dimmed last data. M: dot field, "No reports yet" and the expected interval.
 - Phone: 24 bars, 200px high, bars 10px minimum with a 2px gutter, tap a bar to see its value in the readout row (no hover); table view is stacked records (reuse `DataTable`). The tooltip does not render on coarse pointers.
 - Reduced motion: points update every 5 seconds through `useTick`, no row slide (there is none anyway).
@@ -680,9 +681,9 @@ interface OfflineBarProps { since: string /* "14:02" */; }       // persistent s
 ### 3.21 SiteHeader, BottomBar, Footer, SkipLink
 
 ```ts
-interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean; external?: boolean }
+interface NavItem { label: string; href: string; icon?: ReactNode; current?: boolean; external?: boolean; hideOnPhone?: boolean }
 // SiteHeader and Footer are server-safe: no function props, so a Server Component can render them.
-interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ }
+interface SiteHeaderProps { wordmark: ReactNode; wordmarkHref: string; items: NavItem[]; search?: ReactNode /* a <CommandBarButton/> (client) passed as a node */; linkComponent?: ElementType /* e.g. next/link, a client component reference; default "a" */; secondaryNav?: ReactNode /* #312: a second group, at every width */; phoneLinks?: "hidden" | "stacked" /* #312 */ | "inline" /* #387: two rows, with NavItem hideOnPhone for the links that don't fit */ }
 // Server-safe: links in one row of segments; the current one is filled and ticked.
 interface SegmentedNavProps { label: string; labelHidden?: boolean; items: NavItem[]; linkComponent?: ElementType }
 // BottomBar is a client component (visualViewport, keyboard hide); it takes data and a component reference, never a render function.

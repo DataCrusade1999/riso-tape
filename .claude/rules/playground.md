@@ -3,10 +3,11 @@ paths:
   - playground/**
 ---
 
-# `playground/`: a consumer of the package, with 3D examples
+# `playground/`: the site's 3D showcase, a consumer of the package
 
 Commands live in the root `CLAUDE.md`; `playground/README.md` maps the code. The playground is **not** an npm workspace: it has its own lockfile, and `npm ci` runs inside `playground/`. It imports the package's CSS, faces, `./react` and `./three` from `../packages/core/dist`, so the core build runs first (CI's playground job does that). `vite.config.ts` dedupes `three`, `react`, `react-dom`, `radix-ui` and `cmdk`, so the core build's imports resolve to the playground's copies.
 
+- **Published at `/showcase/`** (#385), with `/playground/` redirecting there; the folder and the CI job keep the name. The content is generic: no person's name, job or site copy. `src/site.ts` holds the cassette's label and the links back to the site.
 - **Pages are built from public components only** (#109). `src/styles.css` holds layout; a missing look or a broken part is fixed in `packages/core`, not here. Two pages: `index.html` (Overprint) and `gazette.html`. The Gazette page's data is made up; no board's real numbers go here.
 - **3D loads only where it can run.** `scene3d.ts` runs the package's gate after first paint (`canRender3D()` from `packages/core/dist/three/support.js`, `DESIGN.md` 4.1); import only `support.js` there, never `index.js`, which would pull three into the main chunk. Phones, touch devices and reduced motion never request the 3D code and keep the flat version in the same slot. Any failure in the 3D module (chunk load, WebGL context) is caught by `ThreeBoundary` and leaves the flat version in place.
 - **One shared WebGL canvas** (`three/Stage.tsx` on `three/Root.tsx`, a stand-in for R3F's `<Canvas>` that registers only the three classes it uses) with drei `View`s portalled into HTML slots (`SlotView`). Root keeps one R3F root per canvas under StrictMode by deferring the unmount a tick.

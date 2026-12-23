@@ -27,7 +27,7 @@
     list-style: none;
   }
 
-  .rt-segmented__row > * + * {
+  .rt-segmented__row > :not(:first-child) {
     border-inline-start: var(--rt-border-width-strong) var(--rt-border-style-solid) var(--rt-color-border-strong);
   }
 

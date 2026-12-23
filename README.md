@@ -4,8 +4,8 @@
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/"><b>Docs</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/play/"><b>Code editor</b></a> ·
   <a href="https://riso-tape.ashutosh-pandey.is-a.dev/storybook/"><b>Storybook</b></a> ·
-  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><b>Live playground</b></a> ·
-  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><b>Type specimen</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/showcase/"><b>3D showcase</b></a> ·
+  <a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/type/"><b>Type specimen</b></a> ·
   <a href="DESIGN.md"><b>The spec</b></a>
 </p>
 
@@ -37,7 +37,7 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 <table>
 <tr><th></th><th>Overprint</th><th>Bands</th><th>Gazette</th></tr>
 <tr><td><b>Feels</b></td><td>Quiet, printed</td><td>Loud, warm, playful</td><td>Dense, careful, neutral</td></tr>
-<tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A lilac page, a split-fountain hero, raised paper</td></tr>
+<tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A spearmint page, a split-fountain hero, raised paper</td></tr>
 <tr><td><b>Colour</b></td><td>Blue and fluorescent pink ink</td><td>Teal, gold, coral, magenta and Nile blue bands</td><td>Carbon and press blue; eight inks for data only</td></tr>
 <tr><td><b>Avoid for</b></td><td>Loud marketing moments</td><td>Pages read for hours, dense dashboards, print</td><td>Long prose and marketing</td></tr>
 <tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code></td></tr>
@@ -50,7 +50,7 @@ The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, B
 
 ## Use it today
 
-The tokens ship now: **958 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **1029 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
@@ -138,7 +138,7 @@ Overprint also has a dark form, `data-theme="dark"`: paper and sky words on a de
 
 Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion, the data charts, the research table and the Indian-script faces have shipped.
 
-Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on a night lilac page. Like Overprint's, it is on only where you ask for it.
+Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on banknote emerald. Like Overprint's, it is on only where you ask for it.
 
 ```html
 <html lang="en" data-theme="bands" data-scheme="dark">
@@ -219,11 +219,11 @@ Features the built CSS relies on, all within the floor: custom properties, casca
 
 **One text face, many voices.** Bricolage Grotesque sets every sentence, label and button. Each page picks one display face by role (blackletter for identity, pixel type for readouts, melted type for error pages), each with a minimum size.
 
-<a href="https://riso-tape.ashutosh-pandey.is-a.dev/type/"><img src="docs/readme/type.png" alt="Type specimen: display faces such as Sixtyfour, Shrikhand, Tilt Warp, Tilt Prism, Danfo and Bungee Shade, each printed in blue over a misregistered pink ghost" width="100%"></a>
+<a href="https://riso-tape.ashutosh-pandey.is-a.dev/docs/type/"><img src="docs/readme/type.png" alt="The Type guide: display faces such as Grenze Gotisch, Jacquard 24, Rubik Distressed, Shrikhand, Tilt Warp and Tilt Prism, most printed in blue over a misregistered pink ghost, each with what it is for and its least size" width="100%"></a>
 
 **Alive, but cheap.** On desktop, one shared WebGL canvas renders the print look in a shader: Bayer dither, multiply overprint and misregistration, with no post-processing pass. Phones and touch devices never download it and get static SVG fallbacks.
 
-<a href="https://riso-tape.ashutosh-pandey.is-a.dev/playground/"><img src="docs/readme/playground.png" alt="The playground: a dithered pink cassette beside a blackletter name, with tool cards in tape-label style" width="100%"></a>
+<a href="https://riso-tape.ashutosh-pandey.is-a.dev/showcase/"><img src="docs/readme/showcase.png" alt="The 3D showcase: a dithered pink cassette, tilted, beside the words Print it in 3D, over two reels that turn with live numbers" width="100%"></a>
 
 **Signed and verifiable.** Every [GitHub release](https://github.com/DataCrusade1999/riso-tape/releases) carries the tarball with a Sigstore build-provenance attestation, and every release from v0.1.1 on is immutable. Check the latest yourself:
 
@@ -237,7 +237,7 @@ gh attestation verify riso-tape.tgz -R DataCrusade1999/riso-tape
 | | Status |
 |---|---|
 | Tokens: CSS variables, Tailwind v4 theme, typed module, contrast gate | Shipped |
-| Playground: 3D cassette hero, streaming dashboard, and a Gazette results page in 3D, built from the public components | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/playground/) |
+| 3D showcase: a cassette, reels that follow a live dashboard, and a Gazette results page in 3D, built from the public components | [Live](https://riso-tape.ashutosh-pandey.is-a.dev/showcase/) |
 | React components (`@datacrusade1999/riso-tape/react`): button, fields, tool card, live chart, live log and more, on Radix primitives | Shipped: layout primitives, Button and Link, TextField and TextArea, StatusBadge, Chip, Heartbeat, LiveLog, Panel, CallToAction, Select, Checkbox, RadioGroup, Switch, Dialog, toasts, Tooltip, SegmentedNav, SegmentedControl, DataTable, LiveChart, data charts (ShareBar, CompareBar, DeltaBar, UnitGrid, SmallMultiples, TimeSeries, ShapeMap), Counter, CommandBar, Cassette, Tracklist, ToolCard, Title, Steps, Disclosure, EmptyState, Skeleton and more. Each has a Storybook docs page |
 | Optional 3D building blocks (`@datacrusade1999/riso-tape/three`): a riso print material for any three.js geometry and a capability gate; your app builds its own objects and scenes | Shipped |
 | Dark forms of all three themes: tokens, grounds and component styles | Shipped |

@@ -4,28 +4,33 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.docs-menu {
+.docs-menu,
+.docs-toc {
   padding-block-start: var(--rt-space-16);
 }
 
-.docs-menu__wide {
+.docs-menu__wide,
+.docs-toc__wide {
   display: none;
 }
 
-.docs-menu h2 {
+.docs-menu h2,
+.docs-toc h2 {
   margin: var(--rt-space-24) 0 var(--rt-space-4);
   font-size: 16px;
   font-weight: 800;
 }
 
 .docs-menu ul,
+.docs-toc ul,
 .docs-rows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.docs-menu li a {
+.docs-menu li a,
+.docs-toc li a {
   display: inline-flex;
   align-items: center;
   min-block-size: var(--rt-target-min-desktop);
@@ -33,8 +38,17 @@
 }
 
 /* A menu is links and nothing else, so only the current one and the one under the pointer are underlined. */
-.docs-menu li a:not([aria-current], :hover) {
+.docs-menu li a:not([aria-current], :hover),
+.docs-toc li a:not([aria-current], :hover) {
   text-decoration: none;
+}
+
+.docs-toc li a[aria-current] {
+  font-weight: 800;
+}
+
+.docs-main [id] {
+  scroll-margin-block-start: var(--rt-space-24);
 }
 
 .docs-main {
@@ -141,6 +155,35 @@
   margin-inline-start: auto;
 }
 
+/* A swatch with its label ink on it */
+.docs-ink__swatch {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.docs-data {
+  margin-block-start: var(--rt-space-24);
+}
+
+.docs-rows + .rt-disclosure {
+  margin-block-start: var(--rt-space-24);
+}
+
+.docs-roles code {
+  display: block;
+  font-weight: 400;
+}
+
+.docs-roles__colour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-4) var(--rt-space-8);
+}
+
 .docs-space > span {
   block-size: 16px;
   background: var(--rt-color-border-rule);
@@ -236,11 +279,13 @@
 @media (min-width: 1120px) {
   .docs {
     grid-template-columns: 240px minmax(0, 1fr);
-    gap: var(--rt-space-64);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--rt-space-64);
   }
 
   .docs-menu {
-    padding-block: var(--rt-space-16) var(--rt-space-64);
+    grid-row: 1 / span 2;
+    padding-block: 0;
     border-inline-end: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
   }
 
@@ -248,8 +293,22 @@
     display: none;
   }
 
+  /* It stays while the page scrolls, and scrolls by itself. The space at its side keeps a focus ring whole. */
   .docs-menu__wide {
+    position: sticky;
+    inset-block-start: 0;
     display: block;
+    box-sizing: border-box;
+    max-block-size: 100vh;
+    margin-inline-start: calc(-1 * var(--rt-space-8));
+    padding: var(--rt-space-16) var(--rt-space-8) var(--rt-space-24);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .docs-toc,
+  .docs-main {
+    grid-column: 2;
   }
 
   .docs-main {
@@ -258,5 +317,227 @@
 
   .docs-example__stage {
     padding: var(--rt-space-40) var(--rt-space-32);
+  }
+}
+
+/* Room for the sections on the other side */
+@media (min-width: 1360px) {
+  .docs:has(.docs-toc) {
+    grid-template-columns: 240px minmax(0, 1fr) 210px;
+    column-gap: var(--rt-space-48);
+  }
+
+  .docs-toc {
+    grid-area: 1 / 3 / span 2 / auto;
+    padding-block: 0;
+  }
+
+  .docs-toc__small {
+    display: none;
+  }
+
+  .docs-toc__wide {
+    position: sticky;
+    inset-block-start: 0;
+    display: block;
+    box-sizing: border-box;
+    max-block-size: 100vh;
+    padding: var(--rt-space-16) var(--rt-space-8) var(--rt-space-24);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* A background, as the page itself has it. A ground's own colour wins over this. */
+:where(.docs-paper) {
+  background-color: var(--rt-color-surface-page);
+  color: var(--rt-color-text-primary);
+}
+
+.docs-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-16) var(--rt-space-24);
+}
+
+.docs-pick__papers {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--rt-space-8);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.docs-pick__papers > legend {
+  margin-block-end: var(--rt-space-8);
+  padding: 0;
+  font-weight: 700;
+}
+
+.docs-pick__paper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rt-space-8);
+  min-block-size: 48px;
+  padding-inline: var(--rt-space-8) var(--rt-space-12);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-sm);
+  background: var(--rt-color-surface-raised);
+  color: var(--rt-color-text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The label is the control. The radio stays for the keyboard and for screen readers. */
+.docs-pick__paper > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.docs-pick__paper:has(:checked) {
+  background: var(--rt-color-fill-primary);
+  color: var(--rt-color-fill-on-primary);
+}
+
+.docs-pick__paper:has(:focus-visible) {
+  outline: var(--rt-focus-width) solid var(--rt-color-focus-ring);
+  outline-offset: var(--rt-focus-offset-button);
+}
+
+.docs-pick__swatch {
+  inline-size: 32px;
+  block-size: 32px;
+  border: var(--rt-border-width-thin) solid currentColor;
+  border-radius: var(--rt-radius-sm);
+}
+
+.docs-shown,
+.docs-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-24);
+  margin-block-start: var(--rt-space-24);
+}
+
+:is(.docs-shown, .docs-sheets) + .rt-code {
+  margin-block-start: var(--rt-space-24);
+}
+
+.docs-pick + .docs-shown {
+  margin-block-start: var(--rt-space-24);
+}
+
+.docs-shown__facts > p {
+  margin: 0 0 var(--rt-space-16);
+}
+
+.docs-shown > .docs-sample {
+  flex: 2 1 360px;
+}
+
+.docs-shown__facts {
+  flex: 1 1 240px;
+}
+
+.docs-shown__facts small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.docs-sheets > * {
+  flex: 1 1 280px;
+}
+
+.docs-sample {
+  display: grid;
+  gap: var(--rt-space-16);
+  align-content: start;
+  min-inline-size: 0;
+  padding: var(--rt-space-24) var(--rt-space-16);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+}
+
+.docs-sample.docs-sheets {
+  display: flex;
+}
+
+.docs-sample > .rt-panel {
+  display: grid;
+  gap: var(--rt-space-16);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.docs-sample p {
+  margin: 0;
+}
+
+.docs-sample__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-12);
+}
+
+/* Without scripts nothing can be picked, so only the default shows. */
+@media (scripting: none) {
+  .docs-pick {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .docs-pick__swatch,
+  .docs-sample {
+    forced-color-adjust: none;
+  }
+
+  .docs-pick__paper:has(:checked) {
+    outline: 3px solid Highlight;
+  }
+}
+
+/* Every display face, each at its own size */
+.docs-faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--rt-space-32) var(--rt-space-24);
+  margin: var(--rt-space-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-faces > li {
+  padding-block-start: var(--rt-space-16);
+  border-block-start: var(--rt-border-width-thin) dotted var(--rt-color-border-rule);
+}
+
+.docs-faces h3 {
+  margin-block-start: var(--rt-space-16);
+}
+
+.docs-faces p {
+  margin: var(--rt-space-4) 0 0;
+}
+
+.docs-faces__plain {
+  font-weight: 700;
+}
+
+.docs-readout {
+  margin: var(--rt-space-24) 0 0;
+}
+
+@media (max-width: 600px) {
+  .docs-faces__words[data-hard] {
+    display: none;
   }
 }

@@ -1,7 +1,7 @@
 "use client";
 import { type RefObject, useCallback, useEffect, useRef } from "react";
 
-const THEME = ["data-theme", "data-scheme", "data-rt-night"] as const;
+const THEME = ["data-theme", "data-scheme", "data-rt-night", "data-rt-page"] as const;
 
 /** Copies the theme of the section `anchor` sits in, unless the popup is inside that section already. */
 function matchTheme(anchor: Element | null, popup: Element | null) {

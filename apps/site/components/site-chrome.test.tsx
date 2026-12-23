@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { expectNoA11yViolations } from "../test/axe";
-import type { SiteTheme } from "../lib/theme-layout";
+import type { SiteTheme } from "../lib/themes";
 import { GettingStarted } from "./getting-started";
-import { SiteChrome } from "./site-chrome";
+import { SiteChrome, SiteFrame } from "./site-chrome";
 
 describe("the theme tabs", () => {
   // On a ground, a link without a class takes the ground's link ink; the tabs keep their own.
@@ -62,6 +62,22 @@ describe("SiteChrome", () => {
     expect(screen.getAllByRole("navigation", { name: "Primary" })).toHaveLength(1);
   });
 
+  it("keeps two links beside the wordmark on a phone; the footer has them all (#387)", () => {
+    render(<SiteChrome theme="overprint" />);
+    const left = within(screen.getByRole("navigation", { name: "Primary" })).getAllByRole("listitem").filter((li) => li.dataset.hideOnPhone !== undefined);
+    expect(left.map((li) => li.textContent)).toEqual(["Storybook", "GitHub"]);
+    for (const name of ["Docs", "Editor", "Storybook", "GitHub"]) expect(within(screen.getByRole("contentinfo")).getByRole("link", { name })).toBeInTheDocument();
+  });
+
+  it.each(THEMES)("has one main step in the hero, and samples that lead to the other themes (%s)", (theme) => {
+    render(<SiteChrome theme={theme} />);
+    const hero = screen.getByRole("region", { name: "riso-tape" });
+    expect(within(hero).getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["#get-started", "/docs/", "/play/"]);
+    expect(document.getElementById("get-started")).not.toBeNull();
+    const others = within(screen.getByRole("region", { name: /other two looks/ })).getAllByRole("link");
+    expect(others.map((a) => a.textContent)).toEqual(["Overprint", "Bands", "Gazette"].filter((name) => name.toLowerCase() !== theme).map((name) => `See ${name}`));
+  });
+
   it("shows the install command in the hero with a copy button", () => {
     render(<SiteChrome theme="gazette" />);
     const hero = screen.getByRole("region", { name: "riso-tape" });
@@ -79,6 +95,70 @@ describe("SiteChrome", () => {
   it.each(THEMES)("has no axe violations (%s)", async (theme) => {
     const { container } = render(<SiteChrome theme={theme}>{null}</SiteChrome>);
     await expectNoA11yViolations(container);
+  });
+});
+
+describe("the header's controls", () => {
+  const html = document.documentElement;
+  beforeEach(() => {
+    localStorage.clear();
+    delete html.dataset.theme;
+    delete html.dataset.scheme;
+    delete document.body.dataset.rtGround;
+  });
+
+  it("Dark turns a theme's page dark, says so and is remembered, but the page's theme is not (#382)", () => {
+    html.dataset.theme = "bands";
+    render(<SiteChrome theme="bands" />);
+    const dark = screen.getByRole("button", { name: "Dark" });
+    expect(dark).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(dark);
+    expect(dark).toHaveAttribute("aria-pressed", "true");
+    expect(html.dataset).toMatchObject({ theme: "bands", scheme: "dark" });
+    expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-dark": "1" });
+    fireEvent.click(dark);
+    expect(html.dataset.scheme).toBeUndefined();
+    expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-dark": "0" });
+  });
+
+  it("the other looks go dark with the page", () => {
+    const { container } = render(<SiteChrome theme="gazette" />);
+    html.dataset.theme = "gazette";
+    fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+    expect([...container.querySelectorAll<HTMLElement>(".site-others__sample")].map((el) => [el.dataset.theme, el.dataset.scheme])).toEqual([["dark", undefined], ["bands", "dark"]]);
+  });
+
+  it("Theme themes a page that has no theme of its own, and is remembered (#386)", () => {
+    render(<SiteFrame current="docs">x</SiteFrame>);
+    expect(screen.getByRole("radio", { name: "Overprint" })).toBeChecked();
+    fireEvent.click(screen.getByRole("radio", { name: "Gazette" }));
+    expect(screen.getByRole("radio", { name: "Gazette" })).toBeChecked();
+    expect(html.dataset.theme).toBe("gazette");
+    expect(document.body.dataset.rtGround).toBe("gazette");
+    expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-theme": "gazette" });
+  });
+
+  it("a page that Back brings as it was left takes what was chosen since, and nothing else (#397)", () => {
+    const back = (persisted: boolean) => act(() => void window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted })));
+    html.dataset.theme = "bands";
+    render(<SiteChrome theme="bands" />);
+    localStorage.setItem("site-dark", "1");
+    localStorage.setItem("site-theme", "gazette");
+    back(false);
+    expect(html.dataset.scheme).toBeUndefined();
+    back(true);
+    expect(html.dataset).toMatchObject({ theme: "bands", scheme: "dark" });
+    expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("still works in a browser that stores nothing", () => {
+    const refuse = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new Error("no storage");
+    });
+    render(<SiteFrame current="docs">x</SiteFrame>);
+    fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+    expect(html.dataset.theme).toBe("dark");
+    refuse.mockRestore();
   });
 });
 

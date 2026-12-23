@@ -7,7 +7,14 @@
   "redirects": [
     { "source": "/", "has": [{ "type": "query", "key": "path" }], "destination": "/storybook/", "permanent": false },
     { "source": "/iframe.html", "destination": "/storybook/iframe.html", "permanent": false },
-    { "source": "/index.json", "destination": "/storybook/index.json", "permanent": false }
+    { "source": "/index.json", "destination": "/storybook/index.json", "permanent": false },
+    { "source": "/type", "destination": "/docs/type/", "permanent": true },
+    { "source": "/type/", "destination": "/docs/type/", "permanent": true },
+    { "source": "/grounds", "destination": "/docs/themes/#every-background", "permanent": true },
+    { "source": "/grounds/", "destination": "/docs/themes/#every-background", "permanent": true },
+    { "source": "/playground", "destination": "/showcase/", "permanent": true },
+    { "source": "/playground/", "destination": "/showcase/", "permanent": true },
+    { "source": "/playground/:path*", "destination": "/showcase/:path*", "permanent": true }
   ],
   "headers": [
     {
@@ -21,7 +28,7 @@
     },
     { "source": "/_next/static/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/storybook/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/playground/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
+    { "source": "/showcase/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/sandbox/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] },
     {
       "source": "/sandbox/(|index.html)",

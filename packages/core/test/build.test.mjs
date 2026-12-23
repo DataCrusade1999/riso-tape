@@ -42,6 +42,8 @@ const nightOptions = [["dark", "night", tree.night], ["bands-dark", "band.night"
   ([theme, prim, night]) => Object.entries(night.option ?? {}).filter(([k]) => !k.startsWith("$")).map(([name, node]) => ({ theme, prim, name, node })),
 );
 
+const gazettePages = Object.entries(tree.gazette.page.option).map(([name, node]) => ({ name, node, night: node.$extensions?.["riso-tape"]?.night }));
+
 const TYPOGRAPHY_LONGHANDS = ["font-family", "font-size", "font-weight", "letter-spacing", "line-height"];
 const namesFor = ({ path, type }) =>
   type === "typography" ? TYPOGRAPHY_LONGHANDS.map((l) => `${varName(path)}-${l}`) : [varName(path)];
@@ -132,9 +134,11 @@ describe("css/fonts", () => {
         const decl = (prop) => face.nodes.find((d) => d.prop === prop)?.value;
         expect(decl("font-family"), slug).toBe(`"${{ ...FACES, ...SCRIPTS }[slug][2]}"`);
         expect(decl("font-display"), slug).toBe("swap");
-        const url = decl("src").match(/url\(([^)]+)\)/)[1];
-        expect(url, slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
-        expect(existsSync(join(PKG, "dist", "css", "fonts", url)), url).toBe(true);
+        // Every file it names: a bundler stops at one that isn't there.
+        const urls = [...decl("src").matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+        expect(urls, slug).toHaveLength(1);
+        expect(urls[0], slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
+        expect(existsSync(join(PKG, "dist", "css", "fonts", urls[0])), urls[0]).toBe(true);
       }
       expect(existsSync(dist(`fonts/${slug}.LICENSE.txt`)), slug).toBe(true);
     }
@@ -195,13 +199,15 @@ describe("css/tokens.css", () => {
 
   it("turns a dark form to another background with data-rt-night, and what follows its colours too", () => {
     expect(nightOptions.map((o) => `${o.theme}: ${o.name}`)).toEqual([
-      ...["navy-ink", "black-card", "charcoal", "deep-blue", "plum"].map((n) => `dark: ${n}`),
-      ...["ultraviolet", "berry", "violet-blue"].map((n) => `bands-dark: ${n}`),
-      ...["mulberry", "deep-teal", "carbon"].map((n) => `gazette-dark: ${n}`),
+      ...["navy-ink", "black-card", "charcoal", "deep-blue", "plum", "electric-ultramarine", "orchid-ink", "royal-violet", "burnt-umber", "oxblood-ink", "lacquer-vermilion"].map((n) => `dark: ${n}`),
+      ...["ultraviolet", "berry", "violet-blue", "club-fuchsia", "strobe-blue", "arcade-cobalt", "abyssal-teal", "pine-velvet", "acid-chartreuse", "cassette-amber", "carnival-vermilion", "crimson-vinyl"].map((n) => `bands-dark: ${n}`),
+      ...["mulberry", "deep-teal", "carbon", "night-lilac", "brass-ledger", "prussian-ledger", "mahogany-folio", "aubergine-file", "carmine-archive"].map((n) => `gazette-dark: ${n}`),
     ]);
     for (const { theme, prim, name, node } of nightOptions) {
       const css = prim.replace(".", "-");
-      const set = declsOf(`${NIGHT[theme] ?? '[data-theme="dark"]'}:where([data-rt-night="${name}"])`);
+      const page = gazettePages.find((p) => theme === "gazette-dark" && p.night === name);
+      const paired = page ? `, [data-rt-page="${page.name}"]:not([data-rt-night])` : "";
+      const set = declsOf(`${NIGHT[theme] ?? '[data-theme="dark"]'}:where([data-rt-night="${name}"]${paired})`);
       const leavesOf = Object.keys(node).filter((k) => !k.startsWith("$"));
       expect(leavesOf.slice(0, 3)).toEqual(["ground", "raised", "sunk"]);
       for (const leaf of leavesOf) expect(set.get(`--rt-${css}-${leaf}`), `${name} ${leaf}`).toBe(`var(--rt-${css}-option-${name}-${leaf})`);
@@ -210,6 +216,22 @@ describe("css/tokens.css", () => {
         if (leavesOf.some((leaf) => value === `var(--rt-${css}-${leaf})`)) expect(set.get(token), `${name} ${token}`).toBe(value);
     }
     expect(declsOf(`${NIGHT["gazette-dark"]}:where([data-rt-night="mulberry"])`).has("--rt-ground-gazette-night-surface")).toBe(true);
+  });
+
+  it("turns Gazette's page to another with data-rt-page, and names its dark partner", () => {
+    expect(gazettePages.map((p) => `${p.name}: ${p.night}`)).toEqual([
+      "lilac: night-lilac",
+      "citron: brass-ledger",
+      "blueprint-aqua: prussian-ledger",
+      "tangerine: mahogany-folio",
+      "orchid-stamp: aubergine-file",
+      "peony: carmine-archive",
+      "pistachio: undefined",
+    ]);
+    for (const { name, night } of gazettePages) {
+      expect([...declsOf(`[data-theme="gazette"]:where([data-rt-page="${name}"])`)], name).toEqual([["--rt-ground-gazette-surface", `var(--rt-gazette-page-option-${name})`]]);
+      if (night) expect(tree.gazette.night.option, name).toHaveProperty(night);
+    }
   });
 
   it("gives a light section inside a dark page the light roles back", () => {
@@ -341,7 +363,7 @@ describe("css/grounds.css", () => {
   const grounds = Object.keys(tree.ground).filter((k) => !k.startsWith("$") && !nightOf(k));
   const nights = Object.keys(tree.ground).filter((k) => !k.startsWith("$") && nightOf(k));
 
-  it("turns Aurora and the lilac page to their night forms with the scheme, at any depth", () => {
+  it("turns Aurora and the Gazette page to their night forms with the scheme, at any depth", () => {
     expect(nights.map((n) => [n, nightOf(n)])).toEqual([["aurora-night", "aurora"], ["gazette-night", "gazette"]]);
     const reset = root.nodes.find((n) => n.type === "rule" && n.selector === "[data-theme]");
     for (const n of nights) {
@@ -632,6 +654,19 @@ describe("contrast check", () => {
       expect(Boolean(pair.banned), cells[1]).toBe(cells[3].startsWith("Banned"));
     }
     expect(rows).toBe(pairs.filter((p) => p.theme === "gazette").length);
+  });
+
+  it("gates the words on every other Gazette page, and prints them in DESIGN.md 14.2", () => {
+    const pairs = JSON.parse(readFileSync(join(PKG, "contrast-pairs.json"), "utf8"));
+    const md = readFileSync(join(PKG, "../../DESIGN.md"), "utf8");
+    for (const { name, night } of gazettePages) {
+      const bg = `gazette.page.option.${name}`;
+      const own = pairs.filter((p) => p.bg === bg);
+      expect(own.map((p) => p.fg), name).toEqual(["gazette.carbon", "gazette.graphite", "gazette.dim", "gazette.press-blue"]);
+      for (const p of own) expect(p.min, p.id).toBe(4.5);
+      const row = [`\`${name}\``, `\`${resolveValue(tree, bg).toUpperCase()}\``, ...own.map((p) => p.spec.toFixed(2)), night ? `\`${night}\`` : "the default"];
+      expect(md, name).toContain(`| ${row.join(" | ")} |`);
+    }
   });
 
   // Text on a gradient is measured on its brightest spots (the Aurora glows), not only its base.

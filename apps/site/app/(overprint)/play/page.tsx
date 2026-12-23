@@ -21,7 +21,7 @@ export default function PlayPage() {
         <div className="play-main">
           <div className="play-head">
             <h1>Editor</h1>
-            <p>Change the code, press Run, and see it. Your code stays in this tab: a link holds the code itself, and Download project gives you all of it to keep.</p>
+            <p>Change the code, press Run, and see it. Theme and Dark, at the top, change the preview too. Your code stays in this tab: a link holds the code itself, and Download project gives you all of it to keep.</p>
           </div>
           <noscript>The editor needs JavaScript.</noscript>
           <Play examples={examples} version={version} />

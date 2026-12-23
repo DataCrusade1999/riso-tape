@@ -47,6 +47,15 @@ export const LongLines = meta.story({
     </div>
   ),
 });
+/** `wrap`: long lines wrap, so a phone shows the whole command. For a command, not for code. */
+export const Wrapped = meta.story({
+  render: () => (
+    <div style={{ ...stack, maxWidth: 288 }}>
+      <CodeBlock code={INSTALL} wrap />
+      <CodeBlock caption="Install" code={LONG} wrap />
+    </div>
+  ),
+});
 /** The button alone. Without `selectRef` its Select state (no clipboard) has nothing to select, so pass one when the text is on the page. */
 export const CopyAlone = meta.story({
   render: () => (

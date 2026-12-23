@@ -1,6 +1,8 @@
+import { runInNewContext } from "node:vm";
 import { renderToStaticMarkup } from "react-dom/server";
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { ThemeLayout } from "../lib/theme-layout";
+import { attributes, DARK_KEY, GROUND, type SiteTheme, THEME_KEY, WEAR_FIRST } from "../lib/themes";
 import { counted } from "../lib/visits";
 
 // The real one renders nothing on the server.
@@ -27,4 +29,30 @@ it("counts visits on Vercel only", () => {
 // A code link holds the reader's code after the "#".
 it("counts an address without the code it holds", () => {
   expect(counted({ type: "pageview", url: "https://example.com/play/#theme=bands&code=abc" })).toEqual({ type: "pageview", url: "https://example.com/play/" });
+});
+
+// The script that runs before the first paint says the same as the function the controls use.
+describe("the look the reader chose, before the first paint", () => {
+  const page = (theme: SiteTheme, path: string, stored: Record<string, string>) => {
+    const root = { dataset: { ...attributes({ theme, dark: false }) } as Record<string, string> };
+    const body = { dataset: (GROUND[theme] ? { rtGround: GROUND[theme] } : {}) as Record<string, string> };
+    runInNewContext(WEAR_FIRST, { document: { documentElement: root, body }, location: { pathname: path }, localStorage: { getItem: (key: string) => stored[key] ?? null } });
+    return { ...root.dataset, ...body.dataset };
+  };
+  const want = (theme: SiteTheme, dark: boolean) => ({ ...attributes({ theme, dark }), ...(GROUND[theme] ? { rtGround: GROUND[theme] } : {}) });
+
+  it.each(["overprint", "bands", "gazette"] as const)("%s: from storage on the docs and the editor, from the address on a theme's page", (theme) => {
+    for (const dark of [false, true]) {
+      const stored = { [THEME_KEY]: theme, [DARK_KEY]: dark ? "1" : "0" };
+      expect(page("overprint", "/docs/button/", stored)).toEqual(want(theme, dark));
+      expect(page("overprint", "/play/", stored)).toEqual(want(theme, dark));
+      expect(page("overprint", "/", stored)).toEqual(want("overprint", dark));
+      expect(page("bands", "/bands/", stored)).toEqual(want("bands", dark));
+    }
+  });
+
+  it("is light Overprint with nothing stored, or with something it doesn't know", () => {
+    expect(page("overprint", "/docs/", {})).toEqual({});
+    expect(page("overprint", "/docs/", { [THEME_KEY]: "neon", [DARK_KEY]: "yes" })).toEqual({});
+  });
 });

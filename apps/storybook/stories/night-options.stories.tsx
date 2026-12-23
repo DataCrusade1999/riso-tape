@@ -18,12 +18,12 @@ function Buttons(): JSX.Element {
   );
 }
 
-/** The same parts on each background: one section per value of data-rt-night. */
-function Nights({ theme, names }: { theme: Attributes; names: string[] }): JSX.Element {
+/** The same parts on each background: one section per value of data-rt-night (or data-rt-page). */
+function Nights({ theme, attribute = "data-rt-night", names }: { theme: Attributes; attribute?: `data-${string}`; names: string[] }): JSX.Element {
   return (
     <>
       {names.map((name) => (
-        <section key={name} {...theme} data-rt-night={name} aria-label={name} data-testid={name} style={PAGE}>
+        <section key={name} {...theme} {...{ [attribute]: name }} aria-label={name} data-testid={name} style={PAGE}>
           <Panel>
             <div style={{ display: "grid", gap: "var(--rt-space-16)", justifyItems: "start" }}>
               <h2 style={{ margin: 0, fontSize: 24 }}>{name}</h2>
@@ -71,14 +71,17 @@ const GAZETTE = { "data-theme": "gazette", "data-scheme": "dark" };
 
 const meta = preview.meta({ title: "Tokens/Night options", component: Nights, args: { theme: DARK, names: [] } });
 
-/** Overprint's five other dark backgrounds (DESIGN.md 2.2, board N3). */
-export const OverprintBackgrounds = meta.story({ args: { theme: DARK, names: ["navy-ink", "black-card", "charcoal", "deep-blue", "plum"] } });
+/** Overprint's eleven other dark backgrounds (DESIGN.md 2.2, boards N3 and N10). */
+export const OverprintBackgrounds = meta.story({ args: { theme: DARK, names: ["navy-ink", "black-card", "charcoal", "deep-blue", "plum", "electric-ultramarine", "orchid-ink", "royal-violet", "burnt-umber", "oxblood-ink", "lacquer-vermilion"] } });
 
-/** Dark Bands on a flat page (13.6, board N6). */
-export const BandsBackgrounds = meta.story({ args: { theme: BANDS, names: ["ultraviolet", "berry", "violet-blue"] } });
+/** Dark Bands on a flat page (13.6, boards N6 and N11). */
+export const BandsBackgrounds = meta.story({ args: { theme: BANDS, names: ["ultraviolet", "berry", "violet-blue", "club-fuchsia", "strobe-blue", "arcade-cobalt", "abyssal-teal", "pine-velvet", "acid-chartreuse", "cassette-amber", "carnival-vermilion", "crimson-vinyl"] } });
 
-/** Dark Gazette's three others (14.10, board N7). */
-export const GazetteBackgrounds = meta.story({ args: { theme: GAZETTE, names: ["mulberry", "deep-teal", "carbon"] } });
+/** Dark Gazette's nine others (14.10, boards N7 and N12). */
+export const GazetteBackgrounds = meta.story({ args: { theme: GAZETTE, names: ["mulberry", "deep-teal", "carbon", "night-lilac", "brass-ledger", "prussian-ledger", "mahogany-folio", "aubergine-file", "carmine-archive"] } });
+
+/** Gazette's other light pages (14.2, board N12). In the dark each brings its partner. */
+export const GazettePages = meta.story({ args: { theme: { "data-theme": "gazette" }, attribute: "data-rt-page", names: ["lilac", "citron", "blueprint-aqua", "tangerine", "orchid-stamp", "peony", "pistachio"] } });
 
 /** The deep and destructive looks not picked as defaults (board N4). */
 export const OverprintButtons = meta.story({
