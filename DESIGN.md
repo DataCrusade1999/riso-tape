@@ -394,7 +394,7 @@ Shared rules:
 | Command bar, command sheet | `Dialog` plus `cmdk` | |
 | Navigation | none | "More" opens a `Dialog` sheet |
 | Table | none | Native table |
-| Live chart | `Tooltip`, `Collapsible` | |
+| Live chart | `Tooltip`; its table is `Disclosure`, or `SegmentedControl` on a switch | |
 | Live log | `Toggle` | |
 | Counter, heartbeat, page states, skeleton | none | |
 | Loading bar | `Progress` | Indeterminate |
@@ -513,7 +513,7 @@ Phone (600px and below): each row is a stacked record (2px border, 12px padding,
 
 A missing report is a gap, never zero and never interpolated: full-height ghost with a 2px dotted deep outline and 30% blue dither fill, shown as "No report" in the table view. A real zero is a 2px bar. Three gaps in a row set the Stale badge.
 
-D streaming with the Live badge. H shows a Radix Tooltip (time, value, share). F makes the plot one tab stop (`role="group"`, `tabindex="0"`, labelled with the summary); arrows step through bars, Home and End jump, and a readout line below updates (not a live region, linked with `aria-describedby`). The bars are `aria-hidden`. X Paused: bars freeze, readout "Paused since 14:32". L is 40 skeleton bars. E keeps the frame, shows the error block and Retry over the dimmed last data. M is a dot field with "No reports yet" and the expected interval. The summary label updates at most every 30 seconds. A "Show as table" Collapsible holds the full alternative. B5L draws the plot as `role="img"`; that is replaced here because an image role hides the arrow navigation.
+D streaming with the Live badge. H shows a Radix Tooltip (time, value, share). F makes the plot one tab stop (`role="group"`, `tabindex="0"`, labelled with the summary); arrows step through bars, Home and End jump, and a readout line below updates (not a live region, linked with `aria-describedby`). The bars are `aria-hidden`. X Paused: bars freeze, readout "Paused since 14:32". L is 40 skeleton bars. E keeps the frame, shows the error block and Retry over the dimmed last data. M is a dot field with "No reports yet" and the expected interval. The summary label updates at most every 30 seconds. "Show as table" holds the full alternative, the same control as under every data chart (#390, 14.8). B5L draws the plot as `role="img"`; that is replaced here because an image role hides the arrow navigation.
 
 Phone: 24 bars, 200px high, bars 10px minimum with a 2px gutter, tap a bar to see its value in a readout row (no hover), table view is stacked records.
 
@@ -1227,7 +1227,7 @@ Every component is drawn with its loading, empty, error and no-data states.
 **Built (#312, boards W1 and W1m).** One row of two to five segments in a 3px frame; the current one takes the primary fill and a tick, so it never relies on colour. Two parts share the look: `SegmentedNav` for views with their own page (links, `aria-current="page"`, server-safe) and `SegmentedControl` for how the same content is shown (Radix RadioGroup, arrow keys choose). Both take their name from a visible label, which `labelHidden` hides from sight only. 
 **Built (#268 to #270, boards G6 and G8).** `ShareBar`, `CompareBar`, `DeltaBar`, `UnitGrid`, `RampKey`, `SmallMultiples`, `TimeSeries`, `ShapeMap`, `SourceLine` and `NoData`, in every theme. What they share and what the boards left open:
 
-- **Frame:** a `figure` named by its title, then the chart, a note, and "Show as table", a `Disclosure` in its link look. Loading is a skeleton at the chart's height, an error sits over the last data, and a missing number is said, never drawn as zero.
+- **Frame:** a `figure` named by its title, then the chart, a note, and "Show as table" (#390, board B32): a `Disclosure` in its link look, level with the figure's edge. `tableControl` offers its button look, or a `SegmentedControl` that puts the table in the chart's place. `LiveChart` has the same part. Loading is a skeleton at the chart's height, an error sits over the last data, and a missing number is said, never drawn as zero.
 - **One tab stop** for ShareBar, TimeSeries and ShapeMap: arrows, Home and End move, Escape closes, Enter picks. Only what the keys reach is announced.
 - **Narrow form**, by the frame's own width (under 400px), not the screen's: ShareBar moves its labels into a key and its sides over the bar, TimeSeries thins its dates and names its lines in the key alone, ShapeMap gives its place to a ranked list.
 - **One scale:** every bar in a CompareBar or DeltaBar gives up the same room for the longest number, so long numbers never bend the comparison. In a DeltaBar that room stops at half a side; when a number needs more, every row puts its number under its bar.

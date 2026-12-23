@@ -1,8 +1,9 @@
 "use client";
-import { Collapsible, Tooltip as RadixTooltip } from "radix-ui";
+import { Tooltip as RadixTooltip } from "radix-ui";
 import { type JSX, type KeyboardEvent, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { Button } from "../button/button";
 import { Skeleton } from "../feedback/skeleton-block";
+import { ChartTable, type ChartTableProps } from "../internal/chart-table";
 import { cx } from "../internal/cx";
 import { useMedia } from "../internal/use-media";
 import { useHydrated, useNumberFormat } from "../internal/use-number-format";
@@ -18,7 +19,7 @@ export interface ChartPoint {
   share?: number;
 }
 
-export interface LiveChartProps {
+export interface LiveChartProps extends ChartTableProps {
   /** Newest last; the chart shows the last 40 (24 on phones). */
   points: readonly ChartPoint[];
   /** Fixed top of the Y scale. */
@@ -39,8 +40,6 @@ export interface LiveChartProps {
   /** The expected report interval, shown in the empty state. */
   intervalSeconds: number;
   onRetry?: () => void;
-  /** Default "Show as table". */
-  tableLabel?: string;
   /** fill: grows with its row (240 to 520px). */
   height?: "fixed" | "fill";
   /** Time text for tooltips, the readout and the table. Default HH:MM:SS. */
@@ -81,7 +80,10 @@ export function LiveChart({
   pausedSince,
   intervalSeconds,
   onRetry,
-  tableLabel = "Show as table",
+  tableControl,
+  tableLabel,
+  chartLabel,
+  viewLabel,
   height = "fixed",
   formatTime: formatTimeProp,
   formatValue: formatValueProp,
@@ -100,6 +102,7 @@ export function LiveChart({
   const coarse = useMedia("(pointer: coarse)");
   const count = phone ? 24 : 40;
   const readoutId = useId();
+  const [tableOpen, setTableOpen] = useState(false);
 
   // Snapshot on the tick; paused freezes the bars.
   const tick = useTick(useTickPeriod());
@@ -181,6 +184,23 @@ export function LiveChart({
           ? `${newestLabel}: ${describe(newest)}`
           : "";
 
+  const failure =
+    status === "error" ? (
+      <div className="rt-chart__error" role="alert">
+        <p className="rt-chart__error-message">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <path d="M8 1 15 14H1z" fill="currentColor" />
+          </svg>
+          {errorLabel}
+        </p>
+        {onRetry ? (
+          <Button variant="primary" onClick={onRetry}>
+            {retryLabel}
+          </Button>
+        ) : null}
+      </div>
+    ) : null;
+
   let plot: JSX.Element;
   if (status === "loading") {
     plot = (
@@ -234,24 +254,29 @@ export function LiveChart({
             ))}
           </span>
         </div>
-        {status === "error" ? (
-          <div className="rt-chart__error" role="alert">
-            <p className="rt-chart__error-message">
-              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M8 1 15 14H1z" fill="currentColor" />
-              </svg>
-              {errorLabel}
-            </p>
-            {onRetry ? (
-              <Button variant="primary" onClick={onRetry}>
-                {retryLabel}
-              </Button>
-            ) : null}
-          </div>
-        ) : null}
+        {failure}
       </div>
     );
   }
+
+  // Drawn only while it is open: it would render again on every tick.
+  const hasTable = status !== "loading" && status !== "empty";
+  const table =
+    hasTable && tableOpen ? (
+      <DataTable
+        caption={title}
+        captionHidden
+        rows={[...shown].reverse()}
+        getRowId={(p) => String(p.at)}
+        columns={[
+          { id: "at", header: "Time", cell: (p) => formatTime(new Date(p.at)) },
+          { id: "value", header: unit, numeric: true, cell: (p) => (p.value === null ? noReportLabel : formatValue(p.value)) },
+          ...(shown.some((p) => p.share !== undefined)
+            ? [{ id: "share", header: shareLabel ?? "Overprint", numeric: true, cell: (p: (typeof shown)[number]) => (p.share === undefined || p.value === null ? "" : `${Math.round(p.share * 100)}%`) }]
+            : []),
+        ]}
+      />
+    ) : null;
 
   return (
     <RadixTooltip.Provider delayDuration={0}>
@@ -273,13 +298,20 @@ export function LiveChart({
             ) : null}
           </span>
         </figcaption>
-        <div className="rt-chart__frame">
-          {plot}
-          <div className="rt-chart__axis" aria-hidden="true">
-            <span>{olderLabel}</span>
-            <span>{newestLabel}</span>
+        {tableControl === "switch" && table ? (
+          <div className="rt-chart__table">
+            {failure}
+            {table}
           </div>
-        </div>
+        ) : (
+          <div className="rt-chart__frame">
+            {plot}
+            <div className="rt-chart__axis" aria-hidden="true">
+              <span>{olderLabel}</span>
+              <span>{newestLabel}</span>
+            </div>
+          </div>
+        )}
         <p id={readoutId} className="rt-chart__readout" aria-live="off">
           {readout}
         </p>
@@ -287,27 +319,10 @@ export function LiveChart({
         <span className="rt-visually-hidden" aria-live="polite">
           {activeIndex !== null && focus ? describe(focus) : ""}
         </span>
-        {status !== "loading" && status !== "empty" ? (
-          <Collapsible.Root className="rt-chart__table">
-            <Collapsible.Trigger asChild>
-              <Button variant="ghost">{tableLabel}</Button>
-            </Collapsible.Trigger>
-            <Collapsible.Content>
-              <DataTable
-                caption={title}
-                captionHidden
-                rows={[...shown].reverse()}
-                getRowId={(p) => String(p.at)}
-                columns={[
-                  { id: "at", header: "Time", cell: (p) => formatTime(new Date(p.at)) },
-                  { id: "value", header: unit, numeric: true, cell: (p) => (p.value === null ? noReportLabel : formatValue(p.value)) },
-                  ...(shown.some((p) => p.share !== undefined)
-                    ? [{ id: "share", header: shareLabel ?? "Overprint", numeric: true, cell: (p: (typeof shown)[number]) => (p.share === undefined || p.value === null ? "" : `${Math.round(p.share * 100)}%`) }]
-                    : []),
-                ]}
-              />
-            </Collapsible.Content>
-          </Collapsible.Root>
+        {hasTable ? (
+          <ChartTable {...{ tableControl, tableLabel, chartLabel, viewLabel }} open={tableOpen} onOpenChange={setTableOpen}>
+            {table}
+          </ChartTable>
         ) : null}
       </figure>
     </RadixTooltip.Provider>

@@ -68,7 +68,7 @@ Give neighbours the same `side` and they share a bracket with its total. `total`
 
 <Controls of={Stories.All} />
 
-Every chart takes `title`, `unit`, `status`, `onRetry`, `note` and `formatValue`, and its words as props (`tableLabel`, `emptyLabel`, `errorLabel`, `retryLabel`, `noDataLabel`, `groupLabel`). Without `formatValue`, numbers follow the reader's own language. For one grouping everywhere, pass a formatter:
+Every chart takes `title`, `unit`, `status`, `onRetry`, `note` and `formatValue`, and its words as props (`tableLabel`, `chartLabel`, `viewLabel`, `emptyLabel`, `errorLabel`, `retryLabel`, `noDataLabel`, `groupLabel`). Without `formatValue`, numbers follow the reader's own language. `tableControl` sets how the reader gets the table: a link (the default), a button, or a switch between the chart and the table, as on [LiveChart](?path=/docs/components-livechart--docs). For one grouping everywhere, pass a formatter:
 
 ```tsx
 const indian = new Intl.NumberFormat("en-IN");                      // 12,34,567

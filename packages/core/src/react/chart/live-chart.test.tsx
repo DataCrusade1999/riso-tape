@@ -1,4 +1,6 @@
 // LiveChart (plan 3.15, batch 9).
+import { cloneElement } from "react";
+import { renderToString } from "react-dom/server";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -27,7 +29,7 @@ describe("LiveChart", () => {
 
   test("a group named by its summary, described by the readout; gaps and zeros", async () => {
     const { container } = render(<LiveChart {...base} points={pts([10, null, 0, 40])} />);
-    const group = screen.getByRole("group");
+    const group = screen.getByRole("group", { name: /^Queries/ });
     expect(group.getAttribute("aria-label")).toBe("Queries: newest 40 queries, highest 40 in the last 4 reports");
     const readout = document.getElementById(group.getAttribute("aria-describedby") as string);
     expect(readout?.textContent).toBe("Newest: 40 queries at t3");
@@ -38,7 +40,7 @@ describe("LiveChart", () => {
 
   test("keyboard: arrows, Home, End and Esc move the readout and open the bar's tooltip", async () => {
     render(<LiveChart {...base} points={pts([10, null, 30])} />);
-    const group = screen.getByRole("group");
+    const group = screen.getByRole("group", { name: /^Queries/ });
     const readout = () => document.getElementById(group.getAttribute("aria-describedby") as string)?.textContent;
     group.focus();
     await userEvent.keyboard("{ArrowLeft}");
@@ -58,7 +60,7 @@ describe("LiveChart", () => {
     const { container } = render(<LiveChart {...base} points={pts([10, 20, 30])} />);
     const live = () => container.querySelector('[aria-live="polite"]')?.textContent;
     expect(live()).toBe("");
-    screen.getByRole("group").focus();
+    screen.getByRole("group", { name: /^Queries/ }).focus();
     await userEvent.keyboard("{ArrowLeft}");
     expect(live()).toBe("30 queries at t2");
     await userEvent.keyboard("{Escape}");
@@ -81,7 +83,7 @@ describe("LiveChart", () => {
   test("the summary label is throttled to once every 30 seconds", async () => {
     const { advance } = useFakeTimers();
     const { rerender } = render(<LiveChart {...base} points={pts([10])} />);
-    const label = () => screen.getByRole("group").getAttribute("aria-label");
+    const label = () => screen.getByRole("group", { name: /^Queries/ }).getAttribute("aria-label");
     const before = label();
     rerender(<LiveChart {...base} points={pts([10, 50])} />);
     await advance(500);
@@ -115,9 +117,72 @@ describe("LiveChart", () => {
 
   test("Show as table opens a table with No report for gaps", async () => {
     render(<LiveChart {...base} points={pts([10, null])} />);
-    await userEvent.click(screen.getByRole("button", { name: "Show as table" }));
+    await userEvent.click(screen.getByText("Show as table"));
     const table = screen.getByRole("table", { name: "Queries" });
     expect(table.textContent).toContain("No report");
+  });
+
+  test("the table is a link by default, a button if asked, and a switch puts it in the chart's place (#390)", async () => {
+    const { container, rerender } = render(<LiveChart {...base} points={pts([10, 20])} />);
+    const look = () => container.querySelector(".rt-disclosure")?.getAttribute("data-look");
+    expect(look()).toBe("link");
+    expect(screen.queryByRole("table")).toBeNull();
+    rerender(<LiveChart {...base} points={pts([10, 20])} tableControl="button" />);
+    expect(look()).toBe("button");
+    rerender(<LiveChart {...base} points={pts([10, 20])} tableControl="switch" />);
+    expect(container.querySelector(".rt-chart__frame")).toBeTruthy();
+    await userEvent.click(screen.getByRole("radio", { name: "Table" }));
+    expect(screen.getByRole("table", { name: "Queries" })).toBeTruthy();
+    expect(container.querySelector(".rt-chart__frame")).toBeNull();
+    await expectNoA11yViolations(container);
+    await userEvent.click(screen.getByRole("radio", { name: "Chart" }));
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  test("a switch on Table still says that the chart failed or paused (#398)", async () => {
+    const onRetry = vi.fn();
+    const chart = <LiveChart {...base} points={pts([10, 20])} tableControl="switch" onRetry={onRetry} />;
+    const { container, rerender } = render(chart);
+    await userEvent.click(screen.getByRole("radio", { name: "Table" }));
+    rerender(cloneElement(chart, { status: "error" }));
+    expect(screen.getByRole("alert")).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+    rerender(cloneElement(chart, { status: "paused", pausedSince: "12:04" }));
+    expect(container.querySelector(".rt-chart__readout")?.textContent).toBe("Paused since 12:04");
+    expect(screen.getByRole("table")).toBeTruthy();
+  });
+
+  test("an open table stays open when the chart loads again (#398)", async () => {
+    const chart = <LiveChart {...base} points={pts([10, 20])} />;
+    const { container, rerender } = render(chart);
+    const details = () => container.querySelector("details")!;
+    const toggle = (open: boolean) => {
+      details().open = open;
+      fireEvent(details(), new Event("toggle"));
+    };
+    toggle(true);
+    expect(screen.getByRole("table")).toBeTruthy();
+    rerender(cloneElement(chart, { status: "loading" }));
+    rerender(chart);
+    expect(details().open).toBe(true);
+    expect(screen.getByRole("table")).toBeTruthy();
+    toggle(false);
+    expect(container.querySelector("table")).toBeNull();
+  });
+
+  test("a table opened before React started has its rows (#398)", async () => {
+    const chart = <LiveChart {...base} points={pts([10, 20])} />;
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(chart);
+    document.body.append(container);
+    container.querySelector("details")!.open = true;
+    const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { unmount } = render(chart, { container, hydrate: true });
+    spy.mockRestore();
+    expect(container.querySelector("table")).toBeTruthy();
+    unmount();
+    container.remove();
   });
 
   test("hover opens the tooltip, in the theme of the chart's section", async () => {
@@ -136,7 +201,7 @@ describe("LiveChart", () => {
 
   test("a tapped bar stays in the readout after the finger lifts; Esc, blur, a tap outside or a mouse leaving clears", () => {
     const { container } = render(<LiveChart {...base} points={pts([10, 20, 30])} />);
-    const group = screen.getByRole("group");
+    const group = screen.getByRole("group", { name: /^Queries/ });
     const readout = () => document.getElementById(group.getAttribute("aria-describedby") as string)?.textContent;
     const [first, second] = container.querySelectorAll(".rt-chart__slot") as NodeListOf<HTMLElement>;
     // A finger passing over the bars (a scroll) picks nothing; a tap ends with a click.
@@ -196,7 +261,7 @@ describe("LiveChart, a name for the second ink (#315)", () => {
     const { container } = render(<LiveChart {...props} shareLabel="blocked" />);
     expect([...container.querySelectorAll(".rt-chart__key")].map((k) => k.textContent)).toEqual(["queries", "blocked"]);
     expect(container.querySelector(".rt-chart__readout")!.textContent).toMatch(/, 25% blocked$/);
-    fireEvent.click(screen.getByRole("button", { name: "Show as table" }));
+    await userEvent.click(screen.getByText("Show as table"));
     expect(screen.getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Time", "queries", "blocked"]);
     expect(container.textContent!.toLowerCase()).not.toContain("overprint");
     await expectNoA11yViolations(container);

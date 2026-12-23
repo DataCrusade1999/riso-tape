@@ -6,7 +6,7 @@ const ID = "components-livechart--static";
 
 test(`${ID}: keyboard moves the readout and opens the tooltip`, async ({ page }) => {
   await openStory(page, ID, { width: 1280 });
-  const group = page.getByRole("group");
+  const group = page.getByRole("group", { name: /^Queries/ });
   await group.focus();
   await page.keyboard.press("Home");
   const readout = page.locator(".rt-chart__readout");
