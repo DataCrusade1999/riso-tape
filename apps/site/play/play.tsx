@@ -158,7 +158,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
     try {
       const ready = version === null || (await onNpm(version));
       await download(projectFiles(code, look, ready ? version : null));
-      setNote(`Downloaded. Unzip it, then run npm install and npm run dev.${ready ? "" : ` riso-tape ${version} is not on npm yet, so the project takes the latest version that is.`}`);
+      setNote(`Downloaded. Unzip it, then run npm install and npm run dev.${ready ? "" : ` riso-tape ${version} was not found on npm, so the project takes the latest version there.`}`);
     } catch {
       setNote("The project could not be made. Try again.");
     }

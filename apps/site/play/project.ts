@@ -13,7 +13,7 @@ export function projectFiles(code: string, { theme, dark }: Look, version: strin
   const { dependencies, devDependencies, ...about } = template;
   const { three, ...react } = dependencies;
   const { "@types/three": threeTypes, ...tools } = devDependencies;
-  const solid = /["'](?:three|@datacrusade1999\/riso-tape\/three)["']/.test(code);
+  const solid = /["'`](?:three|@datacrusade1999\/riso-tape\/three)["'`]/.test(code);
   const pkg = {
     ...about,
     dependencies: { [PKG]: version ?? "latest", ...react, ...(solid && { three }) },
@@ -56,14 +56,14 @@ createRoot(document.getElementById("root")!).render(<Example />);
 }
 
 /**
- * False only when npm says it has no such version. The site is live before its release is: the version goes on
- * npm when the owner approves it, and a preview's may never.
+ * True only when npm says it has the version. The site is live before its release is: the version goes on npm
+ * when the owner approves it, and a preview's may never.
  */
 export async function onNpm(version: string): Promise<boolean> {
   try {
-    return (await fetch(`https://registry.npmjs.org/${PKG}/${version}`)).status !== 404;
+    return (await fetch(`https://registry.npmjs.org/${PKG}/${version}`)).ok;
   } catch {
-    return true;
+    return false;
   }
 }
 

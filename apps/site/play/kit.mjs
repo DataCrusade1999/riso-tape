@@ -80,14 +80,23 @@ export function readKit(from = import.meta.url) {
         const less = propsOf({ node: of, text });
         for (const key of words({ node: without, text })) less.delete(key);
         for (const [key, prop] of less) if (!found.has(key)) found.set(key, prop);
-      } else if (name && text(name) === "Extract") propsOf({ node: children(args).find((n) => !/^[<>,]$/.test(n.name)), text }, found);
-      else if (name) propsOf({ node: name, text }, found);
+      } else if (name && text(name) === "Extract") {
+        // The half of a union where a prop has one type: `Extract<ButtonProps, { asChild?: false }>`.
+        const [of, where] = children(args).filter((n) => !/^[<>,]$/.test(n.name));
+        const picked = propsOf({ node: of, text });
+        for (const [key, { type }] of propsOf({ node: where, text })) if (picked.has(key)) picked.set(key, { ...picked.get(key), type });
+        for (const [key, prop] of picked) if (!found.has(key)) found.set(key, prop);
+      } else if (name) propsOf({ node: name, text }, found);
     } else if (node.name === "ObjectType") {
       for (const prop of node.getChildren("PropertyType")) {
         const name = text(prop.getChild("PropertyDefinition") ?? prop.firstChild);
         const type = prop.getChild("TypeAnnotation")?.lastChild;
         // `loading?: never` in one half of a union says only that the other half has it.
-        if (!type || text(type) === "never" || found.has(name)) continue;
+        if (!type || text(type) === "never") continue;
+        const known = found.get(name);
+        // `asChild: true` in one half and `asChild?: false` in the other.
+        if (known && `${known.type} ${text(type)}`.match(/^(true false|false true)$/)) known.type = "boolean";
+        if (known) continue;
         const allowed = words({ node: type, text });
         found.set(name, { name, type: text(type).replace(/\s+/g, " "), doc: docOf({ node: prop, text }), ...(allowed.length > 0 && { values: allowed }) });
       }

@@ -7,11 +7,14 @@ import type { Kit, Prop } from "./kit.mjs";
 
 const REACT = "@datacrusade1999/riso-tape/react";
 
+/** A comment as spaces, so every place in the code stays where it is. */
+const blank = (comment: string) => comment.replace(/./g, " ");
+
 /** The edit that imports a name from the package, or null when the code has it already. */
 export function importOf(code: string, name: string): { from: number; insert: string } | null {
-  const found = /^[ \t]*import\s*\{([^}]*)\}\s*from\s*["']@datacrusade1999\/riso-tape\/react["']/m.exec(code);
+  const found = /^[ \t]*import\s*\{([^}]*)\}\s*from\s*["']@datacrusade1999\/riso-tape\/react["']/m.exec(code.replace(/\/\*[^]*?\*\//g, blank));
   if (!found) return { from: 0, insert: `import { ${name} } from "${REACT}";\n` };
-  const names = found[1]!.replace(/\/\*[^]*?\*\/|\/\/.*/g, (comment) => " ".repeat(comment.length));
+  const names = found[1]!.replace(/\/\/.*/g, blank);
   if (names.split(",").some((n) => n.trim() === name)) return null;
   const used = names.trimEnd();
   const from = found.index + found[0].indexOf("{") + 1 + used.length;
@@ -66,8 +69,10 @@ export function suggest(context: CompletionContext, kit: Kit): CompletionResult 
   const { state, pos } = context;
   const text = (node: { from: number; to: number }) => state.sliceDoc(node.from, node.to);
 
+  const node = syntaxTree(state).resolveInner(pos, -1);
   const variable = context.matchBefore(/--[\w-]*/);
-  if (variable) {
+  // In a string or a comment: elsewhere it is `i--`.
+  if (variable && /String|Comment|JSXAttributeValue/.test(node.name)) {
     const inside = /var\(\s*$/.test(state.sliceDoc(Math.max(0, variable.from - 8), variable.from));
     const closed = /^[\w-]*\s*[,)]/.test(state.sliceDoc(pos, pos + 80));
     const options = Object.keys(kit.variables).map((name) => {
@@ -77,7 +82,6 @@ export function suggest(context: CompletionContext, kit: Kit): CompletionResult 
     return { from: variable.from, options, validFor: /^--[\w-]*$/ };
   }
 
-  const node = syntaxTree(state).resolveInner(pos, -1);
   const word = context.matchBefore(/[\w-]*/)!;
   const before = state.sliceDoc(Math.max(0, word.from - 2), word.from);
 
@@ -102,5 +106,5 @@ export function suggest(context: CompletionContext, kit: Kit): CompletionResult 
   }
   if (above(node, "JSXEscape", "JSXAttributeValue") || !/\s$/.test(before) || (word.from === word.to && !context.explicit)) return null;
   const used = tag.getChildren("JSXAttribute").filter((a) => a.from !== word.from).map((a) => text(a.firstChild!));
-  return { from: word.from, options: props.filter(({ name }) => !used.includes(name)).map(prop), validFor: /^[\w-]*$/ };
+  return { from: word.from, options: props.filter(({ name, type }) => type !== "false" && !used.includes(name)).map(prop), validFor: /^[\w-]*$/ };
 }

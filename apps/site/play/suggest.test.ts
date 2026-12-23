@@ -37,6 +37,8 @@ describe("suggest", () => {
     expect(inside.options.find((o) => o.label === "--rt-color-text-primary")).toMatchObject({ apply: "--rt-color-text-primary)", type: "colour" });
     expect(at('const s = { color: "--rt-|" };')!.options[0]!.apply).toMatch(/^var\(--rt-[\w-]+\)$/);
     expect(at('const s = { color: "var(--rt-|)" };')!.options[0]!.apply).toMatch(/^--rt-[\w-]+$/);
+    for (const code of ['const s = "--rt-|', "const s = `1px solid ${a} --|`;", '<p className="--rt-|" />;', "// --rt-|", "/* --rt-| */"]) expect(at(code), code).not.toBeNull();
+    for (const code of ["i--|", "i--|;", "const a = b--|;", "--i|;", "const s = `${i--|}`;", "const a = <p>{i--|}</p>;"]) expect(at(code), code).toBeNull();
   });
 
   it("gives components after <, and not in a type or a comparison", () => {
@@ -54,6 +56,9 @@ describe("suggest", () => {
     expect(at("const a = <Button |>Go</Button>;")).toBeNull();
     expect(at("const a = <Button |>Go</Button>;", true)!.labels).toContain("variant");
     expect(at("const a = <div cl|></div>;")).toBeNull();
+    // It can only be false there, so there is nothing to add.
+    expect(at("const a = <CommandBarButton |></CommandBarButton>;", true)!.labels).not.toContain("asChild");
+    expect(at("const a = <Button |></Button>;", true)!.labels).toContain("asChild");
     expect(at("const a = <Button onClick={() => lo|}>Go</Button>;")).toBeNull();
   });
 
@@ -81,6 +86,8 @@ describe("importOf", () => {
     expect(added(`import { Button, Panel } ${from}`)).toBeNull();
     expect(added(`import {\n  Button, // Panel\n} ${from}`)).toBe(`import {\n  Button, Panel // Panel\n} ${from}`);
     expect(added(`// import { Panel } ${from}\nconst a = 1;`)).toBe(`import { Panel } ${from}\n// import { Panel } ${from}\nconst a = 1;`);
+    const quiet = `/* import { Panel } ${from}\nimport { Panel } ${from} */\n`;
+    expect(added(`${quiet}import { Button } ${from}`)).toBe(`${quiet}import { Button, Panel } ${from}`);
     expect(added("const a = 1;")).toBe(`import { Panel } ${from}\nconst a = 1;`);
   });
 });

@@ -9,15 +9,17 @@ it("pins the version the editor runs, and brings three only when the code uses i
   expect(pkg("export default () => null").dependencies).toEqual({ "@datacrusade1999/riso-tape": "0.5.0", react: expect.any(String), "react-dom": expect.any(String) });
   expect(pkg("export default () => null").devDependencies).not.toHaveProperty("@types/three");
   expect(pkg('const { Mesh } = await import("three")').dependencies.three).toBeDefined();
+  expect(pkg("const { Mesh } = await import(`three`)").dependencies.three).toBeDefined();
   expect(pkg('import { canRender3D } from "@datacrusade1999/riso-tape/three/support"').dependencies.three).toBeUndefined();
   expect(pkg("", null).dependencies["@datacrusade1999/riso-tape"]).toBe("latest");
 });
 
 afterEach(() => void vi.unstubAllGlobals());
 it.each<[string, () => Promise<unknown>, boolean]>([
-  ["is there", () => Promise.resolve({ status: 200 }), true],
-  ["is not there yet", () => Promise.resolve({ status: 404 }), false],
-  ["can't be asked about", () => Promise.reject(new TypeError("offline")), true],
+  ["is there", () => Promise.resolve(new Response(null, { status: 200 })), true],
+  ["is not there yet", () => Promise.resolve(new Response(null, { status: 404 })), false],
+  ["can't be asked about", () => Promise.reject(new TypeError("offline")), false],
+  ["is not told of", () => Promise.resolve(new Response(null, { status: 503 })), false],
 ])("tells whether a version %s", async (_, answer, wanted) => {
   const ask = vi.fn(answer);
   vi.stubGlobal("fetch", ask);
