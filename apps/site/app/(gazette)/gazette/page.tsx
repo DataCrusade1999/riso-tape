@@ -1,7 +1,15 @@
 import { SiteChrome } from "../../../components/site-chrome";
+import { pageMeta } from "../../../lib/page-meta";
 import { GazetteResults } from "../../../screens/gazette-results";
 import source from "../../../screens/gazette-results.tsx?raw";
 import { Screen } from "../../../screens/screen";
+
+export const metadata = pageMeta({
+  theme: "gazette",
+  path: "/gazette/",
+  title: "Gazette, the theme for dense public data · riso-tape",
+  description: "riso-tape's theme for results, tables and maps: quiet chrome on a lilac ground and eight data inks, shown on a results page.",
+});
 
 export default function GazettePage() {
   return (

@@ -2,6 +2,7 @@ import { ComponentPage } from "../../../../docs/component-page";
 import { COMPONENTS } from "../../../../docs/components";
 import { DocsPage } from "../../../../docs/docs-page";
 import { GUIDES } from "../../../../docs/guides";
+import { pageMeta } from "../../../../lib/page-meta";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const page = [...GUIDES, ...COMPONENTS].find((p) => p.slug === slug)!;
-  return { title: `${page.name} · riso-tape docs`, description: page.lead };
+  return pageMeta({ path: `/docs/${slug}/`, title: `${page.name} · riso-tape docs`, description: page.lead });
 }
 
 export default async function Page({ params }: Props) {

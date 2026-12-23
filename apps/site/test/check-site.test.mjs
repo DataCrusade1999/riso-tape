@@ -7,12 +7,16 @@ import { afterEach, describe, expect, it } from "vitest";
 
 const SCRIPT = fileURLToPath(new URL("../../../scripts/check-site.mjs", import.meta.url));
 
-const html = (theme, icon = theme ?? "overprint") =>
-  `<!doctype html><html lang="en"${theme ? ` data-theme="${theme}"` : ""}><head><link rel="icon" href="/favicon-${icon}.svg" type="image/svg+xml"></head><body></body></html>`;
+const SITE = "https://riso-tape.ashutosh-pandey.is-a.dev";
+const PATHS = { overprint: "/", bands: "/bands/", gazette: "/gazette/" };
+const html = (theme, icon = theme ?? "overprint", path = PATHS[theme ?? "overprint"], body = "") =>
+  `<!doctype html><html lang="en"${theme ? ` data-theme="${theme}"` : ""}><head><link rel="icon" href="/favicon-${icon}.svg" type="image/svg+xml"><meta name="description" content="A page"><link rel="canonical" href="${SITE}${path}"><meta property="og:image" content="${SITE}/share.png"></head><body>${body}</body></html>`;
+const sitemap = (...paths) => `<urlset>${paths.map((p) => `<url><loc>${SITE}${p}</loc></url>`).join("")}</urlset>`;
 const FILES = {
   "index.html": html(),
   "bands/index.html": html("bands"),
   "gazette/index.html": html("gazette"),
+  "docs/index.html": html(null, "overprint", "/docs/", '<a href="/storybook/?path=/docs/actions-button--docs">Button</a>'),
   "storybook/index.html": html(),
   "storybook/iframe.html": html(),
   "playground/index.html": html(),
@@ -23,6 +27,8 @@ const FILES = {
   "favicon-overprint.svg": "",
   "favicon-bands.svg": "",
   "favicon-gazette.svg": "",
+  "robots.txt": "",
+  "sitemap.xml": sitemap("/", "/bands/", "/gazette/", "/docs/", "/storybook/"),
 };
 
 const dirs = [];
@@ -36,6 +42,9 @@ function tree(overrides = {}) {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
     writeFileSync(join(dir, path), body);
   }
+  writeFileSync(join(dir, "share.png"), "");
+  mkdirSync(join(dir, "storybook"), { recursive: true });
+  writeFileSync(join(dir, "storybook/index.json"), JSON.stringify({ entries: { "actions-button--docs": {} } }));
   return dir;
 }
 
@@ -73,6 +82,19 @@ describe("check-site", () => {
     const res = run(tree({ [path]: html(theme, "other") }));
     expect(res.status).toBe(1);
     expect(res.stderr).toContain(`${path}: no <link rel="icon">`);
+  });
+
+  it.each([
+    ["the sitemap names a page that is not there", { "sitemap.xml": sitemap("/docs/nope/") }, "/docs/nope/ is not a page"],
+    ["the sitemap is empty", { "sitemap.xml": sitemap() }, "lists no pages"],
+    ["a page gives another page's address", { "docs/index.html": html(null, "overprint", "/") }, "docs/index.html: canonical address is"],
+    ["a page has no description", { "docs/index.html": FILES["docs/index.html"].replace('content="A page"', 'content=""') }, "docs/index.html: no description"],
+    ["a share picture is missing", { "docs/index.html": FILES["docs/index.html"].replace("share.png", "gone.png") }, "gone.png is not a file"],
+    ["a docs page links to a story that is gone", { "docs/index.html": FILES["docs/index.html"].replace("actions-button", "old-button") }, "old-button--docs"],
+  ])("fails when %s", (_, files, message) => {
+    const res = run(tree(files));
+    expect(res.status).toBe(1);
+    expect(res.stderr).toContain(message);
   });
 
   it("fails when /bands/ has the wrong data-theme", () => {

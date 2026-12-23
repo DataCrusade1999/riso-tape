@@ -1,8 +1,9 @@
 import { Link } from "@datacrusade1999/riso-tape/react";
 import { DocsPage } from "../../../docs/docs-page";
 import { GROUPS } from "../../../docs/pages";
+import { pageMeta } from "../../../lib/page-meta";
 
-export const metadata = { title: "Docs · riso-tape", description: "How to install and use riso-tape: foundations, components and 3D." };
+export const metadata = pageMeta({ path: "/docs/", title: "Docs · riso-tape", description: "How to install and use riso-tape: foundations, components and 3D." });
 
 export default function DocsOverview() {
   return (

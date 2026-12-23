@@ -1,6 +1,10 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { ThemeLayout } from "../lib/theme-layout";
+
+// The real one renders nothing on the server.
+vi.mock("@vercel/analytics/next", () => ({ Analytics: () => <i>counted</i> }));
+afterEach(() => vi.unstubAllEnvs());
 
 it.each([
   ["overprint", "<body>"],
@@ -8,4 +12,13 @@ it.each([
   ["gazette", '<body data-rt-ground="gazette">'],
 ] as const)("puts %s on its own page ground", (theme, body) => {
   expect(renderToStaticMarkup(<ThemeLayout theme={theme}>x</ThemeLayout>)).toContain(body);
+});
+
+// Anywhere else the script it loads is a 404.
+it("counts visits on Vercel only", () => {
+  const page = () => renderToStaticMarkup(<ThemeLayout theme="overprint">x</ThemeLayout>);
+  vi.stubEnv("VERCEL", "1");
+  expect(page()).toContain("counted");
+  vi.stubEnv("VERCEL", undefined);
+  expect(page()).not.toContain("counted");
 });

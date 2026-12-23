@@ -8,6 +8,25 @@ const redirects = config.redirects ?? [];
 const matches = (source, path) => new RegExp(`^${source.replace(/:path\*/g, ".*")}$`).test(path);
 const hits = (path) => redirects.filter((r) => matches(r.source, path));
 
+const headers = (path) =>
+  Object.fromEntries((config.headers ?? []).filter((h) => new RegExp(`^${h.source}$`).test(path)).flatMap((h) => h.headers.map(({ key, value }) => [key, value])));
+
+describe("vercel.json headers", () => {
+  // Only files with a hash in their name: anything else would stay stale for a year.
+  it.each(["/_next/static/chunks/a1.js", "/storybook/assets/a-1.js", "/playground/assets/a-1.js"])("caches %s for good", (path) => {
+    expect(headers(path)["Cache-Control"]).toContain("immutable");
+  });
+
+  it.each(["/", "/docs/button/", "/tokens.css", "/storybook/sb-manager/runtime.js"])("lets %s change", (path) => {
+    expect(headers(path)["Cache-Control"]).toBeUndefined();
+  });
+
+  it("lets Storybook frame its own stories, and keeps the bare frame out of search", () => {
+    expect(headers("/storybook/iframe.html")).toMatchObject({ "X-Frame-Options": "SAMEORIGIN", "X-Robots-Tag": "noindex" });
+    expect(headers("/storybook/")["X-Robots-Tag"]).toBeUndefined();
+  });
+});
+
 describe("vercel.json redirects", () => {
   it("sends / with a path query to /storybook/, keeping the query", () => {
     const rule = redirects.find((r) => r.source === "/" && r.has?.some((h) => h.type === "query" && h.key === "path"));
