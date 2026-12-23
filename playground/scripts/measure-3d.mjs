@@ -74,11 +74,11 @@ const check = (name, value, budget) => {
 };
 
 const browser = await chromium.launch({ channel: "chromium", headless: !process.argv.includes("--headed"), args: ["--enable-gpu", "--ignore-gpu-blocklist", ...(process.platform === "win32" ? ["--use-angle=d3d11"] : [])] });
-for (const name of ["index", "gazette"]) {
+for (const name of ["", "bands/", "gazette/"]) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 });
   const page = await context.newPage();
   await page.addInitScript(instrument);
-  await page.goto(`${base}/${name}.html`);
+  await page.goto(`${base}/${name}`);
   await page.waitForSelector('.canvas-layer[data-shown="true"]', { state: "attached", timeout: 20_000 });
   const load = await page.evaluate(() => window.__m.long);
   /** Lets the page run, then returns what it drew. */
@@ -88,7 +88,7 @@ for (const name of ["index", "gazette"]) {
     return page.evaluate(() => window.__m);
   };
   await page.waitForTimeout(2000);
-  console.log(`\n${name}.html, 1440 by 900 at 1.5 pixels a CSS pixel`);
+  console.log(`\n/${name}, 1440 by 900 at 1.5 pixels a CSS pixel`);
   // Each slot in turn, in the middle of the screen.
   for (const slot of await page.locator(".slot").all()) {
     await slot.evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -128,9 +128,9 @@ for (const [device, viewport] of [["Phone", { width: 390, height: 844 }], ["Touc
   const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   const asked = [];
-  page.on("request", (r) => /\/(Stage|Scene|GazetteScene)-/.test(r.url()) && asked.push(r.url()));
-  for (const name of ["index", "gazette"]) {
-    await page.goto(`${base}/${name}.html`);
+  page.on("request", (r) => /\/(Stage|(Bands|Gazette)?Scene)-/.test(r.url()) && asked.push(r.url()));
+  for (const name of ["", "bands/", "gazette/"]) {
+    await page.goto(`${base}/${name}`);
     await page.waitForTimeout(2000);
   }
   console.log(`${device}: ${asked.length} requests for 3D code  ${check("request", asked.length, 0)}`);

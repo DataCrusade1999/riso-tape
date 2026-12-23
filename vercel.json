@@ -12,6 +12,7 @@
     { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/:path+/index.html", "destination": "/:path+/", "permanent": true },
     { "source": "/showcase", "destination": "/showcase/", "permanent": true },
+    { "source": "/showcase/bands", "destination": "/showcase/bands/", "permanent": true },
     { "source": "/showcase/gazette", "destination": "/showcase/gazette/", "permanent": true },
     { "source": "/showcase/gazette.html", "destination": "/showcase/gazette/", "permanent": true },
     { "source": "/storybook", "destination": "/storybook/", "permanent": true },

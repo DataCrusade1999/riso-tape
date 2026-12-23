@@ -41,6 +41,7 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | Bands | At its best | S4 Launch, S5 First run, S6 Moments | Launches, onboarding and celebration, drops, toasts and friendly errors (Picked) |
 | | Colour | B16 Palette and six cuts, B17 Bands pushed further | Full bands, Nile night and Band rule picked; every B17 variant picked, used by context |
 | | Components | B21 Components on Aurora | Picked (2026-12-12): option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins. Status is teal OK, coral failure |
+| | | B33 3D showcase page | Picked (2026-12-23, #412): C, the cut word, at the top and 2, disc piles, for live numbers (`DESIGN.md` 13.7); the other three stay ideas |
 | | | B18 Call-to-action buttons, B19 Call-to-action loading | Lift and press with an optional sticker; progress fill with the sticker waiting |
 | | | B22 and B23 twins | The Bands error toast (a panel with a coral head), the sticker-knob switch and the ultraviolet active row |
 | | Screens | B1, B2, B5, B5L and B6 twins | Bands screens use the Aurora mesh ground |

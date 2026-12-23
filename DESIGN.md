@@ -610,15 +610,15 @@ Budget, for each page: 200 KB gzip for three, R3F, drei and the scene, lazy-load
 
 Measured (#123, 2026-12-23) in the playground on a laptop's integrated GPU (Intel UHD 630 with a Core i5-8300H, Windows 11, Chromium on Direct3D 11, 1440 by 900 at 1.5 device pixels, 5 s a slot):
 
-| | Cassette | Reels | Hemicycle and towers |
-|---|---|---|---|
-| Frames a second | 60 | 60 | 60 |
-| GPU ms a frame, median | 4.2 | 2.2 | 4.7 to 5.0 |
-| JS ms a frame, median | 1.0 | 0.8 | 0.5 |
-| Draw calls | 24 | 12 | 21 for both |
-| Triangles a frame | 3,888 | 1,112 | 4,832 for both |
-| Buffers and textures | 5.4 MB for the page | | 0.3 MB for the page |
-| Code, gzip | 198.4 KB for the page | | 197.3 KB for the page |
+| | Cassette | Reels | Hemicycle and towers | Cut word and disc piles (#412) |
+|---|---|---|---|---|
+| Frames a second | 60 | 60 | 60 | 60 |
+| GPU ms a frame, median | 4.2 | 2.2 | 4.7 to 5.0 | 3.1 |
+| JS ms a frame, median | 1.0 | 0.8 | 0.5 | 0.9 |
+| Draw calls | 24 | 12 | 21 for both | 26 for both |
+| Triangles a frame | 3,888 | 1,112 | 4,832 for both | 24,361 for both, 2,252 in the largest mesh |
+| Buffers and textures | 5.4 MB for the page | | 0.3 MB for the page | 1.1 MB for the page |
+| Code, gzip | 198.4 KB for the page | | 197.5 KB for the page | 197.4 KB for the page |
 
 Off-screen and in a hidden tab nothing is drawn. Phones and touch tablets never request the code. Loading blocks the main thread in tasks of 50 to 190 ms on that machine; that has no budget yet. Recheck with `npm run measure` in `playground/` while `npm run preview` runs: it wraps WebGL and `requestAnimationFrame` in the page, times the GPU with `EXT_disjoint_timer_query_webgl2`, and fails over budget. It needs a real GPU, so CI checks only the code size.
 
@@ -1022,6 +1022,15 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 | `crimson-vinyl` | `#450D19` | `#5E1323` | `#2E0810` | 11.72 | 8.81 | 7.81 | 6.07 | 4.84 | 3.91 |
 
 **Other ghost buttons (opt-in):** `data-rt-night-ghost="dots"` on the same element keeps only the dotted edge, `"fill"` only the ultraviolet fill. Both turn to a solid lilac edge under the pointer.
+
+### 13.7 Bands in 3D (owner, 2026-12-23, board B33, #412)
+
+Two three.js scenes, built in the 3D showcase (`playground/bands/index.html`) on made-up data. The gate, the fallbacks and the budget are section 4.1's, and the scenes belong to the consuming app (10.1).
+
+- **The cut word:** a short word cut from five layers of card (teal, gold, coral, magenta, Nile, front to back) behind a paper face, each layer edged in the border colour. It stands turned 30° and pitched 18°, sways on the `tilt` token and leans up to 6° towards the pointer.
+- **Disc piles:** a live number for each of up to five groups as a pile of discs, one band colour a group and a fixed amount a disc. A new disc drops into place in 220ms; under reduced motion nothing falls. They are decorative: names stand under the piles and a table beside them holds every number.
+
+Shade is printed in navy dots, light enough that the bands stay themselves. The band colours carry no meaning here (13.3). Flat versions are the same drawings as SVG in the same place.
 
 ## 14. Gazette theme (owner, 2026-12-13, boards G1 and G5 to G9)
 
