@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import { COMPONENTS } from "./components";
@@ -25,7 +25,8 @@ it("has every page and every component once, and no two results to one name and 
 });
 
 it("reads every section of the guides", () => {
-  const written = [...readFileSync(join(import.meta.dirname, "guides.tsx"), "utf8").matchAll(/<Part id="([^"]+)"/g)].map(([, id]) => id!);
+  const files = readdirSync(import.meta.dirname).filter((file) => file.endsWith(".tsx"));
+  const written = files.flatMap((file) => [...readFileSync(join(import.meta.dirname, file), "utf8").matchAll(/<Part id="([^"]+)"/g)].map(([, id]) => id!));
   const read = GUIDES.flatMap((g) => sections(g).map((s) => s.id));
   expect(written.length).toBeGreaterThan(15);
   for (const id of written) expect(read).toContain(id);

@@ -6,6 +6,7 @@ import { type Release, releases } from "../lib/release";
 import { Colour } from "./colour";
 import { Part } from "./part";
 import { Text } from "./text";
+import { Themes } from "./themes";
 
 const PKG = "@datacrusade1999/riso-tape";
 
@@ -115,48 +116,6 @@ function Type() {
         <p>
           <Link inline href="/storybook/?path=/docs/foundations-indian-scripts--docs">
             Which file for which language, in Storybook
-          </Link>
-        </p>
-      </Part>
-    </>
-  );
-}
-
-function Themes() {
-  return (
-    <>
-      <Part id="three" title="Three themes">
-        <ul className="docs-rows">
-          <li>
-            <b>Overprint</b>, the default. Two inks on calm paper: docs, dashboards, blogs, anything people read for long.
-          </li>
-          <li>
-            <b>Bands</b>. Loud colour for one moment: a launch, a sign-up, a celebration.
-          </li>
-          <li>
-            <b>Gazette</b>. Quiet chrome for dense data: results, rankings, big tables and maps.
-          </li>
-        </ul>
-        <p>Set the theme on the page, or on one section. The colour roles change under it, so every component follows. Use one theme a page; a Bands section for a launch banner is the one exception.</p>
-        <CodeBlock caption="index.html" code={`<html lang="en" data-theme="gazette">`} />
-      </Part>
-      <Part id="dark" title="Dark">
-        <p>Every theme has a dark form. It is on only where you ask for it.</p>
-        <CodeBlock caption="Dark, in each theme" code={`<html data-theme="dark">                       <!-- Overprint -->\n<html data-theme="bands" data-scheme="dark">\n<html data-theme="gazette" data-scheme="dark">`} />
-        <p>
-          To follow the device&apos;s own setting,{" "}
-          <Link inline external href="https://github.com/DataCrusade1999/riso-tape/blob/main/docs/tokens.md">
-            copy the few lines in the token guide
-          </Link>
-          .
-        </p>
-      </Part>
-      <Part id="grounds" title="Grounds">
-        <p>A ground is what a section is printed on: plain paper, a dot screen, a wash of ink, or Bands&apos; Aurora. It sets the text, link, border and shadow colours that sit on it. Cards on a ground carry a second attribute, so they keep their own paper.</p>
-        <CodeBlock caption="A section on a pink wash" code={`@import "${PKG}/css/grounds.css";\n\n<section data-rt-ground="wash-pink">\n  <div data-rt-ground-label>A card</div>\n</section>`} />
-        <p>
-          <Link inline href="/grounds/">
-            See every ground
           </Link>
         </p>
       </Part>

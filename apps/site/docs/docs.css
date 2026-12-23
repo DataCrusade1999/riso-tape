@@ -347,3 +347,160 @@
     overscroll-behavior: contain;
   }
 }
+
+/* A background, as the page itself has it. A ground's own colour wins over this. */
+:where(.docs-paper) {
+  background-color: var(--rt-color-surface-page);
+  color: var(--rt-color-text-primary);
+}
+
+.docs-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-16) var(--rt-space-24);
+}
+
+.docs-pick__papers {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: var(--rt-space-8);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.docs-pick__papers > legend {
+  margin-block-end: var(--rt-space-8);
+  padding: 0;
+  font-weight: 700;
+}
+
+.docs-pick__paper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rt-space-8);
+  min-block-size: 48px;
+  padding-inline: var(--rt-space-8) var(--rt-space-12);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-sm);
+  background: var(--rt-color-surface-raised);
+  color: var(--rt-color-text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The label is the control. The radio stays for the keyboard and for screen readers. */
+.docs-pick__paper > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.docs-pick__paper:has(:checked) {
+  background: var(--rt-color-fill-primary);
+  color: var(--rt-color-fill-on-primary);
+}
+
+.docs-pick__paper:has(:focus-visible) {
+  outline: var(--rt-focus-width) solid var(--rt-color-focus-ring);
+  outline-offset: var(--rt-focus-offset-button);
+}
+
+.docs-pick__swatch {
+  inline-size: 32px;
+  block-size: 32px;
+  border: var(--rt-border-width-thin) solid currentColor;
+  border-radius: var(--rt-radius-sm);
+}
+
+.docs-shown,
+.docs-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-24);
+  margin-block-start: var(--rt-space-24);
+}
+
+:is(.docs-shown, .docs-sheets) + .rt-code {
+  margin-block-start: var(--rt-space-24);
+}
+
+.docs-pick + .docs-shown {
+  margin-block-start: var(--rt-space-24);
+}
+
+.docs-shown__facts > p {
+  margin: 0 0 var(--rt-space-16);
+}
+
+.docs-shown > .docs-sample {
+  flex: 2 1 360px;
+}
+
+.docs-shown__facts {
+  flex: 1 1 240px;
+}
+
+.docs-shown__facts small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.docs-sheets > * {
+  flex: 1 1 280px;
+}
+
+.docs-sample {
+  display: grid;
+  gap: var(--rt-space-16);
+  align-content: start;
+  min-inline-size: 0;
+  padding: var(--rt-space-24) var(--rt-space-16);
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+}
+
+.docs-sample.docs-sheets {
+  display: flex;
+}
+
+.docs-sample > .rt-panel {
+  display: grid;
+  gap: var(--rt-space-16);
+  align-content: start;
+  min-inline-size: 0;
+}
+
+.docs-sample p {
+  margin: 0;
+}
+
+.docs-sample__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-12);
+}
+
+/* Without scripts nothing can be picked, so only the default shows. */
+@media (scripting: none) {
+  .docs-pick {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .docs-pick__swatch,
+  .docs-sample {
+    forced-color-adjust: none;
+  }
+
+  .docs-pick__paper:has(:checked) {
+    outline: 3px solid Highlight;
+  }
+}
