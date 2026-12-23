@@ -1,0 +1,162 @@
+/* The first screen of a theme's page (board W8), on --rt-* variables only. */
+.site-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-32);
+  align-items: center;
+  padding-block: var(--rt-space-32) var(--rt-space-40);
+}
+
+.site-hero > * {
+  position: relative;
+}
+
+/* Gazette's split fountain (DESIGN.md 14.2) runs the full width and up behind the header, in the light only.
+   Its words are carbon, as neither graphite nor press blue reads on the pink end. */
+.site-hero > .site-hero__ground {
+  position: absolute;
+  inset-block: -200px 0;
+  inset-inline: calc(50% - 50vw);
+}
+
+.site--fountain {
+  overflow-x: clip;
+}
+
+:root:not([data-scheme]) .site--fountain :is(.site-top, .site-hero__text) {
+  --rt-ground-text: var(--rt-ground-split-fountain-text);
+  --rt-ground-link: var(--rt-ground-split-fountain-link);
+}
+
+:root[data-scheme] .site-hero__ground {
+  display: none;
+}
+
+.site-hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-24);
+  min-inline-size: 0;
+}
+
+/* Smaller than the kit's "name" size, so the word clears the picture beside it. */
+.site-hero__title {
+  font-size: clamp(64px, 8vw, 124px);
+}
+
+.site-hero__lead {
+  margin: 0;
+  max-inline-size: 36ch;
+  font-size: clamp(19px, 2.4vw, 24px);
+  line-height: 1.45;
+}
+
+.site-hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-16) var(--rt-space-24);
+  font-size: 18px;
+}
+
+/* The sheet and the burst: a drawing with the cassette in the middle of it */
+.site-print {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.site-print:not(.site-print--bands) {
+  border: var(--rt-border-width-rule) solid var(--rt-color-border-strong);
+}
+
+.site-print > * {
+  grid-area: 1 / 1;
+}
+
+.site-print > :first-child {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.site-print > .site-print__cassette {
+  inline-size: 70%;
+  min-inline-size: 0;
+}
+
+/* The other two looks */
+.site-others {
+  display: grid;
+  gap: var(--rt-space-24);
+  padding-block-end: var(--rt-space-48);
+}
+
+/* The fountain ends at the hero's edge. */
+.site--fountain .site-others {
+  padding-block-start: var(--rt-space-48);
+}
+
+.site-others h2,
+.site-others h3 {
+  margin: 0;
+  font-weight: 800;
+}
+
+.site-others h2 {
+  font-size: clamp(28px, 4vw, 34px);
+  font-stretch: 75%;
+  line-height: 1.05;
+}
+
+.site-others h3 {
+  font-size: 26px;
+}
+
+.site-others__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-24);
+}
+
+.site-others__sample {
+  padding: var(--rt-space-24);
+}
+
+/* Overprint has no ground of its own. */
+.site-others__sample:not([data-rt-ground]) {
+  background-color: var(--rt-color-surface-page);
+}
+
+.site-others__sample > * {
+  display: grid;
+  gap: var(--rt-space-16);
+}
+
+.site-others__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-12) var(--rt-space-20);
+}
+
+@media (min-width: 700px) {
+  .site-others__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .site-hero {
+    grid-template-columns: minmax(0, 1fr) min(45%, 760px);
+    gap: var(--rt-space-48);
+    padding-block: var(--rt-space-56) var(--rt-space-64);
+  }
+}
+
+@media (min-width: 1200px) {
+  .site-hero {
+    gap: var(--rt-space-64);
+  }
+}

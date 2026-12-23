@@ -4,7 +4,7 @@ const PAGES = ["/", "/bands/", "/gazette/"];
 
 for (const path of PAGES) {
   test.describe(path, () => {
-    test("has no sideways scroll at 390px, and the header stacks", async ({ page }) => {
+    test("has no sideways scroll at 390px, and the header is two rows", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(path);
       await expect(page.getByRole("navigation", { name: "Theme" })).toBeVisible();
@@ -27,13 +27,13 @@ for (const path of PAGES) {
       const text = await ink(page.locator(".rt-segmented__label").first());
       for (const tab of await page.locator(".rt-segmented__segment:not([aria-current])").all()) expect(await ink(tab)).toBe(text);
 
-      // Wordmark, tab group and link row sit in three rows, one under the other.
+      // The wordmark and the links share a row, over the tab group.
       const y = async (loc: ReturnType<typeof page.locator>) => (await loc.first().boundingBox())!.y;
       const wordmark = await y(page.getByRole("banner").getByRole("link", { name: "riso-tape", exact: true }));
       const themes = await y(page.getByRole("navigation", { name: "Theme" }));
       const links = await y(page.getByRole("navigation", { name: "Primary" }));
-      expect(themes).toBeGreaterThan(wordmark);
-      expect(links).toBeGreaterThan(themes);
+      expect(themes).toBeGreaterThan(wordmark + 24);
+      expect(themes).toBeGreaterThan(links + 40);
 
       // No phone bottom bar.
       await expect(page.locator(".rt-bottom-bar")).toHaveCount(0);
@@ -65,6 +65,7 @@ for (const path of PAGES) {
 
     // The control: with motion allowed the Cassette's reels turn, so the next test can fail.
     test("animates the cassette reels when motion is allowed", async ({ browser }) => {
+      test.skip(path === "/gazette/", "Its hero is a chart: no cassette");
       const context = await browser.newContext({ reducedMotion: "no-preference" });
       const page = await context.newPage();
       await page.goto(path);

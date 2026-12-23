@@ -1,12 +1,12 @@
 "use client";
-import { Button, CopyButton, Disclosure, SegmentedControl, Select, Switch } from "@datacrusade1999/riso-tape/react";
+import { Button, CopyButton, Disclosure, SegmentedControl, Select } from "@datacrusade1999/riso-tape/react";
 import { type CSSProperties, useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Text } from "../docs/text";
-import type { SiteTheme } from "../lib/themes";
+import { showLook, useLook } from "../lib/use-look";
 import { CodeError, compile } from "./compile";
 import { Editor, type EditorHandle } from "./editor";
 import type { Kit } from "./kit.mjs";
-import { isOlder, type Look, readLink, writeLink } from "./link";
+import { isOlder, readLink, writeLink } from "./link";
 import { type Logged, MOST_LOGS, readMessage, type ToSandbox } from "./messages";
 import { download, onNpm, projectFiles } from "./project";
 import { findTips, type Tip } from "./tips";
@@ -49,7 +49,8 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
   const [chosen, setChosen] = useState(examples[0]!.slug);
   const [linked, setLinked] = useState<string | null>(null);
   const [code, setCode] = useState(examples[0]!.code);
-  const [look, setLook] = useState<Look>({ theme: "overprint", dark: false });
+  // The header's Theme control and Dark button set it, for the page and for the preview (#386).
+  const { theme, dark } = useLook();
   const [width, setWidth] = useState("fit");
   const [running, setRunning] = useState<{ id: number; code: string } | null>(null);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "none" });
@@ -66,11 +67,11 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
   useEffect(() => {
     if (!kit) return;
     const timer = setTimeout(() => {
-      const found = findTips(code, kit, look.theme);
+      const found = findTips(code, kit, theme);
       setTips((old) => (old.length + found.length === 0 ? old : found));
     }, 400);
     return () => clearTimeout(timer);
-  }, [code, kit, look.theme]);
+  }, [code, kit, theme]);
 
   function run(source: string) {
     setNote("");
@@ -107,7 +108,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
       setLinked(link.code);
       setChosen(FROM_LINK);
       setCode(link.code);
-      setLook({ theme: link.theme, dark: link.dark });
+      showLook({ theme: link.theme, dark: link.dark });
       stop("waiting");
       setNote(version && link.version && isOlder(link.version, version) ? `This link was made with riso-tape ${link.version}. The editor runs ${version}, so it can look different.` : "");
       return;
@@ -133,7 +134,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
     const message = readMessage(event.data);
     if (message?.type === "ready" && started.current !== running.id) {
       started.current = running.id;
-      send({ type: "run", code: running.code, look });
+      send({ type: "run", code: running.code, look: { theme, dark } });
     } else if (message?.type === "log") setLogs((all) => (all.length < MOST_LOGS ? [...all, message] : all));
     else if (message?.type === "ok") setOutcome({ kind: "ok" });
     else if (message?.type === "error") setOutcome({ kind: "error", message: message.message, line: message.line });
@@ -142,10 +143,10 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, []);
-  useEffect(() => send({ type: "look", look }), [look, send]);
+  useEffect(() => send({ type: "look", look: { theme, dark } }), [theme, dark, send]);
 
   async function copyLink() {
-    window.history.replaceState(null, "", await writeLink({ code, ...look, version: version ?? undefined }));
+    window.history.replaceState(null, "", await writeLink({ code, theme, dark, version: version ?? undefined }));
     try {
       await navigator.clipboard.writeText(window.location.href);
       setNote("Link copied. It holds this code.");
@@ -157,7 +158,7 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
   async function downloadProject() {
     try {
       const ready = version === null || (await onNpm(version));
-      await download(projectFiles(code, look, ready ? version : null));
+      await download(projectFiles(code, { theme, dark }, ready ? version : null));
       setNote(`Downloaded. Unzip it, then run npm install and npm run dev.${ready ? "" : ` riso-tape ${version} was not found on npm, so the project takes the latest version there.`}`);
     } catch {
       setNote("The project could not be made. Try again.");
@@ -223,18 +224,6 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
         </section>
         <section className="play-side" aria-label="Preview">
           <div className="play-bar">
-            <SegmentedControl
-              label="Preview theme"
-              labelHidden
-              value={look.theme}
-              onValueChange={(theme) => setLook({ ...look, theme: theme as SiteTheme })}
-              options={[
-                { value: "overprint", label: "Overprint" },
-                { value: "bands", label: "Bands" },
-                { value: "gazette", label: "Gazette" },
-              ]}
-            />
-            <Switch label="Dark" checked={look.dark} onCheckedChange={(dark) => setLook({ ...look, dark })} />
             <SegmentedControl label="Preview width in pixels" labelHidden value={width} onValueChange={setWidth} options={WIDTHS.map((w) => ({ value: w, label: w === "fit" ? "Fit" : w }))} />
           </div>
           <Stage width={width === "fit" ? null : Number(width)}>

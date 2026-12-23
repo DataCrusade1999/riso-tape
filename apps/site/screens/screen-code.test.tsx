@@ -7,7 +7,7 @@ import { ScreenCode } from "./screen-code";
 
 describe("ScreenCode", () => {
   it("is closed at first, and opens and closes with its summary", () => {
-    render(<ScreenCode name="screen.tsx" source="const a = 1;" />);
+    render(<ScreenCode theme="overprint" name="screen.tsx" source="const a = 1;" />);
     const toggle = screen.getByText("See the code");
     expect(screen.getByText("const a = 1;")).not.toBeVisible();
     fireEvent.click(toggle);
@@ -17,8 +17,19 @@ describe("ScreenCode", () => {
     expect(screen.getByText("const a = 1;")).not.toBeVisible();
   });
 
+  it.each([
+    ["overprint", '<html lang="en">', '<html lang="en" data-theme="dark">'],
+    ["bands", '<html lang="en" data-theme="bands">', '<html lang="en" data-theme="bands" data-scheme="dark">'],
+    ["gazette", '<html lang="en" data-theme="gazette">', '<html lang="en" data-theme="gazette" data-scheme="dark">'],
+  ] as const)("shows what light and dark need in %s", (theme, light, dark) => {
+    render(<ScreenCode theme={theme} name="screen.tsx" source="const a = 1;" />);
+    fireEvent.click(screen.getByText("See the code"));
+    expect(screen.getByRole("region", { name: "index.html, light" })).toHaveTextContent(light);
+    expect(screen.getByRole("region", { name: "index.html, dark" })).toHaveTextContent(dark);
+  });
+
   it("has no axe violations when open", async () => {
-    const { container } = render(<ScreenCode name="screen.tsx" source="const a = 1;" />);
+    const { container } = render(<ScreenCode theme="overprint" name="screen.tsx" source="const a = 1;" />);
     fireEvent.click(screen.getByText("See the code"));
     await expectNoA11yViolations(container);
   });
@@ -33,9 +44,10 @@ describe("the Overprint page", () => {
     expect(code).toHaveTextContent("export function OverprintDashboard");
   });
 
-  it("puts the screen between the hero and the getting started steps", () => {
+  it("puts the screen between the other looks and the getting started steps", () => {
     render(<OverprintPage />);
     expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual([
+      "The same components, in the other two looks",
       "A service dashboard, in Overprint",
       "Get started",
     ]);

@@ -26,6 +26,7 @@ export default function OverprintPage() {
     <SiteChrome theme="overprint">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(about) }} />
       <Screen
+        theme="overprint"
         title="A service dashboard, in Overprint"
         lead="Status badges, counters, a live chart and a live log, straight from the package. Two inks keep the page calm, so the one red badge is the first thing you see. On the chart, the darker foot of each bar is where pink prints over blue: the queries that were blocked."
         file="overprint-dashboard.tsx"

@@ -1,9 +1,6 @@
-import type { SiteTheme } from "../lib/theme-layout";
+import type { Look, SiteTheme } from "../lib/themes";
 
-export interface Look {
-  theme: SiteTheme;
-  dark: boolean;
-}
+export type { Look };
 export interface Shared extends Look {
   code: string;
   /** The riso-tape it was written with, "0.5.0". Older links have none. */

@@ -1,4 +1,4 @@
-import { GROUND } from "../lib/themes";
+import { attributes, GROUND } from "../lib/themes";
 import type { Look } from "./link";
 import template from "./project/package.json";
 
@@ -23,8 +23,8 @@ export function projectFiles(code: string, { theme, dark }: Look, version: strin
     compilerOptions: { target: "ES2022", lib: ["ES2022", "DOM", "DOM.Iterable"], module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", strict: true, noEmit: true, skipLibCheck: true, types: ["vite/client"] },
     include: ["src"],
   };
-  const name = theme === "overprint" ? (dark ? "dark" : undefined) : theme;
-  const html = `<html lang="en"${name ? ` data-theme="${name}"` : ""}${dark && theme !== "overprint" ? ' data-scheme="dark"' : ""}>`;
+  const { theme: name, scheme } = attributes({ theme, dark });
+  const html = `<html lang="en"${name ? ` data-theme="${name}"` : ""}${scheme ? ` data-scheme="${scheme}"` : ""}>`;
   const ground = GROUND[theme];
   return {
     "package.json": `${JSON.stringify(pkg, null, 2)}\n`,
