@@ -6,10 +6,8 @@ const toast = (page: Page, kind: string) => page.locator(`.rt-toast[data-kind="$
 const listen = (page: Page) => page.waitForTimeout(3500);
 const times = (said: string[], words: RegExp) => said.filter((phrase) => words.test(phrase)).length;
 
-/** F8 to the toasts, then Tab to a button. */
-async function reach(page: Page, reader: Reader, name: string) {
-  await reader.press("F8");
-  await page.waitForTimeout(1000);
+/** Tab to a button, as a person would. */
+async function tabTo(page: Page, reader: Reader, name: string) {
   for (let i = 0; i < 6; i++) {
     await reader.press("Tab");
     await page.waitForTimeout(700);
@@ -18,9 +16,15 @@ async function reach(page: Page, reader: Reader, name: string) {
   throw new Error(`Tab never reached ${name}`);
 }
 
+/** F8 to the toasts, then to a button in them. */
+async function reach(page: Page, reader: Reader, name: string) {
+  await reader.press("F8");
+  await page.waitForTimeout(1000);
+  await tabTo(page, reader, name);
+}
+
 async function start(page: Page, reader: Reader, name: string) {
-  await page.getByRole("button", { name, exact: true }).focus();
-  await page.waitForTimeout(1500);
+  await tabTo(page, reader, name);
   reader.heard();
   await reader.press("Enter");
 }
