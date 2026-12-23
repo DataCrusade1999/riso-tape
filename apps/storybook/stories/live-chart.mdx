@@ -17,11 +17,17 @@ If the points carry a share, say what it is: `shareLabel="blocked"` adds a secon
 
 The chart does not fetch: pass `points` (newest last). It takes a snapshot once per tick (500ms on desktop, 1s on phones, 5s with reduced motion), so it renders at that rate however fast reports arrive, and each bar is memoized, so a tick renders only the new bar. It shows the last 40 points (24 on phones). The caller renders the Live badge; `deriveChartStatus(points)` gives live, stale (three gaps in a row) or paused.
 
+## The table
+
+"Show as table" is a link under the chart. `tableControl="button"` makes it a button, for a chart whose table is what most readers want. `tableControl="switch"` offers Chart or Table and puts one in the other's place, for a small space. The data charts take the same prop.
+
+<Canvas of={Stories.TableControls} />
+
 ## Accessibility
 
 - The plot is one tab stop (`role="group"`). Its name is a summary that changes at most every 30 seconds; the readout line below describes it.
 - Arrow keys move along the bars, Home and End jump, Esc clears; the readout and the bar's tooltip show the value. The readout is not a live region.
-- "Show as table" opens the same data as a table, with "No report" for gaps.
+- "Show as table" opens the same data as a table, with "No report" for gaps. The browser says whether it is open.
 - On touch screens there are no tooltips: tap a bar and the readout keeps its value until another tap, Esc or a tap outside the chart; the table needs no tap.
 
 <Canvas of={Stories.Paused} />

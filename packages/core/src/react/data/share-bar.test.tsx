@@ -13,6 +13,22 @@ const SEGMENTS = [{ ...A, value: 40, side: "Left" }, { ...B, value: 15, side: "L
 describe("ShareBar", () => {
   chartContract((p) => <ShareBar title="Seats" unit="seats" segments={SEGMENTS} total={100} {...p} />);
 
+  test("the table is a link by default, a button if asked, and a switch puts it in the chart's place (#390)", () => {
+    const { container, rerender } = render(<ShareBar title="Seats" unit="seats" segments={SEGMENTS} total={100} />);
+    const look = () => container.querySelector(".rt-disclosure")?.getAttribute("data-look");
+    expect(look()).toBe("link");
+    rerender(<ShareBar title="Seats" unit="seats" segments={SEGMENTS} total={100} tableControl="button" />);
+    expect(look()).toBe("button");
+    rerender(<ShareBar title="Seats" unit="seats" segments={SEGMENTS} total={100} tableControl="switch" chartLabel="Bar" tableLabel="Numbers" viewLabel="Show" />);
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.getByRole("radiogroup", { name: "Show" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Numbers" }));
+    expect(screen.getByRole("table", { name: "Seats" })).toBeInTheDocument();
+    expect(container.querySelector(".rt-share")).toBeNull();
+    fireEvent.click(screen.getByRole("radio", { name: "Bar" }));
+    expect(container.querySelector(".rt-share")).toBeInTheDocument();
+  });
+
   test("arrows read each block, and Escape lets go", () => {
     render(<ShareBar title="Seats" unit="seats" segments={SEGMENTS} total={100} />);
     const plot = screen.getByRole("group", { name: /^Seats/ });

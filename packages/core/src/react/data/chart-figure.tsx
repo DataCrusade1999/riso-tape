@@ -1,7 +1,7 @@
 "use client";
-import { type JSX, type ReactNode, useId } from "react";
-import { Disclosure } from "../disclosure/disclosure";
+import { type JSX, type ReactNode, useId, useState } from "react";
 import { Skeleton } from "../feedback/skeleton-block";
+import { ChartTable, type ChartTableProps } from "../internal/chart-table";
 import { cx } from "../internal/cx";
 import { useBuildOnce } from "../internal/use-build-once";
 import { type Column, DataTable } from "../table/data-table";
@@ -27,7 +27,7 @@ export interface DataMarker {
 }
 
 /** What every data chart takes. */
-export interface DataChartProps {
+export interface DataChartProps extends ChartTableProps {
   /** The chart's name, shown above it. */
   title: string;
   /** What the numbers count: "seats". */
@@ -39,8 +39,7 @@ export interface DataChartProps {
   note?: ReactNode;
   /** Number text. Default: the reader's own Intl.NumberFormat. */
   formatValue?: (n: number) => string;
-  /** Words. Defaults "Show as table", "No data yet", "The data didn't load.", "Try again". */
-  tableLabel?: string;
+  /** Words. Defaults "No data yet", "The data didn't load.", "Try again". */
   emptyLabel?: ReactNode;
   errorLabel?: string;
   retryLabel?: string;
@@ -68,7 +67,10 @@ export function ChartFigure<T>({
   status = "ready",
   onRetry,
   note,
-  tableLabel = "Show as table",
+  tableControl,
+  tableLabel,
+  chartLabel,
+  viewLabel,
   emptyLabel = "No data yet",
   errorLabel = "The data didn't load.",
   retryLabel = "Try again",
@@ -82,7 +84,9 @@ export function ChartFigure<T>({
 }: ChartFigureProps<T>): JSX.Element {
   const build = useBuildOnce<HTMLElement>();
   const titleId = useId();
+  const [open, setOpen] = useState(false);
   const drawn = hasData && (status === "ready" || status === "error");
+  const table = <DataTable caption={title} captionHidden stack={false} columns={columns} rows={rows} getRowId={getRowId} />;
   return (
     <figure {...build} aria-labelledby={titleId} className={cx("rt-data", className)} aria-busy={status === "loading" || undefined}>
       <figcaption id={titleId} className="rt-data__title">{title}</figcaption>
@@ -101,12 +105,12 @@ export function ChartFigure<T>({
       ) : null}
       {status === "loading" ? <Skeleton height={skeleton} /> : null}
       {status === "empty" || (status === "ready" && !hasData) ? <NoData className="rt-data__none">{emptyLabel}</NoData> : null}
-      {drawn ? children : null}
+      {drawn ? (tableControl === "switch" && open ? table : children) : null}
       {note ? <div className="rt-data__note">{note}</div> : null}
       {drawn ? (
-        <Disclosure look="link" summary={tableLabel}>
-          <DataTable caption={title} captionHidden stack={false} columns={columns} rows={rows} getRowId={getRowId} />
-        </Disclosure>
+        <ChartTable {...{ tableControl, tableLabel, chartLabel, viewLabel }} open={open} onOpenChange={setOpen}>
+          {table}
+        </ChartTable>
       ) : null}
     </figure>
   );
