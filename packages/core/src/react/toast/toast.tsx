@@ -1,6 +1,6 @@
 "use client";
 import { Toast as RadixToast } from "radix-ui";
-import { createContext, type JSX, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { createContext, type JSX, type ReactNode, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { Button } from "../button/button";
 import { BandStrip } from "../internal/band-strip";
 import { useMedia } from "../internal/use-media";
@@ -17,6 +17,8 @@ const UNDONE_MS = 3000;
  * setTimeout delay (about 24 days) replaces that timer instead.
  */
 const STAYS = 2 ** 31 - 1;
+/** Announced words leave the page after this, as Radix's do. */
+const SAID_MS = 1000;
 /** At most this many toasts at once (tokens: component.toast.max-stack). */
 const MAX = 3;
 
@@ -55,7 +57,7 @@ interface Entry {
   description?: string;
   retry?: (id: string) => void;
   undo?: ToastUndo;
-  /** Bumped when the entry changes in place, so the live region speaks once per change. */
+  /** New for every change, so the live region speaks once per change. */
   version: number;
   open: boolean;
   /** How long it stays; Radix restarts its timer when this changes. */
@@ -77,6 +79,7 @@ export interface ToastApi {
 function createStore() {
   let entries: Entry[] = [];
   let seq = 0;
+  let changes = 0;
   const listeners = new Set<() => void>();
   const set = (next: Entry[]) => {
     entries = next;
@@ -94,7 +97,7 @@ function createStore() {
       retry: opts.retry,
       undo: opts.undo,
       open: true,
-      version: current ? current.version + 1 : 0,
+      version: ++changes,
       ms: ms ?? (opts.kind === "done" ? (opts.undo ? UNDO_MS : DONE_MS) : STAYS),
     };
     if (current) {
@@ -187,24 +190,29 @@ export function ToastProvider({
   const entries = useSyncExternalStore(store.subscribe, store.get, store.get);
   const phone = useMedia("(max-width: 600px)");
 
-  // Radix announces a toast once, when it mounts. A toast that changes in place (Working to Done
-  // or Error) is announced here: politely, or assertively for an error. The count alternates a
-  // trailing no-break space so the same sentence twice in a row is still a change to announce.
+  // Every toast is announced here, when it appears and when it changes in place: politely, or
+  // assertively for an error. Radix would announce a new toast in a live region of its own that
+  // arrives with it, which Firefox with NVDA does not speak (#249), so its region goes in a hidden
+  // element. The count alternates a trailing no-break space so the same sentence twice in a
+  // row is still a change to announce.
   const [said, setSaid] = useState({ polite: "", assertive: "", n: 0 });
+  const [silent, setSilent] = useState<HTMLElement | null>(null);
   const versions = useRef(new Map<string, number>());
   useEffect(() => {
-    for (const e of entries) {
-      const before = versions.current.get(e.id);
-      if (before !== undefined && before !== e.version && e.open) {
-        const text = [e.title, e.description].filter(Boolean).join(" ");
-        setSaid((s) => {
-          const t = text + (s.n % 2 ? " " : "");
-          return e.kind === "error" ? { polite: "", assertive: t, n: s.n + 1 } : { polite: t, assertive: "", n: s.n + 1 };
-        });
-      }
-      versions.current.set(e.id, e.version);
-    }
+    const open = entries.filter((e) => e.open);
+    const changed = open.filter((e) => versions.current.get(e.id) !== e.version);
+    versions.current = new Map(open.map((e) => [e.id, e.version]));
+    if (changed.length === 0) return;
+    setSaid(({ n }) => {
+      const text = (of: Entry[]) => (of.length > 0 ? of.flatMap((e) => [e.title, e.description]).filter(Boolean).join(" ") + (n % 2 ? " " : "") : "");
+      return { polite: text(changed.filter((e) => e.kind !== "error")), assertive: text(changed.filter((e) => e.kind === "error")), n: n + 1 };
+    });
   }, [entries]);
+  useEffect(() => {
+    if (!said.polite && !said.assertive) return;
+    const timer = setTimeout(() => setSaid(({ n }) => ({ polite: "", assertive: "", n })), SAID_MS);
+    return () => clearTimeout(timer);
+  }, [said]);
 
   const runUndo = useCallback(
     async (id: string, undo: ToastUndo) => {
@@ -223,7 +231,7 @@ export function ToastProvider({
 
   return (
     <Context.Provider value={store.api}>
-      <RadixToast.Provider swipeDirection={phone ? "down" : "right"}>
+      <RadixToast.Provider swipeDirection={phone ? "down" : "right"} announcerContainer={silent ?? undefined}>
         {children}
         {entries.map((e, i) => {
           const failed = e.kind === "error" && errorLook !== "slab";
@@ -270,7 +278,7 @@ export function ToastProvider({
                 ) : null}
                 {e.kind === "error" && e.retry ? (
                   <div className="rt-toast__actions">
-                    <RadixToast.Action asChild altText={`${retryLabel}: ${e.title}`}>
+                    <ToastAction altText={`${retryLabel}: ${e.title}`}>
                       <Button
                         variant={errorLook === "slab" ? "secondary" : "primary"}
                         onClick={(ev) => {
@@ -281,16 +289,16 @@ export function ToastProvider({
                       >
                         {retryLabel}
                       </Button>
-                    </RadixToast.Action>
+                    </ToastAction>
                   </div>
                 ) : null}
               </div>
               {e.kind === "done" && e.undo ? (
-                <RadixToast.Action asChild altText={`${e.undo.label ?? "Undo"}: ${e.title}`}>
+                <ToastAction altText={`${e.undo.label ?? "Undo"}: ${e.title}`}>
                   <button type="button" className="rt-toast__undo" onClick={() => e.undo && void runUndo(e.id, e.undo)}>
                     {e.undo.label ?? "Undo"}
                   </button>
-                </RadixToast.Action>
+                </ToastAction>
               ) : null}
               <RadixToast.Close className="rt-toast__close" aria-label={closeLabel}>
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -302,6 +310,7 @@ export function ToastProvider({
         })}
         <RadixToast.Viewport className="rt-toast-viewport" label={label} />
       </RadixToast.Provider>
+      <div hidden ref={setSilent} />
       <div className="rt-visually-hidden" role="status" aria-live="polite">
         {said.polite}
       </div>
@@ -309,6 +318,25 @@ export function ToastProvider({
         {said.assertive}
       </div>
     </Context.Provider>
+  );
+}
+
+/**
+ * Retry or Undo. It goes away when its toast changes in place; if it had the focus, the toast takes
+ * it, so a keyboard or screen-reader user is not sent back to the top of the page (#249).
+ */
+function ToastAction({ altText, children }: { altText: string; children: ReactNode }): JSX.Element {
+  const ref = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    const button = ref.current;
+    return () => {
+      if (button && button === document.activeElement) button.closest<HTMLElement>(".rt-toast")?.focus();
+    };
+  }, []);
+  return (
+    <RadixToast.Action asChild altText={altText} ref={ref}>
+      {children}
+    </RadixToast.Action>
   );
 }
 
