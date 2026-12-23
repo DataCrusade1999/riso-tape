@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ThemeLayout } from "../lib/theme-layout";
@@ -35,8 +36,7 @@ describe("the look the reader chose, before the first paint", () => {
   const page = (theme: SiteTheme, path: string, stored: Record<string, string>) => {
     const root = { dataset: { ...attributes({ theme, dark: false }) } as Record<string, string> };
     const body = { dataset: (GROUND[theme] ? { rtGround: GROUND[theme] } : {}) as Record<string, string> };
-    const run = new Function("document", "location", "localStorage", WEAR_FIRST);
-    run({ documentElement: root, body }, { pathname: path }, { getItem: (key: string) => stored[key] ?? null });
+    runInNewContext(WEAR_FIRST, { document: { documentElement: root, body }, location: { pathname: path }, localStorage: { getItem: (key: string) => stored[key] ?? null } });
     return { ...root.dataset, ...body.dataset };
   };
   const want = (theme: SiteTheme, dark: boolean) => ({ ...attributes({ theme, dark }), ...(GROUND[theme] ? { rtGround: GROUND[theme] } : {}) });

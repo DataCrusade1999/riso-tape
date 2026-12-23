@@ -115,10 +115,10 @@ describe("the header's controls", () => {
     fireEvent.click(dark);
     expect(dark).toHaveAttribute("aria-pressed", "true");
     expect(html.dataset).toMatchObject({ theme: "bands", scheme: "dark" });
-    expect({ ...localStorage }).toEqual({ "site-dark": "1" });
+    expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-dark": "1" });
     fireEvent.click(dark);
     expect(html.dataset.scheme).toBeUndefined();
-    expect({ ...localStorage }).toEqual({ "site-dark": "0" });
+    expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-dark": "0" });
   });
 
   it("the other looks go dark with the page", () => {
@@ -135,7 +135,7 @@ describe("the header's controls", () => {
     expect(screen.getByRole("radio", { name: "Gazette" })).toBeChecked();
     expect(html.dataset.theme).toBe("gazette");
     expect(document.body.dataset.rtGround).toBe("gazette");
-    expect({ ...localStorage }).toEqual({ "site-theme": "gazette" });
+    expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-theme": "gazette" });
   });
 
   it("still works in a browser that stores nothing", () => {
