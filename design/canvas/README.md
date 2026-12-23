@@ -38,6 +38,7 @@ Each frame is named `Theme · Name (board) — status`. The status is **Picked**
 | | | B30 Dot size on 3D objects | Picked (2026-12-23, #275): 2px, 6px opt-in (`DESIGN.md` 4.1) |
 | | Type | B31 Smallest size for each display face | Picked (2026-12-23, #104): Tilt Prism and the melted Climate Crisis rise to 56px (`DESIGN.md` 2.6) |
 | | Charts | B32 Show as table | Picked (2026-12-23, #390): a link by default, the button and the Chart and Table switch opt-in |
+| | Site | B34 The site's header | Picked (2026-12-23, #422): 2, a theme menu with a moon joined to its button, and B, a frame with the theme's shadow round the name; links in the middle, and it stays on scroll. Frames A and C are opt-ins (`DESIGN.md` 3.12); the other two places for Dark stay ideas |
 | Bands | At its best | S4 Launch, S5 First run, S6 Moments | Launches, onboarding and celebration, drops, toasts and friendly errors (Picked) |
 | | Colour | B16 Palette and six cuts, B17 Bands pushed further | Full bands, Nile night and Band rule picked; every B17 variant picked, used by context |
 | | Components | B21 Components on Aurora | Picked (2026-12-12): option A on every row is the default (two-layer panels, filled status), the band-fill bar is the loading default; the other options ship as opt-ins. Status is teal OK, coral failure |

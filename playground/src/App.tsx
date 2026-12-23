@@ -29,7 +29,7 @@ export default function App() {
   return (
     <div ref={setRoot}>
       <SkipLink targetId="main" />
-      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('./', '3D showcase')} phoneLinks="inline" />
+      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('./', '3D showcase')} phoneLinks="inline" wordmarkFrame="shadow" sticky />
 
       <Page as="main" id="main">
         <Section gap={false}>

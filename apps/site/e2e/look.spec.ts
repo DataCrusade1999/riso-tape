@@ -10,6 +10,7 @@ const PAGES = [
 ] as const;
 const look = (page: Page) => page.evaluate(() => [document.documentElement.getAttribute("data-theme"), document.documentElement.getAttribute("data-scheme")]);
 const darkButton = (page: Page) => page.getByRole("banner").getByRole("button", { name: "Dark" });
+const themeButton = (page: Page) => page.locator(".site-look__themes > summary");
 
 function problems(page: Page) {
   const found: string[] = [];
@@ -78,19 +79,22 @@ test("Theme and Dark change the docs page you are on, and follow you", async ({ 
   const errors = problems(page);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/docs/button/");
+  await themeButton(page).click();
   for (const name of ["Overprint", "Bands", "Gazette"]) {
-    await page.getByRole("banner").getByRole("radio", { name }).click();
+    await page.getByRole("banner").locator("label", { hasText: name }).click();
+    await expect(themeButton(page)).toHaveText(`Theme: ${name}`);
     expect(await contrast(page), name).toEqual([]);
     await darkButton(page).click();
     expect(await contrast(page), `${name}, dark`).toEqual([]);
     await page.screenshot({ path: `test-results/screens/docs-${name.toLowerCase()}-dark.png` });
     await darkButton(page).click();
+    await themeButton(page).click();
   }
   expect(page.url()).toContain("/docs/button/");
   await darkButton(page).click();
   await page.goto("/docs/colour/");
   expect(await look(page)).toEqual(["gazette", "dark"]);
-  await expect(page.getByRole("radio", { name: "Gazette" })).toBeChecked();
+  await expect(themeButton(page)).toHaveText("Theme: Gazette");
   // A theme's page keeps its own theme, and takes only the dark.
   await page.goto("/bands/");
   expect(await look(page)).toEqual(["bands", "dark"]);
@@ -99,6 +103,7 @@ test("Theme and Dark change the docs page you are on, and follow you", async ({ 
 
 test("the editor has one Theme control, for the page and the preview; a link's look is not remembered", async ({ page }) => {
   await page.goto(`/play/${await writeLink({ code: "export default () => <h1>Hi</h1>;", theme: "gazette", dark: true })}`);
+  await themeButton(page).click();
   await expect(page.getByRole("radiogroup", { name: "Theme" })).toHaveCount(1);
   await expect(page.getByRole("radio", { name: "Gazette" })).toBeChecked();
   expect(await look(page)).toEqual(["gazette", "dark"]);
@@ -116,16 +121,85 @@ test("a page is light and whole in a browser that stores nothing", async ({ page
   expect(errors).toEqual([]);
 });
 
-// Board W8m (#387): two rows, a finger's room for each target, and the whole command.
-for (const width of [320, 390]) {
+test("the theme menu works with the keyboard, and gets out of the way (#422)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/docs/");
+  const menu = page.locator(".site-menu");
+  await themeButton(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeVisible();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("ArrowDown");
+  expect(await look(page)).toEqual(["bands", null]);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(themeButton(page)).toBeFocused();
+  await themeButton(page).click();
+  await page.getByRole("heading", { level: 1 }).click();
+  await expect(menu).toBeHidden();
+});
+
+test("the theme menu leads to the other themes without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/");
+  await themeButton(page).click();
+  await page.getByRole("navigation", { name: "Theme" }).getByRole("link", { name: "Gazette" }).click();
+  await page.waitForURL("**/gazette/");
+  await page.close();
+});
+
+test("the header stays while the page scrolls, and nothing it leads to is under it (#422)", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [width, path] of [[1440, "/bands/"], [1440, "/docs/themes/"], [390, "/gazette/"]] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(path);
+    await page.evaluate(() => window.scrollTo(0, 1200));
+    const header = page.getByRole("banner");
+    await expect.poll(async () => (await header.boundingBox())!.y, path).toBe(0);
+    // Solid: what passes behind it can't be seen through it.
+    expect(await header.evaluate((el) => getComputedStyle(el).backgroundColor), path).toMatch(/^rgb\(/);
+    await page.screenshot({ path: `test-results/screens/stuck${path.replaceAll("/", "-")}${width}.png` });
+  }
+  await page.setViewportSize({ width: 1440, height: 844 });
+  await page.goto("/docs/themes/#grounds");
+  const bottom = (await page.getByRole("banner").boundingBox())!.height;
+  await expect.poll(async () => (await page.getByRole("heading", { name: "Grounds", exact: true }).boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
+  expect((await page.getByRole("heading", { name: "Grounds", exact: true }).boundingBox())!.y).toBeLessThan(bottom + 80);
+  expect((await page.locator(".docs-menu__wide").boundingBox())!.y).toBeGreaterThanOrEqual(bottom - 1);
+  // A phone on its side needs its height for the page.
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/docs/themes/");
+  await page.evaluate(() => window.scrollTo(0, 600));
+  await expect(page.getByRole("banner")).not.toBeInViewport();
+});
+
+for (const width of [1120, 1440, 1920]) {
+  test(`the links stand in the middle of the header at ${width}px (#422)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ["/", "/bands/", "/gazette/", "/docs/"]) {
+      await page.goto(path);
+      const middle = await page.getByRole("navigation", { name: "Primary" }).evaluate((el) => (el.getBoundingClientRect().left + el.getBoundingClientRect().right) / 2);
+      expect(Math.abs(middle - (await page.evaluate(() => document.documentElement.clientWidth / 2))), path).toBeLessThan(2);
+    }
+  });
+}
+
+// Board B34 (#422; before it W8m, #387): one row (two at 320px), a finger's room for each target, and the whole command.
+for (const width of [320, 360, 390]) {
   for (const path of ["/", "/bands/", "/gazette/", "/docs/", "/play/"]) {
-    test(`${path} has a two-row header at ${width}px`, async ({ page }) => {
+    test(`${path} has a whole header at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto(path);
       const header = page.getByRole("banner");
-      expect((await header.boundingBox())!.height).toBeLessThanOrEqual(130);
+      expect((await header.boundingBox())!.height).toBeLessThanOrEqual(width === 320 ? 120 : 70);
+      await themeButton(page).click();
+      const menu = (await page.locator(".site-menu").boundingBox())!;
+      expect(menu.x).toBeGreaterThanOrEqual(0);
+      expect(menu.x + menu.width).toBeLessThanOrEqual(width);
+      await expect(page.getByRole("switch", { name: "Dark" })).toBeVisible();
+      await page.screenshot({ path: `test-results/screens/phone${path.replaceAll("/", "-")}${width}.png` });
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-      for (const target of await header.locator("a:not(.rt-site-header__wordmark), button").filter({ visible: true }).all()) {
+      for (const target of await header.locator("a:not(.rt-site-header__wordmark), button:not([role=switch]), summary, label.site-menu__item").filter({ visible: true }).all()) {
         const box = (await target.boundingBox())!;
         expect(box.height, await target.innerText()).toBeGreaterThanOrEqual(48);
         expect(await target.evaluate((el) => el.scrollWidth <= el.clientWidth), `${await target.innerText()} is not clipped`).toBe(true);

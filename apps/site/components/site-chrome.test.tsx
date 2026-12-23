@@ -8,11 +8,34 @@ import type { SiteTheme } from "../lib/themes";
 import { GettingStarted } from "./getting-started";
 import { SiteChrome, SiteFrame } from "./site-chrome";
 
-describe("the theme tabs", () => {
-  // On a ground, a link without a class takes the ground's link ink; the tabs keep their own.
-  it("carry a class, so a page ground doesn't recolour them", () => {
+describe("the theme menu", () => {
+  // On a ground, a link without a class takes the ground's link ink; the menu is paper.
+  it("gives its links a class, so a page ground doesn't recolour them", () => {
     render(<SiteChrome theme="gazette">x</SiteChrome>);
-    for (const tab of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(tab).toHaveClass("rt-segmented__segment");
+    for (const item of within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link")) expect(item).toHaveClass("site-menu__item");
+  });
+
+  const menu = () => document.querySelector<HTMLDetailsElement>(".site-look__themes")!;
+  it("names the theme, and closes on Escape, on a press elsewhere and when the focus leaves (#422)", () => {
+    document.documentElement.dataset.theme = "bands";
+    render(<SiteChrome theme="bands">x</SiteChrome>);
+    const button = menu().querySelector("summary")!;
+    expect(button).toHaveTextContent("Theme: Bands");
+    const link = within(menu()).getByRole("link", { name: "Gazette" });
+    menu().open = true;
+    link.focus();
+    fireEvent.pointerDown(link);
+    expect(menu().open).toBe(true);
+    fireEvent.keyDown(link, { key: "Escape" });
+    expect(menu().open).toBe(false);
+    expect(button).toHaveFocus();
+    menu().open = true;
+    fireEvent.pointerDown(document.body);
+    expect(menu().open).toBe(false);
+    menu().open = true;
+    screen.getByRole("link", { name: "riso-tape" }).focus();
+    expect(menu().open).toBe(false);
+    delete document.documentElement.dataset.theme;
   });
 });
 
@@ -29,7 +52,7 @@ describe("SiteChrome", () => {
     expect(source).not.toMatch(/rt-(link|site-header|segmented)|site-(seg|themes|links)\b/);
   });
 
-  it.each(THEMES)("marks only the %s tab as the current page", (theme) => {
+  it.each(THEMES)("marks only %s as the current page", (theme) => {
     render(<SiteChrome theme={theme} />);
     const tabs = within(screen.getByRole("navigation", { name: "Theme" })).getAllByRole("link");
     expect(tabs.map((t) => t.textContent)).toEqual(["Overprint", "Bands", "Gazette"]);
@@ -37,12 +60,12 @@ describe("SiteChrome", () => {
     const current = tabs.filter((t) => t.getAttribute("aria-current") === "page");
     expect(current).toHaveLength(1);
     expect(current[0]).toHaveTextContent(theme[0].toUpperCase() + theme.slice(1));
-    // The current tab carries a tick as well as the colour.
+    // It carries a tick as well as the colour.
     expect(current[0].querySelector("svg")).not.toBeNull();
     expect(document.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   });
 
-  it("keeps the theme tabs in their own group, apart from the page links", () => {
+  it("keeps the themes in their own group, apart from the page links", () => {
     render(<SiteChrome theme="overprint" />);
     const themes = screen.getByRole("navigation", { name: "Theme" });
     const links = screen.getByRole("navigation", { name: "Primary" });
@@ -121,6 +144,13 @@ describe("the header's controls", () => {
     expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-dark": "0" });
   });
 
+  it("the switch in the phone's menu is the same Dark (#422)", () => {
+    render(<SiteFrame current="docs">x</SiteFrame>);
+    fireEvent.click(screen.getByRole("switch", { name: "Dark" }));
+    expect(html.dataset.theme).toBe("dark");
+    expect(screen.getByRole("button", { name: "Dark" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   it("the other looks go dark with the page", () => {
     const { container } = render(<SiteChrome theme="gazette" />);
     html.dataset.theme = "gazette";
@@ -129,12 +159,15 @@ describe("the header's controls", () => {
   });
 
   it("Theme themes a page that has no theme of its own, and is remembered (#386)", () => {
-    render(<SiteFrame current="docs">x</SiteFrame>);
+    const { container } = render(<SiteFrame current="docs">x</SiteFrame>);
     expect(screen.getByRole("radio", { name: "Overprint" })).toBeChecked();
     fireEvent.click(screen.getByRole("radio", { name: "Gazette" }));
     expect(screen.getByRole("radio", { name: "Gazette" })).toBeChecked();
+    expect(container.querySelector("summary")).toHaveTextContent("Theme: Gazette");
     expect(html.dataset.theme).toBe("gazette");
     expect(document.body.dataset.rtGround).toBe("gazette");
+    // The header stands over the page, so it has the page's ground too.
+    expect(screen.getByRole("banner").dataset.rtGround).toBe("gazette");
     expect(Object.fromEntries(Object.entries(localStorage))).toEqual({ "site-theme": "gazette" });
   });
 

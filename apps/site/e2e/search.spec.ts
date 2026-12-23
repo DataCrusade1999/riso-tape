@@ -117,7 +117,7 @@ for (const width of [320, 390, 900, 1024, 1120, 1340, 1440, 1920]) {
     for (const path of ["/", "/docs/themes/"]) {
       await page.goto(path);
       const bar = (await page.getByRole("banner").boundingBox())!;
-      expect(bar.height, path).toBeLessThanOrEqual(width < 1120 ? 130 : 80);
+      expect(bar.height, path).toBeLessThanOrEqual(width === 320 ? 120 : 80);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(width);
     }
   });
