@@ -75,6 +75,12 @@
     font-size: 14px;
   }
 
+  /* The word and its key share a centre line, whatever the baseline of an icon beside them. */
+  .rt-command__face {
+    display: inline-flex;
+    align-items: center;
+  }
+
   .rt-command__hint {
     margin-inline-start: var(--rt-space-8);
   }
