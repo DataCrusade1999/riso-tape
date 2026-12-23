@@ -55,6 +55,18 @@ createRoot(document.getElementById("root")!).render(<Example />);
   };
 }
 
+/**
+ * False only when npm says it has no such version. The site is live before its release is: the version goes on
+ * npm when the owner approves it, and a preview's may never.
+ */
+export async function onNpm(version: string): Promise<boolean> {
+  try {
+    return (await fetch(`https://registry.npmjs.org/${PKG}/${version}`)).status !== 404;
+  } catch {
+    return true;
+  }
+}
+
 /** Zips the files here in the browser and hands them over as a download. */
 export async function download(files: Record<string, string>) {
   const { strToU8, zipSync } = await import("fflate");

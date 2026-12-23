@@ -8,7 +8,7 @@ import { Editor, type EditorHandle } from "./editor";
 import type { Kit } from "./kit.mjs";
 import { isOlder, type Look, readLink, writeLink } from "./link";
 import { type Logged, MOST_LOGS, readMessage, type ToSandbox } from "./messages";
-import { download, projectFiles } from "./project";
+import { download, onNpm, projectFiles } from "./project";
 import { findTips, type Tip } from "./tips";
 import "./play.css";
 
@@ -153,8 +153,9 @@ export function Play({ examples, version }: { examples: PlayExample[]; version: 
 
   async function downloadProject() {
     try {
-      await download(projectFiles(code, look, version));
-      setNote("Downloaded. Unzip it, then run npm install and npm run dev.");
+      const ready = version === null || (await onNpm(version));
+      await download(projectFiles(code, look, ready ? version : null));
+      setNote(`Downloaded. Unzip it, then run npm install and npm run dev.${ready ? "" : ` riso-tape ${version} is not on npm yet, so the project takes the latest version that is.`}`);
     } catch {
       setNote("The project could not be made. Try again.");
     }

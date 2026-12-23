@@ -293,6 +293,7 @@ test("keeps the flat version where 3D is not wanted, and never asks for three", 
 // CI installs and builds these (scripts/smoke/project.mjs).
 for (const example of ["button", "3d"]) {
   test(`downloads the ${example} example as a project`, async ({ page, browserName }) => {
+    await page.route("https://registry.npmjs.org/**", (route) => route.fulfill({ status: 200, headers: { "access-control-allow-origin": "*" }, json: {} }));
     await page.goto(`/play/#example=${example}`);
     await expect(state(page)).toHaveText("It ran without errors.", SLOW);
     const waiting = page.waitForEvent("download");

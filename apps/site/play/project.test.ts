@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { expect, it } from "vitest";
-import { projectFiles, STYLES } from "./project";
+import { afterEach, expect, it, vi } from "vitest";
+import { onNpm, projectFiles, STYLES } from "./project";
 
 const look = { theme: "overprint", dark: false } as const;
 const pkg = (code: string, version: string | null = "0.5.0") => JSON.parse(projectFiles(code, look, version)["package.json"]!);
@@ -11,6 +11,18 @@ it("pins the version the editor runs, and brings three only when the code uses i
   expect(pkg('const { Mesh } = await import("three")').dependencies.three).toBeDefined();
   expect(pkg('import { canRender3D } from "@datacrusade1999/riso-tape/three/support"').dependencies.three).toBeUndefined();
   expect(pkg("", null).dependencies["@datacrusade1999/riso-tape"]).toBe("latest");
+});
+
+afterEach(() => void vi.unstubAllGlobals());
+it.each<[string, () => Promise<unknown>, boolean]>([
+  ["is there", () => Promise.resolve({ status: 200 }), true],
+  ["is not there yet", () => Promise.resolve({ status: 404 }), false],
+  ["can't be asked about", () => Promise.reject(new TypeError("offline")), true],
+])("tells whether a version %s", async (_, answer, wanted) => {
+  const ask = vi.fn(answer);
+  vi.stubGlobal("fetch", ask);
+  expect(await onNpm("0.6.0")).toBe(wanted);
+  expect(ask).toHaveBeenCalledWith("https://registry.npmjs.org/@datacrusade1999/riso-tape/0.6.0");
 });
 
 it("wears the preview's look", () => {
