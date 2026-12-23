@@ -11,6 +11,11 @@ const hits = (path) => redirects.filter((r) => matches(r.source, path));
 const headers = (path) =>
   Object.fromEntries((config.headers ?? []).filter((h) => new RegExp(`^${h.source}$`).test(path)).flatMap((h) => h.headers.map(({ key, value }) => [key, value])));
 
+// Every preview counts towards the plan's 100 deployments a day, so only main deploys by itself (#406).
+it("deploys main and no other branch", () => {
+  expect(config.git.deploymentEnabled).toEqual({ "**": false, main: true });
+});
+
 describe("vercel.json headers", () => {
   // Only files with a hash in their name: anything else would stay stale for a year.
   it.each(["/_next/static/chunks/a1.js", "/storybook/assets/a-1.js", "/showcase/assets/a-1.js"])("caches %s for good", (path) => {

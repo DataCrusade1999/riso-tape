@@ -4,6 +4,7 @@
   "installCommand": "npm ci",
   "buildCommand": "bash scripts/build-site.sh",
   "outputDirectory": "_site",
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
   "redirects": [
     { "source": "/", "has": [{ "type": "query", "key": "path" }], "destination": "/storybook/", "permanent": false },
     { "source": "/iframe.html", "destination": "/storybook/iframe.html", "permanent": false },

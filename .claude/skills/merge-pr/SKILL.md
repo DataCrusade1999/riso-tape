@@ -46,6 +46,10 @@ Run `node .claude/skills/merge-pr/scripts/preview-release.mjs` from the repo roo
     - If it is real, go ahead.
     - If a stray `!` or `BREAKING CHANGE` caused it, fix the subject on `dev` before promoting: reword the commit with a non-interactive rebase (it is re-signed with the owner's key), then `git push --force-with-lease=dev:<old dev SHA> origin HEAD:refs/heads/dev`, which uses the owner's admin bypass of `permanent-branches`. The tag can't be undone afterwards.
 
+### Promotion: preview the site
+
+Vercel deploys only `main` by itself (#406), and CI builds the site's app but not the whole site, so a promotion needs one preview of `dev`. Run `node .claude/skills/merge-pr/scripts/preview-site.mjs dev`. It runs `scripts/build-site.sh` on Vercel, with `check-site.mjs` at its end, and exits 1 when that fails: then don't merge, read the logs it links and fix `dev`. If Vercel refuses it with "Deployment rate limited", wait, as the live site would be refused too.
+
 ### Issue branch: check the title and the issue
 
 - The PR title becomes the squashed commit's subject on `dev`, and later on `main`, where `release.yml` reads it to choose the version. So it must be a Conventional Commit: `type(scope)!: summary`, with type one of feat, fix, perf, revert, refactor, build, chore, ci, docs, style, test. The `pr title` check in CI enforces the format. Also check that the type fits the change; a feature titled `chore:` would ship without a release. If the title is wrong, fix it with `gh pr edit <n> --title ...` and say what you changed.
@@ -155,6 +159,7 @@ First gate once more, on everything step 3 let through, now that the bots are do
 
 ### Promotion
 
+1. The live site deploys from the merge: check that the `Vercel` status of `main`'s head is a success, and that the site's footer shows the new version.
 1. Find the release run for the new head of `main`:
    `gh run list -w Release -b main -L 1 --json databaseId,headSha,status`. Confirm its `headSha` is `git rev-parse origin/main`, then watch it with `gh run watch <id> --exit-status`.
 2. If the preview said `release=true`:
