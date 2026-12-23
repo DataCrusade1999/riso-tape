@@ -482,7 +482,7 @@ Retry turns the same toast into Working ("Retrying", with the bar), then Done, o
 
 ### 3.10 Dialog, confirm, typed confirm
 
-Dialog (forms, information) and AlertDialog (confirmations). Panel paper, 2px navy, `8px 8px` blue, padding 24px, 480px wide (640 for forms), title 26px 800. Overlay is navy at 60% with a 6px dither layer. Focus is trapped and returns to the trigger. Enter 180ms (scale 0.98 to 1, fade), exit 120ms.
+Dialog (forms, information) and AlertDialog (confirmations). Panel paper, 2px navy, `8px 8px` blue, padding 24px, 480px wide (640 for forms), title 26px 800. Overlay is navy at 60% with a 6px dither layer. Focus is trapped and returns to the trigger, or to what had it before when there is no trigger. Enter 180ms (scale 0.98 to 1, fade), exit 120ms.
 
 Phones: bottom sheet, full width, 3px blue top rule, 40 by 6 dither drag handle, max 85dvh, 240ms, safe-area padding. Buttons stack full width.
 

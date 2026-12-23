@@ -47,7 +47,7 @@ describe("Menu", () => {
     expect(html).toContain('href="#start"');
     expect(html).toMatch(/checked=""[^>]*value="old"|value="old"[^>]*checked=""/);
     const { unmount } = await expectCleanHydration(menu);
-    await unmount();
+    unmount();
   });
 
   test("a choice reports what is picked and leaves the list open", async () => {
