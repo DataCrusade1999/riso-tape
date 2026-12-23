@@ -71,11 +71,11 @@ const GAZETTE = { "data-theme": "gazette", "data-scheme": "dark" };
 
 const meta = preview.meta({ title: "Tokens/Night options", component: Nights, args: { theme: DARK, names: [] } });
 
-/** Overprint's five other dark backgrounds (DESIGN.md 2.2, board N3). */
-export const OverprintBackgrounds = meta.story({ args: { theme: DARK, names: ["navy-ink", "black-card", "charcoal", "deep-blue", "plum"] } });
+/** Overprint's eleven other dark backgrounds (DESIGN.md 2.2, boards N3 and N10). */
+export const OverprintBackgrounds = meta.story({ args: { theme: DARK, names: ["navy-ink", "black-card", "charcoal", "deep-blue", "plum", "electric-ultramarine", "orchid-ink", "royal-violet", "burnt-umber", "oxblood-ink", "lacquer-vermilion"] } });
 
-/** Dark Bands on a flat page (13.6, board N6). */
-export const BandsBackgrounds = meta.story({ args: { theme: BANDS, names: ["ultraviolet", "berry", "violet-blue"] } });
+/** Dark Bands on a flat page (13.6, boards N6 and N11). */
+export const BandsBackgrounds = meta.story({ args: { theme: BANDS, names: ["ultraviolet", "berry", "violet-blue", "club-fuchsia", "strobe-blue", "arcade-cobalt", "abyssal-teal", "pine-velvet", "acid-chartreuse", "cassette-amber", "carnival-vermilion", "crimson-vinyl"] } });
 
 /** Dark Gazette's three others (14.10, board N7). */
 export const GazetteBackgrounds = meta.story({ args: { theme: GAZETTE, names: ["mulberry", "deep-teal", "carbon"] } });

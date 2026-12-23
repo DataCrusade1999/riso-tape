@@ -195,8 +195,8 @@ describe("css/tokens.css", () => {
 
   it("turns a dark form to another background with data-rt-night, and what follows its colours too", () => {
     expect(nightOptions.map((o) => `${o.theme}: ${o.name}`)).toEqual([
-      ...["navy-ink", "black-card", "charcoal", "deep-blue", "plum"].map((n) => `dark: ${n}`),
-      ...["ultraviolet", "berry", "violet-blue"].map((n) => `bands-dark: ${n}`),
+      ...["navy-ink", "black-card", "charcoal", "deep-blue", "plum", "electric-ultramarine", "orchid-ink", "royal-violet", "burnt-umber", "oxblood-ink", "lacquer-vermilion"].map((n) => `dark: ${n}`),
+      ...["ultraviolet", "berry", "violet-blue", "club-fuchsia", "strobe-blue", "arcade-cobalt", "abyssal-teal", "pine-velvet", "acid-chartreuse", "cassette-amber", "carnival-vermilion", "crimson-vinyl"].map((n) => `bands-dark: ${n}`),
       ...["mulberry", "deep-teal", "carbon"].map((n) => `gazette-dark: ${n}`),
     ]);
     for (const { theme, prim, name, node } of nightOptions) {

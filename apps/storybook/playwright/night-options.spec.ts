@@ -7,8 +7,8 @@ const css = (hex: string) => `rgb(${rgb(hex)})`;
 const style = (page: Page, selector: string, property: string) => page.locator(selector).evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
 
 const NIGHTS = {
-  overprint: { "navy-ink": ["#161b31", "#212845"], "black-card": ["#0f1116", "#1a1d25"], charcoal: ["#1c1b1d", "#29272a"], "deep-blue": ["#062438", "#0b334d"], plum: ["#25142c", "#351e3f"] },
-  bands: { ultraviolet: ["#2e0f6b", "#43198f"], berry: ["#4a0d3f", "#661a58"], "violet-blue": ["#1d1670", "#2c2394"] },
+  overprint: { "navy-ink": ["#161b31", "#212845"], "black-card": ["#0f1116", "#1a1d25"], charcoal: ["#1c1b1d", "#29272a"], "deep-blue": ["#062438", "#0b334d"], plum: ["#25142c", "#351e3f"], "electric-ultramarine": ["#040b7a", "#071297"], "orchid-ink": ["#42054f", "#50085f"], "royal-violet": ["#27154d", "#351e66"], "burnt-umber": ["#2e1e16", "#3d281d"], "oxblood-ink": ["#36101b", "#4a1726"], "lacquer-vermilion": ["#4a0806", "#5c0b08"] },
+  bands: { ultraviolet: ["#2e0f6b", "#43198f"], berry: ["#4a0d3f", "#661a58"], "violet-blue": ["#1d1670", "#2c2394"], "club-fuchsia": ["#69084e", "#7a0b5b"], "strobe-blue": ["#061aa3", "#0a24c2"], "arcade-cobalt": ["#0e2b5e", "#153b7d"], "abyssal-teal": ["#0a3638", "#0e4548"], "pine-velvet": ["#082a20", "#123a2f"], "acid-chartreuse": ["#293805", "#344607"], "cassette-amber": ["#38240a", "#4d320f"], "carnival-vermilion": ["#631a07", "#782109"], "crimson-vinyl": ["#450d19", "#5e1323"] },
   gazette: { mulberry: ["#4b1240", "#611f54"], "deep-teal": ["#0c3b3a", "#144f4d"], carbon: ["#1f1d1a", "#2e2b27"] },
 };
 

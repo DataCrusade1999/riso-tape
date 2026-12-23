@@ -1905,6 +1905,330 @@
     "use": "Non-text: the edge of a destructive button"
   },
   {
+    "id": "dark, electric-ultramarine: paper on the panel",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.option.electric-ultramarine.raised",
+    "spec": 12.11,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "dark, electric-ultramarine: sky on the panel",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.option.electric-ultramarine.raised",
+    "spec": 7.04,
+    "min": 4.5,
+    "use": "Secondary text, links"
+  },
+  {
+    "id": "dark, electric-ultramarine: night dim on the page",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.option.electric-ultramarine.ground",
+    "spec": 5.22,
+    "min": 4.5,
+    "use": "Disabled words, on the page and wells only"
+  },
+  {
+    "id": "dark, electric-ultramarine: blue on the well",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.option.electric-ultramarine.sunk",
+    "spec": 3.84,
+    "min": 3,
+    "use": "Non-text: chart bars"
+  },
+  {
+    "id": "dark, electric-ultramarine: pink on the panel",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.option.electric-ultramarine.raised",
+    "spec": 4.41,
+    "min": 3,
+    "use": "Non-text: shadows"
+  },
+  {
+    "id": "dark, electric-ultramarine: red on the panel",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.option.electric-ultramarine.raised",
+    "spec": 4.67,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "dark, orchid-ink: paper on the panel",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.option.orchid-ink.raised",
+    "spec": 12.12,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "dark, orchid-ink: sky on the panel",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.option.orchid-ink.raised",
+    "spec": 7.04,
+    "min": 4.5,
+    "use": "Secondary text, links"
+  },
+  {
+    "id": "dark, orchid-ink: night dim on the page",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.option.orchid-ink.ground",
+    "spec": 5.09,
+    "min": 4.5,
+    "use": "Disabled words, on the page and wells only"
+  },
+  {
+    "id": "dark, orchid-ink: blue on the well",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.option.orchid-ink.sunk",
+    "spec": 3.81,
+    "min": 3,
+    "use": "Non-text: chart bars"
+  },
+  {
+    "id": "dark, orchid-ink: pink on the panel",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.option.orchid-ink.raised",
+    "spec": 4.42,
+    "min": 3,
+    "use": "Non-text: shadows"
+  },
+  {
+    "id": "dark, orchid-ink: red on the panel",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.option.orchid-ink.raised",
+    "spec": 4.68,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "dark, royal-violet: paper on the panel",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.option.royal-violet.raised",
+    "spec": 12.21,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "dark, royal-violet: sky on the panel",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.option.royal-violet.raised",
+    "spec": 7.1,
+    "min": 4.5,
+    "use": "Secondary text, links"
+  },
+  {
+    "id": "dark, royal-violet: night dim on the page",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.option.royal-violet.ground",
+    "spec": 5.35,
+    "min": 4.5,
+    "use": "Disabled words, on the page and wells only"
+  },
+  {
+    "id": "dark, royal-violet: blue on the well",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.option.royal-violet.sunk",
+    "spec": 3.82,
+    "min": 3,
+    "use": "Non-text: chart bars"
+  },
+  {
+    "id": "dark, royal-violet: pink on the panel",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.option.royal-violet.raised",
+    "spec": 4.45,
+    "min": 3,
+    "use": "Non-text: shadows"
+  },
+  {
+    "id": "dark, royal-violet: red on the panel",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.option.royal-violet.raised",
+    "spec": 4.71,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "dark, burnt-umber: paper on the panel",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.option.burnt-umber.raised",
+    "spec": 12.29,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "dark, burnt-umber: sky on the panel",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.option.burnt-umber.raised",
+    "spec": 7.14,
+    "min": 4.5,
+    "use": "Secondary text, links"
+  },
+  {
+    "id": "dark, burnt-umber: night dim on the page",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.option.burnt-umber.ground",
+    "spec": 5.3,
+    "min": 4.5,
+    "use": "Disabled words, on the page and wells only"
+  },
+  {
+    "id": "dark, burnt-umber: blue on the well",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.option.burnt-umber.sunk",
+    "spec": 3.81,
+    "min": 3,
+    "use": "Non-text: chart bars"
+  },
+  {
+    "id": "dark, burnt-umber: pink on the panel",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.option.burnt-umber.raised",
+    "spec": 4.48,
+    "min": 3,
+    "use": "Non-text: shadows"
+  },
+  {
+    "id": "dark, burnt-umber: red on the panel",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.option.burnt-umber.raised",
+    "spec": 4.74,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "dark, oxblood-ink: paper on the panel",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.option.oxblood-ink.raised",
+    "spec": 12.95,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "dark, oxblood-ink: sky on the panel",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.option.oxblood-ink.raised",
+    "spec": 7.53,
+    "min": 4.5,
+    "use": "Secondary text, links"
+  },
+  {
+    "id": "dark, oxblood-ink: night dim on the page",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.option.oxblood-ink.ground",
+    "spec": 5.58,
+    "min": 4.5,
+    "use": "Disabled words, on the page and wells only"
+  },
+  {
+    "id": "dark, oxblood-ink: blue on the well",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.option.oxblood-ink.sunk",
+    "spec": 3.94,
+    "min": 3,
+    "use": "Non-text: chart bars"
+  },
+  {
+    "id": "dark, oxblood-ink: pink on the panel",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.option.oxblood-ink.raised",
+    "spec": 4.72,
+    "min": 3,
+    "use": "Non-text: shadows"
+  },
+  {
+    "id": "dark, oxblood-ink: red on the panel",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.option.oxblood-ink.raised",
+    "spec": 5.0,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "dark, lacquer-vermilion: paper on the panel",
+    "theme": "dark",
+    "fg": "paper.base",
+    "bg": "night.option.lacquer-vermilion.raised",
+    "spec": 12.4,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "dark, lacquer-vermilion: sky on the panel",
+    "theme": "dark",
+    "fg": "ink.sky",
+    "bg": "night.option.lacquer-vermilion.raised",
+    "spec": 7.21,
+    "min": 4.5,
+    "use": "Secondary text, links"
+  },
+  {
+    "id": "dark, lacquer-vermilion: night dim on the page",
+    "theme": "dark",
+    "fg": "night.dim",
+    "bg": "night.option.lacquer-vermilion.ground",
+    "spec": 5.24,
+    "min": 4.5,
+    "use": "Disabled words, on the page and wells only"
+  },
+  {
+    "id": "dark, lacquer-vermilion: blue on the well",
+    "theme": "dark",
+    "fg": "ink.blue",
+    "bg": "night.option.lacquer-vermilion.sunk",
+    "spec": 3.88,
+    "min": 3,
+    "use": "Non-text: chart bars"
+  },
+  {
+    "id": "dark, lacquer-vermilion: pink on the panel",
+    "theme": "dark",
+    "fg": "ink.pink",
+    "bg": "night.option.lacquer-vermilion.raised",
+    "spec": 4.52,
+    "min": 3,
+    "use": "Non-text: shadows"
+  },
+  {
+    "id": "dark, lacquer-vermilion: red on the panel",
+    "theme": "dark",
+    "fg": "ink.red",
+    "bg": "night.option.lacquer-vermilion.raised",
+    "spec": 4.78,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
     "id": "bands dark, ultraviolet: paper on the panel",
     "theme": "bands-dark",
     "fg": "paper.base",
@@ -2063,6 +2387,492 @@
     "fg": "band.coral",
     "bg": "band.night.option.violet-blue.raised",
     "spec": 3.51,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, club-fuchsia: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.club-fuchsia.raised",
+    "spec": 9.22,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, club-fuchsia: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.club-fuchsia.raised",
+    "spec": 6.92,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, club-fuchsia: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.club-fuchsia.raised",
+    "spec": 6.14,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, club-fuchsia: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.club-fuchsia.raised",
+    "spec": 4.78,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, club-fuchsia: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.club-fuchsia.raised",
+    "spec": 3.81,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, club-fuchsia: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.club-fuchsia.raised",
+    "spec": 3.07,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, strobe-blue: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.strobe-blue.raised",
+    "spec": 9.14,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, strobe-blue: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.strobe-blue.raised",
+    "spec": 6.86,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, strobe-blue: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.strobe-blue.raised",
+    "spec": 6.09,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, strobe-blue: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.strobe-blue.raised",
+    "spec": 4.73,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, strobe-blue: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.strobe-blue.raised",
+    "spec": 3.77,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, strobe-blue: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.strobe-blue.raised",
+    "spec": 3.05,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, arcade-cobalt: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.arcade-cobalt.raised",
+    "spec": 9.56,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, arcade-cobalt: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.arcade-cobalt.raised",
+    "spec": 7.18,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, arcade-cobalt: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.arcade-cobalt.raised",
+    "spec": 6.37,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, arcade-cobalt: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.arcade-cobalt.raised",
+    "spec": 4.95,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, arcade-cobalt: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.arcade-cobalt.raised",
+    "spec": 3.95,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, arcade-cobalt: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.arcade-cobalt.raised",
+    "spec": 3.19,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, abyssal-teal: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.abyssal-teal.raised",
+    "spec": 9.51,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, abyssal-teal: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.abyssal-teal.raised",
+    "spec": 7.15,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, abyssal-teal: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.abyssal-teal.raised",
+    "spec": 6.34,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, abyssal-teal: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.abyssal-teal.raised",
+    "spec": 4.93,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, abyssal-teal: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.abyssal-teal.raised",
+    "spec": 3.93,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, abyssal-teal: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.abyssal-teal.raised",
+    "spec": 3.17,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, pine-velvet: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.pine-velvet.raised",
+    "spec": 11.17,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, pine-velvet: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.pine-velvet.raised",
+    "spec": 8.39,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, pine-velvet: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.pine-velvet.raised",
+    "spec": 7.44,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, pine-velvet: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.pine-velvet.raised",
+    "spec": 5.79,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, pine-velvet: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.pine-velvet.raised",
+    "spec": 4.62,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, pine-velvet: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.pine-velvet.raised",
+    "spec": 3.73,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, acid-chartreuse: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.acid-chartreuse.raised",
+    "spec": 9.22,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, acid-chartreuse: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.acid-chartreuse.raised",
+    "spec": 6.93,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, acid-chartreuse: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.acid-chartreuse.raised",
+    "spec": 6.15,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, acid-chartreuse: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.acid-chartreuse.raised",
+    "spec": 4.78,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, acid-chartreuse: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.acid-chartreuse.raised",
+    "spec": 3.81,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, acid-chartreuse: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.acid-chartreuse.raised",
+    "spec": 3.08,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, cassette-amber: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.cassette-amber.raised",
+    "spec": 10.5,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, cassette-amber: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.cassette-amber.raised",
+    "spec": 7.89,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, cassette-amber: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.cassette-amber.raised",
+    "spec": 7.0,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, cassette-amber: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.cassette-amber.raised",
+    "spec": 5.44,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, cassette-amber: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.cassette-amber.raised",
+    "spec": 4.34,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, cassette-amber: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.cassette-amber.raised",
+    "spec": 3.5,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, carnival-vermilion: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.carnival-vermilion.raised",
+    "spec": 9.24,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, carnival-vermilion: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.carnival-vermilion.raised",
+    "spec": 6.95,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, carnival-vermilion: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.carnival-vermilion.raised",
+    "spec": 6.16,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, carnival-vermilion: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.carnival-vermilion.raised",
+    "spec": 4.79,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, carnival-vermilion: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.carnival-vermilion.raised",
+    "spec": 3.82,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, carnival-vermilion: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.carnival-vermilion.raised",
+    "spec": 3.08,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "bands dark, crimson-vinyl: paper on the panel",
+    "theme": "bands-dark",
+    "fg": "paper.base",
+    "bg": "band.night.option.crimson-vinyl.raised",
+    "spec": 11.72,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "bands dark, crimson-vinyl: pale lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac-pale",
+    "bg": "band.night.option.crimson-vinyl.raised",
+    "spec": 8.81,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "bands dark, crimson-vinyl: gold on the panel",
+    "theme": "bands-dark",
+    "fg": "band.gold",
+    "bg": "band.night.option.crimson-vinyl.raised",
+    "spec": 7.81,
+    "min": 4.5,
+    "use": "Links"
+  },
+  {
+    "id": "bands dark, crimson-vinyl: night dim on the panel",
+    "theme": "bands-dark",
+    "fg": "band.night.dim",
+    "bg": "band.night.option.crimson-vinyl.raised",
+    "spec": 6.07,
+    "min": 4.5,
+    "use": "Disabled words"
+  },
+  {
+    "id": "bands dark, crimson-vinyl: lilac on the panel",
+    "theme": "bands-dark",
+    "fg": "band.lilac",
+    "bg": "band.night.option.crimson-vinyl.raised",
+    "spec": 4.84,
+    "min": 3,
+    "use": "Non-text: row rules, badge edges"
+  },
+  {
+    "id": "bands dark, crimson-vinyl: coral on the panel",
+    "theme": "bands-dark",
+    "fg": "band.coral",
+    "bg": "band.night.option.crimson-vinyl.raised",
+    "spec": 3.91,
     "min": 3,
     "use": "Non-text: the edge of a destructive button"
   },

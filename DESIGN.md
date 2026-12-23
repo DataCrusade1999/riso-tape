@@ -89,7 +89,7 @@ What changes besides the roles:
 - **Error block:** framed in 2px paper, as sunk melts into the page; the pink bar stays.
 - **Cassette:** the same pink shell; `variant="alt"` is a night shell edged in paper with pink tape.
 
-**Other backgrounds (opt-in, board N3).** `data-rt-night` beside `data-theme="dark"` changes the three paper colours and nothing else; the inks stay. Black card and Charcoal pass section 8's ban because both inks stay in play.
+**Other backgrounds (opt-in, boards N3 and N10).** `data-rt-night` beside `data-theme="dark"` changes the three paper colours and nothing else; the inks stay. Black card and Charcoal pass section 8's ban because both inks stay in play. Orchid ink and Lacquer vermilion sit near the pink and red inks, so on them a shadow or a Delete edge stands out less by hue; the measured contrast still holds.
 
 | `data-rt-night` | Page | Panel | Well | paper on panel | sky on panel | night dim on page | blue on well | pink on panel | red on panel |
 |---|---|---|---|---|---|---|---|---|---|
@@ -98,6 +98,12 @@ What changes besides the roles:
 | `charcoal` | `#1C1B1D` | `#29272A` | `#131214` | 13.17 | 7.66 | 5.69 | 3.95 | 4.80 | 5.08 |
 | `deep-blue` | `#062438` | `#0B334D` | `#04192A` | 11.71 | 6.81 | 5.28 | 3.77 | 4.27 | 4.52 |
 | `plum` | `#25142C` | `#351E3F` | `#1A0D20` | 13.26 | 7.70 | 5.73 | 3.96 | 4.83 | 5.11 |
+| `electric-ultramarine` | `#040B7A` | `#071297` | `#020654` | 12.11 | 7.04 | 5.22 | 3.84 | 4.41 | 4.67 |
+| `orchid-ink` | `#42054F` | `#50085F` | `#2B0333` | 12.12 | 7.04 | 5.09 | 3.81 | 4.42 | 4.68 |
+| `royal-violet` | `#27154D` | `#351E66` | `#1B0E36` | 12.21 | 7.10 | 5.35 | 3.82 | 4.45 | 4.71 |
+| `burnt-umber` | `#2E1E16` | `#3D281D` | `#1F140E` | 12.29 | 7.14 | 5.30 | 3.81 | 4.48 | 4.74 |
+| `oxblood-ink` | `#36101B` | `#4A1726` | `#240A12` | 12.95 | 7.53 | 5.58 | 3.94 | 4.72 | 5.00 |
+| `lacquer-vermilion` | `#4A0806` | `#5C0B08` | `#300403` | 12.40 | 7.21 | 5.24 | 3.88 | 4.52 | 4.78 |
 
 **Other button looks (opt-in, boards N4 and N5)**, for the whole page or section, on the same element: `data-rt-night-deep="deep"` (the light theme's deep fill, paper words, a sky edge and shadow) or `"sky"` (the default without its paper edge); `data-rt-night-danger="red"` (a dark red fill `#9C2138`, paper words 6.95:1, a red edge and shadow) or `"coral"` (a red fill, navy words, a paper shadow). Neither filled look draws the red square.
 
@@ -736,7 +742,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 958 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 1003 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -804,6 +810,11 @@ Decided 2026-12-23 (owner):
 4. Tilt Prism and the melted Climate Crisis start at 56px; the other display-face minimums are confirmed (board B31, #104).
 5. The Bands twins of B3, B4, B9b, B9c, B14 and B15 are not picked and will not be redrawn (#206).
 6. Gazette's boards G1 and G5 to G9 are in the public copy as they are, with the real 2024 election results they were drawn on (#274). Not everything on them is a result: G8's sample candidate and G9's live feed are made up, and G8's Varanasi winners before 2024 are from memory. Stories, the site and the playground keep made-up data.
+7. Board N10: six more dark backgrounds for Overprint ship as opt-ins, both reds included (2.2, #375).
+8. Board N11: nine more for Bands ship as opt-ins, teal, green and red ones included (13.6, #376). This replaces the earlier view that a dark teal page sits too close to Bands' OK colour: every status has a word and a shape.
+9. Board N12: seven more light pages for Gazette and their dark partners ship. The default page becomes **Spearmint** and lilac an opt-in (14.2, #377). The owner was asked about the light page; that its partner, Banknote emerald, becomes the dark default follows from the board, which pairs them, and is Claude's reading.
+10. Board B32: a chart's "Show as table" is a link by default; the button and the Chart and Table switch are opt-ins (#390).
+11. The site (boards W8, W8m, W9 and W10): a printed picture in each theme's hero and a Dark button beside the theme tabs, light by default and remembered (#382, #383); a two-row phone header (#387); the theme control themes the docs and the editor's preview (#386); search in the header (#384); backgrounds inside the docs (#378).
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 
@@ -993,13 +1004,22 @@ Built (#192): the `band` primitives, the `color.bands` roles as `[data-theme="ba
 | paper on ultraviolet | 7.99 | Ghost buttons |
 | lilac on ultraviolet | 3.30 | Non-text: a ghost button's edge |
 
-**Other backgrounds (opt-in, board N6).** `data-rt-night` beside `data-scheme="dark"`. Each is a flat page: the Aurora glows belong to Aurora night, so leave `data-rt-ground="aurora"` off.
+**Other backgrounds (opt-in, boards N6 and N11).** `data-rt-night` beside `data-scheme="dark"`. Each is a flat page: the Aurora glows belong to Aurora night, so leave `data-rt-ground="aurora"` off. On Abyssal teal, Pine velvet, Carnival vermilion and Crimson vinyl the page is close in hue to an OK or a failure fill, so there the word and the shape carry the status, as they must everywhere (13.4).
 
 | `data-rt-night` | Page | Panel | Well | paper on panel | pale lilac on panel | gold on panel | night dim on panel | lilac on panel | coral on panel |
 |---|---|---|---|---|---|---|---|---|---|
 | `ultraviolet` | `#2E0F6B` | `#43198F` | `#1F0A4A` | 10.53 | 7.91 | 7.01 | 5.45 | 4.35 | 3.51 |
 | `berry` | `#4A0D3F` | `#661A58` | `#330829` | 10.08 | 7.57 | 6.71 | 5.22 | 4.16 | 3.36 |
 | `violet-blue` | `#1D1670` | `#2C2394` | `#13104A` | 10.52 | 7.90 | 7.01 | 5.45 | 4.35 | 3.51 |
+| `club-fuchsia` | `#69084E` | `#7A0B5B` | `#4A0536` | 9.22 | 6.92 | 6.14 | 4.78 | 3.81 | 3.07 |
+| `strobe-blue` | `#061AA3` | `#0A24C2` | `#04106E` | 9.14 | 6.86 | 6.09 | 4.73 | 3.77 | 3.05 |
+| `arcade-cobalt` | `#0E2B5E` | `#153B7D` | `#091C3E` | 9.56 | 7.18 | 6.37 | 4.95 | 3.95 | 3.19 |
+| `abyssal-teal` | `#0A3638` | `#0E4548` | `#062426` | 9.51 | 7.15 | 6.34 | 4.93 | 3.93 | 3.17 |
+| `pine-velvet` | `#082A20` | `#123A2F` | `#041911` | 11.17 | 8.39 | 7.44 | 5.79 | 4.62 | 3.73 |
+| `acid-chartreuse` | `#293805` | `#344607` | `#1A2403` | 9.22 | 6.93 | 6.15 | 4.78 | 3.81 | 3.08 |
+| `cassette-amber` | `#38240A` | `#4D320F` | `#261806` | 10.50 | 7.89 | 7.00 | 5.44 | 4.34 | 3.50 |
+| `carnival-vermilion` | `#631A07` | `#782109` | `#421004` | 9.24 | 6.95 | 6.16 | 4.79 | 3.82 | 3.08 |
+| `crimson-vinyl` | `#450D19` | `#5E1323` | `#2E0810` | 11.72 | 8.81 | 7.81 | 6.07 | 4.84 | 3.91 |
 
 **Other ghost buttons (opt-in):** `data-rt-night-ghost="dots"` on the same element keeps only the dotted edge, `"fill"` only the ultraviolet fill. Both turn to a solid lilac edge under the pointer.
 

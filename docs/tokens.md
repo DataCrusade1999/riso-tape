@@ -58,8 +58,8 @@ Each dark form has a default background and a few others. Ask for one with `data
 
 | Theme | `data-rt-night` | Buttons |
 |---|---|---|
-| Overprint (`DESIGN.md` 2.2) | `navy-ink`, `black-card`, `charcoal`, `deep-blue`, `plum` | `data-rt-night-deep="deep"` or `"sky"`, `data-rt-night-danger="red"` or `"coral"` |
-| Bands (13.6) | `ultraviolet`, `berry`, `violet-blue` (without `data-rt-ground="aurora"`) | `data-rt-night-ghost="dots"` or `"fill"` |
+| Overprint (`DESIGN.md` 2.2) | `navy-ink`, `black-card`, `charcoal`, `deep-blue`, `plum`, `electric-ultramarine`, `orchid-ink`, `royal-violet`, `burnt-umber`, `oxblood-ink`, `lacquer-vermilion` | `data-rt-night-deep="deep"` or `"sky"`, `data-rt-night-danger="red"` or `"coral"` |
+| Bands (13.6) | `ultraviolet`, `berry`, `violet-blue`, `club-fuchsia`, `strobe-blue`, `arcade-cobalt`, `abyssal-teal`, `pine-velvet`, `acid-chartreuse`, `cassette-amber`, `carnival-vermilion`, `crimson-vinyl` (without `data-rt-ground="aurora"`) | `data-rt-night-ghost="dots"` or `"fill"` |
 | Gazette (14.10) | `mulberry`, `deep-teal`, `carbon` | |
 
 Every pair of colours on them is in the contrast gate. A dark section of the same theme further down keeps the page's background; the button attributes are not inherited by an inner `data-theme`. Storybook shows them all under Tokens, Night options.
