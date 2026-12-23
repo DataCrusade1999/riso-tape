@@ -813,8 +813,8 @@ Decided 2026-12-23 (owner):
 7. Board N10: six more dark backgrounds for Overprint ship as opt-ins, both reds included (2.2, #375).
 8. Board N11: nine more for Bands ship as opt-ins, teal, green and red ones included (13.6, #376). This replaces the earlier view that a dark teal page sits too close to Bands' OK colour: every status has a word and a shape.
 9. Board N12: seven more light pages for Gazette and their dark partners ship. The default page becomes **Spearmint** and lilac an opt-in (14.2, #377). The owner was asked about the light page; that its partner, Banknote emerald, becomes the dark default follows from the board, which pairs them, and is Claude's reading.
-10. Board B32: a chart's "Show as table" is a link by default; the button and the Chart and Table switch are opt-ins (#390, built as `tableControl`).
-11. The site (boards W8, W8m, W9 and W10): a printed picture in each theme's hero and a Dark button beside the theme tabs, light by default and remembered (#382, #383); a two-row phone header (#387); the theme control themes the docs and the editor's preview (#386); search in the header (#384); backgrounds inside the docs (#378).
+10. Board B32: a chart's "Show as table" is a link by default; the button and the Chart and Table switch are opt-ins (#390).
+11. The site (boards W8, W8m, W9 and W10): a printed picture in each theme's hero and a Dark button beside the theme tabs, light by default and remembered (#382, #383); a two-row phone header (#387); the theme control themes the docs and the editor's preview (#386). These four are built (`apps/site`). Still to come: search in the header (#384); backgrounds inside the docs (#378).
 
 Decided 2026-12-22 (owner; boards N6 to N9, #333):
 

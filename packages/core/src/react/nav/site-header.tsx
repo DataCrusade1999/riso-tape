@@ -16,7 +16,8 @@ export interface SiteHeaderProps {
    * The links below 900px. "hidden" (default): pair the header with BottomBar. "stacked": they
    * stay, on their own row, for a site without a BottomBar. "inline": they stay beside the
    * wordmark with `search`, and `secondaryNav` takes a second row. It has room for two or three
-   * short links and an icon button: give the rest `hideOnPhone` and put them in the Footer.
+   * short links and an icon button: give the rest `hideOnPhone` and put them in the Footer. Up to
+   * 1279px a SegmentedNav in `secondaryNav` keeps its label for screen readers only, to stay on one row.
    */
   phoneLinks?: "hidden" | "stacked" | "inline";
   /** The link component, such as next/link. Default "a". */

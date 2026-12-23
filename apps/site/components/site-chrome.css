@@ -1,52 +1,69 @@
 /* The showcase's own frame, on --rt-* variables only. */
 
-/* Hero */
-.site-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--rt-space-32);
+/* The header stands over Gazette's hero, whose ground runs up behind it (hero.css). */
+.site-top {
+  position: relative;
+  z-index: 1;
+}
+
+/* A button of the header beside the theme tabs: a word and a picture, or the picture alone on a phone (boards W8 and W8m) */
+.site-icon {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
   align-items: center;
-  padding-block: var(--rt-space-32) var(--rt-space-40);
-}
-
-.site-hero__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--rt-space-24);
-  min-inline-size: 0;
-}
-
-/* Smaller than the kit's "name" size, so the word clears the cassette beside it. */
-.site-hero__title {
-  font-size: clamp(48px, 13vw, 128px);
-}
-
-.site-hero__lead {
+  justify-content: center;
+  gap: var(--rt-space-8);
+  min-inline-size: 48px;
+  min-block-size: 48px;
   margin: 0;
-  max-inline-size: 34ch;
-  font-size: clamp(18px, 2.4vw, 24px);
-  line-height: 1.45;
+  padding: 0 var(--rt-space-12);
+  border: var(--rt-border-width-thin) solid var(--rt-ground-text, var(--rt-color-border-strong));
+  border-radius: var(--rt-component-button-radius);
+  background: transparent;
+  color: var(--rt-ground-text, var(--rt-color-text-primary));
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.site-hero__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--rt-space-4) var(--rt-space-24);
-  font-size: 18px;
+.site-icon svg {
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
 }
 
-.site-hero__cassette {
-  inline-size: 100%;
-  max-inline-size: 600px;
-  block-size: auto;
-  justify-self: center;
+.site-icon[aria-pressed="true"] {
+  border-color: var(--rt-color-fill-primary);
+  background: var(--rt-color-fill-primary);
+  color: var(--rt-color-fill-on-primary);
 }
 
-@media (min-width: 1200px) {
-  .site-hero {
-    grid-template-columns: minmax(0, 1fr) 600px;
-    gap: var(--rt-space-64);
-    padding-block: var(--rt-space-64) var(--rt-space-72);
+.site-icon:focus-visible {
+  outline: var(--rt-focus-width) solid var(--rt-ground-text, var(--rt-color-focus-ring));
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .site-icon:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 899px) {
+  .site-icon__word {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-icon[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }
 
@@ -79,4 +96,10 @@
 
 .site-screen > * {
   min-inline-size: 0;
+}
+
+.site-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rt-space-16);
 }
