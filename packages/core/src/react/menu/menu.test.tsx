@@ -121,6 +121,13 @@ describe("Menu", () => {
       await vi.waitFor(() => expect(list.style.translate).toBe(translate));
       await user.click(button());
     }
+    // A phone turned on its side with the menu open.
+    at(300);
+    await user.click(button());
+    await vi.waitFor(() => expect(list.style.translate).toBe("-126px"));
+    at(40);
+    fireEvent(window, new Event("resize"));
+    expect(list.style.translate).toBe("");
   });
 
   test("the sheet has a close button", async () => {

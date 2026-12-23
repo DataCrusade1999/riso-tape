@@ -19,7 +19,9 @@ export function useReturnFocus(onOpen?: Handler, onClose?: Handler): { onOpenAut
     },
     onCloseAutoFocus: (event) => {
       onClose?.(event);
-      if (event.defaultPrevented || !before.current?.isConnected) return;
+      // A press on a field beside a dialog that isn't modal closes it, and the reader is in that field now.
+      const moved = document.activeElement !== null && document.activeElement !== document.body;
+      if (event.defaultPrevented || moved || !before.current?.isConnected) return;
       event.preventDefault();
       before.current.focus();
     },

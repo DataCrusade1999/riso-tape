@@ -135,8 +135,10 @@ export function Menu({
       if (inside) details.querySelector("summary")?.focus();
     };
     // Before the next paint, so the list is never seen in the wrong place.
-    const opened = new MutationObserver(() => list.current && keepOnScreen(details, list.current));
+    const place = () => list.current && keepOnScreen(details, list.current);
+    const opened = new MutationObserver(place);
     opened.observe(details, { attributes: true, attributeFilter: ["open"] });
+    window.addEventListener("resize", place);
     document.addEventListener("pointerdown", elsewhere);
     document.addEventListener("focusin", elsewhere);
     document.addEventListener("keydown", escape);
@@ -144,6 +146,7 @@ export function Menu({
     window.addEventListener("pagehide", shut);
     return () => {
       opened.disconnect();
+      window.removeEventListener("resize", place);
       document.removeEventListener("pointerdown", elsewhere);
       document.removeEventListener("focusin", elsewhere);
       document.removeEventListener("keydown", escape);

@@ -61,6 +61,27 @@ describe("Dialog", () => {
     await waitFor(() => expect(document.activeElement).toBe(ask));
   });
 
+  test("one that isn't modal leaves the focus in the field that was pressed to close it", async () => {
+    function Page() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Ask</button>
+          <input aria-label="Name" />
+          <Dialog modal={false} open={open} onOpenChange={setOpen}><DialogContent title="T" /></Dialog>
+        </>
+      );
+    }
+    render(<Page />);
+    await userEvent.click(screen.getByRole("button", { name: "Ask" }));
+    const field = screen.getByRole("textbox", { name: "Name" });
+    await userEvent.click(field);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    // Radix gives the focus back in a timeout.
+    await act(() => new Promise((done) => setTimeout(done, 20)));
+    expect(document.activeElement).toBe(field);
+  });
+
   test("size form sets data-size", async () => {
     render(
       <Dialog open>
