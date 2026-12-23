@@ -134,9 +134,11 @@ describe("css/fonts", () => {
         const decl = (prop) => face.nodes.find((d) => d.prop === prop)?.value;
         expect(decl("font-family"), slug).toBe(`"${{ ...FACES, ...SCRIPTS }[slug][2]}"`);
         expect(decl("font-display"), slug).toBe("swap");
-        const url = decl("src").match(/url\(([^)]+)\)/)[1];
-        expect(url, slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
-        expect(existsSync(join(PKG, "dist", "css", "fonts", url)), url).toBe(true);
+        // Every file it names: a bundler stops at one that isn't there.
+        const urls = [...decl("src").matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]);
+        expect(urls, slug).toHaveLength(1);
+        expect(urls[0], slug).toMatch(/^\.\.\/\.\.\/fonts\/[\w-]+\.woff2$/);
+        expect(existsSync(join(PKG, "dist", "css", "fonts", urls[0])), urls[0]).toBe(true);
       }
       expect(existsSync(dist(`fonts/${slug}.LICENSE.txt`)), slug).toBe(true);
     }
