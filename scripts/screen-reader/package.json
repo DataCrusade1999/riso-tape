@@ -10,5 +10,8 @@
     "@guidepup/playwright": "0.22.0",
     "@guidepup/setup": "0.30.0",
     "@playwright/test": "1.66.1"
+  },
+  "overrides": {
+    "plist": "^5.0.1"
   }
 }
