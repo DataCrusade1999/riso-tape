@@ -124,6 +124,18 @@ test("a link shows its code and runs nothing until Run", async ({ page }) => {
   await expect(preview(page).getByRole("heading", { name: "From a link" })).toBeVisible();
 });
 
+test("the skip link, which changes the address, leaves the reader's code alone", async ({ page }) => {
+  await page.goto("/play/");
+  const code = page.getByRole("textbox", { name: "example.tsx" });
+  await expect(state(page)).toHaveText("It ran without errors.");
+  await code.fill("export default () => <h1>Mine</h1>;");
+  await page.getByRole("link", { name: "Skip to content" }).press("Enter");
+  await expect(page).toHaveURL(/#main$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/play\/$/);
+  await expect(code).toHaveText("export default () => <h1>Mine</h1>;");
+});
+
 test("Copy link gives a link that opens the same code", async ({ page }) => {
   await page.goto("/play/#example=button");
   await expect(state(page)).toHaveText("It ran without errors.");

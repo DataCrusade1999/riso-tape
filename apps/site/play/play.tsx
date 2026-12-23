@@ -85,8 +85,9 @@ export function Play({ examples }: { examples: PlayExample[] }) {
     if (hash.includes("code=")) setNote("That link is damaged, so here is the first example instead.");
   });
   useEffect(() => {
-    const onHash = () => void openAddress();
-    onHash();
+    // Later, only an address that names code: "Skip to content" changes it too, and must not undo work.
+    const onHash = () => void (/[#&](code|example)=/.test(window.location.hash) && openAddress());
+    void openAddress();
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
