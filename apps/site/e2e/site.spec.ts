@@ -157,3 +157,18 @@ for (const width of [320, 390, 1120]) {
     await page.screenshot({ path: `test-results/screens/docs-button-${width}.png`, fullPage: true });
   });
 }
+
+test("the Bands launch page's two buttons stand in line (#427)", async ({ page }) => {
+  await page.goto("/bands/");
+  const pitch = page.locator(".launch__pitch");
+  for (const width of [390, 1120, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const [text, field, start, how] = await Promise.all(
+      [pitch.locator("> p").first(), pitch.getByLabel("Email"), pitch.getByRole("button", { name: "Start a mix" }), pitch.getByRole("link", { name: "See how it works" })].map(async (part) => (await part.boundingBox())!),
+    );
+    expect(Math.abs(how!.x - text!.x), `${width}px`).toBeLessThan(1);
+    if (start!.x > field!.x + field!.width) expect(Math.abs(start!.y + start!.height / 2 - field!.y - field!.height / 2), `${width}px`).toBeLessThan(1);
+    else expect(start!.y, `${width}px`).toBeGreaterThan(field!.y + field!.height);
+    await pitch.screenshot({ path: `test-results/screens/launch-${width}.png` });
+  }
+});

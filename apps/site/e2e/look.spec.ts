@@ -82,7 +82,7 @@ test("Theme and Dark change the docs page you are on, and follow you", async ({ 
   await themeButton(page).click();
   for (const name of ["Overprint", "Bands", "Gazette"]) {
     await page.getByRole("banner").locator("label", { hasText: name }).click();
-    await expect(themeButton(page)).toHaveText(`Theme: ${name}`);
+    await expect(themeButton(page)).toHaveText(`Theme: ${name}`, { useInnerText: true });
     expect(await contrast(page), name).toEqual([]);
     await darkButton(page).click();
     expect(await contrast(page), `${name}, dark`).toEqual([]);
@@ -94,7 +94,7 @@ test("Theme and Dark change the docs page you are on, and follow you", async ({ 
   await darkButton(page).click();
   await page.goto("/docs/colour/");
   expect(await look(page)).toEqual(["gazette", "dark"]);
-  await expect(themeButton(page)).toHaveText("Theme: Gazette");
+  await expect(themeButton(page)).toHaveText("Theme: Gazette", { useInnerText: true });
   // A theme's page keeps its own theme, and takes only the dark.
   await page.goto("/bands/");
   expect(await look(page)).toEqual(["bands", "dark"]);
@@ -120,6 +120,46 @@ test("a page is light and whole in a browser that stores nothing", async ({ page
   expect(await look(page)).toEqual(["dark", null]);
   expect(errors).toEqual([]);
 });
+
+test("the theme stays from page to page until the reader changes it (#426)", async ({ page }) => {
+  await page.goto("/");
+  await themeButton(page).click();
+  await page.getByRole("navigation", { name: "Theme" }).getByRole("link", { name: "Bands" }).click();
+  await page.waitForURL("**/bands/");
+  for (const [name, address] of [["Editor", "**/play/"], ["Docs", "**/docs/"]] as const) {
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name }).click();
+    await page.waitForURL(address);
+    expect(await look(page), name).toEqual(["bands", null]);
+  }
+  await page.getByRole("banner").getByRole("link", { name: "riso-tape" }).click();
+  await page.waitForURL("**/bands/");
+});
+
+// What the server sent, dressed by the script before the first paint, against the page once React runs it.
+for (const width of [390, 1440]) {
+  test(`the header doesn't change when the scripts start, at ${width}px (#426)`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    for (const theme of ["overprint", "bands", "gazette"]) {
+      for (const dark of ["0", "1"]) {
+        const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: "reduce" });
+        await context.addInitScript(([t, d]) => (localStorage.setItem("site-theme", t!), localStorage.setItem("site-dark", d!)), [theme, dark]);
+        const shots: Buffer[] = [];
+        for (const scripts of [false, true]) {
+          const page = await context.newPage();
+          if (!scripts) await page.route("**/_next/**/*.js", (route) => route.abort());
+          await page.goto("/play/");
+          await page.evaluate(() => document.fonts.ready);
+          if (scripts) await expect(page.getByRole("switch", { name: "Dark", includeHidden: true })).toHaveAttribute("aria-checked", String(dark === "1"));
+          if (scripts) await expect.poll(() => page.locator(".site-header").evaluate((el) => Object.keys(el).some((key) => key.startsWith("__reactFiber")))).toBe(true);
+          shots.push(await page.getByRole("banner").screenshot({ path: `test-results/screens/start-${theme}-${dark}-${width}-${scripts}.png` }));
+          await page.close();
+        }
+        expect(shots[0]!.equals(shots[1]!), `${theme}, dark ${dark}`).toBe(true);
+        await context.close();
+      }
+    }
+  });
+}
 
 test("the theme menu works with the keyboard, and gets out of the way (#422)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -161,7 +201,9 @@ test("the header stays while the page scrolls, and nothing it leads to is under 
     await page.screenshot({ path: `test-results/screens/stuck${path.replaceAll("/", "-")}${width}.png` });
   }
   await page.setViewportSize({ width: 1440, height: 844 });
+  // In Gazette, whose fewer backgrounds make the page shorter once the scripts run (#426).
   await page.goto("/docs/themes/#grounds");
+  await expect(page.locator(".docs-pick").getByRole("radio", { name: "Gazette" })).toBeChecked();
   const bottom = (await page.getByRole("banner").boundingBox())!.height;
   await expect.poll(async () => (await page.getByRole("heading", { name: "Grounds", exact: true }).boundingBox())!.y).toBeGreaterThanOrEqual(bottom);
   expect((await page.getByRole("heading", { name: "Grounds", exact: true }).boundingBox())!.y).toBeLessThan(bottom + 80);

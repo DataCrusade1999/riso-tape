@@ -17,3 +17,12 @@ test("so does the menu on a phone", async ({ page }) => {
   await page.getByRole("button", { name: /navigation menu/i }).click();
   await expect(page.getByRole("link", back)).toBeVisible();
 });
+
+test("it opens in the theme that the site's link asks for, and leads back to that theme's page (#426)", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("site-theme", "bands"));
+  await page.goto("/?globals=theme:bands-dark", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("link", back)).toHaveAttribute("href", "/bands/");
+  const root = page.frameLocator("#storybook-preview-iframe").locator("html");
+  await expect(root).toHaveAttribute("data-theme", "bands");
+  await expect(root).toHaveAttribute("data-scheme", "dark");
+});

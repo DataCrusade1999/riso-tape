@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import { Footer, Page, SkipLink } from "@datacrusade1999/riso-tape/react";
+import { Page, SkipLink } from "@datacrusade1999/riso-tape/react";
 import { version } from "../lib/release";
 import type { SiteTheme } from "../lib/themes";
 import { GettingStarted } from "./getting-started";
 import { Hero } from "./hero";
-import { LookControls, LookHeader } from "./look-controls";
+import { LookControls, LookFooter, LookHeader } from "./look-controls";
 import { OtherLooks } from "./other-looks";
 import { Search } from "./search";
 import "./site-chrome.css";
@@ -44,8 +44,11 @@ export function SiteFrame({ theme, current, children }: { theme?: SiteTheme; cur
           </>
         }
       />
+      {/* The page's ground, before the first paint. React sets the same one when it starts. */}
+      <script dangerouslySetInnerHTML={{ __html: 'if(document.body.dataset.rtGround)document.querySelector(".site-header").dataset.rtGround=document.body.dataset.rtGround' }} />
       {children}
-      <Footer
+      <LookFooter
+        start={theme}
         wordmark="riso-tape"
         links={[
           { label: "Docs", href: DOCS },
