@@ -4,12 +4,17 @@ import { describe, expect, it } from "vitest";
 const config = JSON.parse(readFileSync(new URL("../../../vercel.json", import.meta.url), "utf8"));
 const redirects = config.redirects ?? [];
 
-// Vercel path-to-regexp sources; these tests only need literal and :path* forms.
-const matches = (source, path) => new RegExp(`^${source.replace(/:path\*/g, ".*")}$`).test(path);
+// Vercel path-to-regexp sources; these tests only need literal, :path* and :path+ forms.
+const matches = (source, path) => new RegExp(`^${source.replace(/:path[*+]/g, ".*")}$`).test(path);
 const hits = (path) => redirects.filter((r) => matches(r.source, path));
 
 const headers = (path) =>
   Object.fromEntries((config.headers ?? []).filter((h) => new RegExp(`^${h.source}$`).test(path)).flatMap((h) => h.headers.map(({ key, value }) => [key, value])));
+
+// Every preview counts towards the plan's 100 deployments a day, so only main deploys by itself (#406).
+it("deploys main and no other branch", () => {
+  expect(config.git.deploymentEnabled).toEqual({ "**": false, main: true });
+});
 
 describe("vercel.json headers", () => {
   // Only files with a hash in their name: anything else would stay stale for a year.
@@ -37,6 +42,13 @@ describe("vercel.json redirects", () => {
   it.each([
     ["/iframe.html", "/storybook/iframe.html"],
     ["/index.json", "/storybook/index.json"],
+    ["/index.html", "/"],
+    ["/:path+/index.html", "/:path+/"],
+    ["/showcase", "/showcase/"], // their files are named from their own folder
+    ["/storybook", "/storybook/"],
+    ["/showcase/bands", "/showcase/bands/"],
+    ["/showcase/gazette", "/showcase/gazette/"],
+    ["/showcase/gazette.html", "/showcase/gazette/"],
     ["/type/", "/docs/type/"],
     ["/type", "/docs/type/"],
     ["/grounds/", "/docs/themes/#every-background"],
@@ -53,7 +65,7 @@ describe("vercel.json redirects", () => {
     expect(redirects.filter((r) => r.source === "/").every((r) => r.has?.length)).toBe(true);
   });
 
-  it.each(["/showcase/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
+  it.each(["/showcase/", "/showcase/bands/", "/showcase/gazette/", "/storybook/", "/sandbox/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
     expect(hits(path)).toEqual([]);
   });
 });

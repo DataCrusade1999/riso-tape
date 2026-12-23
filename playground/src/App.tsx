@@ -13,7 +13,8 @@ const Scene3D = lazy(() => import('./three/Scene'))
 const CODE = 'https://github.com/DataCrusade1999/riso-tape/tree/main/playground/src'
 
 const MORE = [
-  { title: 'Gazette in 3D', description: 'The same parts in the Gazette theme: the seats of a made-up house, and its regions as towers.', href: './gazette.html' },
+  { title: 'Bands in 3D', description: 'The loud theme: a word cut from five bands of card, and live numbers as piles of discs.', href: './bands/' },
+  { title: 'Gazette in 3D', description: 'The same parts in the Gazette theme: the seats of a made-up house, and its regions as towers.', href: './gazette/' },
   { title: 'How it is made', description: 'RisoMaterial prints any shape, and one check decides who gets 3D. The guide has both.', href: '/docs/3d/' },
   { title: 'The code', description: 'This page, its cassette and its reels, as an app of your own would write them.', href: CODE },
 ]
@@ -28,7 +29,7 @@ export default function App() {
   return (
     <div ref={setRoot}>
       <SkipLink targetId="main" />
-      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('3D showcase')} phoneLinks="inline" />
+      <SiteHeader wordmark="riso-tape" wordmarkHref="/" items={siteLinks('./', '3D showcase')} phoneLinks="inline" />
 
       <Page as="main" id="main">
         <Section gap={false}>
@@ -69,7 +70,7 @@ export default function App() {
         </Section>
       </Page>
 
-      <Footer wordmark="riso-tape" links={siteLinks()} note="Every number on this page is made up." />
+      <Footer wordmark="riso-tape" links={siteLinks('./')} note="Every number on this page is made up." />
 
       {enabled && root && heroSlot && reelsSlot && (
         <ThreeBoundary onFail={onFail}>
