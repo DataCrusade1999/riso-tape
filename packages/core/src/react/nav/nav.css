@@ -65,6 +65,10 @@
 
   /* The second group takes the middle; a dotted rule sets it apart from the links (board W1). */
   .rt-site-header__secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--rt-space-8) var(--rt-space-12);
     margin-inline-end: auto;
   }
 
@@ -120,8 +124,9 @@
   }
 
   @media (max-width: 899px) {
-    .rt-site-header:not([data-phone-links="stacked"]) .rt-site-header__nav,
-    .rt-site-header__search {
+    .rt-site-header:not([data-phone-links]) .rt-site-header__nav,
+    .rt-site-header:not([data-phone-links="inline"]) .rt-site-header__search,
+    .rt-site-header__list > li[data-hide-on-phone] {
       display: none;
     }
 
@@ -132,13 +137,18 @@
       padding-block-end: var(--rt-space-8);
     }
 
+    .rt-site-header__secondary > :only-child {
+      flex: 1 1 auto;
+    }
+
     .rt-site-header__secondary > .rt-segmented {
       display: flex;
+      flex: 1 1 auto;
       flex-direction: column;
       align-items: stretch;
     }
 
-    .rt-site-header__secondary .rt-segmented__row > li {
+    .rt-site-header__secondary .rt-segmented__row > * {
       flex: 1 1 auto;
     }
 
@@ -161,6 +171,46 @@
 
     .rt-site-header[data-phone-links="stacked"] .rt-site-header__secondary {
       padding-block-end: 0;
+    }
+
+    /* Inline (board W8m): two rows. The wordmark, the links and the search, then the second group. */
+    .rt-site-header[data-phone-links="inline"] .rt-site-header__box {
+      gap: var(--rt-space-4);
+      min-block-size: 0;
+      padding-block: var(--rt-space-4) var(--rt-space-8);
+      /* Tab goes the way the rows read, where the browser can (Chrome and Edge 137). Elsewhere the second group comes first. */
+      reading-flow: flex-visual;
+    }
+
+    /* A key hint is no use on a phone, and row one has no room for it. */
+    .rt-site-header[data-phone-links="inline"] .rt-command__hint {
+      display: none;
+    }
+
+    .rt-site-header[data-phone-links="inline"] .rt-site-header__secondary {
+      order: 1;
+      gap: var(--rt-space-8);
+      padding-block-end: 0;
+    }
+
+    .rt-site-header[data-phone-links="inline"] .rt-segmented__label {
+      display: none;
+    }
+
+    .rt-site-header[data-phone-links="inline"] .rt-segmented__segment {
+      gap: var(--rt-space-4);
+      min-block-size: 48px;
+      padding-inline: var(--rt-space-4);
+    }
+
+    .rt-site-header[data-phone-links="inline"] .rt-site-header__list {
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+
+    .rt-site-header[data-phone-links="inline"] .rt-site-header__list .rt-link {
+      min-block-size: 48px;
+      padding-inline: var(--rt-space-8);
     }
 
     .rt-footer__links {

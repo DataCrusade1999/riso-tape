@@ -91,3 +91,10 @@ test("reduced motion: the knob jumps, no transition", async ({ page }) => {
   const thumb = page.getByTestId("switches-square").locator(".rt-switch__thumb").first();
   expect(await thumb.evaluate((el) => getComputedStyle(el).transitionDuration)).toBe("0s");
 });
+
+// The segments are buttons with no border of their own, which once hid the line between them.
+test("a line stands between the segments of a segmented control", async ({ page }) => {
+  await openStory(page, "components-form-controls--segmented-controls", { width: 1440 });
+  const lines = await page.locator(".rt-segmented__row").first().locator("> *").evaluateAll((els) => els.map((el) => Number.parseFloat(getComputedStyle(el).borderInlineStartWidth)));
+  expect(lines).toEqual([0, 3, 3]);
+});

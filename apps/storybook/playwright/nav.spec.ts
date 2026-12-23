@@ -58,3 +58,37 @@ for (const group of ["with", "without"] as const) {
     expect(links!.y).toBeGreaterThanOrEqual(wordmark!.y + wordmark!.height);
   });
 }
+
+// Board W8m (#387): a site's header is two rows on the narrowest phone, and nothing runs out of it.
+for (const width of [320, 390]) {
+  test(`inline phone links: two rows at ${width}px, with 48px targets`, async ({ page }) => {
+    await openStory(page, "components-navigation--inline-on-phones", { width });
+    const header = page.getByRole("banner");
+    expect((await header.boundingBox())!.height).toBeLessThanOrEqual(130);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const wordmark = (await page.locator(".rt-site-header__wordmark").boundingBox())!;
+    const links = page.getByRole("navigation", { name: "Primary" }).getByRole("link");
+    await expect(links).toHaveText(["Writing", "About"]);
+    for (const link of await links.all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      expect(box.y).toBeLessThan(wordmark.y + wordmark.height);
+    }
+    const row = (await page.locator(".rt-segmented__row").boundingBox())!;
+    const button = (await page.getByRole("button", { name: "Print" }).boundingBox())!;
+    expect(button.x).toBeGreaterThanOrEqual(row.x + row.width);
+    for (const tab of await page.getByRole("navigation", { name: "Edition" }).getByRole("link").all()) {
+      const box = (await tab.boundingBox())!;
+      expect(box.height).toBeGreaterThanOrEqual(48);
+      expect(box.x + box.width).toBeLessThanOrEqual(row.x + row.width);
+      expect(await tab.evaluate((a) => a.scrollWidth <= a.clientWidth), `${await tab.innerText()} is not clipped`).toBe(true);
+    }
+    // The rows are read in the order they are seen.
+    const order: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      await page.keyboard.press("Tab");
+      order.push(await page.evaluate(() => document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent ?? ""));
+    }
+    expect(order).toEqual(["Your Name", "Writing", "About", "Daily", "Weekly", "Archive", "Print"]);
+  });
+}

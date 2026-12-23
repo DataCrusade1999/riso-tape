@@ -108,7 +108,7 @@
     flex: 1 1 0;
   }
 
-  /* The well: code on sunk paper. Long lines scroll sideways (no wrapping, Gazette's phone
+  /* The well: code on sunk paper. Long lines scroll sideways (no wrapping unless asked, Gazette's phone
      overflow-wrap: anywhere included), and the region takes focus so a keyboard can scroll it. */
   .rt-code__well {
     box-sizing: border-box;
@@ -135,6 +135,12 @@
 
   .rt-code__well > code {
     font: inherit;
+  }
+
+  /* A command, all of it in sight. It breaks at a space, a slash or a hyphen first. */
+  .rt-code[data-wrap] .rt-code__well {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
 
   .rt-code__well:focus-visible {
