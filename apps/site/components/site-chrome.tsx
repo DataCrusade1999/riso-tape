@@ -5,7 +5,7 @@ import { GettingStarted } from "./getting-started";
 import "./site-chrome.css";
 
 const REPO = "https://github.com/DataCrusade1999/riso-tape";
-const DOCS = `${REPO}#use-it-today`;
+const DOCS = "/docs/";
 const NPM = "https://www.npmjs.com/package/@datacrusade1999/riso-tape";
 
 const THEMES: { theme: SiteTheme; label: string; href: string }[] = [
@@ -14,8 +14,8 @@ const THEMES: { theme: SiteTheme; label: string; href: string }[] = [
   { theme: "gazette", label: "Gazette", href: "/gazette/" },
 ];
 
-/** The frame every showcase page shares: skip link, header, hero, the page's screen, getting started and footer. */
-export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: ReactNode }) {
+/** What every page of the site shares: skip link, header and footer. The page brings its own `<main id="main">`. */
+export function SiteFrame({ theme, docs, children }: { theme?: SiteTheme; docs?: boolean; children: ReactNode }) {
   return (
     <>
       <SkipLink targetId="main" />
@@ -24,12 +24,32 @@ export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: R
         wordmarkHref="/"
         secondaryNav={<SegmentedNav label="Theme" items={THEMES.map(({ theme: name, label, href }) => ({ label, href, current: name === theme }))} />}
         items={[
-          { label: "Docs", href: DOCS, external: true },
+          { label: "Docs", href: DOCS, current: docs },
           { label: "Storybook", href: "/storybook/" },
           { label: "GitHub", href: REPO, external: true },
         ]}
         phoneLinks="stacked"
       />
+      {children}
+      <Footer
+        wordmark="riso-tape"
+        links={[
+          { label: "Docs", href: DOCS },
+          { label: "Storybook", href: "/storybook/" },
+          { label: "Playground", href: "/playground/" },
+          { label: "GitHub", href: REPO, external: true },
+          { label: "npm", href: NPM, external: true },
+        ]}
+        note="MIT licence. Every page here is built with riso-tape."
+      />
+    </>
+  );
+}
+
+/** A showcase page: the hero, the page's screen and getting started. */
+export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: ReactNode }) {
+  return (
+    <SiteFrame theme={theme}>
       <Page as="main" id="main">
         <section className="site-hero" aria-labelledby="site-hero-title">
           <div className="site-hero__text">
@@ -49,17 +69,6 @@ export function SiteChrome({ theme, children }: { theme: SiteTheme; children?: R
         {children}
         <GettingStarted theme={theme} />
       </Page>
-      <Footer
-        wordmark="riso-tape"
-        links={[
-          { label: "Docs", href: DOCS, external: true },
-          { label: "Storybook", href: "/storybook/" },
-          { label: "Playground", href: "/playground/" },
-          { label: "GitHub", href: REPO, external: true },
-          { label: "npm", href: NPM, external: true },
-        ]}
-        note="MIT licence. Every page here is built with riso-tape."
-      />
-    </>
+    </SiteFrame>
   );
 }

@@ -44,7 +44,7 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 
 **One theme per page.** The one blend the spec allows is Bands for a marketing moment inside an Overprint product, such as a launch banner: put `data-theme="bands"` on that section only. Gazette's eight data inks are shared by every theme, so an Overprint page can chart the same groups in the same colours without switching to Gazette.
 
-The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. All three ship today, each with a dark form.
+The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, Bands in 13, Gazette in 14. All three ship today; their dark forms come with the next release.
 
 ## Use it today
 

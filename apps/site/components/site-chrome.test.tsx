@@ -50,9 +50,8 @@ describe("SiteChrome", () => {
     expect(themes.contains(links) || links.contains(themes)).toBe(false);
     expect(within(links).getAllByRole("link").map((a) => a.textContent)).toEqual(["Docs", "Storybook", "GitHub"]);
     const docs = within(links).getByRole("link", { name: "Docs" });
-    expect(docs).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape#use-it-today");
-    expect(docs).toHaveAttribute("rel", "noopener noreferrer");
-    expect(docs.querySelector("svg")).not.toBeNull();
+    expect(docs).toHaveAttribute("href", "/docs/");
+    expect(docs.querySelector("svg")).toBeNull();
     expect(within(links).getByRole("link", { name: "Storybook" })).toHaveAttribute("href", "/storybook/");
     expect(within(links).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", "https://github.com/DataCrusade1999/riso-tape");
   });

@@ -1,0 +1,243 @@
+/* The docs pages (board W4), on --rt-* variables only. */
+.docs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.docs-menu {
+  padding-block-start: var(--rt-space-16);
+}
+
+.docs-menu__wide {
+  display: none;
+}
+
+.docs-menu h2 {
+  margin: var(--rt-space-24) 0 var(--rt-space-4);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.docs-menu ul,
+.docs-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-menu li a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rt-target-min-desktop);
+  font-size: 17px;
+}
+
+/* A menu is links and nothing else, so only the current one and the one under the pointer are underlined. */
+.docs-menu li a:not([aria-current], :hover) {
+  text-decoration: none;
+}
+
+.docs-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rt-space-48);
+  min-inline-size: 0;
+  padding-block: var(--rt-space-24) var(--rt-space-72);
+}
+
+.docs-main > *,
+.docs-main section {
+  min-inline-size: 0;
+}
+
+.docs-main h1,
+.docs-main > section > h2,
+.docs-uses h2 {
+  margin: 0;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.docs-main h1 {
+  font-size: clamp(48px, 6vw, 72px);
+  line-height: 1;
+}
+
+.docs-main > section > h2,
+.docs-uses h2 {
+  margin-block-end: var(--rt-space-16);
+  font-size: clamp(32px, 4vw, 40px);
+}
+
+.docs-main p {
+  max-inline-size: 68ch;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.docs-main p.docs-lead {
+  margin-block-start: var(--rt-space-12);
+  font-size: clamp(19px, 2vw, 22px);
+}
+
+.docs-main > section > * + p,
+.docs-main > section > p + *,
+.docs-main > section > .rt-code + .rt-code {
+  margin-block-start: var(--rt-space-16);
+}
+
+/* Lists with a dotted rule under each row */
+.docs-rows > li {
+  padding-block: var(--rt-space-12);
+  border-block-end: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.docs-rows code,
+.docs-main p code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.docs-ink,
+.docs-space,
+.docs-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-4) var(--rt-space-16);
+}
+
+.docs-ink__swatch {
+  inline-size: 32px;
+  block-size: 32px;
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+}
+
+.docs-ink code,
+.docs-space code {
+  margin-inline-start: auto;
+}
+
+.docs-space > span {
+  block-size: 16px;
+  background: var(--rt-color-border-rule);
+}
+
+.docs-type {
+  justify-content: space-between;
+}
+
+.docs-index > li {
+  display: grid;
+  gap: 0 var(--rt-space-24);
+  align-items: center;
+}
+
+/* The example and the code that runs it, in one frame */
+.docs-example {
+  border: var(--rt-border-width-thin) solid var(--rt-color-border-strong);
+  border-radius: var(--rt-radius-md);
+}
+
+.docs-example__stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rt-space-24);
+  padding: var(--rt-space-24) var(--rt-space-16);
+}
+
+.docs-example__stage > * {
+  max-inline-size: 100%;
+}
+
+.docs-example > .rt-code {
+  border-width: var(--rt-border-width-thin) 0 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+/* Examples that take the whole width */
+.docs-example__stage:is(.docs-example__stage--layout, .docs-example__stage--navigation, .docs-example__stage--tool-card, .docs-example__stage--code-block, .docs-example__stage--data-table, .docs-example__stage--charts, .docs-example__stage--live-chart, .docs-example__stage--live-log, .docs-example__stage--disclosure, .docs-example__stage--steps, .docs-example__stage--states, .docs-example__stage--feedback, .docs-example__stage--fields, .docs-example__stage--choices) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+}
+
+.docs-cassette {
+  inline-size: min(100%, 480px);
+  block-size: auto;
+}
+
+.docs-band {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--rt-space-48) var(--rt-space-16);
+}
+
+.docs-uses {
+  display: grid;
+  gap: var(--rt-space-40) var(--rt-space-56);
+}
+
+.docs-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rt-space-8) var(--rt-space-24);
+  padding-block-start: var(--rt-space-24);
+  border-block-start: var(--rt-border-width-rule) var(--rt-border-style-solid) var(--rt-color-border-rule);
+  font-size: 18px;
+}
+
+.docs-next__after {
+  margin-inline-start: auto;
+}
+
+/* "Get started" brings its own frame on the showcase pages; here the page has one. */
+.docs-main .site-steps {
+  padding-block: 0;
+  border: 0;
+}
+
+@media (min-width: 900px) {
+  .docs-uses {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .docs-index > li {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1120px) {
+  .docs {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--rt-space-64);
+  }
+
+  .docs-menu {
+    padding-block: var(--rt-space-16) var(--rt-space-64);
+    border-inline-end: var(--rt-border-width-thin) var(--rt-border-style-dotted) var(--rt-color-border-rule);
+  }
+
+  .docs-menu__small {
+    display: none;
+  }
+
+  .docs-menu__wide {
+    display: block;
+  }
+
+  .docs-main {
+    padding-block-start: var(--rt-space-40);
+  }
+
+  .docs-example__stage {
+    padding: var(--rt-space-40) var(--rt-space-32);
+  }
+}
