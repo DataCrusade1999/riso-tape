@@ -274,6 +274,7 @@ export const COMPONENTS: ComponentDoc[] = [
     covers: ["SiteHeader", "SegmentedNav", "BottomBar", "Footer", "SkipLink"],
     use: [
       "The top of every page: `SkipLink`, then `SiteHeader`. This page starts with both.",
+      "A header that stays while the page scrolls: `sticky`, as on this page.",
       "Two to five views with their own address: `SegmentedNav`.",
       "Up to four main places in a phone app: `BottomBar`.",
     ],

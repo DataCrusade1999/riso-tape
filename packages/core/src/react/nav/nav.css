@@ -63,6 +63,100 @@
     outline-offset: var(--rt-focus-offset-inline);
   }
 
+  /* A frame round the wordmark (board B34). On its own paper, so the words take the theme's ink, not the ground's. */
+  .rt-site-header__wordmark[data-frame] {
+    padding: var(--rt-space-8) var(--rt-space-12);
+    border: var(--rt-component-button-border-width) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    border-radius: var(--rt-component-button-radius);
+    background-color: var(--rt-color-surface-raised);
+    color: var(--rt-color-text-primary);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .rt-site-header__wordmark[data-frame]:focus-visible {
+    outline-offset: var(--rt-focus-offset-button);
+  }
+
+  .rt-site-header__wordmark[data-frame="shadow"] {
+    box-shadow: var(--rt-shadow-rest);
+    transition:
+      transform var(--rt-motion-duration-hover) var(--rt-motion-easing-standard),
+      box-shadow var(--rt-motion-duration-hover) var(--rt-motion-easing-standard);
+  }
+
+  @media (hover: hover) {
+    .rt-site-header__wordmark[data-frame="shadow"]:hover {
+      transform: translate(calc(-1 * var(--rt-motion-distance-hover-lift)), calc(-1 * var(--rt-motion-distance-hover-lift)));
+      box-shadow: var(--rt-shadow-hover);
+    }
+  }
+
+  .rt-site-header__wordmark[data-frame="label"] {
+    padding-block-start: 0;
+    overflow: hidden;
+  }
+
+  .rt-site-header__stripe {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    block-size: var(--rt-space-8);
+    margin: 0 calc(-1 * var(--rt-space-12)) var(--rt-space-4);
+    border-block-end: var(--rt-border-width-thin) var(--rt-border-style-solid) var(--rt-color-border-strong);
+    background: var(--rt-ink-blue);
+  }
+
+  .rt-site-header__stripe > .rt-band-strip {
+    display: none;
+  }
+
+  :where([data-theme="bands"]) .rt-site-header__stripe > .rt-band-strip {
+    display: flex;
+  }
+
+  :where([data-theme="gazette"]) .rt-site-header__stripe {
+    background: var(--rt-color-shadow-primary);
+  }
+
+  .rt-site-header__search {
+    display: flex;
+    align-items: center;
+    gap: var(--rt-space-16);
+  }
+
+  /* The links in the middle (board B34). Where the controls leave no room for that, they move over. */
+  @media (min-width: 900px) {
+    .rt-site-header[data-links="center"] .rt-site-header__box {
+      display: grid;
+      grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    }
+
+    .rt-site-header[data-links="center"] .rt-site-header__wordmark {
+      justify-self: start;
+    }
+
+    .rt-site-header[data-links="center"] .rt-site-header__search {
+      grid-column: 3;
+      justify-self: end;
+    }
+  }
+
+  /* It stays while the page scrolls. A short screen, such as a phone on its side, keeps its height for the page. */
+  @media (min-height: 500px) {
+    .rt-site-header[data-sticky] {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: var(--rt-z-sticky);
+      background-color: var(--rt-ground-surface, var(--rt-color-surface-page));
+    }
+
+    /* What the browser scrolls to stops below it: its 72px, the rule and some air. */
+    :where(html):has(.rt-site-header[data-sticky]) {
+      scroll-padding-block-start: calc(72px + var(--rt-border-width-rule) + var(--rt-space-8));
+    }
+  }
+
   /* The second group takes the middle; a dotted rule sets it apart from the links (board W1). */
   .rt-site-header__secondary {
     display: flex;
@@ -221,6 +315,29 @@
       padding-inline: var(--rt-space-8);
     }
 
+    /* Without a second group it is one row (board B34). */
+    .rt-site-header[data-phone-links="inline"] .rt-site-header__search {
+      gap: var(--rt-space-8);
+    }
+
+    .rt-site-header[data-phone-links="inline"] .rt-site-header__wordmark[data-frame] {
+      padding-inline: var(--rt-space-8);
+      font-size: 16px;
+    }
+
+    /* On the narrowest phones the controls go under, at the end. */
+    .rt-site-header[data-links="center"][data-phone-links="inline"] .rt-site-header__box {
+      justify-content: flex-end;
+    }
+
+    .rt-site-header[data-links="center"][data-phone-links="inline"] .rt-site-header__nav {
+      margin-inline-end: auto;
+    }
+
+    .rt-site-header[data-links="center"][data-phone-links="inline"] .rt-site-header__list .rt-link {
+      padding-inline: var(--rt-space-4);
+    }
+
     .rt-footer__links {
       flex-direction: column;
       flex-basis: 100%;
@@ -331,12 +448,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .rt-bottom-bar__glyph {
+    .rt-bottom-bar__glyph,
+    .rt-site-header__wordmark[data-frame="shadow"] {
       transition: none;
     }
   }
 
-  [data-reduce-motion="true"] .rt-bottom-bar__glyph {
+  [data-reduce-motion="true"] :is(.rt-bottom-bar__glyph, .rt-site-header__wordmark[data-frame="shadow"]) {
     transition: none;
   }
 }

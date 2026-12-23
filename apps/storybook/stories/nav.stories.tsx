@@ -78,5 +78,19 @@ export const InlineOnPhones = meta.story({
     </>
   ),
 });
+/** The three frames for the wordmark, with the links in the middle. The first header stays while the page scrolls. */
+export const Frames = meta.story({
+  render: () => (
+    <>
+      {(["shadow", "line", "label"] as const).map((frame) => (
+        <SiteHeader key={frame} wordmark="Your Name" wordmarkHref="#home" wordmarkFrame={frame} linksAlign="center" sticky={frame === "shadow"} items={ITEMS} phoneLinks="stacked" />
+      ))}
+      <Page as="main">
+        <p>The first header stays at the top while the page scrolls.</p>
+        <div style={{ blockSize: "120vh" }} />
+      </Page>
+    </>
+  ),
+});
 /** The same under Bands. */
 export const Bands = meta.story({ globals: { theme: "bands" }, render: () => <SiteDemo /> });
