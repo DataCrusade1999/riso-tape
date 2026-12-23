@@ -69,14 +69,14 @@ test("Tab leaves the editor", async ({ page }) => {
   await page.goto("/play/");
   await page.getByRole("textbox", { name: "example.tsx" }).focus();
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("radio", { name: "Overprint" })).toBeFocused();
+  await expect(page.getByRole("radio", { name: "Fit" })).toBeFocused();
 });
 
 test("changes theme and scheme without starting the code again", async ({ page }) => {
   await page.goto("/play/");
   await preview(page).getByRole("button", { name: "Pause" }).click();
   const html = preview(page).locator("html");
-  await page.getByRole("switch", { name: "Dark" }).click();
+  await page.getByRole("button", { name: "Dark" }).click();
   await expect(html).toHaveAttribute("data-theme", "dark");
   await page.getByRole("radio", { name: "Bands" }).click();
   await expect(html).toHaveAttribute("data-theme", "bands");

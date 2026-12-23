@@ -98,7 +98,7 @@ function Colour() {
         <ul className="docs-rows">
           {ON_PAPER.map(({ name, role, hex, use }) => (
             <li key={role} className="docs-ink">
-              <span className="docs-ink__swatch" style={{ background: `var(${role})` }} aria-hidden="true" />
+              <span className="docs-ink__swatch" style={{ background: hex }} aria-hidden="true" />
               <b>{name}</b>
               <span>{contrast(hex, light.surface.page).toFixed(1)} on paper</span>
               <span>{use}</span>
