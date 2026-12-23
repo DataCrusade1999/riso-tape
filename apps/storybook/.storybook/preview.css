@@ -7,3 +7,9 @@
 .sb-ground:has(> .rt-page) {
   padding: 0;
 }
+
+/* A story with a theme of its own on a docs page: the page's paper and ink, unless its ground brings them. */
+.sb-ground[data-theme]:not([data-rt-ground]) {
+  background-color: var(--rt-color-surface-page);
+  color: var(--rt-color-text-primary);
+}

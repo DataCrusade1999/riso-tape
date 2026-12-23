@@ -22,6 +22,9 @@ const GROUNDS = [
 ];
 const WIDTHS = [390, 900, 1120, 1280, 1440, 1680, 1920];
 
+// "bands-dark" is data-theme="bands" with data-scheme="dark"; Overprint's dark form is a theme of its own.
+const themeOf = (value: string) => /^(dark|bands|gazette)(?:-(dark))?$/.exec(value)?.slice(1) ?? [];
+
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   globalTypes: {
@@ -73,22 +76,21 @@ export default definePreview({
     },
   },
   decorators: [
-    (Story, { globals }) => {
+    (Story, { globals, userGlobals, viewMode }) => {
       const root = document.documentElement;
-      // "bands-dark" is data-theme="bands" with data-scheme="dark"; Overprint's dark form is a theme of its own.
-      const [, theme, scheme] = /^(dark|bands|gazette)(?:-(dark))?$/.exec(globals.theme) ?? [];
+      // A docs page renders many stories at once, so <html> follows the toolbar there and a story with a theme of its own wears it on its wrapper.
+      const docs = viewMode === "docs";
+      const [theme, scheme] = themeOf(docs ? userGlobals.theme : globals.theme);
       if (theme) root.setAttribute("data-theme", theme);
       else root.removeAttribute("data-theme");
       if (scheme) root.setAttribute("data-scheme", scheme);
       else root.removeAttribute("data-scheme");
       if (globals.motion === "reduce") root.setAttribute("data-reduce-motion", "true");
       else root.removeAttribute("data-reduce-motion");
-      return globals.ground && globals.ground !== "none" ? (
-        <div className="sb-ground" data-rt-ground={globals.ground}>
-          <Story />
-        </div>
-      ) : (
-        <div className="sb-ground">
+      const [own, ownScheme] = themeOf(globals.theme);
+      const wrapper = docs && globals.theme !== userGlobals.theme ? { "data-theme": own ?? "light", "data-scheme": ownScheme } : {};
+      return (
+        <div className="sb-ground" data-rt-ground={globals.ground && globals.ground !== "none" ? globals.ground : undefined} {...wrapper}>
           <Story />
         </div>
       );
