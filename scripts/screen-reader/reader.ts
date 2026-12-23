@@ -37,16 +37,16 @@ if (!mac) {
 }
 
 const nvda = nvdaTest.extend<{ reader: Reader }>({
-  reader: async ({ nvda, page }, use, info) => {
+  reader: async ({ nvda, page }, run, info) => {
     await page.goto(STORY);
     await nvda.navigateToWebContent();
     log = [];
-    await use({ press: (keys) => nvda.press(keys, { capture: false }), heard: heard(info.titlePath.slice(1).join(" > ")) });
+    await run({ press: (keys) => nvda.press(keys, { capture: false }), heard: heard(info.titlePath.slice(1).join(" > ")) });
   },
 });
 
 const voiceOver = voiceOverTest.extend<{ reader: Reader }>({
-  reader: async ({ voiceOver, page }, use, info) => {
+  reader: async ({ voiceOver, page }, run, info) => {
     await page.goto(STORY);
     await voiceOver.navigateToWebContent();
     // VoiceOver only tells its last phrase, so ask all the time. The same phrase twice in a row reads as one.
@@ -61,7 +61,7 @@ const voiceOver = voiceOverTest.extend<{ reader: Reader }>({
       }
     })();
     log = [];
-    await use({ press: (keys) => voiceOver.press(keys, { capture: false }), heard: heard(info.titlePath.slice(1).join(" > ")) });
+    await run({ press: (keys) => voiceOver.press(keys, { capture: false }), heard: heard(info.titlePath.slice(1).join(" > ")) });
     on = false;
     await polling;
   },

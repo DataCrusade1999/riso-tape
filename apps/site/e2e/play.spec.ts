@@ -255,7 +255,9 @@ test("typing over everything replaces it, tips and all", async ({ page }) => {
 test("loads 3D and the zip code only when they are used, and draws in 3D", async ({ page, browserName }) => {
   // By what the files hold, as a built file's name says nothing: a message from three, and one from fflate.
   const loaded: Promise<string>[] = [];
-  page.on("response", (response) => void (/\.js$/.test(new URL(response.url()).pathname) && loaded.push(response.text().catch(() => ""))));
+  page.on("response", (response) => {
+    if (new URL(response.url()).pathname.endsWith(".js")) loaded.push(response.text().catch(() => ""));
+  });
   const has = async (words: string) => (await Promise.all(loaded)).some((text) => text.includes(words));
   const [three, zip] = ["THREE.WebGLRenderer:", "invalid zip data"];
 
