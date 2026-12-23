@@ -45,11 +45,11 @@ export const Dark = meta.story({ globals: { theme: "dark" } });
 /** The same roles under data-theme="bands" (DESIGN.md 13.1), on the Aurora ground. */
 export const Bands = meta.story({ globals: { theme: "bands", ground: "aurora" } });
 
-/** The same roles under data-theme="gazette" (DESIGN.md 14.1), on the lilac page ground. */
+/** The same roles under data-theme="gazette" (DESIGN.md 14.1). */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" } });
 
 /** The same roles under data-theme="bands" data-scheme="dark" (DESIGN.md 13.6), on Aurora night. */
 export const BandsDark = meta.story({ globals: { theme: "bands-dark", ground: "aurora" } });
 
-/** The same roles under data-theme="gazette" data-scheme="dark" (DESIGN.md 14.10), on night lilac. */
+/** The same roles under data-theme="gazette" data-scheme="dark" (DESIGN.md 14.10). */
 export const GazetteDark = meta.story({ globals: { theme: "gazette-dark", ground: "gazette" } });

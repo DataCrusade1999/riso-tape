@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { distance, linear, redGreen, screen, worstPairs } from "../scripts/ink-separation.mjs";
+import { distance, linear, oklab, redGreen, screen, worstPairs } from "../scripts/ink-separation.mjs";
 import { loadTokens, resolveValue } from "../scripts/tokens-lib.mjs";
 
 const PKG = fileURLToPath(new URL("..", import.meta.url));
@@ -50,6 +50,28 @@ describe("ink separation", () => {
     const clash = { ...inks, green: "#E26A1E" };
     expect(worstPairs(clash).redGreen.value).toBeLessThan(8);
     expect(worstPairs(clash).redGreen.pair).toEqual(["saffron", "green"]);
+  });
+});
+
+// The ground rule (DESIGN.md 14.2): a page is never mistaken for an ink.
+describe("Gazette's pages and the inks", () => {
+  const hue = (hex) => {
+    const [, a, b] = oklab(linear(hex));
+    return (Math.atan2(b, a) * 180) / Math.PI;
+  };
+  const options = (group) => names(group.option);
+  const light = ["ground.gazette.surface", ...options(tree.gazette.page).map((n) => `gazette.page.option.${n}`)];
+  const dark = ["gazette.night.ground", ...options(tree.gazette.night).map((n) => `gazette.night.option.${n}.ground`)];
+
+  it.each(light)("keeps %s at least 6° of hue from every ink", (page) => {
+    for (const [name, hex] of Object.entries(inks)) {
+      const apart = Math.abs(hue(resolveValue(tree, page)) - hue(hex));
+      expect(Math.round(Math.min(apart, 360 - apart)), name).toBeGreaterThanOrEqual(6);
+    }
+  });
+
+  it.each(dark)("keeps %s at least 7.1 from every ink", (page) => {
+    for (const [name, hex] of Object.entries(inks)) expect(round1(distance(linear(resolveValue(tree, page)), linear(hex))), name).toBeGreaterThanOrEqual(7.1);
   });
 });
 

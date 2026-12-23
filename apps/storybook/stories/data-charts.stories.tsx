@@ -197,7 +197,7 @@ const meta = preview.meta({ title: "Data/Charts", component: ShareBar, parameter
 /** One of each, in the page's theme. */
 export const All = meta.story({ render: () => <Everything /> });
 
-/** The home of these charts: Gazette on lilac. */
+/** The home of these charts: Gazette. */
 export const Gazette = meta.story({ globals: { theme: "gazette" }, render: () => <Everything /> });
 
 /** The parts of a whole: sides with their totals, a majority line, labels, and a key for the rest. */

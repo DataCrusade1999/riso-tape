@@ -60,9 +60,19 @@ Each dark form has a default background and a few others. Ask for one with `data
 |---|---|---|
 | Overprint (`DESIGN.md` 2.2) | `navy-ink`, `black-card`, `charcoal`, `deep-blue`, `plum`, `electric-ultramarine`, `orchid-ink`, `royal-violet`, `burnt-umber`, `oxblood-ink`, `lacquer-vermilion` | `data-rt-night-deep="deep"` or `"sky"`, `data-rt-night-danger="red"` or `"coral"` |
 | Bands (13.6) | `ultraviolet`, `berry`, `violet-blue`, `club-fuchsia`, `strobe-blue`, `arcade-cobalt`, `abyssal-teal`, `pine-velvet`, `acid-chartreuse`, `cassette-amber`, `carnival-vermilion`, `crimson-vinyl` (without `data-rt-ground="aurora"`) | `data-rt-night-ghost="dots"` or `"fill"` |
-| Gazette (14.10) | `mulberry`, `deep-teal`, `carbon` | |
+| Gazette (14.10) | `mulberry`, `deep-teal`, `carbon`, `night-lilac`, `brass-ledger`, `prussian-ledger`, `mahogany-folio`, `aubergine-file`, `carmine-archive` | |
 
 Every pair of colours on them is in the contrast gate. A dark section of the same theme further down keeps the page's background; the button attributes are not inherited by an inner `data-theme`. Storybook shows them all under Tokens, Night options.
+
+### Other Gazette pages
+
+Gazette's page is spearmint, and banknote emerald in the dark. `data-rt-page` on the element with the theme asks for another, and brings the dark page that goes with it, so the pair holds when a reader switches:
+
+```html
+<html data-theme="gazette" data-rt-page="citron">
+```
+
+The names are `lilac`, `citron`, `blueprint-aqua`, `tangerine`, `orchid-stamp`, `peony` and `pistachio` (`DESIGN.md` 14.2). `data-rt-night` picks the dark page by itself, and wins where both are set. `data-rt-page="lilac"` is Gazette as it was before the page changed (lilac, and night lilac in the dark).
 
 ### Following the device
 
