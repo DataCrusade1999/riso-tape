@@ -67,6 +67,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts --prefix playground # not a workspace, and its types are read too
       - run: npm run build
       - run: npm run lint -- --format=github
 
