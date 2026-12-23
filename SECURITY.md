@@ -13,8 +13,8 @@ reproduce it, and what an attacker could do with it.
 ## Scope
 
 The code in this repository: the published packages built from `packages/`,
-the `playground/` app, and `.github/workflows/`. The docs site and live
-playground at <https://riso-tape.ashutosh-pandey.is-a.dev/> are built from the same code.
+the `playground/` app, and `.github/workflows/`. The docs site and the
+3D showcase at <https://riso-tape.ashutosh-pandey.is-a.dev/> are built from the same code.
 
 Out of scope: findings in third-party dependencies that aren't caused by how
 this project uses them (report those upstream), denial-of-service and volume

@@ -20,7 +20,7 @@ const PAGES = [
   { path: "sandbox/index.html" },
   { path: "storybook/index.html" },
   { path: "storybook/iframe.html" },
-  { path: "playground/index.html" },
+  { path: "showcase/index.html" },
 ];
 const FILES = ["favicon-overprint.svg", "favicon-bands.svg", "favicon-gazette.svg", "robots.txt", "sitemap.xml", "search.json"];
 const SITE = "https://riso-tape.ashutosh-pandey.is-a.dev"; // also in apps/site/lib/page-meta.ts

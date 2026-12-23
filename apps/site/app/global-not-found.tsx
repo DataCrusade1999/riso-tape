@@ -23,7 +23,7 @@ export default function GlobalNotFound() {
             <h1 id="h">Not found</h1>
             <p>
               There is no page at this address. Go to the <a href="/">riso-tape site</a>, the <a href="/docs/">docs</a> or the{" "}
-              <a href="/playground/">playground</a>.
+              <a href="/showcase/">3D showcase</a>.
             </p>
           </Section>
         </Page>

@@ -1,8 +1,8 @@
-# riso-tape playground
+# riso-tape's 3D showcase
 
-Two pages built from the package's public components, the way a consumer would build them, with desktop 3D on top:
+Published at <https://riso-tape.ashutosh-pandey.is-a.dev/showcase/>. Two pages built from the package's public components, the way a consumer would build them, with desktop 3D on top:
 
-- **`index.html`** (Overprint): a cassette hero, the tools grid and a live DNS panel. Visual source: boards B6 and B5L. The panel follows `DESIGN.md` 3.14 to 3.16.
+- **`index.html`** (Overprint): a cassette hero, a live DNS panel whose reels turn with its numbers, and links to the guide and the code. Visual source: boards B6 and B5L. The panel follows `DESIGN.md` 3.14 to 3.16.
 - **`gazette.html`** (Gazette): election results drawn flat and in 3D, a hemicycle and region towers (`DESIGN.md` 14.7). Every name and number is made up.
 
 Layout follows `DESIGN.md` 2.10. `src/styles.css` holds layout only: anything that looks like a component belongs in the package.
@@ -26,6 +26,7 @@ npm run measure    # what the 3D costs, against a running preview; needs a real 
 | File | What it holds |
 | --- | --- |
 | `src/App.tsx`, `src/DnsPanel.tsx` | The Overprint page and its panel: Panel, Heartbeat, Counter, LiveChart, LiveLog, DataTable with CellBar, Grid |
+| `src/site.ts` | The cassette's label, and the links between the pages and back to the site |
 | `src/sim.ts` | The panel's simulated DNS queries. A tick every 500 ms on desktop, 1 s on phones, 5 s under reduced motion. LiveLog's Pause stops everything |
 | `src/gazette/` | The Gazette page and its made-up data |
 | `src/scene3d.ts` | When a page may show 3D, and which slots have drawn |
@@ -61,4 +62,4 @@ The CSS is 33 kB, the package's whole stylesheet and tokens. The 3D budget is 20
 ## Known limits
 
 - Tilt and hover work over each 3D slot, not over the whole page (drei's `View` reads the pointer relative to its own element).
-- The page links are placeholders (`#`).
+- The links to `/` and `/docs/` work on the published site only.

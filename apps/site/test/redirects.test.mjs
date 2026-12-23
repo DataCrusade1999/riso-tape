@@ -13,7 +13,7 @@ const headers = (path) =>
 
 describe("vercel.json headers", () => {
   // Only files with a hash in their name: anything else would stay stale for a year.
-  it.each(["/_next/static/chunks/a1.js", "/storybook/assets/a-1.js", "/playground/assets/a-1.js"])("caches %s for good", (path) => {
+  it.each(["/_next/static/chunks/a1.js", "/storybook/assets/a-1.js", "/showcase/assets/a-1.js"])("caches %s for good", (path) => {
     expect(headers(path)["Cache-Control"]).toContain("immutable");
   });
 
@@ -41,6 +41,9 @@ describe("vercel.json redirects", () => {
     ["/type", "/docs/type/"],
     ["/grounds/", "/docs/themes/#every-background"],
     ["/grounds", "/docs/themes/#every-background"],
+    ["/playground", "/showcase/"],
+    ["/playground/", "/showcase/"],
+    ["/playground/:path*", "/showcase/:path*"],
   ])("sends %s to %s", (source, destination) => {
     const rule = redirects.find((r) => r.source === source);
     expect(rule?.destination).toBe(destination);
@@ -50,7 +53,7 @@ describe("vercel.json redirects", () => {
     expect(redirects.filter((r) => r.source === "/").every((r) => r.has?.length)).toBe(true);
   });
 
-  it.each(["/playground/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
+  it.each(["/showcase/", "/bands/", "/gazette/"])("leaves %s alone", (path) => {
     expect(hits(path)).toEqual([]);
   });
 });
