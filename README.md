@@ -37,7 +37,7 @@ One foundation (type, layout, motion, accessibility, components) wears three the
 <table>
 <tr><th></th><th>Overprint</th><th>Bands</th><th>Gazette</th></tr>
 <tr><td><b>Feels</b></td><td>Quiet, printed</td><td>Loud, warm, playful</td><td>Dense, careful, neutral</td></tr>
-<tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A lilac page, a split-fountain hero, raised paper</td></tr>
+<tr><td><b>Ground</b></td><td>Cool paper with dither dots</td><td>The glowing Aurora gradient, paper panels</td><td>A spearmint page, a split-fountain hero, raised paper</td></tr>
 <tr><td><b>Colour</b></td><td>Blue and fluorescent pink ink</td><td>Teal, gold, coral, magenta and Nile blue bands</td><td>Carbon and press blue; eight inks for data only</td></tr>
 <tr><td><b>Avoid for</b></td><td>Loud marketing moments</td><td>Pages read for hours, dense dashboards, print</td><td>Long prose and marketing</td></tr>
 <tr><td><b>Turn it on</b></td><td>Default, nothing to set</td><td><code>data-theme="bands"</code></td><td><code>data-theme="gazette"</code></td></tr>
@@ -50,7 +50,7 @@ The full rules are in the spec: Overprint in [`DESIGN.md`](DESIGN.md) 1 to 12, B
 
 ## Use it today
 
-The tokens ship now: **1003 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
+The tokens ship now: **1029 of them**, from one [W3C Design Tokens](tokens/tokens.json) file, as CSS variables, a Tailwind v4 theme and a typed JavaScript module. [docs/tokens.md](docs/tokens.md) says how they are named, tiered, added and deprecated.
 
 ```sh
 npm install @datacrusade1999/riso-tape
@@ -138,7 +138,7 @@ Overprint also has a dark form, `data-theme="dark"`: paper and sky words on a de
 
 Gazette switches the same way, with `data-theme="gazette"`. Its colour roles, contrast gate, grounds, the shared data inks, the existing components' Gazette looks, the chart motion, the data charts, the research table and the Indian-script faces have shipped.
 
-Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on a night lilac page. Like Overprint's, it is on only where you ask for it.
+Bands and Gazette go dark with a second attribute beside the theme, `data-scheme="dark"`: Bands on a night Aurora, Gazette on banknote emerald. Like Overprint's, it is on only where you ask for it.
 
 ```html
 <html lang="en" data-theme="bands" data-scheme="dark">

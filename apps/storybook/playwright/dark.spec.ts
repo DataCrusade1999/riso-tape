@@ -178,10 +178,10 @@ test.describe("Dark Bands rules (DESIGN.md 13.6)", () => {
 });
 
 test.describe("Dark Gazette rules (DESIGN.md 14.10)", () => {
-  test("the page is night lilac, and a data sheet inside it is light Gazette again", async ({ page }) => {
+  test("the page is banknote emerald, and a data sheet inside it is light Gazette again", async ({ page }) => {
     await openStory(page, "components-panel--gazette-dark", { width: 1440 });
-    expect(await style(page, "html", "background-color")).toBe(css("#30234f"));
-    expect(await style(page, '[data-testid="panel-theme"]', "background-color")).toBe(css("#40316a"));
+    expect(await style(page, "html", "background-color")).toBe(css("#06381b"));
+    expect(await style(page, '[data-testid="panel-theme"]', "background-color")).toBe(css("#094422"));
     const sheet = '[data-testid="data-sheet"]';
     const look = async () => [
       await style(page, sheet, "background-color"),

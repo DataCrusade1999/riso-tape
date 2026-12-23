@@ -742,7 +742,7 @@ Don't (every item below is banned):
 
 ## 9. Tokens
 
-All values are in `tokens/tokens.json` (W3C Design Tokens format, 1003 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
+All values are in `tokens/tokens.json` (W3C Design Tokens format, 1029 tokens). Groups: `ink`, `paper`, `night`, `overprint`, `band` (the Bands primitives, 13.1), `gazette` (the Gazette primitives, 14.1), `data` and `pattern` (the shared data inks and screens, 14.3), `color.light`, `color.dark`, `color.bands` and `color.gazette` (semantic roles, with the data roles under `color.*.data`), `dither`, `misreg`, `font`, `display-face`, `typography.desktop` and `.mobile`, `space`, `layout` (page margin, ceiling, measure, grid columns and gaps, section gaps, track minimums, cassette maximum), `target`, `radius`, `border`, `focus`, `shadow`, `motion`, `z`, `breakpoint`, `three`, `component`. Values DTCG has no type for (strings, booleans, em, %, vh and dvh units) and the font axis ranges sit in the root `$extensions.riso-tape`. Dark-theme shadows use `color.dark.shadow.*`; the `shadow` group's colours alias the light theme and are swapped by the theme. How tokens are named, tiered, added, changed and deprecated is in [docs/tokens.md](docs/tokens.md).
 
 The Tailwind `@theme` file maps colour, font, type, radius, shadow, easing and breakpoint tokens, but not `space`: Tailwind keeps its default 4px spacing base, so `p-4` is 16px as every Tailwind user expects. Every `space` step is a multiple of 2px and so has a default utility (`p-0.5` is 2px, `p-18` is 72px); the `--rt-space-*` variables keep the pixel names.
 
@@ -786,7 +786,7 @@ Decided 2026-12-12 (owner; every board marked Picked on the canvas):
 Decided 2026-12-13 (owner; boards G1 and G5 to G9):
 
 1. riso-tape has a third theme, Gazette (section 14), for dense civic data. It is opt-in, like Bands. Ballot, an earlier data-theme proposal, is dropped.
-2. Everything on G1 and G5 to G9 is approved except the page ground. The page ground is lilac `#E6DDF8` for now; it may change, and the options are on G10.
+2. Everything on G1 and G5 to G9 is approved except the page ground. The page ground was lilac `#E6DDF8` for now, with the options on G10; it is spearmint since 2026-12-23 (board N12).
 3. The split fountain is Gazette's gradient; a page with a gradient ground has no carbon banners.
 4. Motion: "chart bars do not animate" and "no scroll-triggered reveals" are lifted for Gazette charts (14.6).
 5. 3D: both Gazette scenes stay, desktop only, with flat fallbacks (14.7).
@@ -1033,7 +1033,8 @@ Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds
 
 | Colour | Hex | Role |
 |---|---|---|
-| Lilac | `#E6DDF8` | The page ground, for now (14.2), and the highlighted row |
+| Spearmint | `#A6F0C6` | The page ground (14.2) |
+| Lilac | `#E6DDF8` | The highlighted row, and an opt-in page (14.2) |
 | Raised | `#F7F5EF` | Panels, tables, map panels, cards; the label colour on the dark inks |
 | Sunk | `#E3DFD5` | Quiet bands, inset rows, row hover |
 | Carbon | `#1F1D1A` | Text, borders, rules, the primary fill, the hard shadow, and the inverse surface of small parts such as tooltips |
@@ -1045,16 +1046,16 @@ Built so far: the chrome tokens, roles and contrast gate (#260), the two grounds
 | Rani | `#FF6EC4` | The pink end of the split-fountain hero (14.2); grounds only |
 | Aqua | `#5FD3C8` | The aqua end of the split-fountain hero; grounds only |
 
-Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and G1 and G5 to G9 are drawn on lilac.
+Newsprint `#EEEBE3` was G1's page ground; the owner replaced it with lilac on 2026-12-13, and lilac with spearmint on 2026-12-23 (board N12, #377). G1 and G5 to G9 are drawn on lilac.
 
 Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below has a `gazette:` pair with this ratio, and that the banned rows are not gated):
 
 | Pair | Ratio | Use |
 |---|---|---|
-| carbon on lilac | 12.86 | Text on the page |
-| graphite on lilac | 7.17 | Secondary text on the page |
-| dim on lilac | 4.85 | Disabled text on the page |
-| press blue on lilac | 6.36 | Links on the page |
+| carbon on spearmint | 12.73 | Text on the page |
+| graphite on spearmint | 7.10 | Secondary text on the page |
+| dim on spearmint | 4.80 | Disabled text on the page |
+| press blue on spearmint | 6.30 | Links on the page |
 | carbon on raised | 15.42 | Text on panels, tables and cards |
 | graphite on raised | 8.60 | Secondary text and source lines on panels |
 | dim on raised | 5.81 | Disabled and placeholder text on panels |
@@ -1070,9 +1071,9 @@ Contrast (WCAG 2.x, gated by `npm run contrast`; a test checks every row below h
 | carbon on aqua | 9.32 | Text and links at the split fountain's aqua end |
 | graphite on rani | 3.70 | Banned: no secondary text on the split fountain |
 | press blue on rani | 3.28 | Banned: no press-blue links on the split fountain |
-| pink on lilac | 2.36 | Banned as text: the current-page underline, the ghost and the live dot only, each beside a word |
+| pink on spearmint | 2.34 | Banned as text: the current-page underline, the ghost and the live dot only, each beside a word |
 
-Roles (`color.gazette`, `[data-theme="gazette"]`, the same names as `color.light`): the page is lilac (`surface.page` follows the `gazette` ground, so the page colour is set in one token) and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); the confirm shadow press blue (done toasts, the switched-on switch); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; the highlighted row lilac with a carbon bar; `state.live` press blue for live accents such as chart bars (the live dot itself stays pink); a selected filter fills carbon and gains a tick. Under Gazette, `grounds.css` also points the default ground and every `[data-rt-ground-label]` at raised paper with these inks, not Overprint's paper and navy.
+Roles (`color.gazette`, `[data-theme="gazette"]`, the same names as `color.light`): the page is spearmint (`surface.page` follows the `gazette` ground, so the page colour is set in one token) and every block of content sits on raised paper; text carbon, secondary graphite, disabled dim; links press blue; borders carbon; the rule under a table head 3px carbon; row separators 2px dotted graphite; the primary button carbon with a press-blue shadow (the one shadow that is not carbon); the confirm shadow press blue (done toasts, the switched-on switch); destructive the red fill with a carbon word and a triangle; focus a press-blue ring; the highlighted row lilac with a carbon bar; `state.live` press blue for live accents such as chart bars (the live dot itself stays pink); a selected filter fills carbon and gains a tick. Under Gazette, `grounds.css` also points the default ground and every `[data-rt-ground-label]` at raised paper with these inks, not Overprint's paper and navy.
 
 Defaults no board set, open for the owner's review (#260): link hover carbon with a carbon underline; the secondary fill graphite with raised text (Button's `deep` variant; its `secondary` variant is G5's raised paper with a carbon border, #265); `state.ok` a carbon fill with a raised word, as Overprint's navy OK chip (G5 draws Final as an outline chip with a carbon square); `overprint` carbon.
 
@@ -1080,10 +1081,22 @@ Shadows mark what you can press or what floats: buttons, link cards, dialogs, to
 
 ### 14.2 Grounds
 
-- **Page:** lilac `#E6DDF8` (owner, 2026-12-13: "for now"; it may change, and the options are board G10), `data-rt-ground="gazette"`. Content sits on raised paper panels. To change the page, point `ground.gazette.surface` at another colour: the Gazette `surface.page` role follows it.
+- **Page:** spearmint `#A6F0C6` (owner, 2026-12-23, board N12; lilac before that), `data-rt-ground="gazette"`. Content sits on raised paper panels. `data-rt-page` on the element with the theme asks for another page (below). For a colour of your own, set `--rt-ground-gazette-surface` there: the Gazette `surface.page` role follows it.
 - **Hero:** the split fountain, `data-rt-ground="split-fountain"`, `linear-gradient(in oklab 120deg, #FF6EC4, #F7F5EF, #5FD3C8)`: rani pink to raised paper to aqua. On a page with a gradient ground there are no carbon banners: the header and the nameplate sit on the gradient. A call to action may sit on it. Text on it, sampled along the OKLab mix: carbon is lowest at the pink end, 6.63, so text and links on the fountain are carbon; graphite (3.70) and press blue (3.28) fail there, so no secondary text and no blue links on it (14.1).
 - **Gradients** go on grounds only, never on data marks.
-- **The ground rule:** a ground stays off every ink hue, and a dark band stays at least 12 (OKLab ×100) from every ink. Lilac is 6° of hue from the violet ink, and 2.8 from Bands' holo lilac `#E5D4FF`, so a Gazette page and a Bands page start from nearly the same ground; weigh both if the ground changes.
+- **The ground rule:** a ground stays off every ink hue, and a dark band stays at least 12 (OKLab ×100) from every ink. A light page is at least 5.8° of hue from every ink (spearmint is 11° from the green ink; lilac is the nearest, 5.9° from violet), and a dark page at least 7 from every ink (night lilac is the nearest, 7.1; banknote emerald is 14.8). `test/data-inks.test.mjs` checks both.
+
+**Other pages (opt-in, board N12, #377).** `data-rt-page` names a light page, and in the dark (14.10) the page that goes with it, so a site keeps its pair when it switches. The ratios are on the page itself; panels, tables and inks do not change.
+
+| `data-rt-page` | Page | carbon | graphite | dim | press blue | In the dark |
+|---|---|---|---|---|---|---|
+| `lilac` | `#E6DDF8` | 12.86 | 7.17 | 4.85 | 6.36 | `night-lilac` |
+| `citron` | `#DDF272` | 13.63 | 7.60 | 5.14 | 6.74 | `brass-ledger` |
+| `blueprint-aqua` | `#A3E8F7` | 12.37 | 6.90 | 4.66 | 6.12 | `prussian-ledger` |
+| `tangerine` | `#FFD3A3` | 12.09 | 6.74 | 4.56 | 5.98 | `mahogany-folio` |
+| `orchid-stamp` | `#FBCBFF` | 12.08 | 6.74 | 4.55 | 5.98 | `aubergine-file` |
+| `peony` | `#FFD1E5` | 12.41 | 6.92 | 4.68 | 6.14 | `carmine-archive` |
+| `pistachio` | `#E2F4C9` | 14.43 | 8.05 | 5.44 | 7.14 | the default |
 
 ### 14.3 Data inks (shared by all three themes)
 
@@ -1150,7 +1163,7 @@ Label inks on the data fills (WCAG 2.x, gated by `npm run contrast` as `data:` p
 | Overprint rule | In Gazette |
 |---|---|
 | Two inks, blue and pink | Carbon chrome and press-blue links; eight data inks for data only (14.3) |
-| Cool paper ground | Lilac page for now, split-fountain hero, raised paper panels (14.2) |
+| Cool paper ground | Spearmint page, split-fountain hero, raised paper panels (14.2) |
 | No green | Green is a data ink; status never uses an ink |
 | Red only for failures | Failures keep the red fill with a carbon word and a triangle; the red data ink never carries status |
 | No teal | Teal is only the swing ramp's pole |
@@ -1231,7 +1244,7 @@ The same shape as Bands, plus the shared data layer:
 
 | Tier | Group | Holds | Output |
 |---|---|---|---|
-| Primitive | `gazette` | Lilac, raised, sunk, carbon, graphite, dim, press blue, and rani and aqua for the split fountain (built, #260) | `--rt-gazette-*`, like `band` |
+| Primitive | `gazette` | Spearmint and the other pages, lilac, raised, sunk, carbon, graphite, dim, press blue, and rani and aqua for the split fountain (built, #260) | `--rt-gazette-*`, like `band` |
 | Primitive | `data` | The eight inks, five margin steps, five swing steps; shared by all three themes (built, #261) | `--rt-data-ink-saffron`, `--rt-data-margin-1` |
 | Primitive | `pattern` | Hatch (45° and 135°, 1.8px line, 4px pitch), dots (4px pitch, 1.25px radius), the 1px carbon dots of Other, cross (built, #261) | Dimensions and angles, drawn by the `PatternDefs` and `Swatch` SVG components (built, #267) |
 | Primitive | `ground` | `gazette` (the page) and `split-fountain` (the hero) (built, #262) | `data-rt-ground="gazette"`, `"split-fountain"` in `grounds.css` |
@@ -1244,34 +1257,40 @@ The same shape as Bands, plus the shared data layer:
 - **Browser floor** (Chrome 111, Safari 16.4, Firefox 128): no `text-wrap: balance` for headlines, no `light-dark()`. Component CSS stays in the `riso-tape.components` layer.
 - **Fonts:** the font build ships Latin subsets only today; Gazette needs the Indian script files too (14.4).
 
-### 14.10 Gazette after dark (owner, 2026-12-22, boards N7 and N9, #333)
+### 14.10 Gazette after dark (owner, 2026-12-22, boards N7 and N9, #333; colours from N12, #377)
 
-`data-theme="gazette" data-scheme="dark"`, on `<html>` or on any section. The lilac page turns to night lilac `#30234F`, panels to `#40316A`, wells (charts, fields, code) to `#231939`; carbon and raised paper change places. `data-rt-ground="gazette"` turns with it. It is on only where a site asks for it, and `data-theme="gazette"` on its own turns a section of a dark page back.
+`data-theme="gazette" data-scheme="dark"`, on `<html>` or on any section. The spearmint page turns to banknote emerald `#06381B`, panels to `#094422`, wells (charts, fields, code) to `#032411`; carbon and raised paper change places. `data-rt-ground="gazette"` turns with it. It is on only where a site asks for it, and `data-theme="gazette"` on its own turns a section of a dark page back.
 
 - **One blue, lifted:** links, the focus ring and secondary fills are light press blue `#A9CDF8`; the live series is `#6EA3E8`, with its second series in raised paper.
-- **Data sits on a light sheet.** Maroon, indigo and violet are under 2:1 on any dark colour, so a chart, map or share in the eight data inks (14.3) keeps its light paper: give its panel `data-theme="gazette"`, and its inks, labels and outlines are exactly the light ones. Printing them on the dark panel is the opt-in form (board N7, #336): every shape takes an outline in `--rt-color-border-strong`, which is raised paper there (10.33:1), because the darkest inks have no edge of their own. `Swatch` and `Legend` have it already.
+- **Data sits on a light sheet.** Maroon, indigo and violet are under 2:1 on any dark colour, so a chart, map or share in the eight data inks (14.3) keeps its light paper: give its panel `data-theme="gazette"`, and its inks, labels and outlines are exactly the light ones. Printing them on the dark panel is the opt-in form (board N7, #336): every shape takes an outline in `--rt-color-border-strong`, which is raised paper there (10.35:1), because the darkest inks have no edge of their own. `Swatch` and `Legend` have it already.
 - **Buttons:** primary is raised paper with a carbon word and a blue shadow; Deploy is light press blue with a paper edge; Delete is an outline with a red edge, shadow and triangle.
 - **Selected row:** lilac with a carbon word and a press-blue bar.
 - Panels stay flat and framed (14.5), and pink stays on the live dot and the current-page marks.
 
 | Words | Night | Panel | Well | Use |
 |---|---|---|---|---|
-| raised paper | 13.02 | 10.33 | 15.17 | Text |
-| sunk paper | 10.67 | 8.46 | 12.43 | Secondary text |
-| night dim | 5.79 | 4.59 | 6.75 | Disabled words, row rules |
-| light press blue | 8.64 | 6.85 | 10.06 | Links, focus ring |
+| raised paper | 12.12 | 10.35 | 15.24 | Text |
+| sunk paper | 9.93 | 8.48 | 12.48 | Secondary text |
+| night dim | 5.39 | 4.60 | 6.78 | Disabled words, row rules |
+| light press blue | 8.04 | 6.86 | 10.10 | Links, focus ring |
 
 | Pair | Ratio | Use |
 |---|---|---|
 | carbon on light press blue | 10.23 | Secondary fills |
-| live blue on the night well | 6.35 | Non-text: the live data series |
-| red on the night panel | 3.86 | Non-text: the edge and mark of a destructive button |
-| red on night | 4.87 | Non-text: the same edge on the page |
+| live blue on the night well | 6.38 | Non-text: the live data series |
+| red on the night panel | 3.87 | Non-text: the edge and mark of a destructive button |
+| red on night | 4.53 | Non-text: the same edge on the page |
 
-**Other backgrounds (opt-in, board N7).** `data-rt-night` beside `data-scheme="dark"`. Deep teal has a lighter dim (`#AEBBB7`), as the theme's own is 3.80:1 on its panel, and it leans towards the teal end of the swing scale (14.3), so not under a swing map.
+**Other backgrounds (opt-in, boards N7 and N12).** `data-rt-night` beside `data-scheme="dark"`, or the light page's name in `data-rt-page`, which brings its partner (14.2). `data-rt-night` wins where both are set. Deep teal has a lighter dim (`#AEBBB7`), as the theme's own is 3.80:1 on its panel, and it leans towards the teal end of the swing scale (14.3), so not under a swing map.
 
 | `data-rt-night` | Page | Panel | Well | raised paper on panel | sunk paper on panel | light press blue on panel | night dim on panel | live blue on panel | red on panel |
 |---|---|---|---|---|---|---|---|---|---|
 | `mulberry` | `#4B1240` | `#611F54` | `#360C2E` | 10.51 | 8.61 | 6.97 | 4.68 | 4.40 | 3.93 |
 | `deep-teal` | `#0C3B3A` | `#144F4D` | `#082B2A` | 8.54 | 7.00 | 5.66 | 4.70 | 3.58 | 3.20 |
 | `carbon` | `#1F1D1A` | `#2E2B27` | `#161412` | 12.92 | 10.58 | 8.57 | 5.75 | 5.41 | 4.83 |
+| `night-lilac` | `#30234F` | `#40316A` | `#231939` | 10.33 | 8.46 | 6.85 | 4.59 | 4.32 | 3.86 |
+| `brass-ledger` | `#3B2E08` | `#48380A` | `#261D05` | 10.44 | 8.55 | 6.92 | 4.64 | 4.37 | 3.90 |
+| `prussian-ledger` | `#152842` | `#1E3759` | `#0E1C30` | 11.03 | 9.04 | 7.32 | 4.91 | 4.62 | 4.13 |
+| `mahogany-folio` | `#331D16` | `#45281F` | `#24140F` | 12.22 | 10.01 | 8.10 | 5.44 | 5.12 | 4.57 |
+| `aubergine-file` | `#28113A` | `#391A50` | `#150920` | 13.40 | 10.98 | 8.89 | 5.96 | 5.61 | 5.01 |
+| `carmine-archive` | `#321021` | `#451A32` | `#1E0914` | 13.31 | 10.91 | 8.83 | 5.92 | 5.58 | 4.98 |

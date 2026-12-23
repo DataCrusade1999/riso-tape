@@ -105,7 +105,7 @@ export const LegendRow = meta.story({ name: "Legend", render: () => <Legend item
 /** One PatternDefs per chart or page; marks take screenFill(slot, screen, prefix). */
 export const Patterns = meta.story({ name: "PatternDefs", render: () => <ScreenedBar /> });
 
-/** Gazette on lilac (board G6): the same inks, carbon borders, on raised paper. */
+/** Gazette (board G6): the same inks, carbon borders, on raised paper. */
 export const Gazette = meta.story({
   globals: { theme: "gazette", ground: "gazette" },
   render: () => (

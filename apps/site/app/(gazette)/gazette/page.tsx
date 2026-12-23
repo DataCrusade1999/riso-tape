@@ -8,7 +8,7 @@ export const metadata = pageMeta({
   theme: "gazette",
   path: "/gazette/",
   title: "Gazette, the theme for dense public data · riso-tape",
-  description: "riso-tape's theme for results, tables and maps: quiet chrome on a lilac ground and eight data inks, shown on a results page.",
+  description: "riso-tape's theme for results, tables and maps: quiet chrome on a spearmint ground and eight data inks, shown on a results page.",
 });
 
 export default function GazettePage() {

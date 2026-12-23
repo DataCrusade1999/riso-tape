@@ -63,7 +63,7 @@ function Marks(): JSX.Element {
 
 const meta = preview.meta({ title: "Foundations/Data motion", parameters: { layout: "padded" } });
 
-/** Gazette on lilac: bars grow, units fill and the line draws, once; the button tweens the bars to the other year. */
+/** Gazette: bars grow, units fill and the line draws, once; the button tweens the bars to the other year. */
 export const Gazette = meta.story({ globals: { theme: "gazette", ground: "gazette" }, render: () => <Marks /> });
 
 /** Overprint keeps data still (DESIGN.md 5): the same marks, final at once, and a cut on change. */

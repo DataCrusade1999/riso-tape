@@ -106,6 +106,7 @@ function tokensCss({ dictionary }) {
   const dark = all.filter((t) => themeOf(t.path) === "dark");
   const bands = all.filter((t) => themeOf(t.path) === "bands");
   const gazette = all.filter((t) => themeOf(t.path) === "gazette");
+  const gazettePages = all.filter((t) => t.path.join(".").startsWith("gazette.page.option."));
   const night = (theme) => [
     `${DARK_SCOPES[theme]} {`,
     "  color-scheme: dark;",
@@ -142,7 +143,8 @@ function tokensCss({ dictionary }) {
   for (const [name, line] of rootLines) if (following.has(name) && !name.startsWith("--rt-color-")) again.push(line);
   // Another dark background (data-rt-night): the theme's own night colours point at the option's, so
   // its roles, its ground and everything drawn from them follow.
-  const nightOptions = (theme, prim) => {
+  // A page name (data-rt-page) brings the option that goes with it, unless data-rt-night asks for one.
+  const nightOptions = (theme, prim, pages = []) => {
     const options = new Map();
     for (const t of light) {
       if (!t.path.join(".").startsWith(`${prim}.option.`)) continue;
@@ -153,7 +155,8 @@ function tokensCss({ dictionary }) {
       const names = new Set(swaps.map(([own]) => own));
       follow(names);
       const rest = rootLines.filter(([n]) => names.has(n) && !swaps.some(([own]) => own === n)).map(([, line]) => line);
-      return [`${DARK_SCOPES[theme]}:where([data-rt-night="${name}"]) {`, ...swaps.map(([own, option]) => `  ${own}: var(${option});`), ...rest, "}", ""];
+      const paired = pages.filter((p) => p.$extensions?.["riso-tape"]?.night === name).map((p) => `, [data-rt-page="${p.path.at(-1)}"]:not([data-rt-night])`);
+      return [`${DARK_SCOPES[theme]}:where([data-rt-night="${name}"]${paired.join("")}) {`, ...swaps.map(([own, option]) => `  ${own}: var(${option});`), ...rest, "}", ""];
     });
   };
   lines.push(
@@ -189,15 +192,17 @@ function tokensCss({ dictionary }) {
     ...night("bands-dark"),
     ...nightOptions("bands-dark", "band.night"),
     '[data-theme="gazette"] {',
-    "  /* Gazette (DESIGN.md 14): carbon chrome for dense data. The page is lilac for now and content sits on",
+    "  /* Gazette (DESIGN.md 14): carbon chrome for dense data. The page is spearmint and content sits on",
     "     raised paper; the Gazette grounds come from grounds.css. */",
     "  color-scheme: light;",
     ...declarations(gazette),
     "}",
     "",
+    "/* Another light page (data-rt-page, DESIGN.md 14.2). */",
+    ...gazettePages.flatMap((t) => [`[data-theme="gazette"]:where([data-rt-page="${t.path.at(-1)}"]) {`, `  ${varName(["ground", "gazette", "surface"])}: var(${varName(t.path)});`, "}", ""]),
     "/* Gazette after dark (DESIGN.md 14.10): only where a site asks for it. Data keeps its inks. */",
     ...night("gazette-dark"),
-    ...nightOptions("gazette-dark", "gazette.night"),
+    ...nightOptions("gazette-dark", "gazette.night", gazettePages),
   );
   return lines.join("\n");
 }

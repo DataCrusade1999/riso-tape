@@ -834,38 +834,38 @@
     "use": "Banned"
   },
   {
-    "id": "gazette: carbon on lilac",
+    "id": "gazette: carbon on spearmint",
     "theme": "gazette",
     "fg": "gazette.carbon",
     "bg": "ground.gazette.surface",
-    "spec": 12.86,
+    "spec": 12.73,
     "min": 4.5,
     "use": "Text on the page"
   },
   {
-    "id": "gazette: graphite on lilac",
+    "id": "gazette: graphite on spearmint",
     "theme": "gazette",
     "fg": "gazette.graphite",
     "bg": "ground.gazette.surface",
-    "spec": 7.17,
+    "spec": 7.1,
     "min": 4.5,
     "use": "Secondary text on the page"
   },
   {
-    "id": "gazette: dim on lilac",
+    "id": "gazette: dim on spearmint",
     "theme": "gazette",
     "fg": "gazette.dim",
     "bg": "ground.gazette.surface",
-    "spec": 4.85,
+    "spec": 4.8,
     "min": 4.5,
     "use": "Disabled text on the page"
   },
   {
-    "id": "gazette: press blue on lilac",
+    "id": "gazette: press blue on spearmint",
     "theme": "gazette",
     "fg": "gazette.press-blue",
     "bg": "ground.gazette.surface",
-    "spec": 6.36,
+    "spec": 6.3,
     "min": 4.5,
     "use": "Links on the page"
   },
@@ -1005,13 +1005,265 @@
     "use": "Banned: no press-blue links on the split fountain"
   },
   {
-    "id": "gazette: pink on lilac",
+    "id": "gazette: pink on spearmint",
     "theme": "gazette",
     "fg": "ink.pink",
     "bg": "ground.gazette.surface",
-    "spec": 2.36,
+    "spec": 2.34,
     "banned": true,
     "use": "Banned as text: the current-page underline, the ghost and the live dot only, each beside a word"
+  },
+  {
+    "id": "gazette page, lilac: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.lilac",
+    "spec": 12.86,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, lilac: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.lilac",
+    "spec": 7.17,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, lilac: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.lilac",
+    "spec": 4.85,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, lilac: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.lilac",
+    "spec": 6.36,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette page, citron: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.citron",
+    "spec": 13.63,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, citron: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.citron",
+    "spec": 7.6,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, citron: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.citron",
+    "spec": 5.14,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, citron: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.citron",
+    "spec": 6.74,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette page, blueprint-aqua: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.blueprint-aqua",
+    "spec": 12.37,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, blueprint-aqua: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.blueprint-aqua",
+    "spec": 6.9,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, blueprint-aqua: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.blueprint-aqua",
+    "spec": 4.66,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, blueprint-aqua: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.blueprint-aqua",
+    "spec": 6.12,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette page, tangerine: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.tangerine",
+    "spec": 12.09,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, tangerine: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.tangerine",
+    "spec": 6.74,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, tangerine: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.tangerine",
+    "spec": 4.56,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, tangerine: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.tangerine",
+    "spec": 5.98,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette page, orchid-stamp: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.orchid-stamp",
+    "spec": 12.08,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, orchid-stamp: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.orchid-stamp",
+    "spec": 6.74,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, orchid-stamp: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.orchid-stamp",
+    "spec": 4.55,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, orchid-stamp: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.orchid-stamp",
+    "spec": 5.98,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette page, peony: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.peony",
+    "spec": 12.41,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, peony: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.peony",
+    "spec": 6.92,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, peony: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.peony",
+    "spec": 4.68,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, peony: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.peony",
+    "spec": 6.14,
+    "min": 4.5,
+    "use": "Links on the page"
+  },
+  {
+    "id": "gazette page, pistachio: carbon",
+    "theme": "gazette-page",
+    "fg": "gazette.carbon",
+    "bg": "gazette.page.option.pistachio",
+    "spec": 14.43,
+    "min": 4.5,
+    "use": "Text on the page"
+  },
+  {
+    "id": "gazette page, pistachio: graphite",
+    "theme": "gazette-page",
+    "fg": "gazette.graphite",
+    "bg": "gazette.page.option.pistachio",
+    "spec": 8.05,
+    "min": 4.5,
+    "use": "Secondary text on the page"
+  },
+  {
+    "id": "gazette page, pistachio: dim",
+    "theme": "gazette-page",
+    "fg": "gazette.dim",
+    "bg": "gazette.page.option.pistachio",
+    "spec": 5.44,
+    "min": 4.5,
+    "use": "Disabled text on the page"
+  },
+  {
+    "id": "gazette page, pistachio: press blue",
+    "theme": "gazette-page",
+    "fg": "gazette.press-blue",
+    "bg": "gazette.page.option.pistachio",
+    "spec": 7.14,
+    "min": 4.5,
+    "use": "Links on the page"
   },
   {
     "id": "data: carbon on saffron",
@@ -1495,7 +1747,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.raised",
     "bg": "gazette.night.ground",
-    "spec": 13.02,
+    "spec": 12.12,
     "min": 4.5,
     "use": "Text"
   },
@@ -1504,7 +1756,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.raised",
     "bg": "gazette.night.raised",
-    "spec": 10.33,
+    "spec": 10.35,
     "min": 4.5,
     "use": "Text"
   },
@@ -1513,7 +1765,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.raised",
     "bg": "gazette.night.sunk",
-    "spec": 15.17,
+    "spec": 15.24,
     "min": 4.5,
     "use": "Text"
   },
@@ -1522,7 +1774,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.sunk",
     "bg": "gazette.night.ground",
-    "spec": 10.67,
+    "spec": 9.93,
     "min": 4.5,
     "use": "Secondary text"
   },
@@ -1531,7 +1783,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.sunk",
     "bg": "gazette.night.raised",
-    "spec": 8.46,
+    "spec": 8.48,
     "min": 4.5,
     "use": "Secondary text"
   },
@@ -1540,7 +1792,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.sunk",
     "bg": "gazette.night.sunk",
-    "spec": 12.43,
+    "spec": 12.48,
     "min": 4.5,
     "use": "Secondary text"
   },
@@ -1549,7 +1801,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.dim",
     "bg": "gazette.night.ground",
-    "spec": 5.79,
+    "spec": 5.39,
     "min": 4.5,
     "use": "Disabled words, row rules"
   },
@@ -1558,7 +1810,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.dim",
     "bg": "gazette.night.raised",
-    "spec": 4.59,
+    "spec": 4.6,
     "min": 4.5,
     "use": "Disabled words, row rules"
   },
@@ -1567,7 +1819,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.dim",
     "bg": "gazette.night.sunk",
-    "spec": 6.75,
+    "spec": 6.78,
     "min": 4.5,
     "use": "Disabled words, row rules"
   },
@@ -1576,7 +1828,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.blue",
     "bg": "gazette.night.ground",
-    "spec": 8.64,
+    "spec": 8.04,
     "min": 4.5,
     "use": "Links, focus ring"
   },
@@ -1585,7 +1837,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.blue",
     "bg": "gazette.night.raised",
-    "spec": 6.85,
+    "spec": 6.86,
     "min": 4.5,
     "use": "Links, focus ring"
   },
@@ -1594,7 +1846,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.blue",
     "bg": "gazette.night.sunk",
-    "spec": 10.06,
+    "spec": 10.1,
     "min": 4.5,
     "use": "Links, focus ring"
   },
@@ -1612,7 +1864,7 @@
     "theme": "gazette-dark",
     "fg": "gazette.night.live",
     "bg": "gazette.night.sunk",
-    "spec": 6.35,
+    "spec": 6.38,
     "min": 3,
     "use": "Non-text: the live data series"
   },
@@ -1621,7 +1873,7 @@
     "theme": "gazette-dark",
     "fg": "ink.red",
     "bg": "gazette.night.raised",
-    "spec": 3.86,
+    "spec": 3.87,
     "min": 3,
     "use": "Non-text: the edge and mark of a destructive button"
   },
@@ -1630,7 +1882,7 @@
     "theme": "gazette-dark",
     "fg": "ink.red",
     "bg": "gazette.night.ground",
-    "spec": 4.87,
+    "spec": 4.53,
     "min": 3,
     "use": "Non-text: the same edge on the page"
   },
@@ -3035,6 +3287,330 @@
     "fg": "ink.red",
     "bg": "gazette.night.option.carbon.raised",
     "spec": 4.83,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "gazette dark, night-lilac: raised paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.raised",
+    "bg": "gazette.night.option.night-lilac.raised",
+    "spec": 10.33,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "gazette dark, night-lilac: sunk paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.sunk",
+    "bg": "gazette.night.option.night-lilac.raised",
+    "spec": 8.46,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "gazette dark, night-lilac: light press blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.blue",
+    "bg": "gazette.night.option.night-lilac.raised",
+    "spec": 6.85,
+    "min": 4.5,
+    "use": "Links, focus ring"
+  },
+  {
+    "id": "gazette dark, night-lilac: night dim on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.dim",
+    "bg": "gazette.night.option.night-lilac.raised",
+    "spec": 4.59,
+    "min": 4.5,
+    "use": "Disabled words, row rules"
+  },
+  {
+    "id": "gazette dark, night-lilac: live blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.live",
+    "bg": "gazette.night.option.night-lilac.raised",
+    "spec": 4.32,
+    "min": 3,
+    "use": "Non-text: the live data series"
+  },
+  {
+    "id": "gazette dark, night-lilac: red on the panel",
+    "theme": "gazette-dark",
+    "fg": "ink.red",
+    "bg": "gazette.night.option.night-lilac.raised",
+    "spec": 3.86,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "gazette dark, brass-ledger: raised paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.raised",
+    "bg": "gazette.night.option.brass-ledger.raised",
+    "spec": 10.44,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "gazette dark, brass-ledger: sunk paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.sunk",
+    "bg": "gazette.night.option.brass-ledger.raised",
+    "spec": 8.55,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "gazette dark, brass-ledger: light press blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.blue",
+    "bg": "gazette.night.option.brass-ledger.raised",
+    "spec": 6.92,
+    "min": 4.5,
+    "use": "Links, focus ring"
+  },
+  {
+    "id": "gazette dark, brass-ledger: night dim on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.dim",
+    "bg": "gazette.night.option.brass-ledger.raised",
+    "spec": 4.64,
+    "min": 4.5,
+    "use": "Disabled words, row rules"
+  },
+  {
+    "id": "gazette dark, brass-ledger: live blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.live",
+    "bg": "gazette.night.option.brass-ledger.raised",
+    "spec": 4.37,
+    "min": 3,
+    "use": "Non-text: the live data series"
+  },
+  {
+    "id": "gazette dark, brass-ledger: red on the panel",
+    "theme": "gazette-dark",
+    "fg": "ink.red",
+    "bg": "gazette.night.option.brass-ledger.raised",
+    "spec": 3.9,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "gazette dark, prussian-ledger: raised paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.raised",
+    "bg": "gazette.night.option.prussian-ledger.raised",
+    "spec": 11.03,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "gazette dark, prussian-ledger: sunk paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.sunk",
+    "bg": "gazette.night.option.prussian-ledger.raised",
+    "spec": 9.04,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "gazette dark, prussian-ledger: light press blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.blue",
+    "bg": "gazette.night.option.prussian-ledger.raised",
+    "spec": 7.32,
+    "min": 4.5,
+    "use": "Links, focus ring"
+  },
+  {
+    "id": "gazette dark, prussian-ledger: night dim on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.dim",
+    "bg": "gazette.night.option.prussian-ledger.raised",
+    "spec": 4.91,
+    "min": 4.5,
+    "use": "Disabled words, row rules"
+  },
+  {
+    "id": "gazette dark, prussian-ledger: live blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.live",
+    "bg": "gazette.night.option.prussian-ledger.raised",
+    "spec": 4.62,
+    "min": 3,
+    "use": "Non-text: the live data series"
+  },
+  {
+    "id": "gazette dark, prussian-ledger: red on the panel",
+    "theme": "gazette-dark",
+    "fg": "ink.red",
+    "bg": "gazette.night.option.prussian-ledger.raised",
+    "spec": 4.13,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "gazette dark, mahogany-folio: raised paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.raised",
+    "bg": "gazette.night.option.mahogany-folio.raised",
+    "spec": 12.22,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "gazette dark, mahogany-folio: sunk paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.sunk",
+    "bg": "gazette.night.option.mahogany-folio.raised",
+    "spec": 10.01,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "gazette dark, mahogany-folio: light press blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.blue",
+    "bg": "gazette.night.option.mahogany-folio.raised",
+    "spec": 8.1,
+    "min": 4.5,
+    "use": "Links, focus ring"
+  },
+  {
+    "id": "gazette dark, mahogany-folio: night dim on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.dim",
+    "bg": "gazette.night.option.mahogany-folio.raised",
+    "spec": 5.44,
+    "min": 4.5,
+    "use": "Disabled words, row rules"
+  },
+  {
+    "id": "gazette dark, mahogany-folio: live blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.live",
+    "bg": "gazette.night.option.mahogany-folio.raised",
+    "spec": 5.12,
+    "min": 3,
+    "use": "Non-text: the live data series"
+  },
+  {
+    "id": "gazette dark, mahogany-folio: red on the panel",
+    "theme": "gazette-dark",
+    "fg": "ink.red",
+    "bg": "gazette.night.option.mahogany-folio.raised",
+    "spec": 4.57,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "gazette dark, aubergine-file: raised paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.raised",
+    "bg": "gazette.night.option.aubergine-file.raised",
+    "spec": 13.4,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "gazette dark, aubergine-file: sunk paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.sunk",
+    "bg": "gazette.night.option.aubergine-file.raised",
+    "spec": 10.98,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "gazette dark, aubergine-file: light press blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.blue",
+    "bg": "gazette.night.option.aubergine-file.raised",
+    "spec": 8.89,
+    "min": 4.5,
+    "use": "Links, focus ring"
+  },
+  {
+    "id": "gazette dark, aubergine-file: night dim on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.dim",
+    "bg": "gazette.night.option.aubergine-file.raised",
+    "spec": 5.96,
+    "min": 4.5,
+    "use": "Disabled words, row rules"
+  },
+  {
+    "id": "gazette dark, aubergine-file: live blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.live",
+    "bg": "gazette.night.option.aubergine-file.raised",
+    "spec": 5.61,
+    "min": 3,
+    "use": "Non-text: the live data series"
+  },
+  {
+    "id": "gazette dark, aubergine-file: red on the panel",
+    "theme": "gazette-dark",
+    "fg": "ink.red",
+    "bg": "gazette.night.option.aubergine-file.raised",
+    "spec": 5.01,
+    "min": 3,
+    "use": "Non-text: the edge of a destructive button"
+  },
+  {
+    "id": "gazette dark, carmine-archive: raised paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.raised",
+    "bg": "gazette.night.option.carmine-archive.raised",
+    "spec": 13.31,
+    "min": 4.5,
+    "use": "Text"
+  },
+  {
+    "id": "gazette dark, carmine-archive: sunk paper on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.sunk",
+    "bg": "gazette.night.option.carmine-archive.raised",
+    "spec": 10.91,
+    "min": 4.5,
+    "use": "Secondary text"
+  },
+  {
+    "id": "gazette dark, carmine-archive: light press blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.blue",
+    "bg": "gazette.night.option.carmine-archive.raised",
+    "spec": 8.83,
+    "min": 4.5,
+    "use": "Links, focus ring"
+  },
+  {
+    "id": "gazette dark, carmine-archive: night dim on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.dim",
+    "bg": "gazette.night.option.carmine-archive.raised",
+    "spec": 5.92,
+    "min": 4.5,
+    "use": "Disabled words, row rules"
+  },
+  {
+    "id": "gazette dark, carmine-archive: live blue on the panel",
+    "theme": "gazette-dark",
+    "fg": "gazette.night.live",
+    "bg": "gazette.night.option.carmine-archive.raised",
+    "spec": 5.58,
+    "min": 3,
+    "use": "Non-text: the live data series"
+  },
+  {
+    "id": "gazette dark, carmine-archive: red on the panel",
+    "theme": "gazette-dark",
+    "fg": "ink.red",
+    "bg": "gazette.night.option.carmine-archive.raised",
+    "spec": 4.98,
     "min": 3,
     "use": "Non-text: the edge of a destructive button"
   },
